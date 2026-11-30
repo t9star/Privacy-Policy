@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - Nordic Prism</title>
+  <style>
+    :root {
+      --bg: #F7F4EE;
+      --card-bg: #FFFFFF;
+      --fjord: #4F7CAC;
+      --fjord-hover: #3E6794;
+      --fjord-soft: #EDF3F8;
+      --sage: #6B9E88;
+      --sage-soft: #EEF5F1;
+      --text: #2B3440;
+      --text-muted: #5C6773;
+      --border: #E6E0D4;
+      --pill-bg: #F1EDE4;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background-color: var(--bg);
+      padding: 1.5rem 1rem 3.5rem;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 2.25rem 2rem;
+      box-shadow: 0 12px 30px -12px rgba(43, 52, 64, 0.12);
+      border: 1px solid var(--border);
+    }
+    .nav {
+      margin-bottom: 1.5rem;
+    }
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--fjord);
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      background: var(--fjord-soft);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav a:hover {
+      background: #E0ECF5;
+      color: var(--fjord-hover);
+      text-decoration: none;
+    }
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.22rem 0.7rem;
+      border-radius: 9999px;
+      background: var(--fjord-soft);
+      color: var(--fjord);
+      border: 1px solid rgba(79, 124, 172, 0.25);
+    }
+    .badge-sage {
+      background: var(--sage-soft);
+      color: #487964;
+      border: 1px solid rgba(107, 158, 136, 0.3);
+    }
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .meta-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .meta-box strong {
+      color: var(--text);
+    }
+    .lang-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.75rem;
+    }
+    .lang-btn {
+      background: var(--pill-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover {
+      background: var(--fjord-soft);
+      color: var(--fjord);
+      border-color: rgba(79, 124, 172, 0.35);
+    }
+    .lang-btn.active {
+      background: var(--fjord);
+      color: #FFFFFF;
+      border-color: var(--fjord);
+    }
+    .lang-content {
+      display: none;
+    }
+    .lang-content.active {
+      display: block;
+    }
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 1.85rem 0 0.75rem;
+      border-left: 4px solid var(--fjord);
+      padding-left: 0.7rem;
+    }
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--fjord-hover);
+      margin: 1.15rem 0 0.45rem;
+    }
+    p, ul {
+      margin-bottom: 0.95rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    ul {
+      padding-left: 1.3rem;
+    }
+    li {
+      margin-bottom: 0.45rem;
+    }
+    strong {
+      color: var(--text);
+    }
+    code {
+      background: var(--sage-soft);
+      color: #3D6B58;
+      padding: 0.15rem 0.4rem;
+      border-radius: 5px;
+      font-size: 0.86em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    a {
+      color: var(--fjord);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .highlight-card {
+      background: var(--sage-soft);
+      border: 1px solid rgba(107, 158, 136, 0.3);
+      border-left: 4px solid var(--sage);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin: 1.15rem 0;
+    }
+    .highlight-card p:last-child {
+      margin-bottom: 0;
+    }
+    .sdk-card {
+      background: #FAF8F4;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .sdk-card h3 {
+      margin-top: 0;
+    }
+    .sdk-card ul:last-child,
+    .sdk-card p:last-child {
+      margin-bottom: 0;
+    }
+    .footer {
+      margin-top: 2.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    @media (max-width: 640px) {
+      body {
+        padding: 1rem 0.65rem 2.5rem;
+      }
+      .container {
+        padding: 1.5rem 1.15rem;
+        border-radius: 14px;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a href="index.html">&larr; All Policies / 一覧に戻る</a>
+    </nav>
+
+    <header class="header">
+      <div>
+        <div class="badge-row">
+          <span class="badge">Privacy Policy</span>
+          <span class="badge badge-sage">11 Languages</span>
+        </div>
+        <h1>Nordic Prism</h1>
+        <p class="subtitle">Package: <code>jp.tpp.t9s.nordicprism</code></p>
+      </div>
+      <div class="meta-box">
+        <div><strong>Effective Date:</strong> November 30, 2026</div>
+        <div><strong>Developer:</strong> jp.tpp.t9s / T9Star</div>
+        <div><strong>Contact:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></div>
+      </div>
+    </header>
+
+    <!-- Language Switcher Tabs -->
+    <div class="lang-switcher" role="tablist" aria-label="Language Selector">
+      <button type="button" class="lang-btn active" data-lang="en">English</button>
+      <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+      <button type="button" class="lang-btn" data-lang="zh-CN">简体中文</button>
+      <button type="button" class="lang-btn" data-lang="zh-TW">繁體中文</button>
+      <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+      <button type="button" class="lang-btn" data-lang="es">Español</button>
+      <button type="button" class="lang-btn" data-lang="pt-BR">Português</button>
+      <button type="button" class="lang-btn" data-lang="de">Deutsch</button>
+      <button type="button" class="lang-btn" data-lang="fr">Français</button>
+      <button type="button" class="lang-btn" data-lang="id">Indonesia</button>
+      <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+    </div>
+
+    <!-- 1. English (Default) -->
+    <section id="content-en" class="lang-content active">
+      <h2>1. Introduction &amp; Developer Information</h2>
+      <p>Thank you for playing <strong>Nordic Prism</strong> (package name: <code>jp.tpp.t9s.nordicprism</code>, hereinafter "the App"), developed and published by <strong>jp.tpp.t9s / T9Star</strong> ("we", "our", or "the Developer"). This Privacy Policy explains how information is handled when you use the App.</p>
+      <ul>
+        <li><strong>Effective Date:</strong> November 30, 2026</li>
+        <li><strong>Developer:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>Contact Email:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Local Data Storage &amp; Permissions Not Collected</h2>
+      <div class="highlight-card">
+        <p><strong>Local-First Design:</strong> Game progress, stage records, high scores, roguelite upgrade states, and user settings (such as audio, haptics, and language preferences) are stored locally on your device. We do not operate our own backend servers to collect or sell your personal data.</p>
+      </div>
+      <p>The App does <strong>not</strong> request, access, or collect sensitive device permissions such as precise GPS location, camera, microphone, contacts, SMS, or call logs.</p>
+
+      <h2>3. Third-Party SDKs &amp; Services</h2>
+      <p>To provide optional rewarded ads in the free version, cloud leaderboards/achievements, and in-app purchases, the App integrates official Google services. Each service handles data in accordance with Google's policies:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
+        <ul>
+          <li><strong>Purpose:</strong> Delivering optional rewarded video advertisements in the free version (e.g., voluntary ad views for in-game bonuses), measuring ad performance, and preventing fraud/abuse. <strong>Note:</strong> When the one-time <code>Nordic Prism Pro</code> upgrade is purchased and active, rewarded video ads are not shown.</li>
+          <li><strong>Information Collected by the SDK:</strong> Advertising ID (AAID), approximate location inferred from your IP address, device and diagnostic information (device model, OS version, app version, crash/performance signals), and ad interaction data.</li>
+          <li><strong>How to Opt Out / Reset:</strong> You can reset your Advertising ID or opt out of personalized advertising at any time via your Android device settings (<em>Settings &gt; Google &gt; Ads</em> or <em>Settings &gt; Privacy &gt; Ads</em>).</li>
+          <li><strong>Policies:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> | <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google Advertising Technologies</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Games Services</h3>
+        <ul>
+          <li><strong>Purpose:</strong> Recording and displaying high scores, leaderboards, and achievements.</li>
+          <li><strong>Information Processed:</strong> Player identifier (Play Games Player ID / gamer name), score records, and achievement unlock progress.</li>
+          <li><strong>Data Deletion / Management:</strong> You can manage or delete your Play Games profile and game data at any time through the <strong>Google Play Games</strong> app settings or your Google Account settings (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>).</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Google Play Billing</h3>
+        <ul>
+          <li><strong>Purpose:</strong> Processing and restoring the optional one-time in-app purchase (<code>Nordic Prism Pro</code>).</li>
+          <li><strong>Security:</strong> All payment transactions and billing credentials are processed directly and securely by Google Play. The Developer never receives, views, or stores your credit card numbers or sensitive financial details.</li>
+          <li><strong>Policy:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <h2>4. Disclaimer &amp; Limitation of Liability</h2>
+      <p>The App is provided "as is" without warranties of any kind. While we strive for stability and accuracy, the Developer shall not be liable for any loss of locally stored game data caused by device failure, OS updates, app uninstallation, or force majeure, except where prohibited by applicable law.</p>
+
+      <h2>5. Changes to This Privacy Policy</h2>
+      <p>We may update this Privacy Policy from time to time to reflect feature updates or legal requirements. Any changes will be posted on this page with an updated Effective Date.</p>
+
+      <h2>6. Contact Us</h2>
+      <p>If you have any questions, requests, or concerns regarding this Privacy Policy, please contact us at <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 2. Japanese -->
+    <section id="content-ja" class="lang-content">
+      <h2>1. はじめに・開発者情報</h2>
+      <p><strong>Nordic Prism</strong>（パッケージ名: <code>jp.tpp.t9s.nordicprism</code>、以下「本アプリ」）をご利用いただきありがとうございます。本プライバシーポリシーは、個人開発者 <strong>jp.tpp.t9s / T9Star</strong>（以下「当開発者」）が提供する本アプリにおけるユーザー情報の取り扱いについて定めるものです。</p>
+      <ul>
+        <li><strong>施行日:</strong> 2026年11月30日（November 30, 2026）</li>
+        <li><strong>開発者名:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>お問い合わせ先:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. 端末内データ保存と非収集権限</h2>
+      <div class="highlight-card">
+        <p><strong>端末内ローカル保存:</strong> ゲームの進行状況、ステージ記録、ハイスコア、ローグライト強化状態、および各種設定（サウンド・振動・言語設定など）はお使いの端末内にローカル保存されます。当開発者が独自の外部サーバーへ個人情報を収集・送信・販売することはありません。</p>
+      </div>
+      <p>本アプリは、GPSによる精密位置情報、カメラ、マイク、連絡先、SMS、通話履歴などのプライバシーに関わる端末権限を一切要求・収集しません。</p>
+
+      <h2>3. サードパーティSDKおよび外部サービスの利用</h2>
+      <p>本アプリでは、無料版における任意視聴型リワード広告の配信、リーダーボード・実績機能、およびアプリ内課金の処理のためにGoogle社の公式SDKを利用しています。各サービスの情報取り扱いは以下のとおりです。</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google AdMob（Google Mobile Ads SDK）</h3>
+        <ul>
+          <li><strong>利用目的:</strong> 無料版における任意視聴型のリワード動画広告の配信、広告効果の測定、および不正行為の防止のために利用します。<strong>なお、買い切りアイテム「Nordic Prism Pro」を購入・適用されている場合は、動画広告は表示されません。</strong></li>
+          <li><strong>SDKにより取得される情報:</strong> 広告識別子（広告ID / AAID）、IPアドレスに基づくおおよその位置情報、デバイス・診断情報（端末モデル、OSバージョン、アプリバージョン、クラッシュ・パフォーマンス情報等）、および広告インタラクションデータ。</li>
+          <li><strong>オプトアウト・広告IDのリセット方法:</strong> お使いのAndroid端末の設定（<em>「設定」＞「Google」＞「広告」</em> または <em>「設定」＞「プライバシー」＞「広告」</em>）から、いつでも広告IDのリセットやパーソナライズ広告の制限（オプトアウト）を行うことができます。</li>
+          <li><strong>公式ポリシー:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google プライバシーポリシー</a> | <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 広告に関するポリシー</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Games Services</h3>
+        <ul>
+          <li><strong>利用目的:</strong> ハイスコア・リーダーボードおよび実績の記録・表示のために利用します。</li>
+          <li><strong>処理される情報:</strong> プレイヤー識別子（Playゲーム プレイヤーID・プレイヤー名）、スコア記録、実績の解除状況。</li>
+          <li><strong>データの削除方法:</strong> <strong>「Google Play ゲーム」</strong>アプリの設定画面、またはGoogleアカウントの設定から、いつでもゲームデータの削除やプロフィール設定の変更が可能です（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google プライバシーポリシー</a>）。</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Google Play Billing</h3>
+        <ul>
+          <li><strong>利用目的:</strong> アプリ内買い切りアイテム（<code>Nordic Prism Pro</code>）の購入処理および購入状態の復元のために利用します。</li>
+          <li><strong>決済情報の保護:</strong> 決済情報はGoogle Playが直接安全に処理するため、当開発者がクレジットカード番号や決済口座情報などを保持・閲覧することは一切ありません。</li>
+          <li><strong>公式ポリシー:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google プライバシーポリシー</a></li>
+        </ul>
+      </div>
+
+      <h2>4. 免責事項</h2>
+      <p>本アプリは現状有姿で提供されます。端末の故障、OSのアップデート、アプリのアンインストール、その他の不可抗力によって端末内に保存されたゲームデータが消失した場合でも、法令上免責が認められない場合を除き、当開発者は一切の責任を負いません。</p>
+
+      <h2>5. プライバシーポリシーの変更</h2>
+      <p>当開発者は、機能追加や法令改正等に応じて本プライバシーポリシーを改定することがあります。変更後の内容は本ページに掲載した時点から効力を生じるものとします。</p>
+
+      <h2>6. お問い合わせ</h2>
+      <p>本プライバシーポリシーに関するご質問やご要望は、<a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> までご連絡ください。</p>
+    </section>
+
+    <!-- 3. Simplified Chinese -->
+    <section id="content-zh-CN" class="lang-content">
+      <h2>1. 引言与开发者信息</h2>
+      <p>感谢您游玩由 <strong>jp.tpp.t9s / T9Star</strong>（以下简称“我们”或“开发者”）开发的 <strong>Nordic Prism</strong>（软件包名称：<code>jp.tpp.t9s.nordicprism</code>，以下简称“本应用”）。本隐私政策旨在说明您使用本应用时相关信息的处理方式。</p>
+      <ul>
+        <li><strong>生效日期：</strong>2026年11月30日（November 30, 2026）</li>
+        <li><strong>开发者：</strong>jp.tpp.t9s / T9Star</li>
+        <li><strong>联系邮箱：</strong><a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. 本地数据存储与非收集权限</h2>
+      <div class="highlight-card">
+        <p><strong>本地优先存储：</strong>游戏进度、关卡记录、最高分、Roguelite 强化状态以及用户设置（如音效、触感反馈和语言偏好）均保存在您的设备本地。我们不运营自有服务器来收集或出售您的个人数据。</p>
+      </div>
+      <p>本应用<strong>不会</strong>请求、访问或收集精确 GPS 位置信息、相机、麦克风、通讯录、短信或通话记录等敏感设备权限。</p>
+
+      <h2>3. 第三方 SDK 与服务</h2>
+      <p>为了在免费版中提供可选观看的激励视频广告、排行榜/成就功能以及应用内购买，本应用集成了 Google 官方服务。各服务均依据 Google 政策处理数据：</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
+        <ul>
+          <li><strong>使用目的：</strong>在免费版中投放由用户主动选择观看的激励视频广告、衡量广告效果及防止欺诈/滥用。<strong>注：当购买并激活一次性买断项目 <code>Nordic Prism Pro</code> 后，将不再显示激励视频广告。</strong></li>
+          <li><strong>SDK 收集的信息：</strong>广告标识符（AAID）、基于 IP 地址推算的大致位置信息、设备与诊断信息（设备型号、系统版本、应用版本、崩溃及性能数据）以及广告互动数据。</li>
+          <li><strong>退出与重置方法：</strong>您可随时在 Android 设备系统设置（<em>设置 &gt; Google &gt; 广告</em> 或 <em>设置 &gt; 隐私 &gt; 广告</em>）中重置广告 ID 或停用个性化广告。</li>
+          <li><strong>官方政策：</strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私权政策</a> | <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 广告技术政策</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Games Services</h3>
+        <ul>
+          <li><strong>使用目的：</strong>记录并展示高分排行榜及游戏成就。</li>
+          <li><strong>处理的信息：</strong>玩家标识符（Play 游戏玩家 ID / 玩家名称）、分数记录以及成就解锁进度。</li>
+          <li><strong>数据删除方法：</strong>您可随时通过 <strong>Google Play 游戏</strong> 应用设置或您的 Google 账号设置管理或删除游戏数据（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私权政策</a>）。</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Google Play Billing</h3>
+        <ul>
+          <li><strong>使用目的：</strong>处理及恢复应用内一次性买断项目（<code>Nordic Prism Pro</code>）的购买。</li>
+          <li><strong>支付安全：</strong>所有支付信息均由 Google Play 直接安全处理，开发者绝不会保存、查看或接触您的银行卡号等敏感支付详情。</li>
+          <li><strong>官方政策：</strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私权政策</a></li>
+        </ul>
+      </div>
+
+      <h2>4. 免责声明</h2>
+      <p>本应用按“现状”提供。在适用法律允许的最大范围内，因设备故障、系统更新、卸载应用或不可抗力导致的本地游戏数据丢失，开发者不承担任何责任。</p>
+
+      <h2>5. 隐私政策的变更</h2>
+      <p>我们可能会根据功能更新或法律法规要求不时修订本隐私政策。更新后的政策将在本页面公布并更新生效日期。</p>
+
+      <h2>6. 联系我们</h2>
+      <p>如果您对本隐私政策有任何疑问或建议，请通过 <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> 与我们联系。</p>
+    </section>
+
+    <!-- 4. Traditional Chinese -->
+    <section id="content-zh-TW" class="lang-content">
+      <h2>1. 前言與開發者資訊</h2>
+      <p>感謝您遊玩由 <strong>jp.tpp.t9s / T9Star</strong>（以下簡稱「我們」或「開發者」）開發的 <strong>Nordic Prism</strong>（套件名稱：<code>jp.tpp.t9s.nordicprism</code>，以下簡稱「本應用程式」）。本隱私權政策說明您在使用本應用程式時的資訊處理方式。</p>
+      <ul>
+        <li><strong>生效日期：</strong>2026年11月30日（November 30, 2026）</li>
+        <li><strong>開發者：</strong>jp.tpp.t9s / T9Star</li>
+        <li><strong>聯絡信箱：</strong><a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. 本機資料儲存與未收集權限</h2>
+      <div class="highlight-card">
+        <p><strong>本機儲存設計：</strong>遊戲進度、關卡紀錄、最高分、Roguelite 強化狀態及使用者設定（如音效、震動觸覺與語言偏好）皆儲存在您的裝置本機中。我們不會透過自建伺服器收集或販售您的個人資料。</p>
+      </div>
+      <p>本應用程式<strong>不會</strong>要求、存取或收集精確 GPS 位置資訊、相機、麥克風、聯絡人、簡訊或通話紀錄等敏感裝置權限。</p>
+
+      <h2>3. 第三方 SDK 與服務</h2>
+      <p>為於免費版提供可自選觀看的獎勵影片廣告、排行榜／成就功能及應用程式內購，本應用程式整合了 Google 官方服務，各項服務均依循 Google 隱私權政策處理資料：</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
+        <ul>
+          <li><strong>使用目的：</strong>於免費版中投放使用者自願選擇觀看的獎勵式影片廣告、衡量廣告成效及防範詐欺與濫用。<strong>註：購買並套用一次性買斷項目 <code>Nordic Prism Pro</code> 後，將不會顯示任何影片廣告。</strong></li>
+          <li><strong>SDK 收集的資訊：</strong>廣告識別碼（AAID）、依據 IP 位址推估的約略位置資訊、裝置與診斷資訊（裝置型號、作業系統版本、應用程式版本、當機與效能資料）以及廣告互動資料。</li>
+          <li><strong>退出與重設方式：</strong>您可隨時前往 Android 裝置設定（<em>設定 &gt; Google &gt; 廣告</em> 或 <em>設定 &gt; 隱私權 &gt; 廣告</em>）重設廣告 ID 或選擇停用個人化廣告。</li>
+          <li><strong>官方政策：</strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私權政策</a> | <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 廣告技術政策</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Games Services</h3>
+        <ul>
+          <li><strong>使用目的：</strong>記錄並顯示最高分排行榜與遊戲成就。</li>
+          <li><strong>處理的資訊：</strong>玩家識別碼（Play 遊戲玩家 ID／玩家名稱）、分數紀錄及成就解鎖進度。</li>
+          <li><strong>資料刪除方式：</strong>您可隨時透過 <strong>Google Play 遊戲</strong> 應用程式設定或您的 Google 帳戶設定管理或刪除相關遊戲資料（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私權政策</a>）。</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Google Play Billing</h3>
+        <ul>
+          <li><strong>使用目的：</strong>處理並還原應用程式內一次性買斷項目（<code>Nordic Prism Pro</code>）的購買。</li>
+          <li><strong>付款資訊安全：</strong>所有付款交易皆由 Google Play 直接安全處理，開發者絕不會取得、保存或瀏覽您的信用卡號碼等敏感付款資訊。</li>
+          <li><strong>官方政策：</strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私權政策</a></li>
+        </ul>
+      </div>
+
+      <h2>4. 免責聲明</h2>
+      <p>本應用程式依「現況」提供。在適用法律允許的範圍內，因裝置故障、系統更新、解除安裝應用程式或不可抗力所導致的本機遊戲資料遺失，開發者概不負責。</p>
+
+      <h2>5. 隱私權政策之修訂</h2>
+      <p>我們可能會配合功能更新或法規需求修訂本隱私權政策。修訂後的內容將公佈於本頁面並更新生效日期。</p>
+
+      <h2>6. 聯絡我們</h2>
+      <p>如對本隱私權政策有任何疑問或建議，請來信至 <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> 與我們聯絡。</p>
+    </section>
+
+    <!-- 5. Korean -->
+    <section id="content-ko" class="lang-content">
+      <h2>1. 소개 및 개발자 정보</h2>
+      <p><strong>jp.tpp.t9s / T9Star</strong>(이하 "당사" 또는 "개발자")가 개발하고 제공하는 <strong>Nordic Prism</strong>(패키지명: <code>jp.tpp.t9s.nordicprism</code>, 이하 "본 앱")을 이용해 주셔서 감사합니다. 본 개인정보처리방침은 사용자가 본 앱을 이용할 때 정보가 어떻게 처리되는지 설명합니다.</p>
+      <ul>
+        <li><strong>시행일:</strong> 2026년 11월 30일 (November 30, 2026)</li>
+        <li><strong>개발자:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>문의 이메일:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. 기기 내 데이터 저장 및 미수집 권한</h2>
+      <div class="highlight-card">
+        <p><strong>로컬 우선 저장:</strong> 게임 진행 상황, 스테이지 기록, 최고 점수, 로그라이트 업그레이드 상태 및 사용자 설정(사운드, 햅틱, 언어 설정 등)은 사용자의 기기 내부에 로컬로 저장됩니다. 당사는 개인정보를 수집하거나 판매하기 위한 자체 서버를 운영하지 않습니다.</p>
+      </div>
+      <p>본 앱은 정밀한 GPS 위치 정보, 카메라, 마이크, 연락처, SMS 또는 통화 기록과 같은 민감한 기기 권한을 일체 요구하거나 수집하지 않습니다.</p>
+
+      <h2>3. 제3자 SDK 및 외부 서비스</h2>
+      <p>본 앱은 무료 버전의 선택형 보상형 광고, 리더보드/업적 기능 및 인앱 결제를 제공하기 위해 공식 Google 서비스를 연동하며, 각 서비스는 Google의 정책에 따라 데이터를 처리합니다.</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
+        <ul>
+          <li><strong>이용 목적:</strong> 무료 버전에서 사용자가 자발적으로 시청을 선택하는 보상형 동영상 광고 게재, 광고 성과 측정 및 부정 행위 방지. <strong>참고: 일회성 유료 상품인 <code>Nordic Prism Pro</code>를 구매하여 적용한 경우 동영상 광고는 표시되지 않습니다.</strong></li>
+          <li><strong>SDK가 수집하는 정보:</strong> 광고 식별자(AAID), IP 주소 기반의 대략적인 위치 정보, 기기 및 진단 정보(기기 모델, OS 버전, 앱 버전, 비정상 종료 및 성능 데이터), 광고 상호작용 데이터.</li>
+          <li><strong>광고 ID 재설정 및 옵트아웃 방법:</strong> Android 기기 설정(<em>설정 &gt; Google &gt; 광고</em> 또는 <em>설정 &gt; 개인정보 보호 &gt; 광고</em>)에서 언제든지 광고 ID를 재설정하거나 맞춤형 광고를 제한(옵트아웃)할 수 있습니다.</li>
+          <li><strong>공식 정책:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a> | <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 광고 기술 정책</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Games Services</h3>
+        <ul>
+          <li><strong>이용 목적:</strong> 최고 점수, 리더보드 및 업적의 기록 및 표시.</li>
+          <li><strong>처리되는 정보:</strong> 플레이어 식별자(Play 게임 플레이어 ID / 닉네임), 점수 기록, 업적 달성 내역.</li>
+          <li><strong>데이터 삭제 방법:</strong> <strong>Google Play 게임</strong> 앱 설정 또는 Google 계정 설정을 통해 언제든지 게임 데이터를 삭제하거나 프로필 설정을 관리할 수 있습니다 (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>).</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Google Play Billing</h3>
+        <ul>
+          <li><strong>이용 목적:</strong> 일회성 인앱 결제 상품(<code>Nordic Prism Pro</code>)의 구매 처리 및 복원.</li>
+          <li><strong>결제 보안:</strong> 모든 결제 정보는 Google Play가 직접 안전하게 처리하며, 개발자는 신용카드 번호 등 결제 관련 세부 정보를 보유하거나 열람하지 않습니다.</li>
+          <li><strong>공식 정책:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a></li>
+        </ul>
+      </div>
+
+      <h2>4. 면책 조항</h2>
+      <p>본 앱은 "있는 그대로" 제공됩니다. 관련 법률에서 금지하지 않는 한, 기기 고장, OS 업데이트, 앱 삭제 또는 불가항력으로 인해 로컬에 저장된 게임 데이터가 손실되더라도 개발자는 책임을 지지 않습니다.</p>
+
+      <h2>5. 개인정보처리방침의 변경</h2>
+      <p>당사는 기능 업데이트 또는 법적 요구사항에 따라 본 개인정보처리방침을 개정할 수 있으며, 변경 사항은 본 페이지를 통해 공지됩니다.</p>
+
+      <h2>6. 문의하기</h2>
+      <p>본 개인정보처리방침에 관한 문의나 요청 사항은 <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> 으로 연락해 주시기 바랍니다.</p>
+    </section>
+
+    <!-- 6. Spanish -->
+    <section id="content-es" class="lang-content">
+      <h2>1. Introducción e información del desarrollador</h2>
+      <p>Gracias por jugar a <strong>Nordic Prism</strong> (nombre del paquete: <code>jp.tpp.t9s.nordicprism</code>, en adelante «la Aplicación»), desarrollada por <strong>jp.tpp.t9s / T9Star</strong> («nosotros» o «el Desarrollador»). Esta Política de Privacidad explica cómo se trata la información al utilizar la Aplicación.</p>
+      <ul>
+        <li><strong>Fecha de entrada en vigor:</strong> 30 de noviembre de 2026 (November 30, 2026)</li>
+        <li><strong>Desarrollador:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>Correo de contacto:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Almacenamiento local y permisos no recopilados</h2>
+      <div class="highlight-card">
+        <p><strong>Diseño local:</strong> El progreso del juego, los registros de niveles, las puntuaciones máximas, las mejoras roguelite y los ajustes del usuario (sonido, vibración e idioma) se almacenan localmente en su dispositivo. No operamos servidores propios para recopilar ni vender sus datos personales.</p>
+      </div>
+      <p>La Aplicación <strong>no</strong> solicita, accede ni recopila permisos sensibles como ubicación GPS precisa, cámara, micrófono, contactos, SMS o registros de llamadas.</p>
+
+      <h2>3. SDK y servicios de terceros</h2>
+      <p>Para ofrecer anuncios de vídeo con recompensa opcionales en la versión gratuita, marcadores/logros y compras integradas, la Aplicación integra servicios oficiales de Google conforme a sus políticas:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
+        <ul>
+          <li><strong>Finalidad:</strong> Mostrar anuncios de vídeo con recompensa de visualización voluntaria en la versión gratuita, medir el rendimiento publicitario y prevenir el fraude. <strong>Nota: Al adquirir y activar la compra única <code>Nordic Prism Pro</code>, no se muestran anuncios de vídeo.</strong></li>
+          <li><strong>Datos recopilados por el SDK:</strong> Identificador de publicidad (AAID), ubicación aproximada deducida de la dirección IP, información del dispositivo y diagnóstico (modelo, versión del sistema operativo y de la app, fallos y rendimiento) e interacciones con los anuncios.</li>
+          <li><strong>Cómo restablecer o desactivar:</strong> Puede restablecer su ID de publicidad o desactivar los anuncios personalizados en cualquier momento desde los ajustes de Android (<em>Ajustes &gt; Google &gt; Anuncios</em> o <em>Ajustes &gt; Privacidad &gt; Anuncios</em>).</li>
+          <li><strong>Políticas oficiales:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a> | <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Tecnologías publicitarias de Google</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Games Services</h3>
+        <ul>
+          <li><strong>Finalidad:</strong> Registrar y mostrar puntuaciones máximas, clasificaciones (leaderboards) y logros.</li>
+          <li><strong>Información procesada:</strong> Identificador de jugador (ID/nombre de Play Juegos), registros de puntuación y progreso de logros.</li>
+          <li><strong>Eliminación de datos:</strong> Puede gestionar o eliminar sus datos de juego en cualquier momento desde los ajustes de la app <strong>Google Play Juegos</strong> o desde la configuración de su cuenta de Google (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a>).</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Google Play Billing</h3>
+        <ul>
+          <li><strong>Finalidad:</strong> Procesar y restaurar la compra única integrada en la aplicación (<code>Nordic Prism Pro</code>).</li>
+          <li><strong>Seguridad de pagos:</strong> Toda la información de pago es procesada directamente de forma segura por Google Play. El Desarrollador nunca almacena ni tiene acceso a sus números de tarjeta ni a datos bancarios.</li>
+          <li><strong>Política oficial:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a></li>
+        </ul>
+      </div>
+
+      <h2>4. Exención de responsabilidad</h2>
+      <p>La Aplicación se proporciona «tal cual». Salvo en los casos en que la ley aplicable disponga lo contrario, el Desarrollador no será responsable de la pérdida de datos locales ocasionada por fallos del dispositivo, actualizaciones del sistema, desinstalación o fuerza mayor.</p>
+
+      <h2>5. Cambios en esta Política de Privacidad</h2>
+      <p>Podemos actualizar esta Política de Privacidad ocasionalmente. Cualquier modificación se publicará en esta página con su nueva fecha de entrada en vigor.</p>
+
+      <h2>6. Contacto</h2>
+      <p>Si tiene preguntas o solicitudes sobre esta Política de Privacidad, escríbanos a <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 7. Portuguese (Brazil) -->
+    <section id="content-pt-BR" class="lang-content">
+      <h2>1. Introdução e informações do desenvolvedor</h2>
+      <p>Obrigado por jogar <strong>Nordic Prism</strong> (nome do pacote: <code>jp.tpp.t9s.nordicprism</code>, doravante "o Aplicativo"), desenvolvido por <strong>jp.tpp.t9s / T9Star</strong> ("nós" ou "Desenvolvedor"). Esta Política de Privacidade explica como as informações são tratadas ao usar o Aplicativo.</p>
+      <ul>
+        <li><strong>Data de vigência:</strong> 30 de novembro de 2026 (November 30, 2026)</li>
+        <li><strong>Desenvolvedor:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>E-mail de contato:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Armazenamento local e permissões não coletadas</h2>
+      <div class="highlight-card">
+        <p><strong>Armazenamento local:</strong> O progresso do jogo, recordes de fases, pontuações máximas, melhorias roguelite e configurações do usuário (áudio, vibração e idioma) são armazenados localmente no seu dispositivo. Não operamos servidores próprios para coletar ou vender seus dados pessoais.</p>
+      </div>
+      <p>O Aplicativo <strong>não</strong> solicita, acessa nem coleta permissões sensíveis, como localização GPS precisa, câmera, microfone, contatos, SMS ou histórico de chamadas.</p>
+
+      <h2>3. SDKs e serviços de terceiros</h2>
+      <p>Para fornecer anúncios em vídeo premiados opcionais na versão gratuita, placares/conquistas e compras no aplicativo, o Aplicativo integra serviços oficiais do Google sujeitos às políticas do Google:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
+        <ul>
+          <li><strong>Finalidade:</strong> Exibir anúncios em vídeo premiados assistidos voluntariamente na versão gratuita, medir desempenho e prevenir fraudes. <strong>Observação: Quando a compra única <code>Nordic Prism Pro</code> estiver ativa, os anúncios em vídeo não serão exibidos.</strong></li>
+          <li><strong>Dados coletados pelo SDK:</strong> ID de publicidade (AAID), localização aproximada estimada pelo endereço IP, informações do dispositivo e diagnóstico (modelo, versão do SO e do app, falhas e desempenho) e interações com anúncios.</li>
+          <li><strong>Como redefinir ou desativar:</strong> Você pode redefinir seu ID de publicidade ou desativar anúncios personalizados a qualquer momento nas configurações do Android (<em>Configurações &gt; Google &gt; Anúncios</em> ou <em>Configurações &gt; Privacidade &gt; Anúncios</em>).</li>
+          <li><strong>Políticas oficiais:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google</a> | <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Tecnologias de publicidade do Google</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Games Services</h3>
+        <ul>
+          <li><strong>Finalidade:</strong> Registrar e exibir pontuações máximas, placares de líderes e conquistas.</li>
+          <li><strong>Informações processadas:</strong> Identificador de jogador (ID/nome do Play Games), registros de pontuação e progresso de conquistas.</li>
+          <li><strong>Exclusão de dados:</strong> Você pode gerenciar ou excluir seus dados de jogo a qualquer momento nas configurações do app <strong>Google Play Games</strong> ou nas configurações da sua Conta do Google (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google</a>).</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Google Play Billing</h3>
+        <ul>
+          <li><strong>Finalidade:</strong> Processar e restaurar a compra única no aplicativo (<code>Nordic Prism Pro</code>).</li>
+          <li><strong>Segurança de pagamentos:</strong> Todas as transações são processadas diretamente com segurança pelo Google Play. O Desenvolvedor nunca visualiza nem armazena números de cartão ou dados financeiros.</li>
+          <li><strong>Política oficial:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google</a></li>
+        </ul>
+      </div>
+
+      <h2>4. Isenção de responsabilidade</h2>
+      <p>O Aplicativo é fornecido "no estado em que se encontra". Exceto quando exigido por lei, o Desenvolvedor não se responsabiliza pela perda de dados locais causada por falhas do dispositivo, atualizações do sistema, desinstalação ou força maior.</p>
+
+      <h2>5. Alterações nesta Política de Privacidade</h2>
+      <p>Podemos atualizar esta Política de Privacidade periodicamente. Quaisquer alterações serão publicadas nesta página com a data de vigência atualizada.</p>
+
+      <h2>6. Fale conosco</h2>
+      <p>Em caso de dúvidas ou solicitações sobre esta Política de Privacidade, entre em contato pelo e-mail <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 8. German -->
+    <section id="content-de" class="lang-content">
+      <h2>1. Einleitung &amp; Entwicklerinformationen</h2>
+      <p>Vielen Dank, dass Sie <strong>Nordic Prism</strong> (Paketname: <code>jp.tpp.t9s.nordicprism</code>, nachfolgend „die App“) spielen, entwickelt von <strong>jp.tpp.t9s / T9Star</strong> („wir“ oder „Entwickler“). Diese Datenschutzerklärung erläutert den Umgang mit Informationen bei der Nutzung der App.</p>
+      <ul>
+        <li><strong>Datum des Inkrafttretens:</strong> 30. November 2026 (November 30, 2026)</li>
+        <li><strong>Entwickler:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>Kontakt-E-Mail:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Lokale Datenspeicherung &amp; nicht erhobene Berechtigungen</h2>
+      <div class="highlight-card">
+        <p><strong>Lokale Speicherung:</strong> Spielfortschritt, Level-Rekorde, Highscores, Roguelite-Upgrades sowie Nutzereinstellungen (Ton, Haptik und Sprache) werden lokal auf Ihrem Gerät gespeichert. Wir betreiben keine eigenen Server zum Erheben oder Verkaufen personenbezogener Daten.</p>
+      </div>
+      <p>Die App fordert <strong>keine</strong> sensiblen Geräteberechtigungen wie präzisen GPS-Standort, Kamera, Mikrofon, Kontakte, SMS oder Anruflisten an und erhebt keine solchen Daten.</p>
+
+      <h2>3. Dienste und SDKs von Drittanbietern</h2>
+      <p>Für optionale prämierte Videoanzeigen in der kostenlosen Version, Bestenlisten/Erfolge sowie In-App-Käufe nutzt die App offizielle Google-Dienste gemäß den Google-Richtlinien:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
+        <ul>
+          <li><strong>Zweck:</strong> Auslieferung freiwillig angesehener Rewarded-Videoanzeigen in der kostenlosen Version, Leistungsmessung sowie Betrugsprävention. <strong>Hinweis: Nach dem einmaligen Kauf und der Aktivierung von <code>Nordic Prism Pro</code> werden keine Videoanzeigen mehr angezeigt.</strong></li>
+          <li><strong>Vom SDK verarbeitete Daten:</strong> Werbe-ID (AAID), anhand der IP-Adresse geschätzter ungefährer Standort, Geräte- und Diagnosedaten (Gerätemodell, OS- und App-Version, Absturz- und Leistungsdaten) sowie Anzeigeninteraktionen.</li>
+          <li><strong>Widerruf / Zurücksetzen:</strong> Sie können Ihre Werbe-ID jederzeit in den Android-Geräteeinstellungen zurücksetzen oder personalisierte Werbung deaktivieren (<em>Einstellungen &gt; Google &gt; Werbung</em> bzw. <em>Einstellungen &gt; Datenschutz &gt; Werbung</em>).</li>
+          <li><strong>Richtlinien:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Datenschutzerklärung</a> | <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google Werbetechnologien</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Games Services</h3>
+        <ul>
+          <li><strong>Zweck:</strong> Speicherung und Anzeige von Highscores, Bestenlisten und Erfolgen (Achievements).</li>
+          <li><strong>Verarbeitete Daten:</strong> Spielerkennung (Play Spiele-ID / Spielername), Punktestände und Erfolgsfortschritt.</li>
+          <li><strong>Datenlöschung:</strong> Sie können Ihre Spieldaten jederzeit über die Einstellungen der App <strong>Google Play Spiele</strong> oder Ihres Google-Kontos verwalten oder löschen (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Datenschutzerklärung</a>).</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Google Play Billing</h3>
+        <ul>
+          <li><strong>Zweck:</strong> Abwicklung und Wiederherstellung des einmaligen In-App-Kaufs (<code>Nordic Prism Pro</code>).</li>
+          <li><strong>Zahlungssicherheit:</strong> Zahlungsdaten werden direkt und sicher von Google Play verarbeitet. Der Entwickler erhält, speichert oder sieht zu keinem Zeitpunkt Kreditkartennummern oder Bankdaten.</li>
+          <li><strong>Richtlinie:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Datenschutzerklärung</a></li>
+        </ul>
+      </div>
+
+      <h2>4. Haftungsausschluss</h2>
+      <p>Die App wird „wie besehen“ bereitgestellt. Soweit gesetzlich zulässig, haftet der Entwickler nicht für den Verlust lokal gespeicherter Spieldaten infolge von Gerätedefekten, Systemupdates, Deinstallation oder höherer Gewalt.</p>
+
+      <h2>5. Änderungen dieser Datenschutzerklärung</h2>
+      <p>Wir können diese Datenschutzerklärung bei Bedarf aktualisieren. Änderungen werden auf dieser Seite mit aktualisiertem Datum veröffentlicht.</p>
+
+      <h2>6. Kontakt</h2>
+      <p>Bei Fragen oder Anliegen zu dieser Datenschutzerklärung erreichen Sie uns unter <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 9. French -->
+    <section id="content-fr" class="lang-content">
+      <h2>1. Introduction et informations sur le développeur</h2>
+      <p>Merci de jouer à <strong>Nordic Prism</strong> (nom du package : <code>jp.tpp.t9s.nordicprism</code>, ci-après « l'Application »), développée par <strong>jp.tpp.t9s / T9Star</strong> (« nous » ou « le Développeur »). La présente Politique de confidentialité explique comment les informations sont traitées lors de l'utilisation de l'Application.</p>
+      <ul>
+        <li><strong>Date d'entrée en vigueur :</strong> 30 novembre 2026 (November 30, 2026)</li>
+        <li><strong>Développeur :</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>E-mail de contact :</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Stockage local et autorisations non collectées</h2>
+      <div class="highlight-card">
+        <p><strong>Stockage local :</strong> La progression du jeu, les records de niveaux, les meilleurs scores, les améliorations roguelite et vos préférences (son, retour haptique, langue) sont stockés localement sur votre appareil. Nous n'exploitons aucun serveur propre pour collecter ou vendre vos données personnelles.</p>
+      </div>
+      <p>L'Application <strong>ne demande, n'accède ni ne collecte</strong> aucune autorisation sensible telle que la localisation GPS précise, la caméra, le microphone, les contacts, les SMS ou l'historique des appels.</p>
+
+      <h2>3. SDK et services tiers</h2>
+      <p>Pour proposer des publicités vidéo avec récompense facultatives dans la version gratuite, des classements/succès et des achats intégrés, l'Application intègre des services officiels de Google régis par les politiques de Google :</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
+        <ul>
+          <li><strong>Finalité :</strong> Diffusion de publicités vidéo avec récompense visionnées volontairement dans la version gratuite, mesure des performances et prévention de la fraude. <strong>Remarque : Lorsque l'achat unique <code>Nordic Prism Pro</code> est activé, aucune publicité vidéo n'est affichée.</strong></li>
+          <li><strong>Données collectées par le SDK :</strong> Identifiant publicitaire (AAID), localisation approximative déduite de l'adresse IP, informations sur l'appareil et de diagnostic (modèle, version de l'OS et de l'app, rapports d'erreurs) et interactions publicitaires.</li>
+          <li><strong>Réinitialisation et désactivation :</strong> Vous pouvez réinitialiser votre identifiant publicitaire ou désactiver les annonces personnalisées à tout moment dans les paramètres Android (<em>Paramètres &gt; Google &gt; Annonces</em> ou <em>Paramètres &gt; Confidentialité &gt; Annonces</em>).</li>
+          <li><strong>Politiques officielles :</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Règles de confidentialité de Google</a> | <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Technologies publicitaires de Google</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Games Services</h3>
+        <ul>
+          <li><strong>Finalité :</strong> Enregistrement et affichage des meilleurs scores, classements et succès.</li>
+          <li><strong>Données traitées :</strong> Identifiant de joueur (ID/pseudo Play Jeux), scores et progression des succès.</li>
+          <li><strong>Suppression des données :</strong> Vous pouvez gérer ou supprimer vos données de jeu à tout moment depuis les paramètres de l'application <strong>Google Play Jeux</strong> ou de votre compte Google (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Règles de confidentialité de Google</a>).</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Google Play Billing</h3>
+        <ul>
+          <li><strong>Finalité :</strong> Traitement et restauration de l'achat intégré unique (<code>Nordic Prism Pro</code>).</li>
+          <li><strong>Sécurité des paiements :</strong> Toutes les transactions sont traitées directement et en toute sécurité par Google Play. Le Développeur ne conserve ni ne consulte jamais vos numéros de carte ou données bancaires.</li>
+          <li><strong>Politique officielle :</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Règles de confidentialité de Google</a></li>
+        </ul>
+      </div>
+
+      <h2>4. Clause de non-responsabilité</h2>
+      <p>L'Application est fournie « en l'état ». Sauf disposition légale impérative contraire, le Développeur décline toute responsabilité en cas de perte de données locales due à une panne de l'appareil, une mise à jour du système, une désinstallation ou un cas de force majeure.</p>
+
+      <h2>5. Modifications de la présente politique</h2>
+      <p>Nous pouvons mettre à jour cette Politique de confidentialité occasionnellement. Toute mise à jour sera publiée sur cette page avec la date d'entrée en vigueur actualisée.</p>
+
+      <h2>6. Nous contacter</h2>
+      <p>Pour toute question concernant cette Politique de confidentialité, contactez-nous à l'adresse <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 10. Indonesian -->
+    <section id="content-id" class="lang-content">
+      <h2>1. Pendahuluan &amp; Informasi Pengembang</h2>
+      <p>Terima kasih telah memainkan <strong>Nordic Prism</strong> (nama paket: <code>jp.tpp.t9s.nordicprism</code>, selanjutnya disebut "Aplikasi"), yang dikembangkan oleh <strong>jp.tpp.t9s / T9Star</strong> ("kami" atau "Pengembang"). Kebijakan Privasi ini menjelaskan bagaimana informasi ditangani saat Anda menggunakan Aplikasi.</p>
+      <ul>
+        <li><strong>Tanggal Berlaku:</strong> 30 November 2026 (November 30, 2026)</li>
+        <li><strong>Pengembang:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>Email Kontak:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Penyimpanan Data Lokal &amp; Izin yang Tidak Dikumpulkan</h2>
+      <div class="highlight-card">
+        <p><strong>Penyimpanan Lokal:</strong> Progres permainan, catatan level, skor tertinggi, status peningkatan roguelite, dan pengaturan pengguna (audio, getaran, dan bahasa) disimpan secara lokal di perangkat Anda. Kami tidak mengoperasikan server sendiri untuk mengumpulkan atau menjual data pribadi Anda.</p>
+      </div>
+      <p>Aplikasi <strong>tidak</strong> meminta, mengakses, atau mengumpulkan izin perangkat sensitif seperti lokasi GPS akurat, kamera, mikrofon, kontak, SMS, atau riwayat panggilan.</p>
+
+      <h2>3. SDK &amp; Layanan Pihak Ketiga</h2>
+      <p>Untuk menyediakan iklan video berhadiah opsional pada versi gratis, papan peringkat/pencapaian, dan pembelian dalam aplikasi, Aplikasi terintegrasi dengan layanan resmi Google sesuai kebijakan Google:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
+        <ul>
+          <li><strong>Tujuan Penggunaan:</strong> Menayangkan iklan video berhadiah yang ditonton secara sukarela pada versi gratis, mengukur kinerja iklan, serta mencegah penipuan. <strong>Catatan: Jika pembelian satu kali <code>Nordic Prism Pro</code> telah dibeli dan aktif, iklan video tidak akan ditampilkan.</strong></li>
+          <li><strong>Informasi yang Dikumpulkan SDK:</strong> ID Iklan (AAID), lokasi perkiraan berdasarkan alamat IP, informasi perangkat dan diagnostik (model perangkat, versi OS dan aplikasi, data crash/kinerja), serta interaksi iklan.</li>
+          <li><strong>Cara Menonaktifkan / Mengatur Ulang:</strong> Anda dapat mengatur ulang ID Iklan atau menolak iklan yang dipersonalisasi kapan saja melalui pengaturan Android (<em>Setelan &gt; Google &gt; Iklan</em> atau <em>Setelan &gt; Privasi &gt; Iklan</em>).</li>
+          <li><strong>Kebijakan Resmi:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Kebijakan Privasi Google</a> | <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Teknologi Periklanan Google</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Games Services</h3>
+        <ul>
+          <li><strong>Tujuan Penggunaan:</strong> Mencatat dan menampilkan skor tertinggi, papan peringkat (leaderboard), dan pencapaian (achievements).</li>
+          <li><strong>Informasi yang Diproses:</strong> Pengenal pemain (ID Pemain / nama Play Games), catatan skor, dan progres pencapaian.</li>
+          <li><strong>Penghapusan Data:</strong> Anda dapat mengelola atau menghapus data permainan Anda kapan saja melalui pengaturan aplikasi <strong>Google Play Games</strong> atau pengaturan Akun Google Anda (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Kebijakan Privasi Google</a>).</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Google Play Billing</h3>
+        <ul>
+          <li><strong>Tujuan Penggunaan:</strong> Memproses dan memulihkan pembelian satu kali dalam aplikasi (<code>Nordic Prism Pro</code>).</li>
+          <li><strong>Keamanan Pembayaran:</strong> Seluruh transaksi pembayaran diproses secara langsung dan aman oleh Google Play. Pengembang tidak pernah menyimpan atau melihat nomor kartu atau detail keuangan Anda.</li>
+          <li><strong>Kebijakan Resmi:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Kebijakan Privasi Google</a></li>
+        </ul>
+      </div>
+
+      <h2>4. Penafian</h2>
+      <p>Aplikasi disediakan "sebagaimana adanya". Kecuali diwajibkan oleh hukum yang berlaku, Pengembang tidak bertanggung jawab atas hilangnya data lokal akibat kerusakan perangkat, pembaruan sistem, pencopotan aplikasi, atau keadaan kahar.</p>
+
+      <h2>5. Perubahan Kebijakan Privasi</h2>
+      <p>Kami dapat memperbarui Kebijakan Privasi ini sewaktu-waktu. Perubahan akan dipublikasikan di halaman ini beserta tanggal berlaku yang diperbarui.</p>
+
+      <h2>6. Hubungi Kami</h2>
+      <p>Jika Anda memiliki pertanyaan atau permintaan terkait Kebijakan Privasi ini, silakan hubungi kami di <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 11. Hindi -->
+    <section id="content-hi" class="lang-content">
+      <h2>1. परिचय और डेवलपर जानकारी</h2>
+      <p><strong>jp.tpp.t9s / T9Star</strong> ("हम" या "डेवलपर") द्वारा विकसित <strong>Nordic Prism</strong> (पैकेज नाम: <code>jp.tpp.t9s.nordicprism</code>, आगे "ऐप") खेलने के लिए धन्यवाद। यह गोपनीयता नीति बताती है कि ऐप का उपयोग करते समय जानकारी को कैसे संभाला जाता है।</p>
+      <ul>
+        <li><strong>प्रभावी तिथि:</strong> 30 नवंबर 2026 (November 30, 2026)</li>
+        <li><strong>डेवलपर:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>संपर्क ईमेल:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. स्थानीय डेटा संग्रहण और गैर-संग्रहीत अनुमतियाँ</h2>
+      <div class="highlight-card">
+        <p><strong>स्थानीय भंडारण:</strong> गेम की प्रगति, स्टेज रिकॉर्ड, उच्च स्कोर, रोगलाइट अपग्रेड स्थिति और उपयोगकर्ता सेटिंग्स (ध्वनि, हैप्टिक्स और भाषा प्राथमिकताएँ) आपके डिवाइस पर स्थानीय रूप से संग्रहीत होती हैं। हम आपका व्यक्तिगत डेटा एकत्र करने या बेचने के लिए अपना कोई सर्वर संचालित नहीं करते हैं।</p>
+      </div>
+      <p>ऐप सटीक GPS स्थान, कैमरा, माइक्रोफ़ोन, संपर्क, SMS या कॉल लॉग जैसी संवेदनशील डिवाइस अनुमतियों का अनुरोध, उपयोग या संग्रह <strong>नहीं</strong> करता है।</p>
+
+      <h2>3. तृतीय-पक्ष SDK और सेवाएँ</h2>
+      <p>मुफ़्त संस्करण में वैकल्पिक रिवॉर्डेड विज्ञापन, लीडरबोर्ड/उपलब्धियाँ और इन-ऐप खरीदारी प्रदान करने के लिए, ऐप आधिकारिक Google सेवाओं का उपयोग करता है जो Google की नीतियों के अधीन हैं:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
+        <ul>
+          <li><strong>उद्देश्य:</strong> मुफ़्त संस्करण में उपयोगकर्ता की इच्छा से देखे जाने वाले रिवॉर्डेड वीडियो विज्ञापन दिखाना, विज्ञापन प्रदर्शन मापना और धोखाधड़ी रोकना। <strong>नोट: जब एक-बार की खरीद <code>Nordic Prism Pro</code> सक्रिय होती है, तो वीडियो विज्ञापन नहीं दिखाए जाते हैं।</strong></li>
+          <li><strong>SDK द्वारा एकत्र की गई जानकारी:</strong> विज्ञापन ID (AAID), IP पते से अनुमानित स्थान, डिवाइस और निदान जानकारी (मॉडल, OS व ऐप संस्करण, क्रैश/प्रदर्शन डेटा) तथा विज्ञापन सहभागिता डेटा।</li>
+          <li><strong>ऑप्ट-आउट / रीसेट कैसे करें:</strong> आप अपनी Android डिवाइस सेटिंग्स (<em>Settings &gt; Google &gt; Ads</em> या <em>Settings &gt; Privacy &gt; Ads</em>) में जाकर कभी भी अपनी विज्ञापन ID रीसेट कर सकते हैं या वैयक्तिकृत विज्ञापनों से ऑप्ट-आउट कर सकते हैं।</li>
+          <li><strong>आधिकारिक नीतियाँ:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google गोपनीयता नीति</a> | <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google विज्ञापन तकनीक</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Games Services</h3>
+        <ul>
+          <li><strong>उद्देश्य:</strong> उच्च स्कोर, लीडरबोर्ड और उपलब्धियों (Achievements) को सहेजना और प्रदर्शित करना।</li>
+          <li><strong>संसाधित जानकारी:</strong> प्लेयर पहचानकर्ता (Play Games Player ID / गेमर नाम), स्कोर रिकॉर्ड और उपलब्धि प्रगति।</li>
+          <li><strong>डेटा हटाना:</strong> आप <strong>Google Play Games</strong> ऐप सेटिंग्स या अपने Google खाते की सेटिंग्स से कभी भी अपना गेम डेटा प्रबंधित या हटा सकते हैं (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google गोपनीयता नीति</a>)।</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Google Play Billing</h3>
+        <ul>
+          <li><strong>उद्देश्य:</strong> ऐप में एक-बार की जाने वाली खरीदारी (<code>Nordic Prism Pro</code>) को संसाधित और पुनर्स्थापित करना।</li>
+          <li><strong>भुगतान सुरक्षा:</strong> सभी भुगतान लेनदेन सीधे Google Play द्वारा सुरक्षित रूप से संसाधित किए जाते हैं। डेवलपर कभी भी आपके कार्ड नंबर या वित्तीय विवरण को संग्रहीत या देखता नहीं है।</li>
+          <li><strong>आधिकारिक नीति:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google गोपनीयता नीति</a></li>
+        </ul>
+      </div>
+
+      <h2>4. अस्वीकरण</h2>
+      <p>ऐप "जैसा है" के आधार पर प्रदान किया जाता है। लागू कानून द्वारा निषिद्ध मामलों को छोड़कर, डिवाइस खराब होने, OS अपडेट, ऐप अनइंस्टॉल करने या अप्रत्याशित घटनाओं के कारण स्थानीय गेम डेटा के नुकसान के लिए डेवलपर उत्तरदायी नहीं होगा।</p>
+
+      <h2>5. इस गोपनीयता नीति में परिवर्तन</h2>
+      <p>हम समय-समय पर इस गोपनीयता नीति को अपडेट कर सकते हैं। कोई भी बदलाव अद्यतन प्रभावी तिथि के साथ इस पृष्ठ पर प्रकाशित किया जाएगा।</p>
+
+      <h2>6. हमसे संपर्क करें</h2>
+      <p>यदि इस गोपनीयता नीति के बारे में आपके कोई प्रश्न या अनुरोध हैं, तो कृपया <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> पर संपर्क करें।</p>
+    </section>
+
+    <footer class="footer">
+      <p>&copy; 2026 jp.tpp.t9s / T9Star. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    function switchLang(lang, savePreference) {
+      var safeLang = lang || 'en';
+      var target = document.getElementById('content-' + safeLang);
+      if (!target) {
+        safeLang = 'en';
+        target = document.getElementById('content-en');
+      }
+
+      if (savePreference) {
+        try {
+          localStorage.setItem('nordic_prism_pref_lang', safeLang);
+        } catch (e) {}
+        try {
+          sessionStorage.setItem('nordic_prism_pref_lang', safeLang);
+        } catch (e) {}
+      }
+
+      document.querySelectorAll('.lang-content').forEach(function(el) {
+        el.classList.remove('active');
+      });
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+
+      if (target) {
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        if (btn.getAttribute('data-lang') === safeLang) {
+          btn.classList.add('active');
+        }
+      });
+
+      document.documentElement.lang = safeLang;
+    }
+
+    function getQueryLang() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        return params.get('lang') || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function init() {
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var selected = btn.getAttribute('data-lang') || 'en';
+          switchLang(selected, true);
+        });
+      });
+
+      var queryLang = getQueryLang();
+      var savedLang = '';
+
+      if (!queryLang) {
+        try {
+          savedLang = localStorage.getItem('nordic_prism_pref_lang') || '';
+        } catch (e) {
+          savedLang = '';
+        }
+        if (!savedLang) {
+          try {
+            savedLang = sessionStorage.getItem('nordic_prism_pref_lang') || '';
+          } catch (e) {
+            savedLang = '';
+          }
+        }
+      }
+
+      var initialLang = queryLang || savedLang || 'en';
+      switchLang(initialLang, Boolean(queryLang));
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
