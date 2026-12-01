@@ -287,12 +287,12 @@
 
       <h2>2. Local Data Storage &amp; Permissions Not Collected</h2>
       <div class="highlight-card">
-        <p><strong>Local-First Design:</strong> Game progress, stage records, high scores, roguelite upgrade states, and user settings (such as audio, haptics, and language preferences) are stored locally on your device. We do not operate our own backend servers to collect or sell your personal data.</p>
+        <p><strong>Local-First Design &amp; Cloud Save:</strong> Game progress, stage records, high scores, roguelite upgrade states, and user settings (such as audio, haptics, and language preferences) are stored locally on your device. When you sign in to Google Play Games Services, your game progress (scores, waves, coins, permanent upgrades, Pro unlock status, and achievements) is also synchronized via Google Play Games Cloud Save (Saved Games). We do not operate our own backend servers to collect or sell your personal data.</p>
       </div>
       <p>The App does <strong>not</strong> request, access, or collect sensitive device permissions such as precise GPS location, camera, microphone, contacts, SMS, or call logs.</p>
 
       <h2>3. Third-Party SDKs &amp; Services</h2>
-      <p>To provide optional rewarded ads in the free version, cloud leaderboards/achievements, and in-app purchases, the App integrates official Google services. Each service handles data in accordance with Google's policies:</p>
+      <p>To provide optional rewarded ads in the free version, cloud leaderboards/achievements, Cloud Save (Saved Games), and in-app purchases, the App integrates official Google services. Each service handles data in accordance with Google's policies:</p>
 
       <div class="sdk-card">
         <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
@@ -307,8 +307,8 @@
       <div class="sdk-card">
         <h3>3.2 Google Play Games Services</h3>
         <ul>
-          <li><strong>Purpose:</strong> Recording and displaying high scores, leaderboards, and achievements.</li>
-          <li><strong>Information Processed:</strong> Player identifier (Play Games Player ID / gamer name), score records, and achievement unlock progress.</li>
+          <li><strong>Purpose:</strong> Recording and displaying high scores, leaderboards, and achievements, as well as synchronizing game progress across devices via Cloud Save (Saved Games).</li>
+          <li><strong>Information Collected by the SDK:</strong> Google Play Games player profile (Gamer ID, display name, avatar), gameplay scores, achievement progress, cloud save snapshot data (game progress and upgrades), and authentication tokens.</li>
           <li><strong>Data Deletion / Management:</strong> You can manage or delete your Play Games profile and game data at any time through the <strong>Google Play Games</strong> app settings or your Google Account settings (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>).</li>
         </ul>
       </div>
@@ -344,12 +344,12 @@
 
       <h2>2. 端末内データ保存と非収集権限</h2>
       <div class="highlight-card">
-        <p><strong>端末内ローカル保存:</strong> ゲームの進行状況、ステージ記録、ハイスコア、ローグライト強化状態、および各種設定（サウンド・振動・言語設定など）はお使いの端末内にローカル保存されます。当開発者が独自の外部サーバーへ個人情報を収集・送信・販売することはありません。</p>
+        <p><strong>端末内ローカル保存とクラウドセーブ:</strong> ゲームの進行状況、ステージ記録、ハイスコア、ローグライト強化状態、および各種設定（サウンド・振動・言語設定など）はお使いの端末内にローカル保存されます。また、Google Play Games Services にサインインしている場合、ゲームの進行状況（スコア、Wave、コイン、永続アップグレード、Pro版アンロック状態、実績）は Google Play Games クラウドセーブ（保存されたゲーム）を通じて同期されます。当開発者が独自の外部サーバーへ個人情報を収集・送信・販売することはありません。</p>
       </div>
       <p>本アプリは、GPSによる精密位置情報、カメラ、マイク、連絡先、SMS、通話履歴などのプライバシーに関わる端末権限を一切要求・収集しません。</p>
 
       <h2>3. サードパーティSDKおよび外部サービスの利用</h2>
-      <p>本アプリでは、無料版における任意視聴型リワード広告の配信、リーダーボード・実績機能、およびアプリ内課金の処理のためにGoogle社の公式SDKを利用しています。各サービスの情報取り扱いは以下のとおりです。</p>
+      <p>本アプリでは、無料版における任意視聴型リワード広告の配信、リーダーボード・実績・クラウドセーブ（保存されたゲーム）機能、およびアプリ内課金の処理のためにGoogle社の公式SDKを利用しています。各サービスの情報取り扱いは以下のとおりです。</p>
 
       <div class="sdk-card">
         <h3>3.1 Google AdMob（Google Mobile Ads SDK）</h3>
@@ -364,8 +364,8 @@
       <div class="sdk-card">
         <h3>3.2 Google Play Games Services</h3>
         <ul>
-          <li><strong>利用目的:</strong> ハイスコア・リーダーボードおよび実績の記録・表示のために利用します。</li>
-          <li><strong>処理される情報:</strong> プレイヤー識別子（Playゲーム プレイヤーID・プレイヤー名）、スコア記録、実績の解除状況。</li>
+          <li><strong>利用目的:</strong> ハイスコア・リーダーボードおよび実績の記録・表示に加え、クラウドセーブ（保存されたゲーム）を通じた端末間でのゲーム進行状況の同期のために利用します。</li>
+          <li><strong>SDKにより取得される情報:</strong> Google Play ゲームのプレイヤープロフィール（ゲーマーID、表示名、アバター）、ゲームプレイスコア、実績の進捗状況、クラウドセーブのスナップショットデータ（ゲーム進行状況・アップグレード状態）、および認証トークン。</li>
           <li><strong>データの削除方法:</strong> <strong>「Google Play ゲーム」</strong>アプリの設定画面、またはGoogleアカウントの設定から、いつでもゲームデータの削除やプロフィール設定の変更が可能です（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google プライバシーポリシー</a>）。</li>
         </ul>
       </div>
@@ -401,12 +401,12 @@
 
       <h2>2. 本地数据存储与非收集权限</h2>
       <div class="highlight-card">
-        <p><strong>本地优先存储：</strong>游戏进度、关卡记录、最高分、Roguelite 强化状态以及用户设置（如音效、触感反馈和语言偏好）均保存在您的设备本地。我们不运营自有服务器来收集或出售您的个人数据。</p>
+        <p><strong>本地优先存储与云端存档：</strong>游戏进度、关卡记录、最高分、Roguelite 强化状态以及用户设置（如音效、触感反馈和语言偏好）均保存在您的设备本地。当您登录 Google Play Games Services 时，游戏进度（分数、波次、金币、永久强化、Pro 解锁状态及成就）也会通过 Google Play 游戏云端存档（Saved Games）进行同步。我们不运营自有服务器来收集或出售您的个人数据。</p>
       </div>
       <p>本应用<strong>不会</strong>请求、访问或收集精确 GPS 位置信息、相机、麦克风、通讯录、短信或通话记录等敏感设备权限。</p>
 
       <h2>3. 第三方 SDK 与服务</h2>
-      <p>为了在免费版中提供可选观看的激励视频广告、排行榜/成就功能以及应用内购买，本应用集成了 Google 官方服务。各服务均依据 Google 政策处理数据：</p>
+      <p>为了在免费版中提供可选观看的激励视频广告、排行榜/成就功能、云端存档（Saved Games）以及应用内购买，本应用集成了 Google 官方服务。各服务均依据 Google 政策处理数据：</p>
 
       <div class="sdk-card">
         <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
@@ -421,8 +421,8 @@
       <div class="sdk-card">
         <h3>3.2 Google Play Games Services</h3>
         <ul>
-          <li><strong>使用目的：</strong>记录并展示高分排行榜及游戏成就。</li>
-          <li><strong>处理的信息：</strong>玩家标识符（Play 游戏玩家 ID / 玩家名称）、分数记录以及成就解锁进度。</li>
+          <li><strong>使用目的：</strong>记录并展示高分、排行榜及游戏成就，以及通过云端存档（Saved Games）在设备间同步游戏进度。</li>
+          <li><strong>SDK 收集的信息：</strong>Google Play 游戏玩家个人资料（玩家 ID、显示名称、头像）、游戏分数、成就进度、云端存档快照数据（游戏进度与强化升级）以及身份验证令牌。</li>
           <li><strong>数据删除方法：</strong>您可随时通过 <strong>Google Play 游戏</strong> 应用设置或您的 Google 账号设置管理或删除游戏数据（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私权政策</a>）。</li>
         </ul>
       </div>
@@ -458,12 +458,12 @@
 
       <h2>2. 本機資料儲存與未收集權限</h2>
       <div class="highlight-card">
-        <p><strong>本機儲存設計：</strong>遊戲進度、關卡紀錄、最高分、Roguelite 強化狀態及使用者設定（如音效、震動觸覺與語言偏好）皆儲存在您的裝置本機中。我們不會透過自建伺服器收集或販售您的個人資料。</p>
+        <p><strong>本機儲存與雲端存檔：</strong>遊戲進度、關卡紀錄、最高分、Roguelite 強化狀態及使用者設定（如音效、震動觸覺與語言偏好）皆儲存在您的裝置本機中。當您登入 Google Play Games Services 時，遊戲進度（分數、波次、金幣、永久強化、Pro 解鎖狀態及成就）亦會透過 Google Play 遊戲雲端存檔（Saved Games）進行同步。我們不會透過自建伺服器收集或販售您的個人資料。</p>
       </div>
       <p>本應用程式<strong>不會</strong>要求、存取或收集精確 GPS 位置資訊、相機、麥克風、聯絡人、簡訊或通話紀錄等敏感裝置權限。</p>
 
       <h2>3. 第三方 SDK 與服務</h2>
-      <p>為於免費版提供可自選觀看的獎勵影片廣告、排行榜／成就功能及應用程式內購，本應用程式整合了 Google 官方服務，各項服務均依循 Google 隱私權政策處理資料：</p>
+      <p>為於免費版提供可自選觀看的獎勵影片廣告、排行榜／成就功能、雲端存檔（Saved Games）及應用程式內購，本應用程式整合了 Google 官方服務，各項服務均依循 Google 隱私權政策處理資料：</p>
 
       <div class="sdk-card">
         <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
@@ -478,8 +478,8 @@
       <div class="sdk-card">
         <h3>3.2 Google Play Games Services</h3>
         <ul>
-          <li><strong>使用目的：</strong>記錄並顯示最高分排行榜與遊戲成就。</li>
-          <li><strong>處理的資訊：</strong>玩家識別碼（Play 遊戲玩家 ID／玩家名稱）、分數紀錄及成就解鎖進度。</li>
+          <li><strong>使用目的：</strong>記錄並顯示最高分、排行榜與遊戲成就，以及透過雲端存檔（Saved Games）在裝置間同步遊戲進度。</li>
+          <li><strong>SDK 收集的資訊：</strong>Google Play 遊戲玩家個人資料（玩家 ID、顯示名稱、頭像）、遊戲分數、成就進度、雲端存檔快照資料（遊戲進度與強化升級）及驗證權杖。</li>
           <li><strong>資料刪除方式：</strong>您可隨時透過 <strong>Google Play 遊戲</strong> 應用程式設定或您的 Google 帳戶設定管理或刪除相關遊戲資料（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私權政策</a>）。</li>
         </ul>
       </div>
@@ -515,12 +515,12 @@
 
       <h2>2. 기기 내 데이터 저장 및 미수집 권한</h2>
       <div class="highlight-card">
-        <p><strong>로컬 우선 저장:</strong> 게임 진행 상황, 스테이지 기록, 최고 점수, 로그라이트 업그레이드 상태 및 사용자 설정(사운드, 햅틱, 언어 설정 등)은 사용자의 기기 내부에 로컬로 저장됩니다. 당사는 개인정보를 수집하거나 판매하기 위한 자체 서버를 운영하지 않습니다.</p>
+        <p><strong>로컬 우선 저장 및 클라우드 저장:</strong> 게임 진행 상황, 스테이지 기록, 최고 점수, 로그라이트 업그레이드 상태 및 사용자 설정(사운드, 햅틱, 언어 설정 등)은 사용자의 기기 내부에 로컬로 저장됩니다. Google Play Games Services에 로그인하면 게임 진행 상황(점수, 웨이브, 코인, 영구 업그레이드, Pro 잠금 해제 상태 및 업적)도 Google Play 게임 클라우드 저장(Saved Games)을 통해 동기화됩니다. 당사는 개인정보를 수집하거나 판매하기 위한 자체 서버를 운영하지 않습니다.</p>
       </div>
       <p>본 앱은 정밀한 GPS 위치 정보, 카메라, 마이크, 연락처, SMS 또는 통화 기록과 같은 민감한 기기 권한을 일체 요구하거나 수집하지 않습니다.</p>
 
       <h2>3. 제3자 SDK 및 외부 서비스</h2>
-      <p>본 앱은 무료 버전의 선택형 보상형 광고, 리더보드/업적 기능 및 인앱 결제를 제공하기 위해 공식 Google 서비스를 연동하며, 각 서비스는 Google의 정책에 따라 데이터를 처리합니다.</p>
+      <p>본 앱은 무료 버전의 선택형 보상형 광고, 리더보드/업적 기능, 클라우드 저장(Saved Games) 및 인앱 결제를 제공하기 위해 공식 Google 서비스를 연동하며, 각 서비스는 Google의 정책에 따라 데이터를 처리합니다.</p>
 
       <div class="sdk-card">
         <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
@@ -535,8 +535,8 @@
       <div class="sdk-card">
         <h3>3.2 Google Play Games Services</h3>
         <ul>
-          <li><strong>이용 목적:</strong> 최고 점수, 리더보드 및 업적의 기록 및 표시.</li>
-          <li><strong>처리되는 정보:</strong> 플레이어 식별자(Play 게임 플레이어 ID / 닉네임), 점수 기록, 업적 달성 내역.</li>
+          <li><strong>이용 목적:</strong> 최고 점수, 리더보드 및 업적의 기록과 표시, 그리고 클라우드 저장(Saved Games)을 통한 기기 간 게임 진행 상황 동기화.</li>
+          <li><strong>SDK가 수집하는 정보:</strong> Google Play 게임 플레이어 프로필(게이머 ID, 표시 이름, 아바타), 게임 플레이 점수, 업적 진행 상황, 클라우드 저장 스냅샷 데이터(게임 진행 상황 및 업그레이드) 및 인증 토큰.</li>
           <li><strong>데이터 삭제 방법:</strong> <strong>Google Play 게임</strong> 앱 설정 또는 Google 계정 설정을 통해 언제든지 게임 데이터를 삭제하거나 프로필 설정을 관리할 수 있습니다 (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>).</li>
         </ul>
       </div>
@@ -572,12 +572,12 @@
 
       <h2>2. Almacenamiento local y permisos no recopilados</h2>
       <div class="highlight-card">
-        <p><strong>Diseño local:</strong> El progreso del juego, los registros de niveles, las puntuaciones máximas, las mejoras roguelite y los ajustes del usuario (sonido, vibración e idioma) se almacenan localmente en su dispositivo. No operamos servidores propios para recopilar ni vender sus datos personales.</p>
+        <p><strong>Diseño local y guardado en la nube:</strong> El progreso del juego, los registros de niveles, las puntuaciones máximas, las mejoras roguelite y los ajustes del usuario (sonido, vibración e idioma) se almacenan localmente en su dispositivo. Cuando inicia sesión en Google Play Games Services, su progreso del juego (puntuaciones, oleadas, monedas, mejoras permanentes, estado de desbloqueo Pro y logros) también se sincroniza mediante el guardado en la nube de Google Play Juegos (Saved Games). No operamos servidores propios para recopilar ni vender sus datos personales.</p>
       </div>
       <p>La Aplicación <strong>no</strong> solicita, accede ni recopila permisos sensibles como ubicación GPS precisa, cámara, micrófono, contactos, SMS o registros de llamadas.</p>
 
       <h2>3. SDK y servicios de terceros</h2>
-      <p>Para ofrecer anuncios de vídeo con recompensa opcionales en la versión gratuita, marcadores/logros y compras integradas, la Aplicación integra servicios oficiales de Google conforme a sus políticas:</p>
+      <p>Para ofrecer anuncios de vídeo con recompensa opcionales en la versión gratuita, marcadores/logros, guardado en la nube (Saved Games) y compras integradas, la Aplicación integra servicios oficiales de Google conforme a sus políticas:</p>
 
       <div class="sdk-card">
         <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
@@ -592,8 +592,8 @@
       <div class="sdk-card">
         <h3>3.2 Google Play Games Services</h3>
         <ul>
-          <li><strong>Finalidad:</strong> Registrar y mostrar puntuaciones máximas, clasificaciones (leaderboards) y logros.</li>
-          <li><strong>Información procesada:</strong> Identificador de jugador (ID/nombre de Play Juegos), registros de puntuación y progreso de logros.</li>
+          <li><strong>Finalidad:</strong> Registrar y mostrar puntuaciones máximas, clasificaciones (leaderboards) y logros, así como sincronizar el progreso del juego entre dispositivos mediante el guardado en la nube (Saved Games).</li>
+          <li><strong>Datos recopilados por el SDK:</strong> Perfil de jugador de Google Play Juegos (ID de jugador, nombre visible, avatar), puntuaciones de juego, progreso de logros, datos de instantáneas de guardado en la nube (progreso del juego y mejoras) y tokens de autenticación.</li>
           <li><strong>Eliminación de datos:</strong> Puede gestionar o eliminar sus datos de juego en cualquier momento desde los ajustes de la app <strong>Google Play Juegos</strong> o desde la configuración de su cuenta de Google (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a>).</li>
         </ul>
       </div>
@@ -629,12 +629,12 @@
 
       <h2>2. Armazenamento local e permissões não coletadas</h2>
       <div class="highlight-card">
-        <p><strong>Armazenamento local:</strong> O progresso do jogo, recordes de fases, pontuações máximas, melhorias roguelite e configurações do usuário (áudio, vibração e idioma) são armazenados localmente no seu dispositivo. Não operamos servidores próprios para coletar ou vender seus dados pessoais.</p>
+        <p><strong>Armazenamento local e salvamento na nuvem:</strong> O progresso do jogo, recordes de fases, pontuações máximas, melhorias roguelite e configurações do usuário (áudio, vibração e idioma) são armazenados localmente no seu dispositivo. Quando você faz login no Google Play Games Services, o progresso do jogo (pontuações, ondas, moedas, melhorias permanentes, status de desbloqueio Pro e conquistas) também é sincronizado por meio do Salvamento na Nuvem do Google Play Games (Saved Games). Não operamos servidores próprios para coletar ou vender seus dados pessoais.</p>
       </div>
       <p>O Aplicativo <strong>não</strong> solicita, acessa nem coleta permissões sensíveis, como localização GPS precisa, câmera, microfone, contatos, SMS ou histórico de chamadas.</p>
 
       <h2>3. SDKs e serviços de terceiros</h2>
-      <p>Para fornecer anúncios em vídeo premiados opcionais na versão gratuita, placares/conquistas e compras no aplicativo, o Aplicativo integra serviços oficiais do Google sujeitos às políticas do Google:</p>
+      <p>Para fornecer anúncios em vídeo premiados opcionais na versão gratuita, placares/conquistas, Salvamento na Nuvem (Saved Games) e compras no aplicativo, o Aplicativo integra serviços oficiais do Google sujeitos às políticas do Google:</p>
 
       <div class="sdk-card">
         <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
@@ -649,8 +649,8 @@
       <div class="sdk-card">
         <h3>3.2 Google Play Games Services</h3>
         <ul>
-          <li><strong>Finalidade:</strong> Registrar e exibir pontuações máximas, placares de líderes e conquistas.</li>
-          <li><strong>Informações processadas:</strong> Identificador de jogador (ID/nome do Play Games), registros de pontuação e progresso de conquistas.</li>
+          <li><strong>Finalidade:</strong> Registrar e exibir pontuações máximas, placares de líderes e conquistas, além de sincronizar o progresso do jogo entre dispositivos via Salvamento na Nuvem (Saved Games).</li>
+          <li><strong>Dados coletados pelo SDK:</strong> Perfil de jogador do Google Play Games (ID do jogador, nome de exibição, avatar), pontuações de jogo, progresso de conquistas, dados de snapshot do salvamento na nuvem (progresso do jogo e melhorias) e tokens de autenticação.</li>
           <li><strong>Exclusão de dados:</strong> Você pode gerenciar ou excluir seus dados de jogo a qualquer momento nas configurações do app <strong>Google Play Games</strong> ou nas configurações da sua Conta do Google (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google</a>).</li>
         </ul>
       </div>
@@ -686,12 +686,12 @@
 
       <h2>2. Lokale Datenspeicherung &amp; nicht erhobene Berechtigungen</h2>
       <div class="highlight-card">
-        <p><strong>Lokale Speicherung:</strong> Spielfortschritt, Level-Rekorde, Highscores, Roguelite-Upgrades sowie Nutzereinstellungen (Ton, Haptik und Sprache) werden lokal auf Ihrem Gerät gespeichert. Wir betreiben keine eigenen Server zum Erheben oder Verkaufen personenbezogener Daten.</p>
+        <p><strong>Lokale Speicherung &amp; Cloud-Speicherung:</strong> Spielfortschritt, Level-Rekorde, Highscores, Roguelite-Upgrades sowie Nutzereinstellungen (Ton, Haptik und Sprache) werden lokal auf Ihrem Gerät gespeichert. Wenn Sie bei Google Play Games Services angemeldet sind, wird Ihr Spielfortschritt (Punktestände, Wellen, Münzen, dauerhafte Upgrades, Pro-Freischaltstatus und Erfolge) zudem über die Cloud-Speicherung von Google Play Spiele (Saved Games) synchronisiert. Wir betreiben keine eigenen Server zum Erheben oder Verkaufen personenbezogener Daten.</p>
       </div>
       <p>Die App fordert <strong>keine</strong> sensiblen Geräteberechtigungen wie präzisen GPS-Standort, Kamera, Mikrofon, Kontakte, SMS oder Anruflisten an und erhebt keine solchen Daten.</p>
 
       <h2>3. Dienste und SDKs von Drittanbietern</h2>
-      <p>Für optionale prämierte Videoanzeigen in der kostenlosen Version, Bestenlisten/Erfolge sowie In-App-Käufe nutzt die App offizielle Google-Dienste gemäß den Google-Richtlinien:</p>
+      <p>Für optionale prämierte Videoanzeigen in der kostenlosen Version, Bestenlisten/Erfolge, Cloud-Speicherung (Saved Games) sowie In-App-Käufe nutzt die App offizielle Google-Dienste gemäß den Google-Richtlinien:</p>
 
       <div class="sdk-card">
         <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
@@ -706,8 +706,8 @@
       <div class="sdk-card">
         <h3>3.2 Google Play Games Services</h3>
         <ul>
-          <li><strong>Zweck:</strong> Speicherung und Anzeige von Highscores, Bestenlisten und Erfolgen (Achievements).</li>
-          <li><strong>Verarbeitete Daten:</strong> Spielerkennung (Play Spiele-ID / Spielername), Punktestände und Erfolgsfortschritt.</li>
+          <li><strong>Zweck:</strong> Speicherung und Anzeige von Highscores, Bestenlisten und Erfolgen (Achievements) sowie geräteübergreifende Synchronisierung des Spielfortschritts über die Cloud-Speicherung (Saved Games).</li>
+          <li><strong>Vom SDK verarbeitete Daten:</strong> Google Play Spiele-Spielerprofil (Gamer-ID, Anzeigename, Avatar), Spielpunktzahlen, Erfolgsfortschritt, Cloud-Speicher-Snapshot-Daten (Spielfortschritt und Upgrades) sowie Authentifizierungstoken.</li>
           <li><strong>Datenlöschung:</strong> Sie können Ihre Spieldaten jederzeit über die Einstellungen der App <strong>Google Play Spiele</strong> oder Ihres Google-Kontos verwalten oder löschen (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Datenschutzerklärung</a>).</li>
         </ul>
       </div>
@@ -743,12 +743,12 @@
 
       <h2>2. Stockage local et autorisations non collectées</h2>
       <div class="highlight-card">
-        <p><strong>Stockage local :</strong> La progression du jeu, les records de niveaux, les meilleurs scores, les améliorations roguelite et vos préférences (son, retour haptique, langue) sont stockés localement sur votre appareil. Nous n'exploitons aucun serveur propre pour collecter ou vendre vos données personnelles.</p>
+        <p><strong>Stockage local et sauvegarde dans le cloud :</strong> La progression du jeu, les records de niveaux, les meilleurs scores, les améliorations roguelite et vos préférences (son, retour haptique, langue) sont stockés localement sur votre appareil. Lorsque vous êtes connecté à Google Play Games Services, votre progression (scores, vagues, pièces, améliorations permanentes, statut de déblocage Pro et succès) est également synchronisée via la sauvegarde dans le cloud Google Play Jeux (Saved Games). Nous n'exploitons aucun serveur propre pour collecter ou vendre vos données personnelles.</p>
       </div>
       <p>L'Application <strong>ne demande, n'accède ni ne collecte</strong> aucune autorisation sensible telle que la localisation GPS précise, la caméra, le microphone, les contacts, les SMS ou l'historique des appels.</p>
 
       <h2>3. SDK et services tiers</h2>
-      <p>Pour proposer des publicités vidéo avec récompense facultatives dans la version gratuite, des classements/succès et des achats intégrés, l'Application intègre des services officiels de Google régis par les politiques de Google :</p>
+      <p>Pour proposer des publicités vidéo avec récompense facultatives dans la version gratuite, des classements/succès, la sauvegarde dans le cloud (Saved Games) et des achats intégrés, l'Application intègre des services officiels de Google régis par les politiques de Google :</p>
 
       <div class="sdk-card">
         <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
@@ -763,8 +763,8 @@
       <div class="sdk-card">
         <h3>3.2 Google Play Games Services</h3>
         <ul>
-          <li><strong>Finalité :</strong> Enregistrement et affichage des meilleurs scores, classements et succès.</li>
-          <li><strong>Données traitées :</strong> Identifiant de joueur (ID/pseudo Play Jeux), scores et progression des succès.</li>
+          <li><strong>Finalité :</strong> Enregistrement et affichage des meilleurs scores, classements et succès, ainsi que la synchronisation de la progression du jeu entre appareils via la sauvegarde dans le cloud (Saved Games).</li>
+          <li><strong>Données collectées par le SDK :</strong> Profil de joueur Google Play Jeux (ID de joueur, nom affiché, avatar), scores de jeu, progression des succès, données d'instantané de sauvegarde dans le cloud (progression du jeu et améliorations) et jetons d'authentification.</li>
           <li><strong>Suppression des données :</strong> Vous pouvez gérer ou supprimer vos données de jeu à tout moment depuis les paramètres de l'application <strong>Google Play Jeux</strong> ou de votre compte Google (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Règles de confidentialité de Google</a>).</li>
         </ul>
       </div>
@@ -800,12 +800,12 @@
 
       <h2>2. Penyimpanan Data Lokal &amp; Izin yang Tidak Dikumpulkan</h2>
       <div class="highlight-card">
-        <p><strong>Penyimpanan Lokal:</strong> Progres permainan, catatan level, skor tertinggi, status peningkatan roguelite, dan pengaturan pengguna (audio, getaran, dan bahasa) disimpan secara lokal di perangkat Anda. Kami tidak mengoperasikan server sendiri untuk mengumpulkan atau menjual data pribadi Anda.</p>
+        <p><strong>Penyimpanan Lokal &amp; Simpanan Cloud:</strong> Progres permainan, catatan level, skor tertinggi, status peningkatan roguelite, dan pengaturan pengguna (audio, getaran, dan bahasa) disimpan secara lokal di perangkat Anda. Saat Anda masuk ke Google Play Games Services, progres permainan Anda (skor, wave, koin, peningkatan permanen, status buka kunci Pro, dan pencapaian) juga disinkronkan melalui Simpanan Cloud Google Play Games (Saved Games). Kami tidak mengoperasikan server sendiri untuk mengumpulkan atau menjual data pribadi Anda.</p>
       </div>
       <p>Aplikasi <strong>tidak</strong> meminta, mengakses, atau mengumpulkan izin perangkat sensitif seperti lokasi GPS akurat, kamera, mikrofon, kontak, SMS, atau riwayat panggilan.</p>
 
       <h2>3. SDK &amp; Layanan Pihak Ketiga</h2>
-      <p>Untuk menyediakan iklan video berhadiah opsional pada versi gratis, papan peringkat/pencapaian, dan pembelian dalam aplikasi, Aplikasi terintegrasi dengan layanan resmi Google sesuai kebijakan Google:</p>
+      <p>Untuk menyediakan iklan video berhadiah opsional pada versi gratis, papan peringkat/pencapaian, Simpanan Cloud (Saved Games), dan pembelian dalam aplikasi, Aplikasi terintegrasi dengan layanan resmi Google sesuai kebijakan Google:</p>
 
       <div class="sdk-card">
         <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
@@ -820,8 +820,8 @@
       <div class="sdk-card">
         <h3>3.2 Google Play Games Services</h3>
         <ul>
-          <li><strong>Tujuan Penggunaan:</strong> Mencatat dan menampilkan skor tertinggi, papan peringkat (leaderboard), dan pencapaian (achievements).</li>
-          <li><strong>Informasi yang Diproses:</strong> Pengenal pemain (ID Pemain / nama Play Games), catatan skor, dan progres pencapaian.</li>
+          <li><strong>Tujuan Penggunaan:</strong> Mencatat dan menampilkan skor tertinggi, papan peringkat (leaderboard), dan pencapaian (achievements), serta menyinkronkan progres permainan antarperangkat melalui Simpanan Cloud (Saved Games).</li>
+          <li><strong>Informasi yang Dikumpulkan SDK:</strong> Profil pemain Google Play Games (ID Gamer, nama tampilan, avatar), skor permainan, progres pencapaian, data snapshot simpanan cloud (progres permainan dan peningkatan), serta token autentikasi.</li>
           <li><strong>Penghapusan Data:</strong> Anda dapat mengelola atau menghapus data permainan Anda kapan saja melalui pengaturan aplikasi <strong>Google Play Games</strong> atau pengaturan Akun Google Anda (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Kebijakan Privasi Google</a>).</li>
         </ul>
       </div>
@@ -857,12 +857,12 @@
 
       <h2>2. स्थानीय डेटा संग्रहण और गैर-संग्रहीत अनुमतियाँ</h2>
       <div class="highlight-card">
-        <p><strong>स्थानीय भंडारण:</strong> गेम की प्रगति, स्टेज रिकॉर्ड, उच्च स्कोर, रोगलाइट अपग्रेड स्थिति और उपयोगकर्ता सेटिंग्स (ध्वनि, हैप्टिक्स और भाषा प्राथमिकताएँ) आपके डिवाइस पर स्थानीय रूप से संग्रहीत होती हैं। हम आपका व्यक्तिगत डेटा एकत्र करने या बेचने के लिए अपना कोई सर्वर संचालित नहीं करते हैं।</p>
+        <p><strong>स्थानीय भंडारण और क्लाउड सेव:</strong> गेम की प्रगति, स्टेज रिकॉर्ड, उच्च स्कोर, रोगलाइट अपग्रेड स्थिति और उपयोगकर्ता सेटिंग्स (ध्वनि, हैप्टिक्स और भाषा प्राथमिकताएँ) आपके डिवाइस पर स्थानीय रूप से संग्रहीत होती हैं। जब आप Google Play Games Services में साइन इन करते हैं, तो आपकी गेम प्रगति (स्कोर, वेव, कॉइन, स्थायी अपग्रेड, Pro अनलॉक स्थिति और उपलब्धियाँ) Google Play Games क्लाउड सेव (Saved Games) के माध्यम से भी सिंक्रनाइज़ होती है। हम आपका व्यक्तिगत डेटा एकत्र करने या बेचने के लिए अपना कोई सर्वर संचालित नहीं करते हैं।</p>
       </div>
       <p>ऐप सटीक GPS स्थान, कैमरा, माइक्रोफ़ोन, संपर्क, SMS या कॉल लॉग जैसी संवेदनशील डिवाइस अनुमतियों का अनुरोध, उपयोग या संग्रह <strong>नहीं</strong> करता है।</p>
 
       <h2>3. तृतीय-पक्ष SDK और सेवाएँ</h2>
-      <p>मुफ़्त संस्करण में वैकल्पिक रिवॉर्डेड विज्ञापन, लीडरबोर्ड/उपलब्धियाँ और इन-ऐप खरीदारी प्रदान करने के लिए, ऐप आधिकारिक Google सेवाओं का उपयोग करता है जो Google की नीतियों के अधीन हैं:</p>
+      <p>मुफ़्त संस्करण में वैकल्पिक रिवॉर्डेड विज्ञापन, लीडरबोर्ड/उपलब्धियाँ, क्लाउड सेव (Saved Games) और इन-ऐप खरीदारी प्रदान करने के लिए, ऐप आधिकारिक Google सेवाओं का उपयोग करता है जो Google की नीतियों के अधीन हैं:</p>
 
       <div class="sdk-card">
         <h3>3.1 Google AdMob (Google Mobile Ads SDK)</h3>
@@ -877,8 +877,8 @@
       <div class="sdk-card">
         <h3>3.2 Google Play Games Services</h3>
         <ul>
-          <li><strong>उद्देश्य:</strong> उच्च स्कोर, लीडरबोर्ड और उपलब्धियों (Achievements) को सहेजना और प्रदर्शित करना।</li>
-          <li><strong>संसाधित जानकारी:</strong> प्लेयर पहचानकर्ता (Play Games Player ID / गेमर नाम), स्कोर रिकॉर्ड और उपलब्धि प्रगति।</li>
+          <li><strong>उद्देश्य:</strong> उच्च स्कोर, लीडरबोर्ड और उपलब्धियों (Achievements) को सहेजना और प्रदर्शित करना, तथा क्लाउड सेव (Saved Games) के माध्यम से विभिन्न डिवाइसों पर गेम की प्रगति को सिंक्रनाइज़ करना।</li>
+          <li><strong>SDK द्वारा एकत्र की गई जानकारी:</strong> Google Play Games प्लेयर प्रोफ़ाइल (गेमर ID, प्रदर्शन नाम, अवतार), गेमप्ले स्कोर, उपलब्धि प्रगति, क्लाउड सेव स्नैपशॉट डेटा (गेम प्रगति और अपग्रेड), और प्रमाणीकरण टोकन।</li>
           <li><strong>डेटा हटाना:</strong> आप <strong>Google Play Games</strong> ऐप सेटिंग्स या अपने Google खाते की सेटिंग्स से कभी भी अपना गेम डेटा प्रबंधित या हटा सकते हैं (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google गोपनीयता नीति</a>)।</li>
         </ul>
       </div>
