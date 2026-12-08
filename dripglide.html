@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - DripGlide</title>
+  <style>
+    :root {
+      --bg: #F3F8FC;
+      --card-bg: #FFFFFF;
+      --primary: #0284C7;
+      --primary-hover: #0369A1;
+      --primary-soft: #E0F2FE;
+      --teal: #0D9488;
+      --teal-soft: #CCFBF1;
+      --teal-muted: #F0FDFA;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --pill-bg: #F1F5F9;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background-color: var(--bg);
+      padding: 1.5rem 1rem 3.5rem;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 2.25rem 2rem;
+      box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.12);
+      border: 1px solid var(--border);
+    }
+    .nav {
+      margin-bottom: 1.5rem;
+    }
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav a:hover {
+      background: #BAE6FD;
+      color: var(--primary-hover);
+      text-decoration: none;
+    }
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.22rem 0.7rem;
+      border-radius: 9999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(2, 132, 199, 0.25);
+    }
+    .badge-teal {
+      background: var(--teal-muted);
+      color: var(--teal);
+      border: 1px solid rgba(13, 148, 136, 0.3);
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .meta-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .meta-box strong {
+      color: var(--text);
+    }
+    .lang-switcher-wrapper {
+      margin-bottom: 1.75rem;
+    }
+    .lang-switcher-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+      font-weight: 700;
+    }
+    .lang-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .lang-btn {
+      background: var(--pill-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .lang-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(2, 132, 199, 0.35);
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+    .lang-content {
+      display: none;
+    }
+    .lang-content.active {
+      display: block;
+    }
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 1.85rem 0 0.75rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+    }
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary-hover);
+      margin: 1.15rem 0 0.45rem;
+    }
+    p, ul {
+      margin-bottom: 0.95rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    ul {
+      padding-left: 1.3rem;
+    }
+    li {
+      margin-bottom: 0.45rem;
+    }
+    strong {
+      color: var(--text);
+    }
+    code {
+      background: var(--teal-muted);
+      color: #0F766E;
+      padding: 0.15rem 0.4rem;
+      border-radius: 5px;
+      font-size: 0.86em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      border: 1px solid rgba(13, 148, 136, 0.2);
+    }
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .highlight-card {
+      background: var(--teal-muted);
+      border: 1px solid rgba(13, 148, 136, 0.25);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin: 1.15rem 0;
+    }
+    .highlight-card p:last-child {
+      margin-bottom: 0;
+    }
+    .sdk-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .sdk-card h3 {
+      margin-top: 0;
+    }
+    .sdk-card ul:last-child,
+    .sdk-card p:last-child {
+      margin-bottom: 0;
+    }
+    .footer {
+      margin-top: 2.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    @media (max-width: 640px) {
+      body {
+        padding: 1rem 0.65rem 2.5rem;
+      }
+      .container {
+        padding: 1.5rem 1.15rem;
+        border-radius: 14px;
+      }
+      h1 {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a href="index.html">&larr; All Policies / 一覧に戻る</a>
+    </nav>
+
+    <header class="header">
+      <div>
+        <div class="badge-row">
+          <span class="badge">Privacy Policy</span>
+          <span class="badge badge-teal">Zero Ads</span>
+          <span class="badge badge-teal">13 Languages</span>
+        </div>
+        <h1>DripGlide</h1>
+        <p class="subtitle">Package: <code>jp.tpp.t9s.dripglide</code></p>
+      </div>
+      <div class="meta-box">
+        <div><strong>Effective Date:</strong> December 8, 2026</div>
+        <div><strong>Developer:</strong> jp.tpp.t9s / T9Star</div>
+        <div><strong>Contact:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></div>
+      </div>
+    </header>
+
+    <!-- Language Switcher Tabs (13 Languages) -->
+    <div class="lang-switcher-wrapper">
+      <div class="lang-switcher-title">Select Language / 表示言語の選択</div>
+      <div class="lang-switcher" role="tablist" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang="en">English</button>
+        <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+        <button type="button" class="lang-btn" data-lang="zh-CN">简体中文</button>
+        <button type="button" class="lang-btn" data-lang="zh-TW">繁體中文</button>
+        <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+        <button type="button" class="lang-btn" data-lang="es">Español</button>
+        <button type="button" class="lang-btn" data-lang="pt">Português</button>
+        <button type="button" class="lang-btn" data-lang="fr">Français</button>
+        <button type="button" class="lang-btn" data-lang="de">Deutsch</button>
+        <button type="button" class="lang-btn" data-lang="id">Bahasa Indonesia</button>
+        <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+        <button type="button" class="lang-btn" data-lang="fil">Filipino</button>
+        <button type="button" class="lang-btn" data-lang="vi">Tiếng Việt</button>
+      </div>
+    </div>
+
+    <!-- 1. English (Default) -->
+    <section id="content-en" class="lang-content active">
+      <h2>1. Introduction &amp; Developer Information</h2>
+      <p>Thank you for playing <strong>DripGlide</strong> (package name: <code>jp.tpp.t9s.dripglide</code>, hereinafter "the App"), an Android puzzle game developed and published by <strong>jp.tpp.t9s / T9Star</strong> ("we", "our", or "the Developer"). This Privacy Policy explains how information is handled when you use the App.</p>
+      <ul>
+        <li><strong>Effective Date:</strong> December 8, 2026</li>
+        <li><strong>Developer:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>Contact Email:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Offline-First Design &amp; Zero Advertising SDKs</h2>
+      <div class="highlight-card">
+        <p><strong>Local-First Operation &amp; Zero Own Servers:</strong> DripGlide is designed to operate primarily offline. Game progress, cleared stages, puzzle records, and user preferences (such as sound, haptics, and language settings) are stored locally on your device. We do not operate our own servers to collect, store, transmit, or sell personally identifiable information.</p>
+      </div>
+      <ul>
+        <li><strong>No Advertising SDKs:</strong> The App does <strong>not</strong> include any third-party advertising SDKs, ad networks, or ad tracking libraries.</li>
+        <li><strong>No Sensitive Permissions:</strong> The App does <strong>not</strong> request or collect precise GPS location, camera, microphone, contacts, SMS, or call logs.</li>
+      </ul>
+
+      <h2>3. Official Google Services Used</h2>
+      <p>When you choose to use online game features or make optional one-time in-app purchases, the App uses official Google services. Any data processed by these services is governed by Google's Privacy Policy:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google Play Games Services</h3>
+        <ul>
+          <li><strong>Purpose:</strong> Supporting player sign-in, world leaderboards, achievements, and cross-device game progress synchronization via Cloud Save (Saved Games).</li>
+          <li><strong>Information Processed by Google:</strong> Google Play Games player profile (Gamer ID, display name, avatar), gameplay scores, achievement progress, cloud save snapshot data, and authentication tokens.</li>
+          <li><strong>Data Management &amp; Deletion:</strong> You can manage or delete your Play Games profile and saved game data at any time through the <strong>Google Play Games</strong> app settings or your Google Account settings.</li>
+          <li><strong>Policy:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Billing</h3>
+        <ul>
+          <li><strong>Purpose:</strong> Processing and restoring optional one-time in-app purchases.</li>
+          <li><strong>Security:</strong> All payment transactions and billing details are processed directly and securely by Google Play in accordance with Google's Privacy Policy. The Developer never receives, views, or stores your credit card numbers or payment account details.</li>
+          <li><strong>Policy:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <h2>4. Disclaimer &amp; Limitation of Liability</h2>
+      <p>The App is provided "as is" without warranties of any kind. While we strive for stability and quality, the Developer shall not be liable for any loss of locally stored game data caused by device failure, OS updates, app uninstallation, or force majeure, except where prohibited by applicable law.</p>
+
+      <h2>5. Changes to This Privacy Policy</h2>
+      <p>We may update this Privacy Policy from time to time to reflect feature updates or legal requirements. Any changes will be posted on this page with an updated Effective Date.</p>
+
+      <h2>6. Contact Us</h2>
+      <p>If you have any questions or requests regarding this Privacy Policy, please contact us at <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 2. Japanese (日本語) -->
+    <section id="content-ja" class="lang-content">
+      <h2>1. はじめに・開発者情報</h2>
+      <p>Androidパズルゲーム <strong>DripGlide</strong>（パッケージ名: <code>jp.tpp.t9s.dripglide</code>、以下「本アプリ」）をご利用いただきありがとうございます。本プライバシーポリシーは、個人開発者 <strong>jp.tpp.t9s / T9Star</strong>（以下「当開発者」）が提供する本アプリにおけるユーザー情報の取り扱いについて定めるものです。</p>
+      <ul>
+        <li><strong>施行日:</strong> 2026年12月8日（December 8, 2026）</li>
+        <li><strong>開発者名:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>お問い合わせ先:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. オフライン中心設計・広告SDK不使用</h2>
+      <div class="highlight-card">
+        <p><strong>端末内ローカル保存・独自サーバー送信なし:</strong> 本アプリはオフライン中心で動作するように設計されており、ゲームの進行状況、ステージ記録、パズル成績、および各種設定（サウンド・振動・言語設定など）はお使いの端末内にローカル保存されます。当開発者が個人を特定する情報を独自の外部サーバーへ送信・収集・販売することは一切ありません。</p>
+      </div>
+      <ul>
+        <li><strong>広告SDK不使用:</strong> 本アプリはサードパーティ製の広告SDKや広告トラッキングライブラリを一切搭載していません。</li>
+        <li><strong>機微な端末権限の非要求:</strong> GPSによる精密な位置情報、カメラ、マイク、連絡先、SMS、通話履歴などの端末権限を要求・収集しません。</li>
+      </ul>
+
+      <h2>3. 利用するGoogle公式サービスについて</h2>
+      <p>本アプリでは、ゲーム連携機能および任意の一回買い切り型アプリ内購入のためにGoogle社の公式サービスを利用しています。これらの機能を利用する場合、各情報はGoogleのプライバシーポリシーに従って処理されます。</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google Play Games Services</h3>
+        <ul>
+          <li><strong>利用目的:</strong> プレイヤーのサインイン、リーダーボード（ランキング）、実績の解除、およびクラウドセーブ（保存されたゲーム）によるゲーム進行状況の同期のために利用します。</li>
+          <li><strong>Googleにより処理される情報:</strong> Google Play ゲームのプレイヤープロフィール（ゲーマーID、表示名、アバター）、スコア、実績の進捗状況、クラウドセーブのスナップショットデータ、および認証トークン。</li>
+          <li><strong>データの管理・削除方法:</strong> <strong>「Google Play ゲーム」</strong>アプリの設定画面、またはGoogleアカウントの設定から、いつでもゲームデータの削除やプロフィール設定の変更が可能です。</li>
+          <li><strong>公式ポリシー:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Billing</h3>
+        <ul>
+          <li><strong>利用目的:</strong> アプリ内の買い切り型アイテムの購入処理および購入状態の復元のために利用します。</li>
+          <li><strong>決済情報の保護:</strong> 決済情報はGoogle PlayがGoogleのプライバシーポリシーに従って安全に処理するため、当開発者がクレジットカード番号や決済口座情報などを取得・保持・閲覧することは一切ありません。</li>
+          <li><strong>公式ポリシー:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a></li>
+        </ul>
+      </div>
+
+      <h2>4. 免責事項</h2>
+      <p>本アプリは現状有姿で提供されます。端末の故障、OSのアップデート、アプリのアンインストール、その他の不可抗力によって端末内に保存されたゲームデータが消失した場合でも、法令上免責が認められない場合を除き、当開発者は一切の責任を負いません。</p>
+
+      <h2>5. プライバシーポリシーの変更</h2>
+      <p>当開発者は、機能追加や法令改正等に応じて本プライバシーポリシーを改定することがあります。変更後の内容は本ページに掲載した時点から効力を生じるものとします。</p>
+
+      <h2>6. お問い合わせ</h2>
+      <p>本プライバシーポリシーに関するご質問やご要望は、<a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> までご連絡ください。</p>
+    </section>
+
+    <!-- 3. Simplified Chinese (简体中文) -->
+    <section id="content-zh-CN" class="lang-content">
+      <h2>1. 引言与开发者信息</h2>
+      <p>感谢您游玩由 <strong>jp.tpp.t9s / T9Star</strong>（以下简称“我们”或“开发者”）开发的 Android 益智游戏 <strong>DripGlide</strong>（软件包名称：<code>jp.tpp.t9s.dripglide</code>，以下简称“本应用”）。本隐私政策旨在说明您使用本应用时相关信息的处理方式。</p>
+      <ul>
+        <li><strong>生效日期：</strong>2026年12月8日（December 8, 2026）</li>
+        <li><strong>开发者：</strong>jp.tpp.t9s / T9Star</li>
+        <li><strong>联系邮箱：</strong><a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. 离线优先设计与无广告 SDK</h2>
+      <div class="highlight-card">
+        <p><strong>本地存储与零自有服务器传输：</strong>DripGlide 以离线运行为核心设计。游戏进度、通关记录、谜题成绩以及用户设置（如音效、触感反馈和语言偏好）均保存在您的设备本地。我们不会将可识别个人身份的信息发送至自有服务器，也不收集或出售您的个人数据。</p>
+      </div>
+      <ul>
+        <li><strong>不使用广告 SDK：</strong>本应用<strong>不含</strong>任何第三方广告 SDK、广告网络或广告追踪库。</li>
+        <li><strong>不收集敏感权限：</strong>本应用<strong>不会</strong>请求或收集精确 GPS 位置、相机、麦克风、通讯录、短信或通话记录等敏感权限。</li>
+      </ul>
+
+      <h2>3. 使用的 Google 官方服务</h2>
+      <p>当您使用在线游戏功能或进行可选的一次性买断制应用内购买时，本应用会使用 Google 官方服务。相关数据将按照 Google 隐私权政策进行处理：</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google Play Games Services</h3>
+        <ul>
+          <li><strong>使用目的：</strong>用于玩家登录、排行榜、成就解锁以及通过云端存档（Saved Games）同步游戏进度。</li>
+          <li><strong>由 Google 处理的信息：</strong>Google Play 游戏玩家资料（玩家 ID、显示名称、头像）、游戏分数、成就进度、云端存档快照数据及身份验证令牌。</li>
+          <li><strong>数据管理与删除：</strong>您可随时通过 <strong>Google Play 游戏</strong>应用设置或 Google 账号设置管理或删除您的游戏资料与存档数据。</li>
+          <li><strong>官方政策：</strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隐私权政策</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Billing</h3>
+        <ul>
+          <li><strong>使用目的：</strong>用于处理和恢复可选的一次性买断制应用内购买项目。</li>
+          <li><strong>支付安全：</strong>所有付款交易和账单信息均由 Google Play 依据 Google 隐私权政策安全处理。开发者绝不会获取、查看或存储您的信用卡号或支付账户详情。</li>
+          <li><strong>官方政策：</strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隐私权政策</a></li>
+        </ul>
+      </div>
+
+      <h2>4. 免责声明</h2>
+      <p>本应用按“现状”提供。除适用法律禁止免责的情形外，对于因设备故障、系统更新、卸载应用或不可抗力导致的本地存储游戏数据丢失，开发者不承担任何责任。</p>
+
+      <h2>5. 隐私政策变更</h2>
+      <p>我们可能会根据功能更新或法律要求不时修订本隐私政策。变更内容一经在本页面发布即行生效。</p>
+
+      <h2>6. 联系我们</h2>
+      <p>如果您对本隐私政策有任何疑问或请求，请通过 <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> 与我们联系。</p>
+    </section>
+
+    <!-- 4. Traditional Chinese (繁體中文) -->
+    <section id="content-zh-TW" class="lang-content">
+      <h2>1. 前言與開發者資訊</h2>
+      <p>感謝您遊玩由 <strong>jp.tpp.t9s / T9Star</strong>（以下簡稱「本開發者」）開發的 Android 益智遊戲 <strong>DripGlide</strong>（套件名稱：<code>jp.tpp.t9s.dripglide</code>，以下簡稱「本應用程式」）。本隱私權政策說明您使用本應用程式時相關資訊的處理方式。</p>
+      <ul>
+        <li><strong>生效日期：</strong>2026年12月8日（December 8, 2026）</li>
+        <li><strong>開發者：</strong>jp.tpp.t9s / T9Star</li>
+        <li><strong>聯絡信箱：</strong><a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. 離線優先設計與無廣告 SDK</h2>
+      <div class="highlight-card">
+        <p><strong>本機儲存且不傳送至自有伺服器：</strong>DripGlide 以離線運作為核心設計。遊戲進度、關卡紀錄、謎題成績及使用者設定（如音效、觸覺回饋與語言偏好）皆儲存於您的裝置本機。我們不會將可識別個人身分的資訊傳送至自有伺服器，亦不收集或販售您的個人資料。</p>
+      </div>
+      <ul>
+        <li><strong>不使用廣告 SDK：</strong>本應用程式<strong>不含</strong>任何第三方廣告 SDK、廣告聯播網或廣告追蹤程式庫。</li>
+        <li><strong>不要求敏感權限：</strong>本應用程式<strong>不會</strong>要求或收集精確 GPS 位置、相機、麥克風、聯絡人、簡訊或通話紀錄等敏感裝置權限。</li>
+      </ul>
+
+      <h2>3. 使用的 Google 官方服務</h2>
+      <p>當您使用線上遊戲功能或進行可選的一次性買斷型應用程式內購買時，本應用程式會使用 Google 官方服務。相關資料將依據 Google 隱私權政策進行處理：</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google Play Games Services</h3>
+        <ul>
+          <li><strong>使用目的：</strong>支援玩家登入、排行榜、成就解鎖以及透過雲端存檔（Saved Games）同步遊戲進度。</li>
+          <li><strong>由 Google 處理的資訊：</strong>Google Play 遊戲玩家設定檔（玩家 ID、顯示名稱、頭像）、遊戲分數、成就進度、雲端存檔快照資料及驗證權杖。</li>
+          <li><strong>資料管理與刪除：</strong>您可隨時透過 <strong>Google Play 遊戲</strong>應用程式設定或 Google 帳戶設定管理或刪除您的遊戲資料與存檔。</li>
+          <li><strong>官方政策：</strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隱私權政策</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Billing</h3>
+        <ul>
+          <li><strong>使用目的：</strong>處理並還原可選的一次性買斷型應用程式內購買項目。</li>
+          <li><strong>付款安全：</strong>所有付款交易與帳務資訊皆由 Google Play 依據 Google 隱私權政策安全處理。本開發者絕不會取得、檢視或儲存您的信用卡號或付款帳戶明細。</li>
+          <li><strong>官方政策：</strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隱私權政策</a></li>
+        </ul>
+      </div>
+
+      <h2>4. 免責聲明</h2>
+      <p>本應用程式依「現狀」提供。除適用法律禁止免責之情形外，對於因裝置故障、系統更新、解除安裝應用程式或不可抗力所導致的本機遊戲資料遺失，本開發者概不負責。</p>
+
+      <h2>5. 隱私權政策之修訂</h2>
+      <p>我們可能會因應功能更新或法令要求不時修訂本隱私權政策。修訂後的內容於本頁面發佈時即刻生效。</p>
+
+      <h2>6. 聯絡我們</h2>
+      <p>如對本隱私權政策有任何疑問或需求，請來信至 <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>。</p>
+    </section>
+
+    <!-- 5. Korean (한국어) -->
+    <section id="content-ko" class="lang-content">
+      <h2>1. 개요 및 개발자 정보</h2>
+      <p><strong>jp.tpp.t9s / T9Star</strong>(이하 "개발자")가 제공하는 Android 퍼즐 게임 <strong>DripGlide</strong>(패키지명: <code>jp.tpp.t9s.dripglide</code>, 이하 "본 앱")를 이용해 주셔서 감사합니다. 본 개인정보 처리방침은 본 앱 이용 시 사용자 정보의 처리 기준을 설명합니다.</p>
+      <ul>
+        <li><strong>시행일:</strong> 2026년 12월 8일 (December 8, 2026)</li>
+        <li><strong>개발자:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>문의처:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. 오프라인 중심 설계 및 광고 SDK 미사용</h2>
+      <div class="highlight-card">
+        <p><strong>기기 내 로컬 저장 및 자체 서버 전송 없음:</strong> DripGlide는 오프라인 중심으로 동작하도록 설계되었습니다. 게임 진행 상황, 스테이지 기록, 퍼즐 성적 및 사용자 설정(사운드, 햅틱, 언어 설정 등)은 사용자의 기기 내부에 로컬로 저장됩니다. 개발자는 개인을 식별할 수 있는 정보를 자체 외부 서버로 전송하거나 수집·판매하지 않습니다.</p>
+      </div>
+      <ul>
+        <li><strong>광고 SDK 미사용:</strong> 본 앱은 제3자 광고 SDK, 광고 네트워크 또는 광고 추적 라이브러리를 포함하지 않습니다.</li>
+        <li><strong>민감 권한 미요청:</strong> 정밀 GPS 위치, 카메라, 마이크, 연락처, SMS, 통화 기록 등의 민감한 기기 권한을 요청하거나 수집하지 않습니다.</li>
+      </ul>
+
+      <h2>3. 사용하는 Google 공식 서비스</h2>
+      <p>온라인 게임 기능 또는 선택적 일회성 인앱 결제를 이용할 경우 본 앱은 Google 공식 서비스를 사용하며, 관련 데이터는 Google 개인정보처리방침에 따라 처리됩니다.</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google Play Games Services</h3>
+        <ul>
+          <li><strong>이용 목적:</strong> 플레이어 로그인, 리더보드(순위표), 업적 달성 및 클라우드 저장(Saved Games)을 통한 게임 진행 상황 동기화.</li>
+          <li><strong>Google에서 처리하는 정보:</strong> Google Play 게임 플레이어 프로필(게이머 ID, 표시 이름, 아바타), 게임 점수, 업적 진행 상황, 클라우드 저장 스냅샷 데이터 및 인증 토큰.</li>
+          <li><strong>데이터 관리 및 삭제:</strong> 사용자는 언제든지 <strong>Google Play 게임</strong> 앱 설정 또는 Google 계정 설정을 통해 게임 데이터와 프로필을 관리하거나 삭제할 수 있습니다.</li>
+          <li><strong>공식 방침:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Billing</h3>
+        <ul>
+          <li><strong>이용 목적:</strong> 선택적 일회성(영구 소장) 인앱 결제 처리 및 구매 내역 복원.</li>
+          <li><strong>결제 보안:</strong> 모든 결제 거래 및 청구 정보는 Google 개인정보처리방침에 따라 Google Play에서 안전하게 직접 처리됩니다. 개발자는 사용자의 신용카드 번호나 결제 계좌 정보를 수신·열람·저장하지 않습니다.</li>
+          <li><strong>공식 방침:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a></li>
+        </ul>
+      </div>
+
+      <h2>4. 면책 조항</h2>
+      <p>본 앱은 "있는 그대로" 제공됩니다. 관련 법령에서 금지하는 경우를 제외하고, 기기 결함, OS 업데이트, 앱 삭제 또는 불가항력으로 인해 기기 내에 저장된 로컬 게임 데이터가 손실되더라도 개발자는 책임을 지지 않습니다.</p>
+
+      <h2>5. 개인정보 처리방침 변경</h2>
+      <p>개발자는 기능 업데이트나 법적 요구사항에 따라 본 개인정보 처리방침을 개정할 수 있으며, 변경 사항은 본 페이지에 게시되는 즉시 효력이 발생합니다.</p>
+
+      <h2>6. 문의하기</h2>
+      <p>본 개인정보 처리방침에 대한 문의나 요청 사항은 <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>으로 연락해 주시기 바랍니다.</p>
+    </section>
+
+    <!-- 6. Spanish (Español) -->
+    <section id="content-es" class="lang-content">
+      <h2>1. Introducción e Información del Desarrollador</h2>
+      <p>Gracias por jugar a <strong>DripGlide</strong> (nombre de paquete: <code>jp.tpp.t9s.dripglide</code>, en adelante "la Aplicación"), un juego de puzles para Android desarrollado por <strong>jp.tpp.t9s / T9Star</strong> ("nosotros" o "el Desarrollador"). Esta Política de Privacidad explica cómo se gestiona la información cuando utilizas la Aplicación.</p>
+      <ul>
+        <li><strong>Fecha de entrada en vigor:</strong> 8 de diciembre de 2026</li>
+        <li><strong>Desarrollador:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>Correo de contacto:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Diseño Offline-First y Cero SDKs de Publicidad</h2>
+      <div class="highlight-card">
+        <p><strong>Funcionamiento Local y Sin Servidores Propios:</strong> DripGlide está diseñado para funcionar principalmente sin conexión. El progreso del juego, los niveles completados, los récords y tus preferencias (sonido, vibración e idioma) se almacenan localmente en tu dispositivo. No enviamos información de identificación personal a servidores propios ni recopilamos ni vendemos tus datos personales.</p>
+      </div>
+      <ul>
+        <li><strong>Sin SDKs de Publicidad:</strong> La Aplicación <strong>no</strong> incluye SDKs publicitarios de terceros, redes de anuncios ni bibliotecas de seguimiento publicitario.</li>
+        <li><strong>Sin Permisos Sensibles:</strong> La Aplicación <strong>no</strong> solicita ni recopila ubicación GPS precisa, cámara, micrófono, contactos, SMS ni historial de llamadas.</li>
+      </ul>
+
+      <h2>3. Servicios Oficiales de Google Utilizados</h2>
+      <p>Cuando utilizas funciones de juego en línea o realizas compras únicas dentro de la aplicación, esta emplea servicios oficiales de Google. Los datos tratados por estos servicios se rigen por la Política de Privacidad de Google:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google Play Games Services</h3>
+        <ul>
+          <li><strong>Finalidad:</strong> Inicio de sesión del jugador, tablas de clasificación, logros y sincronización del progreso del juego mediante Guardado en la Nube (Saved Games).</li>
+          <li><strong>Información tratada por Google:</strong> Perfil de jugador de Google Play Juegos (ID de jugador, nombre visible, avatar), puntuaciones, progreso de logros, datos de guardado en la nube y tokens de autenticación.</li>
+          <li><strong>Gestión y eliminación de datos:</strong> Puedes gestionar o eliminar tu perfil y los datos guardados en cualquier momento desde los ajustes de la app <strong>Google Play Juegos</strong> o de tu Cuenta de Google.</li>
+          <li><strong>Política:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Billing</h3>
+        <ul>
+          <li><strong>Finalidad:</strong> Procesar y restaurar compras únicas opcionales dentro de la aplicación.</li>
+          <li><strong>Seguridad:</strong> Todas las transacciones de pago y datos de facturación son procesados de forma segura directamente por Google Play conforme a la Política de Privacidad de Google. El Desarrollador nunca recibe, visualiza ni almacena tus números de tarjeta de crédito ni datos bancarios.</li>
+          <li><strong>Política:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a></li>
+        </ul>
+      </div>
+
+      <h2>4. Exención de Responsabilidad</h2>
+      <p>La Aplicación se proporciona "tal cual". Salvo que la legislación aplicable disponga lo contrario, el Desarrollador no será responsable de la pérdida de datos de juego almacenados localmente debido a fallos del dispositivo, actualizaciones del sistema, desinstalación de la aplicación o fuerza mayor.</p>
+
+      <h2>5. Cambios en esta Política de Privacidad</h2>
+      <p>Podemos actualizar esta Política de Privacidad periódicamente para reflejar mejoras o requisitos legales. Los cambios entrarán en vigor en el momento de su publicación en esta página.</p>
+
+      <h2>6. Contacto</h2>
+      <p>Si tienes preguntas o solicitudes sobre esta Política de Privacidad, contáctanos en <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 7. Portuguese (Português) -->
+    <section id="content-pt" class="lang-content">
+      <h2>1. Introdução e Informações do Desenvolvedor</h2>
+      <p>Obrigado por jogar <strong>DripGlide</strong> (nome do pacote: <code>jp.tpp.t9s.dripglide</code>, doravante "o Aplicativo"), um jogo de quebra-cabeça para Android desenvolvido por <strong>jp.tpp.t9s / T9Star</strong> ("nós" ou "o Desenvolvedor"). Esta Política de Privacidade explica como as informações são tratadas ao usar o Aplicativo.</p>
+      <ul>
+        <li><strong>Data de vigência:</strong> 8 de dezembro de 2026</li>
+        <li><strong>Desenvolvedor:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>E-mail de contato:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Design Offline-First e Zero SDKs de Anúncios</h2>
+      <div class="highlight-card">
+        <p><strong>Operação Local e Sem Servidores Próprios:</strong> O DripGlide foi projetado para funcionar principalmente offline. O progresso do jogo, recordes de fases e preferências do usuário (som, vibração e idioma) são armazenados localmente no seu dispositivo. Não enviamos informações de identificação pessoal para servidores próprios nem coletamos ou vendemos seus dados pessoais.</p>
+      </div>
+      <ul>
+        <li><strong>Sem SDKs de Publicidade:</strong> O Aplicativo <strong>não</strong> contém SDKs de anúncios de terceiros, redes publicitárias ou bibliotecas de rastreamento.</li>
+        <li><strong>Sem Permissões Sensíveis:</strong> O Aplicativo <strong>não</strong> solicita nem coleta localização GPS precisa, câmera, microfone, contatos, SMS ou registros de chamadas.</li>
+      </ul>
+
+      <h2>3. Serviços Oficiais do Google Utilizados</h2>
+      <p>Quando você utiliza recursos de jogo online ou realiza compras únicas opcionais no aplicativo, o Aplicativo utiliza serviços oficials do Google. Todos os dados tratados por esses serviços seguem a Política de Privacidade do Google:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google Play Games Services</h3>
+        <ul>
+          <li><strong>Finalidade:</strong> Login do jogador, placares (leaderboards), conquistas e sincronização de progresso entre dispositivos via Salvamento na Nuvem (Saved Games).</li>
+          <li><strong>Informações tratadas pelo Google:</strong> Perfil de jogador do Google Play Games (ID de jogador, nome de exibição, avatar), pontuações, progresso de conquistas, dados de salvamento na nuvem e tokens de autenticação.</li>
+          <li><strong>Gerenciamento e Exclusão:</strong> Você pode gerenciar ou excluir seu perfil e dados salvos a qualquer momento nas configurações do app <strong>Google Play Games</strong> ou da sua Conta Google.</li>
+          <li><strong>Política:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Billing</h3>
+        <ul>
+          <li><strong>Finalidade:</strong> Processar e restaurar compras únicas opcionais no aplicativo.</li>
+          <li><strong>Segurança:</strong> Todas as transações de pagamento e dados de cobrança são processados diretamente e com segurança pelo Google Play de acordo com a Política de Privacidade do Google. O Desenvolvedor nunca recebe, visualiza ou armazena números de cartão de crédito ou detalhes financeiros.</li>
+          <li><strong>Política:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a></li>
+        </ul>
+      </div>
+
+      <h2>4. Isenção de Responsabilidade</h2>
+      <p>O Aplicativo é fornecido "como está". Exceto quando proibido pela legislação aplicável, o Desenvolvedor não se responsabiliza por perda de dados armazenados localmente causada por falhas no dispositivo, atualizações do sistema, desinstalação do app ou força maior.</p>
+
+      <h2>5. Alterações nesta Política de Privacidade</h2>
+      <p>Podemos atualizar esta Política de Privacidade periodicamente para refletir melhorias ou exigências legais. As alterações entram em vigor assim que publicadas nesta página.</p>
+
+      <h2>6. Contato</h2>
+      <p>Se tiver dúvidas ou solicitações sobre esta Política de Privacidade, entre em contato pelo e-mail <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 8. French (Français) -->
+    <section id="content-fr" class="lang-content">
+      <h2>1. Introduction et Informations sur le Développeur</h2>
+      <p>Merci de jouer à <strong>DripGlide</strong> (nom du package : <code>jp.tpp.t9s.dripglide</code>, ci-après « l'Application »), un jeu de puzzle Android développé par <strong>jp.tpp.t9s / T9Star</strong> (« nous » ou « le Développeur »). La présente Politique de Confidentialité explique comment vos informations sont traitées lorsque vous utilisez l'Application.</p>
+      <ul>
+        <li><strong>Date d'entrée en vigueur :</strong> 8 décembre 2026</li>
+        <li><strong>Développeur :</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>E-mail de contact :</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Conception Hors Ligne et Zéro SDK Publicitaire</h2>
+      <div class="highlight-card">
+        <p><strong>Traitement Local et Aucun Serveur Propre :</strong> DripGlide est conçu pour fonctionner principalement hors ligne. Votre progression, vos records et vos préférences (audio, vibrations et langue) sont enregistrés localement sur votre appareil. Nous ne transmettons aucune donnée personnellement identifiable vers nos propres serveurs et ne vendons ni ne collectons vos données personnelles.</p>
+      </div>
+      <ul>
+        <li><strong>Aucun SDK Publicitaire :</strong> L'Application ne contient <strong>aucun</strong> SDK publicitaire tiers, réseau d'annonces ou bibliothèque de suivi.</li>
+        <li><strong>Aucune Autorisation Sensible :</strong> L'Application ne demande ni ne collecte la position GPS précise, l'appareil photo, le microphone, les contacts, les SMS ou le journal d'appels.</li>
+      </ul>
+
+      <h2>3. Services Officiels Google Utilisés</h2>
+      <p>Lorsque vous utilisez les fonctionnalités de jeu en ligne ou effectuez des achats intégrés ponctuels facultatifs, l'Application s'appuie sur les services officiels de Google, régis par les Règles de confidentialité de Google :</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google Play Games Services</h3>
+        <ul>
+          <li><strong>Finalité :</strong> Connexion du joueur, classements, succès et synchronisation de la progression via la Sauvegarde dans le Cloud (Saved Games).</li>
+          <li><strong>Informations traitées par Google :</strong> Profil joueur Google Play Jeux (identifiant, nom affiché, avatar), scores, progression des succès, instantanés de sauvegarde cloud et jetons d'authentification.</li>
+          <li><strong>Gestion et Suppression :</strong> Vous pouvez gérer ou supprimer votre profil et vos données sauvegardées à tout moment depuis les paramètres de l'application <strong>Google Play Jeux</strong> ou de votre compte Google.</li>
+          <li><strong>Règles :</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Règles de confidentialité de Google</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Billing</h3>
+        <ul>
+          <li><strong>Finalité :</strong> Traitement et restauration des achats intégrés ponctuels facultatifs.</li>
+          <li><strong>Sécurité :</strong> Toutes les transactions de paiement et données de facturation sont traitées directement et en toute sécurité par Google Play conformément aux Règles de confidentialité de Google. Le Développeur ne reçoit, ne consulte ni ne stocke jamais vos numéros de carte bancaire.</li>
+          <li><strong>Règles :</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Règles de confidentialité de Google</a></li>
+        </ul>
+      </div>
+
+      <h2>4. Limitation de Responsabilité</h2>
+      <p>L'Application est fournie « telle quelle ». Sauf disposition légale impérative contraire, le Développeur décline toute responsabilité en cas de perte des données locales causée par une panne matérielle, une mise à jour du système, la désinstallation de l'Application ou un cas de force majeure.</p>
+
+      <h2>5. Modifications de cette Politique</h2>
+      <p>Nous pouvons mettre à jour la présente Politique de Confidentialité afin de refléter les évolutions fonctionnelles ou légales. Toute modification prend effet dès sa publication sur cette page.</p>
+
+      <h2>6. Contact</h2>
+      <p>Pour toute question ou demande concernant cette Politique de Confidentialité, veuillez nous contacter à <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 9. German (Deutsch) -->
+    <section id="content-de" class="lang-content">
+      <h2>1. Einführung &amp; Entwicklerinformationen</h2>
+      <p>Vielen Dank, dass Sie <strong>DripGlide</strong> (Paketname: <code>jp.tpp.t9s.dripglide</code>, nachfolgend „die App“) spielen, ein Android-Puzzlespiel von <strong>jp.tpp.t9s / T9Star</strong> („wir“ oder „der Entwickler“). Diese Datenschutzerklärung erläutert den Umgang mit Informationen bei der Nutzung der App.</p>
+      <ul>
+        <li><strong>Datum des Inkrafttretens:</strong> 8. Dezember 2026</li>
+        <li><strong>Entwickler:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>Kontakt-E-Mail:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Offline-First-Design &amp; Keine Werbe-SDKs</h2>
+      <div class="highlight-card">
+        <p><strong>Lokale Speicherung &amp; Keine eigenen Server:</strong> DripGlide ist primär für die Offline-Nutzung konzipiert. Spielfortschritt, Level-Rekorde und Benutzereinstellungen (Ton, Haptik, Sprache) werden lokal auf Ihrem Gerät gespeichert. Wir übertragen keine personenbezogenen Daten an eigene Server und erheben oder verkaufen keine persönlichen Daten.</p>
+      </div>
+      <ul>
+        <li><strong>Keine Werbe-SDKs:</strong> Die App enthält <strong>keine</strong> Werbe-SDKs von Drittanbietern, Werbenetzwerke oder Tracking-Bibliotheken.</li>
+        <li><strong>Keine sensiblen Berechtigungen:</strong> Die App fordert weder genauen GPS-Standort noch Kamera, Mikrofon, Kontakte, SMS oder Anruflisten an.</li>
+      </ul>
+
+      <h2>3. Verwendete offizielle Google-Dienste</h2>
+      <p>Wenn Sie Online-Spielfunktionen nutzen oder optionale einmalige In-App-Käufe tätigen, verwendet die App offizielle Google-Dienste. Die Datenverarbeitung erfolgt gemäß der Datenschutzerklärung von Google:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google Play Games Services</h3>
+        <ul>
+          <li><strong>Zweck:</strong> Anmeldung von Spielern, Bestenlisten, Erfolge sowie geräteübergreifende Spielstand-Synchronisierung über Cloud Save (Saved Games).</li>
+          <li><strong>Von Google verarbeitete Daten:</strong> Google Play Spiele-Spielerprofil (Gamer-ID, Anzeigename, Avatar), Spielpunktzahlen, Erfolgsfortschritt, Cloud-Speicherdaten und Authentifizierungstoken.</li>
+          <li><strong>Datenverwaltung &amp; Löschung:</strong> Sie können Ihr Spielerprofil und gespeicherte Spieldaten jederzeit über die Einstellungen der <strong>Google Play Spiele</strong>-App oder Ihres Google-Kontos verwalten oder löschen.</li>
+          <li><strong>Richtlinie:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Datenschutzerklärung</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Billing</h3>
+        <ul>
+          <li><strong>Zweck:</strong> Abwicklung und Wiederherstellung optionaler einmaliger In-App-Käufe.</li>
+          <li><strong>Sicherheit:</strong> Alle Zahlungsvorgänge und Abrechnungsdaten werden direkt und sicher von Google Play gemäß der Google Datenschutzerklärung abgewickelt. Der Entwickler erhält, sieht oder speichert niemals Ihre Kreditkartennummern oder Zahlungsdaten.</li>
+          <li><strong>Richtlinie:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Datenschutzerklärung</a></li>
+        </ul>
+      </div>
+
+      <h2>4. Haftungsausschluss</h2>
+      <p>Die App wird „wie besehen“ bereitgestellt. Sofern gesetzlich zulässig, haftet der Entwickler nicht für den Verlust lokal gespeicherter Spieldaten infolge von Gerätedefekten, Systemupdates, Deinstallation der App oder höherer Gewalt.</p>
+
+      <h2>5. Änderungen dieser Datenschutzerklärung</h2>
+      <p>Wir können diese Datenschutzerklärung gelegentlich aktualisieren, um Funktionsänderungen oder rechtlichen Anforderungen zu entsprechen. Änderungen werden mit Veröffentlichung auf dieser Seite wirksam.</p>
+
+      <h2>6. Kontakt</h2>
+      <p>Bei Fragen oder Anliegen zu dieser Datenschutzerklärung wenden Sie sich bitte an <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 10. Indonesian (Bahasa Indonesia) -->
+    <section id="content-id" class="lang-content">
+      <h2>1. Pendahuluan &amp; Informasi Pengembang</h2>
+      <p>Terima kasih telah memainkan <strong>DripGlide</strong> (nama paket: <code>jp.tpp.t9s.dripglide</code>, selanjutnya disebut "Aplikasi"), game puzzle Android yang dikembangkan oleh <strong>jp.tpp.t9s / T9Star</strong> ("kami" atau "Pengembang"). Kebijakan Privasi ini menjelaskan bagaimana informasi ditangani saat Anda menggunakan Aplikasi.</p>
+      <ul>
+        <li><strong>Tanggal Berlaku:</strong> 8 Desember 2026</li>
+        <li><strong>Pengembang:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>Email Kontak:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Desain Offline-First &amp; Tanpa SDK Iklan</h2>
+      <div class="highlight-card">
+        <p><strong>Operasi Lokal &amp; Tanpa Server Sendiri:</strong> DripGlide dirancang untuk berjalan terutama secara offline. Progres permainan, catatan level, skor, dan preferensi pengguna (suara, getaran, dan bahasa) disimpan secara lokal di perangkat Anda. Kami tidak mengirimkan informasi identitas pribadi ke server kami sendiri dan tidak mengumpulkan atau menjual data pribadi Anda.</p>
+      </div>
+      <ul>
+        <li><strong>Tanpa SDK Iklan:</strong> Aplikasi ini <strong>tidak</strong> menyertakan SDK iklan pihak ketiga, jaringan iklan, atau pustaka pelacakan iklan.</li>
+        <li><strong>Tanpa Izin Sensitif:</strong> Aplikasi ini <strong>tidak</strong> meminta atau mengumpulkan lokasi GPS akurat, kamera, mikrofon, kontak, SMS, atau riwayat panggilan.</li>
+      </ul>
+
+      <h2>3. Layanan Resmi Google yang Digunakan</h2>
+      <p>Saat Anda menggunakan fitur game online atau melakukan pembelian dalam aplikasi satu kali yang bersifat opsional, Aplikasi menggunakan layanan resmi Google. Data yang diproses tunduk pada Kebijakan Privasi Google:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google Play Games Services</h3>
+        <ul>
+          <li><strong>Tujuan:</strong> Mendukung login pemain, papan peringkat (leaderboard), pencapaian (achievements), dan sinkronisasi progres game melalui Cloud Save (Saved Games).</li>
+          <li><strong>Informasi yang Diproses Google:</strong> Profil pemain Google Play Game (ID Pemain, nama tampilan, avatar), skor permainan, progres pencapaian, data snapshot cloud save, dan token autentikasi.</li>
+          <li><strong>Pengelolaan &amp; Penghapusan Data:</strong> Anda dapat mengelola atau menghapus profil dan data game yang tersimpan kapan saja melalui pengaturan aplikasi <strong>Google Play Game</strong> atau pengaturan Akun Google Anda.</li>
+          <li><strong>Kebijakan:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Kebijakan Privasi Google</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Billing</h3>
+        <ul>
+          <li><strong>Tujuan:</strong> Memproses dan memulihkan pembelian dalam aplikasi satu kali yang bersifat opsional.</li>
+          <li><strong>Keamanan:</strong> Semua transaksi pembayaran dan detail penagihan diproses langsung secara aman oleh Google Play sesuai Kebijakan Privasi Google. Pengembang tidak pernah menerima, melihat, atau menyimpan nomor kartu kredit atau detail rekening pembayaran Anda.</li>
+          <li><strong>Kebijakan:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Kebijakan Privasi Google</a></li>
+        </ul>
+      </div>
+
+      <h2>4. Penafian</h2>
+      <p>Aplikasi disediakan "sebagaimana adanya". Kecuali jika dilarang oleh hukum yang berlaku, Pengembang tidak bertanggung jawab atas hilangnya data game yang tersimpan secara lokal akibat kerusakan perangkat, pembaruan OS, penghapusan aplikasi, atau keadaan kahar.</p>
+
+      <h2>5. Perubahan Kebijakan Privasi</h2>
+      <p>Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu untuk mencerminkan pembaruan fitur atau persyaratan hukum. Perubahan berlaku segera setelah dipublikasikan di halaman ini.</p>
+
+      <h2>6. Hubungi Kami</h2>
+      <p>Jika Anda memiliki pertanyaan atau permintaan mengenai Kebijakan Privasi ini, silakan hubungi kami di <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 11. Hindi (हिन्दी) -->
+    <section id="content-hi" class="lang-content">
+      <h2>1. परिचय और डेवलपर जानकारी</h2>
+      <p><strong>DripGlide</strong> (पैकेज नाम: <code>jp.tpp.t9s.dripglide</code>, आगे "ऐप") खेलने के लिए धन्यवाद। यह <strong>jp.tpp.t9s / T9Star</strong> ("हम" या "डेवलपर") द्वारा विकसित एक Android पज़ल गेम है। यह गोपनीयता नीति बताती है कि ऐप का उपयोग करते समय जानकारी को कैसे संभाला जाता है।</p>
+      <ul>
+        <li><strong>प्रभावी तिथि:</strong> 8 दिसंबर 2026</li>
+        <li><strong>डेवलपर:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>संपर्क ईमेल:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. ऑफ़लाइन-फ़र्स्ट डिज़ाइन और विज्ञापन SDK रहित</h2>
+      <div class="highlight-card">
+        <p><strong>स्थानीय स्टोरेज और कोई स्वयं का सर्वर नहीं:</strong> DripGlide को मुख्य रूप से ऑफ़लाइन चलने के लिए डिज़ाइन किया गया है। गेम की प्रगति, चरण रिकॉर्ड और उपयोगकर्ता प्राथमिकताएँ (ध्वनि, हैप्टिक्स और भाषा सेटिंग्स) आपके डिवाइस पर स्थानीय रूप से संग्रहीत होती हैं। हम व्यक्तिगत पहचान योग्य जानकारी को अपने सर्वर पर नहीं भेजते हैं और न ही आपका व्यक्तिगत डेटा एकत्र या बेचते हैं।</p>
+      </div>
+      <ul>
+        <li><strong>कोई विज्ञापन SDK नहीं:</strong> इस ऐप में कोई भी तृतीय-पक्ष विज्ञापन SDK, विज्ञापन नेटवर्क या विज्ञापन ट्रैकिंग लाइब्रेरी शामिल <strong>नहीं</strong> है।</li>
+        <li><strong>कोई संवेदनशील अनुमति नहीं:</strong> ऐप सटीक GPS स्थान, कैमरा, माइक्रोफ़ोन, संपर्क, SMS या कॉल लॉग जैसी अनुमतियाँ नहीं माँगता है।</li>
+      </ul>
+
+      <h2>3. उपयोग की जाने वाली आधिकारिक Google सेवाएँ</h2>
+      <p>जब आप ऑनलाइन गेम सुविधाओं का उपयोग करते हैं या वैकल्पिक वन-टाइम इन-ऐप खरीदारी करते हैं, तो ऐप आधिकारिक Google सेवाओं का उपयोग करता है। इन सेवाओं द्वारा संसाधित डेटा Google की गोपनीयता नीति के अधीन है:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google Play Games Services</h3>
+        <ul>
+          <li><strong>उद्देश्य:</strong> खिलाड़ी साइन-इन, लीडरबोर्ड, उपलब्धियाँ (Achievements) और Cloud Save (Saved Games) के माध्यम से गेम प्रगति सिंक करने के लिए।</li>
+          <li><strong>Google द्वारा संसाधित जानकारी:</strong> Google Play गेम्स खिलाड़ी प्रोफ़ाइल (गेमर आईडी, डिस्प्ले नाम, अवतार), गेम स्कोर, उपलब्धि प्रगति, क्लाउड सेव स्नैपशॉट डेटा और प्रमाणीकरण टोकन।</li>
+          <li><strong>डेटा प्रबंधन और हटाना:</strong> आप <strong>Google Play गेम्स</strong> ऐप सेटिंग्स या अपने Google खाते की सेटिंग्स से कभी भी अपनी प्रोफ़ाइल और सहेजे गए गेम डेटा को प्रबंधित या हटा सकते हैं।</li>
+          <li><strong>नीति:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google गोपनीयता नीति</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Billing</h3>
+        <ul>
+          <li><strong>उद्देश्य:</strong> वैकल्पिक वन-टाइम इन-ऐप खरीदारी को संसाधित और पुनर्स्थापित करने के लिए।</li>
+          <li><strong>सुरक्षा:</strong> सभी भुगतान लेनदेन और बिलिंग विवरण Google की गोपनीयता नीति के अनुसार Google Play द्वारा सीधे और सुरक्षित रूप से संसाधित किए जाते हैं। डेवलपर कभी भी आपका क्रेडिट कार्ड नंबर या भुगतान खाता विवरण प्राप्त, देख या संग्रहीत नहीं करता है।</li>
+          <li><strong>नीति:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google गोपनीयता नीति</a></li>
+        </ul>
+      </div>
+
+      <h2>4. अस्वीकरण</h2>
+      <p>यह ऐप "जैसा है" के आधार पर प्रदान किया जाता है। लागू कानून द्वारा निषिद्ध मामलों को छोड़कर, डिवाइस की खराबी, OS अपडेट, ऐप अनइंस्टॉल या अप्रत्याशित घटनाओं के कारण स्थानीय रूप से संग्रहीत गेम डेटा के नुकसान के लिए डेवलपर उत्तरदायी नहीं होगा।</p>
+
+      <h2>5. गोपनीयता नीति में परिवर्तन</h2>
+      <p>हम फ़ीचर अपडेट या कानूनी आवश्यकताओं के अनुसार समय-समय पर इस गोपनीयता नीति को अपडेट कर सकते हैं। कोई भी परिवर्तन इस पृष्ठ पर प्रकाशित होते ही प्रभावी हो जाएगा।</p>
+
+      <h2>6. संपर्क करें</h2>
+      <p>यदि इस गोपनीयता नीति के संबंध में आपके कोई प्रश्न या अनुरोध हैं, तो कृपया <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> पर संपर्क करें।</p>
+    </section>
+
+    <!-- 12. Filipino -->
+    <section id="content-fil" class="lang-content">
+      <h2>1. Panimula at Impormasyon ng Developer</h2>
+      <p>Salamat sa paglalaro ng <strong>DripGlide</strong> (pangalan ng package: <code>jp.tpp.t9s.dripglide</code>, tinatawag dito na "ang App"), isang Android puzzle game na ginawa ng <strong>jp.tpp.t9s / T9Star</strong> ("kami" o "ang Developer"). Ipinapaliwanag ng Patakaran sa Privacy na ito kung paano pinangangasiwaan ang impormasyon kapag ginamit mo ang App.</p>
+      <ul>
+        <li><strong>Petsa ng Pagkabisa:</strong> Disyembre 8, 2026</li>
+        <li><strong>Developer:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>Email sa Pakikipag-ugnayan:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Disenyong Offline-First at Walang Ad SDK</h2>
+      <div class="highlight-card">
+        <p><strong>Lokal na Imbakan at Walang Sariling Server:</strong> Dinisenyo ang DripGlide na pangunahing gumagana offline. Ang progreso sa laro, mga rekord ng stage, at mga kagustuhan ng user (tulad ng tunog, haptics, at wika) ay nakaimbak nang lokal sa iyong device. Hindi kami nagpapadala ng personal na impormasyong nakakakilala sa sariling server at hindi kami nangongolekta o nagbebenta ng iyong personal na data.</p>
+      </div>
+      <ul>
+        <li><strong>Walang Advertising SDK:</strong> Ang App ay <strong>hindi</strong> naglalaman ng anumang third-party advertising SDK, ad network, o library ng pagsubaybay sa ad.</li>
+        <li><strong>Walang Sensitibong Pahintulot:</strong> Ang App ay <strong>hindi</strong> humihingi o nangongolekta ng eksaktong lokasyon ng GPS, camera, mikropono, mga contact, SMS, o call logs.</li>
+      </ul>
+
+      <h2>3. Mga Opisyal na Serbisyo ng Google na Ginagamit</h2>
+      <p>Kapag gumamit ka ng mga online feature ng laro o bumili ng opsyonal na one-time in-app purchase, gumagamit ang App ng mga opisyal na serbisyo ng Google. Ang data na pinoproseso ng mga serbisyong ito ay napapailalim sa Patakaran sa Privacy ng Google:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google Play Games Services</h3>
+        <ul>
+          <li><strong>Layunin:</strong> Pag-sign in ng manlalaro, mga leaderboard, achievement, at pag-sync ng progreso ng laro sa pamamagitan ng Cloud Save (Saved Games).</li>
+          <li><strong>Impormasyong Pinoproseso ng Google:</strong> Profile ng manlalaro sa Google Play Games (Gamer ID, display name, avatar), mga iskor, progreso ng achievement, data ng cloud save snapshot, at mga authentication token.</li>
+          <li><strong>Pamamahala at Pagbura ng Data:</strong> Maaari mong pamahalaan o burahin ang iyong profile at naka-save na data ng laro anumang oras sa mga setting ng <strong>Google Play Games</strong> app o ng iyong Google Account.</li>
+          <li><strong>Patakaran:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Patakaran sa Privacy ng Google</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Billing</h3>
+        <ul>
+          <li><strong>Layunin:</strong> Pagproseso at pagbabalik ng mga opsyonal na one-time in-app purchase.</li>
+          <li><strong>Seguridad:</strong> Ang lahat ng transaksyon sa pagbabayad at detalye ng pagsingil ay direktang at ligtas na pinoproseso ng Google Play alinsunod sa Patakaran sa Privacy ng Google. Kailanman ay hindi natatanggap, nakikita, o iniimbak ng Developer ang iyong numero ng credit card o detalye ng pagbabayad.</li>
+          <li><strong>Patakaran:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Patakaran sa Privacy ng Google</a></li>
+        </ul>
+      </div>
+
+      <h2>4. Disclaimer</h2>
+      <p>Ang App ay ibinibigay nang "as is". Maliban kung ipinagbabawal ng naaangkop na batas, hindi mananagot ang Developer para sa anumang pagkawala ng lokal na nakaimbak na data ng laro dahil sa pagkasira ng device, update sa OS, pag-uninstall ng app, o force majeure.</p>
+
+      <h2>5. Mga Pagbabago sa Patakaran sa Privacy na Ito</h2>
+      <p>Maaari naming i-update paminsan-minsan ang Patakaran sa Privacy na ito upang ipakita ang mga bagong feature o legal na kinakailangan. Magkakabisa ang anumang pagbabago sa sandaling mailathala sa pahinang ito.</p>
+
+      <h2>6. Makipag-ugnayan sa Amin</h2>
+      <p>Kung mayroon kang mga katanungan o kahilingan tungkol sa Patakaran sa Privacy na ito, mangyaring makipag-ugnayan sa amin sa <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 13. Vietnamese (Tiếng Việt) -->
+    <section id="content-vi" class="lang-content">
+      <h2>1. Giới thiệu &amp; Thông tin Nhà phát triển</h2>
+      <p>Cảm ơn bạn đã chơi <strong>DripGlide</strong> (tên gói: <code>jp.tpp.t9s.dripglide</code>, sau đây gọi là "Ứng dụng"), một trò chơi giải đố trên Android được phát triển bởi <strong>jp.tpp.t9s / T9Star</strong> ("chúng tôi" hoặc "Nhà phát triển"). Chính sách Bảo mật này giải thích cách thông tin được xử lý khi bạn sử dụng Ứng dụng.</p>
+      <ul>
+        <li><strong>Ngày có hiệu lực:</strong> 8 tháng 12, 2026</li>
+        <li><strong>Nhà phát triển:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>Email liên hệ:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Thiết kế Ưu tiên Ngoại tuyến &amp; Không SDK Quảng cáo</h2>
+      <div class="highlight-card">
+        <p><strong>Lưu trữ Cục bộ &amp; Không Máy chủ Riêng:</strong> DripGlide được thiết kế để hoạt động chủ yếu ngoại tuyến. Tiến trình trò chơi, thành tích màn chơi và tùy chọn người dùng (âm thanh, rung và ngôn ngữ) được lưu trữ cục bộ trên thiết bị của bạn. Chúng tôi không truyền thông tin nhận dạng cá nhân lên máy chủ riêng và không thu thập hay bán dữ liệu cá nhân của bạn.</p>
+      </div>
+      <ul>
+        <li><strong>Không SDK Quảng cáo:</strong> Ứng dụng <strong>không</strong> chứa bất kỳ SDK quảng cáo bên thứ ba, mạng quảng cáo hay thư viện theo dõi quảng cáo nào.</li>
+        <li><strong>Không Quyền Nhạy cảm:</strong> Ứng dụng <strong>không</strong> yêu cầu hoặc thu thập vị trí GPS chính xác, máy ảnh, micro, danh bạ, tin nhắn SMS hoặc nhật ký cuộc gọi.</li>
+      </ul>
+
+      <h2>3. Các Dịch vụ Chính thức của Google được Sử dụng</h2>
+      <p>Khi bạn sử dụng các tính năng trực tuyến của trò chơi hoặc thực hiện giao dịch mua một lần trong ứng dụng tùy chọn, Ứng dụng sẽ sử dụng các dịch vụ chính thức của Google. Mọi dữ liệu được xử lý bởi các dịch vụ này đều tuân theo Chính sách Bảo mật của Google:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Google Play Games Services</h3>
+        <ul>
+          <li><strong>Mục đích:</strong> Hỗ trợ đăng nhập người chơi, bảng xếp hạng, thành tích và đồng bộ hóa tiến trình trò chơi giữa các thiết bị thông qua Lưu trữ Đám mây (Saved Games).</li>
+          <li><strong>Thông tin được Google xử lý:</strong> Hồ sơ người chơi Google Play Games (ID người chơi, tên hiển thị, ảnh đại diện), điểm số, tiến trình thành tích, dữ liệu bản lưu đám mây và mã xác thực.</li>
+          <li><strong>Quản lý &amp; Xóa Dữ liệu:</strong> Bạn có thể quản lý hoặc xóa hồ sơ và dữ liệu trò chơi đã lưu bất cứ lúc nào trong phần cài đặt của ứng dụng <strong>Google Play Games</strong> hoặc cài đặt Tài khoản Google của bạn.</li>
+          <li><strong>Chính sách:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Chính sách Bảo mật của Google</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Google Play Billing</h3>
+        <ul>
+          <li><strong>Mục đích:</strong> Xử lý và khôi phục các giao dịch mua một lần trong ứng dụng tùy chọn.</li>
+          <li><strong>Bảo mật:</strong> Mọi giao dịch thanh toán và thông tin hóa đơn đều được Google Play xử lý trực tiếp và an toàn theo Chính sách Bảo mật của Google. Nhà phát triển không bao giờ nhận, xem hoặc lưu trữ số thẻ tín dụng hay thông tin tài khoản thanh toán của bạn.</li>
+          <li><strong>Chính sách:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Chính sách Bảo mật của Google</a></li>
+        </ul>
+      </div>
+
+      <h2>4. Miễn trừ Trách nhiệm</h2>
+      <p>Ứng dụng được cung cấp theo nguyên trạng ("as is"). Trừ trường hợp pháp luật hiện hành nghiêm cấm, Nhà phát triển không chịu trách nhiệm đối với việc mất dữ liệu trò chơi lưu cục bộ do hỏng thiết bị, cập nhật hệ điều hành, gỡ cài đặt ứng dụng hoặc sự kiện bất khả kháng.</p>
+
+      <h2>5. Thay đổi Chính sách Bảo mật</h2>
+      <p>Chúng tôi có thể cập nhật Chính sách Bảo mật này theo thời gian để phản ánh các bản cập nhật tính năng hoặc yêu cầu pháp lý. Mọi thay đổi sẽ có hiệu lực ngay khi được đăng trên trang này.</p>
+
+      <h2>6. Liên hệ</h2>
+      <p>Nếu bạn có bất kỳ câu hỏi hoặc yêu cầu nào liên quan đến Chính sách Bảo mật này, vui lòng liên hệ với chúng tôi qua email <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <footer class="footer">
+      <p>&copy; 2026 jp.tpp.t9s / T9Star. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    function switchLang(lang, persist) {
+      var safeLang = lang || 'en';
+      var target = document.getElementById('content-' + safeLang);
+      if (!target) {
+        safeLang = 'en';
+        target = document.getElementById('content-en');
+      }
+
+      if (persist) {
+        try {
+          localStorage.setItem('dripglide_pref_lang', safeLang);
+        } catch (e) {}
+        try {
+          sessionStorage.setItem('dripglide_pref_lang', safeLang);
+        } catch (e) {}
+      }
+
+      document.querySelectorAll('.lang-content').forEach(function(el) {
+        el.classList.remove('active');
+      });
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+
+      if (target) {
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        if (btn.getAttribute('data-lang') === safeLang) {
+          btn.classList.add('active');
+        }
+      });
+
+      document.documentElement.lang = safeLang;
+    }
+
+    function getQueryLang() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        return params.get('lang') || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function init() {
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var selected = btn.getAttribute('data-lang') || 'en';
+          switchLang(selected, true);
+        });
+      });
+
+      var queryLang = getQueryLang();
+      var savedLang = '';
+
+      if (!queryLang) {
+        try {
+          savedLang = localStorage.getItem('dripglide_pref_lang') || '';
+        } catch (e) {
+          savedLang = '';
+        }
+        if (!savedLang) {
+          try {
+            savedLang = sessionStorage.getItem('dripglide_pref_lang') || '';
+          } catch (e) {
+            savedLang = '';
+          }
+        }
+      }
+
+      var initialLang = queryLang || savedLang || 'en';
+      switchLang(initialLang, Boolean(queryLang));
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
