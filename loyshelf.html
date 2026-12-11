@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - LoyShelf</title>
+  <style>
+    :root {
+      --bg: #F3F8FC;
+      --card-bg: #FFFFFF;
+      --primary: #0284C7;
+      --primary-hover: #0369A1;
+      --primary-soft: #E0F2FE;
+      --teal: #0D9488;
+      --teal-soft: #CCFBF1;
+      --teal-muted: #F0FDFA;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --pill-bg: #F1F5F9;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background-color: var(--bg);
+      padding: 1.5rem 1rem 3.5rem;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 2.25rem 2rem;
+      box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.12);
+      border: 1px solid var(--border);
+    }
+    .nav {
+      margin-bottom: 1.5rem;
+    }
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav a:hover {
+      background: #BAE6FD;
+      color: var(--primary-hover);
+      text-decoration: none;
+    }
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.22rem 0.7rem;
+      border-radius: 9999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(2, 132, 199, 0.25);
+    }
+    .badge-teal {
+      background: var(--teal-muted);
+      color: var(--teal);
+      border: 1px solid rgba(13, 148, 136, 0.3);
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .meta-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .meta-box strong {
+      color: var(--text);
+    }
+    .lang-switcher-wrapper {
+      margin-bottom: 1.75rem;
+    }
+    .lang-switcher-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+      font-weight: 700;
+    }
+    .lang-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .lang-btn {
+      background: var(--pill-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .lang-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(2, 132, 199, 0.35);
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+    .lang-content {
+      display: none;
+    }
+    .lang-content.active {
+      display: block;
+    }
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 1.85rem 0 0.75rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+    }
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary-hover);
+      margin: 1.15rem 0 0.45rem;
+    }
+    p, ul {
+      margin-bottom: 0.95rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    ul {
+      padding-left: 1.3rem;
+    }
+    li {
+      margin-bottom: 0.45rem;
+    }
+    strong {
+      color: var(--text);
+    }
+    code {
+      background: var(--teal-muted);
+      color: #0F766E;
+      padding: 0.15rem 0.4rem;
+      border-radius: 5px;
+      font-size: 0.86em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      border: 1px solid rgba(13, 148, 136, 0.2);
+    }
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .highlight-card {
+      background: var(--teal-muted);
+      border: 1px solid rgba(13, 148, 136, 0.25);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin: 1.15rem 0;
+    }
+    .highlight-card p:last-child {
+      margin-bottom: 0;
+    }
+    .sdk-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .sdk-card h3 {
+      margin-top: 0;
+    }
+    .sdk-card ul:last-child,
+    .sdk-card p:last-child {
+      margin-bottom: 0;
+    }
+    .footer {
+      margin-top: 2.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    @media (max-width: 640px) {
+      body {
+        padding: 1rem 0.65rem 2.5rem;
+      }
+      .container {
+        padding: 1.5rem 1.15rem;
+        border-radius: 14px;
+      }
+      h1 {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a href="index.html">&larr; All Policies / 一覧に戻る</a>
+    </nav>
+
+    <header class="header">
+      <div>
+        <div class="badge-row">
+          <span class="badge">Privacy Policy</span>
+          <span class="badge badge-teal">100% Offline</span>
+          <span class="badge badge-teal">Zero Ads</span>
+          <span class="badge badge-teal">13 Languages</span>
+        </div>
+        <h1>LoyShelf</h1>
+        <p class="subtitle">Package: <code>jp.tpp.t9s.loyshelf</code></p>
+      </div>
+      <div class="meta-box">
+        <div><strong>Effective Date:</strong> December 12, 2026</div>
+        <div><strong>Developer:</strong> jp.tpp.t9s / T9Star</div>
+        <div><strong>Contact:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></div>
+      </div>
+    </header>
+
+    <!-- Language Switcher Tabs (13 Languages) -->
+    <div class="lang-switcher-wrapper">
+      <div class="lang-switcher-title">Select Language / 表示言語の選択</div>
+      <div class="lang-switcher" role="tablist" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang="en">English</button>
+        <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+        <button type="button" class="lang-btn" data-lang="zh-CN">简体中文</button>
+        <button type="button" class="lang-btn" data-lang="zh-TW">繁體中文</button>
+        <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+        <button type="button" class="lang-btn" data-lang="es">Español</button>
+        <button type="button" class="lang-btn" data-lang="pt">Português</button>
+        <button type="button" class="lang-btn" data-lang="fr">Français</button>
+        <button type="button" class="lang-btn" data-lang="de">Deutsch</button>
+        <button type="button" class="lang-btn" data-lang="id">Bahasa Indonesia</button>
+        <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+        <button type="button" class="lang-btn" data-lang="tl">Filipino</button>
+        <button type="button" class="lang-btn" data-lang="vi">Tiếng Việt</button>
+      </div>
+    </div>
+
+    <!-- 1. English (Default) -->
+    <section id="content-en" class="lang-content active">
+      <h2>1. Introduction &amp; Developer Information</h2>
+      <p>Thank you for using <strong>LoyShelf</strong> (package name: <code>jp.tpp.t9s.loyshelf</code>, hereinafter "the App"), an offline loyalty card and barcode wallet application for Android developed and published by <strong>jp.tpp.t9s / T9Star</strong> ("we", "our", or "the Developer"). This Privacy Policy explains how information is handled when you use the App.</p>
+      <ul>
+        <li><strong>Effective Date:</strong> December 12, 2026</li>
+        <li><strong>Developer:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>Contact Email:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. 100% Offline Architecture, Zero Ads &amp; Zero Tracking</h2>
+      <div class="highlight-card">
+        <p><strong>Strictly On-Device Storage &amp; No Cloud Backup:</strong> LoyShelf is built as a 100% offline loyalty card and barcode wallet. No account creation is required, and automatic cloud backup is disabled (<code>allowBackup="false"</code>). All loyalty cards, barcodes, notes, card photos, and preferences are stored locally on your device. We do not operate any servers to collect, transmit, store, or sell your personal data.</p>
+      </div>
+      <ul>
+        <li><strong>No Advertising SDKs:</strong> The App contains <strong>zero</strong> third-party advertising SDKs, ad networks, or ad tracking libraries.</li>
+        <li><strong>No Analytics or Telemetry:</strong> The App contains <strong>zero</strong> analytics, crash-tracking, or behavioral profiling SDKs.</li>
+        <li><strong>No External Transmission of Wallet Data:</strong> Your card numbers, barcodes, QR codes, and attached images never leave your device unless you manually export an encrypted backup file.</li>
+      </ul>
+
+      <h2>3. Permissions, On-Device Processing &amp; Security Features</h2>
+      <p>LoyShelf follows the principle of least privilege and processes all media and security operations strictly on your device:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Camera Permission (<code>CAMERA</code>)</h3>
+        <ul>
+          <li><strong>Purpose:</strong> Used strictly on-device for offline barcode and QR code scanning from physical loyalty cards.</li>
+          <li><strong>Privacy Guarantee:</strong> Camera frames are processed locally in real time and are never uploaded, transmitted externally, or shared with the Developer or third parties.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Android Photo Picker (<code>PickVisualMedia</code>)</h3>
+        <ul>
+          <li><strong>Purpose:</strong> Used strictly on-device to detect barcodes from screenshots and to attach optional front and back photos to your loyalty cards.</li>
+          <li><strong>Least Privilege:</strong> Rather than requesting broad access to your entire photo library, the App uses Android's system Photo Picker so it can only read the specific images you explicitly select. Selected images remain locally in your device's private app storage.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Encrypted Local Backup (Pro Feature)</h3>
+        <ul>
+          <li><strong>AES-256-GCM Encryption:</strong> When using the Pro backup feature, your wallet data is encrypted locally on your device using <strong>AES-256-GCM</strong> with your chosen passphrase.</li>
+          <li><strong>User-Controlled File Location:</strong> Encrypted backup files are exported or imported exclusively to/from the location you choose via Android's <strong>Storage Access Framework (SAF)</strong>. Your passphrase and backup data are never transmitted to the Developer.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.4 Biometric Lock (Pro Feature)</h3>
+        <ul>
+          <li><strong>OS-Level Authentication:</strong> Optional app lock protection is handled entirely locally by the Android operating system.</li>
+          <li><strong>Zero Biometric Access:</strong> LoyShelf never accesses, reads, collects, or stores your fingerprint, facial data, or other biometric credentials.</li>
+        </ul>
+      </div>
+
+      <h2>4. In-App Purchases (Google Play Billing)</h2>
+      <div class="sdk-card">
+        <h3>4.1 One-Time Pro Unlock (<code>loyshelf_pro_unlock</code>)</h3>
+        <ul>
+          <li><strong>Purpose:</strong> Processing and restoring the optional one-time Pro unlock (<code>loyshelf_pro_unlock</code>) via Google Play Billing.</li>
+          <li><strong>Payment Security:</strong> All payment transactions and billing information are processed directly and securely by Google Play in accordance with Google's Privacy Policy. The Developer never receives, views, or stores your credit card numbers or payment account details.</li>
+          <li><strong>Policy:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <h2>5. Data Retention &amp; Deletion</h2>
+      <p>All wallet data resides exclusively on your device. You retain complete control over your data and can delete individual cards or clear card images inside the App at any time, or permanently delete all locally stored App data by uninstalling LoyShelf. Encrypted backup files that you manually saved via Storage Access Framework remain under your own file management.</p>
+
+      <h2>6. Disclaimer &amp; Limitation of Liability</h2>
+      <p>The App is provided "as is" without warranties of any kind. Except where prohibited by applicable law, the Developer shall not be liable for any loss of locally stored card data or backup access caused by device failure, OS updates, app uninstallation, forgotten encryption passphrases, or force majeure.</p>
+
+      <h2>7. Changes to This Privacy Policy</h2>
+      <p>We may update this Privacy Policy from time to time to reflect feature updates or legal requirements. Any changes will be posted on this page with an updated Effective Date.</p>
+
+      <h2>8. Contact Us</h2>
+      <p>If you have any questions or requests regarding this Privacy Policy, please contact us at <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 2. Japanese (日本語) -->
+    <section id="content-ja" class="lang-content">
+      <h2>1. はじめに・開発者情報</h2>
+      <p>オフライン ポイントカード＆バーコードウォレットアプリ <strong>LoyShelf</strong>（パッケージ名: <code>jp.tpp.t9s.loyshelf</code>、以下「本アプリ」）をご利用いただきありがとうございます。本プライバシーポリシーは、個人開発者 <strong>jp.tpp.t9s / T9Star</strong>（以下「当開発者」）が提供する本アプリにおけるユーザー情報の取り扱いについて定めるものです。</p>
+      <ul>
+        <li><strong>施行日:</strong> 2026年12月12日（December 12, 2026）</li>
+        <li><strong>開発者名:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>お問い合わせ先:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. 100%オフライン設計・広告ゼロ・トラッキングゼロ</h2>
+      <div class="highlight-card">
+        <p><strong>完全端末内保存・クラウドバックアップ無効:</strong> LoyShelf は100%オフラインで動作するポイントカード・バーコードウォレットです。アカウント登録は不要であり、Androidの自動クラウドバックアップも無効化されています（<code>allowBackup="false"</code>）。登録したカード情報、バーコード、メモ、画像、設定はすべてお使いの端末内のみに保存され、当開発者のサーバー等へ送信・収集・販売されることは一切ありません。</p>
+      </div>
+      <ul>
+        <li><strong>広告SDK不使用:</strong> 本アプリはサードパーティ製の広告SDKや広告ネットワークを一切搭載していません。</li>
+        <li><strong>解析・トラッキングゼロ:</strong> 利用状況の解析SDK、クラッシュテレメトリ、行動追跡ライブラリは一切含まれていません。</li>
+        <li><strong>外部送信ゼロ:</strong> カード番号、バーコード、添付画像などのデータがユーザー操作なしに端末外へ送信されることはありません。</li>
+      </ul>
+
+      <h2>3. 端末権限・オンデバイス処理・セキュリティ機能</h2>
+      <p>本アプリは最小権限の原則に基づき、すべてのメディア処理およびセキュリティ機能を端末内のみで完結させています。</p>
+
+      <div class="sdk-card">
+        <h3>3.1 カメラ権限（<code>CAMERA</code>）</h3>
+        <ul>
+          <li><strong>利用目的:</strong> 物理カードのバーコードおよびQRコードをオフラインで読み取るために、端末内のみで厳格に使用します。</li>
+          <li><strong>プライバシー保護:</strong> カメラ映像は端末内でリアルタイム解析され、画像や解析結果が外部へ送信されることは一切ありません。</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Android Photo Picker（<code>PickVisualMedia</code>）</h3>
+        <ul>
+          <li><strong>利用目的:</strong> スクリーンショット画像からのバーコード検出、およびカードの表面・裏面写真の任意添付のために、端末内のみで厳格に使用します。</li>
+          <li><strong>最小権限の保護:</strong> 端末内の全写真へのアクセス権限を要求せず、Android標準のフォトピッカーを通じてユーザーが明示的に選択した画像のみを読み込みます。</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 暗号化ローカルバックアップ（Pro機能）</h3>
+        <ul>
+          <li><strong>AES-256-GCM暗号化:</strong> Pro版バックアップ機能では、お客様が指定したパスフレーズを用いて端末内で <strong>AES-256-GCM</strong> 暗号化を行います。</li>
+          <li><strong>ユーザー管理下の保存先:</strong> 暗号化ファイルは Android の <strong>Storage Access Framework（SAF）</strong> を通じて、お客様自身が選択した保存先にのみエクスポート／インポートされます。パスフレーズやバックアップ内容が当開発者に送信されることはありません。</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.4 生体認証ロック（Pro機能）</h3>
+        <ul>
+          <li><strong>OS標準処理:</strong> 任意のアプリロック機能による生体認証は、Android OS側で完全にローカル処理されます。</li>
+          <li><strong>生体情報への非アクセス:</strong> 本アプリがお客様の指紋や顔認証データなどの生体情報に直接アクセスしたり、保存・取得したりすることは一切ありません。</li>
+        </ul>
+      </div>
+
+      <h2>4. アプリ内購入（Google Play Billing）</h2>
+      <div class="sdk-card">
+        <h3>4.1 買い切り型Proアンロック（<code>loyshelf_pro_unlock</code>）</h3>
+        <ul>
+          <li><strong>利用目的:</strong> 任意の買い切り型Proアンロック（<code>loyshelf_pro_unlock</code>）の購入処理および購入状態の復元のために利用します。</li>
+          <li><strong>決済情報の保護:</strong> 決済情報はGoogle PlayがGoogleのプライバシーポリシーに従って安全に処理するため、当開発者がクレジットカード番号や決済口座情報などを取得・保持・閲覧することは一切ありません。</li>
+          <li><strong>公式ポリシー:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a></li>
+        </ul>
+      </div>
+
+      <h2>5. データの保持と削除方法</h2>
+      <p>すべてのデータはお客様の端末内にのみ保存されます。アプリ内から個別のカードや画像をいつでも削除できるほか、本アプリを端末からアンインストールすることで端末内のすべてのローカルデータを完全に削除できます（Storage Access Framework経由でユーザー自身が外部フォルダへ保存した暗号化バックアップファイルは、お客様ご自身で管理・削除できます）。</p>
+
+      <h2>6. 免責事項</h2>
+      <p>本アプリは現状有姿で提供されます。法令上免責が認められない場合を除き、端末の故障、OSアップデート、アンインストール、暗号化パスフレーズの紛失、または不可抗力により端末内データやバックアップへのアクセスが失われた場合でも、当開発者は一切の責任を負いません。</p>
+
+      <h2>7. プライバシーポリシーの変更</h2>
+      <p>当開発者は、機能追加や法令改正等に応じて本プライバシーポリシーを改定することがあります。変更後の内容は本ページに掲載した時点から効力を生じるものとします。</p>
+
+      <h2>8. お問い合わせ</h2>
+      <p>本プライバシーポリシーに関するご質問やご要望は、<a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> までご連絡ください。</p>
+    </section>
+
+    <!-- 3. Simplified Chinese (简体中文) -->
+    <section id="content-zh-CN" class="lang-content">
+      <h2>1. 引言与开发者信息</h2>
+      <p>感谢您使用由 <strong>jp.tpp.t9s / T9Star</strong>（以下简称“我们”或“开发者”）开发的 Android 离线会员卡与条形码钱包应用 <strong>LoyShelf</strong>（软件包名称：<code>jp.tpp.t9s.loyshelf</code>，以下简称“本应用”）。本隐私政策旨在说明您使用本应用时相关信息的处理方式。</p>
+      <ul>
+        <li><strong>生效日期：</strong>2026年12月12日（December 12, 2026）</li>
+        <li><strong>开发者：</strong>jp.tpp.t9s / T9Star</li>
+        <li><strong>联系邮箱：</strong><a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. 100% 离线架构、零广告与零追踪</h2>
+      <div class="highlight-card">
+        <p><strong>严格本地存储与禁用云备份：</strong>LoyShelf 是一款 100% 离线运行的会员卡与条形码钱包。无需创建账号，且已禁用系统自动云备份（<code>allowBackup="false"</code>）。所有会员卡、条形码、备注、卡片照片和设置均保存在您的设备本地。我们不运营任何服务器，也不会收集、传输或出售您的个人数据。</p>
+      </div>
+      <ul>
+        <li><strong>无广告 SDK：</strong>本应用<strong>不含</strong>任何第三方广告 SDK、广告网络或广告追踪库。</li>
+        <li><strong>无统计或追踪：</strong>本应用<strong>不含</strong>任何分析统计、崩溃遥测或行为追踪 SDK。</li>
+        <li><strong>数据绝不外传：</strong>除非您主动导出加密备份文件，否则您的卡号、条形码及图片绝不会离开您的设备。</li>
+      </ul>
+
+      <h2>3. 权限说明、本地处理与安全功能</h2>
+      <p>本应用遵循最小权限原则，所有媒体处理与安全功能均严格在设备本地完成：</p>
+
+      <div class="sdk-card">
+        <h3>3.1 相机权限（<code>CAMERA</code>）</h3>
+        <ul>
+          <li><strong>使用目的：</strong>仅用于在设备本地离线扫描实体会员卡的条形码和二维码。</li>
+          <li><strong>隐私承诺：</strong>相机画面仅在本地实时处理，图像绝不会上传或传输至外部服务器。</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Android 照片选择器（<code>PickVisualMedia</code>）</h3>
+        <ul>
+          <li><strong>使用目的：</strong>仅用于在设备本地从截图中识别条形码，以及为卡片添加可选的正反面照片。</li>
+          <li><strong>最小权限：</strong>本应用不会请求访问您的整个相册，仅通过 Android 系统照片选择器读取您明确选择的图片，且图片仅保存在应用本地私有存储中。</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 加密本地备份（Pro 功能）</h3>
+        <ul>
+          <li><strong>AES-256-GCM 加密：</strong>使用 Pro 备份功能时，您的数据将在设备本地通过您设定的密码进行 <strong>AES-256-GCM</strong> 加密。</li>
+          <li><strong>用户自主选择位置：</strong>加密备份文件仅通过 Android 的 <strong>Storage Access Framework（存储访问框架）</strong> 导出到您指定的路径或从中导入。开发者无法获取您的密码或备份内容。</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.4 生物识别锁（Pro 功能）</h3>
+        <ul>
+          <li><strong>系统级验证：</strong>可选的应用锁生物识别验证完全由 Android 操作系统在本地处理。</li>
+          <li><strong>绝不接触生物数据：</strong>本应用绝不会访问、读取或存储您的指纹、面部特征等任何生物识别数据。</li>
+        </ul>
+      </div>
+
+      <h2>4. 应用内购买（Google Play Billing）</h2>
+      <div class="sdk-card">
+        <h3>4.1 一次性 Pro 解锁（<code>loyshelf_pro_unlock</code>）</h3>
+        <ul>
+          <li><strong>使用目的：</strong>用于处理和恢复可选的一次性买断制 Pro 解锁（<code>loyshelf_pro_unlock</code>）。</li>
+          <li><strong>支付安全：</strong>所有付款交易和账单信息均由 Google Play 依据 Google 隐私权政策安全处理。开发者绝不会获取、查看或存储您的信用卡号或支付账户详情。</li>
+          <li><strong>官方政策：</strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隐私权政策</a></li>
+        </ul>
+      </div>
+
+      <h2>5. 数据保留与删除</h2>
+      <p>所有钱包数据仅存储在您的设备本地。您可以随时在应用内删除单张卡片或清除照片，也可通过卸载 LoyShelf 彻底删除设备上的全部本地应用数据（您通过存储访问框架手动导出的加密备份文件由您自行管理）。</p>
+
+      <h2>6. 免责声明</h2>
+      <p>本应用按“现状”提供。除适用法律禁止免责的情形外，因设备故障、系统更新、卸载应用、遗忘加密密码或不可抗力导致本地数据或备份无法访问的，开发者不承担任何责任。</p>
+
+      <h2>7. 隐私政策变更</h2>
+      <p>我们可能会根据功能更新或法律要求不时修订本隐私政策。变更内容一经在本页面发布即行生效。</p>
+
+      <h2>8. 联系我们</h2>
+      <p>如果您对本隐私政策有任何疑问或请求，请通过 <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> 与我们联系。</p>
+    </section>
+
+    <!-- 4. Traditional Chinese (繁體中文) -->
+    <section id="content-zh-TW" class="lang-content">
+      <h2>1. 前言與開發者資訊</h2>
+      <p>感謝您使用由 <strong>jp.tpp.t9s / T9Star</strong>（以下簡稱「本開發者」）開發的 Android 離線會員卡與條碼錢包應用程式 <strong>LoyShelf</strong>（套件名稱：<code>jp.tpp.t9s.loyshelf</code>，以下簡稱「本應用程式」）。本隱私權政策說明您使用本應用程式時相關資訊的處理方式。</p>
+      <ul>
+        <li><strong>生效日期：</strong>2026年12月12日（December 12, 2026）</li>
+        <li><strong>開發者：</strong>jp.tpp.t9s / T9Star</li>
+        <li><strong>聯絡信箱：</strong><a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. 100% 離線架構、零廣告與零追蹤</h2>
+      <div class="highlight-card">
+        <p><strong>嚴格本機儲存與停用雲端備份：</strong>LoyShelf 為 100% 離線運作的會員卡與條碼錢包。無須建立帳號，並已停用系統自動雲端備份（<code>allowBackup="false"</code>）。所有會員卡、條碼、備註、卡片照片與設定皆儲存於您的裝置本機。我們不營運任何伺服器，亦不收集、傳輸或販售您的個人資料。</p>
+      </div>
+      <ul>
+        <li><strong>無廣告 SDK：</strong>本應用程式<strong>不含</strong>任何第三方廣告 SDK、廣告聯播網或廣告追蹤程式庫。</li>
+        <li><strong>無分析或追蹤：</strong>本應用程式<strong>不含</strong>任何數據分析、當機遙測或行為追蹤 SDK。</li>
+        <li><strong>資料絕不外傳：</strong>除非您主動匯出加密備份檔案，否則您的卡號、條碼與圖片絕不會離開您的裝置。</li>
+      </ul>
+
+      <h2>3. 權限說明、本機處理與安全功能</h2>
+      <p>本應用程式遵循最小權限原則，所有媒體處理與安全功能皆嚴格於裝置本機執行：</p>
+
+      <div class="sdk-card">
+        <h3>3.1 相機權限（<code>CAMERA</code>）</h3>
+        <ul>
+          <li><strong>使用目的：</strong>僅供於裝置本機離線掃描實體會員卡上的條碼與 QR Code。</li>
+          <li><strong>隱私保障：</strong>相機影像僅於本機即時解析，絕不會上傳或傳輸至外部伺服器。</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Android 相片選擇器（<code>PickVisualMedia</code>）</h3>
+        <ul>
+          <li><strong>使用目的：</strong>僅供於裝置本機從螢幕截圖偵測條碼，以及為會員卡附加選填的正反面照片。</li>
+          <li><strong>最小權限：</strong>本應用程式不會要求存取您的整個相簿，僅透過 Android 系統相片選擇器讀取您明確選取的影像，且影像僅儲存於應用程式本機私有儲存空間。</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 加密本機備份（Pro 功能）</h3>
+        <ul>
+          <li><strong>AES-256-GCM 加密：</strong>使用 Pro 備份功能時，您的資料將於裝置本機透過您設定的密碼進行 <strong>AES-256-GCM</strong> 加密。</li>
+          <li><strong>使用者自選位置：</strong>加密備份檔案僅透過 Android 的 <strong>Storage Access Framework（儲存空間存取架構）</strong> 匯出至您指定的位置或從中匯入。本開發者絕不會取得您的密碼或備份內容。</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.4 生物辨識鎖（Pro 功能）</h3>
+        <ul>
+          <li><strong>系統級驗證：</strong>選用的應用程式鎖生物辨識驗證完全由 Android 作業系統於本機處理。</li>
+          <li><strong>絕不存取生物資料：</strong>本應用程式絕不會存取、讀取或儲存您的指紋、臉部特徵等任何生物辨識資訊。</li>
+        </ul>
+      </div>
+
+      <h2>4. 應用程式內購買（Google Play Billing）</h2>
+      <div class="sdk-card">
+        <h3>4.1 一次性 Pro 解鎖（<code>loyshelf_pro_unlock</code>）</h3>
+        <ul>
+          <li><strong>使用目的：</strong>處理並還原可選的一次性買斷型 Pro 解鎖（<code>loyshelf_pro_unlock</code>）。</li>
+          <li><strong>付款安全：</strong>所有付款交易與帳務資訊皆由 Google Play 依據 Google 隱私權政策安全處理。本開發者絕不會取得、檢視或儲存您的信用卡號或付款帳戶明細。</li>
+          <li><strong>官方政策：</strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隱私權政策</a></li>
+        </ul>
+      </div>
+
+      <h2>5. 資料保留與刪除</h2>
+      <p>所有錢包資料僅儲存於您的裝置本機。您可隨時於應用程式內刪除個別卡片或清除照片，亦可透過解除安裝 LoyShelf 徹底刪除裝置上的所有本機應用程式資料（透過儲存空間存取架構手動匯出的加密備份檔案由您自行管理）。</p>
+
+      <h2>6. 免責聲明</h2>
+      <p>本應用程式依「現狀」提供。除適用法律禁止免責之情形外，對於因裝置故障、系統更新、解除安裝應用程式、遺忘加密密碼或不可抗力所導致之本機資料或備份遺失，本開發者概不負責。</p>
+
+      <h2>7. 隱私權政策之修訂</h2>
+      <p>我們可能會因應功能更新或法令要求不時修訂本隱私權政策。修訂後的內容於本頁面發佈時即刻生效。</p>
+
+      <h2>8. 聯絡我們</h2>
+      <p>如對本隱私權政策有任何疑問或需求，請來信至 <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>。</p>
+    </section>
+
+    <!-- 5. Korean (한국어) -->
+    <section id="content-ko" class="lang-content">
+      <h2>1. 개요 및 개발자 정보</h2>
+      <p><strong>jp.tpp.t9s / T9Star</strong>(이하 "개발자")가 제공하는 Android 오프라인 멤버십 카드 및 바코드 지갑 앱 <strong>LoyShelf</strong>(패키지명: <code>jp.tpp.t9s.loyshelf</code>, 이하 "본 앱")를 이용해 주셔서 감사합니다. 본 개인정보 처리방침은 본 앱 이용 시 사용자 정보의 처리 기준을 설명합니다.</p>
+      <ul>
+        <li><strong>시행일:</strong> 2026년 12월 12일 (December 12, 2026)</li>
+        <li><strong>개발자:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>문의처:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. 100% 오프라인 설계, 광고 제로 및 추적 제로</h2>
+      <div class="highlight-card">
+        <p><strong>완전한 기기 내 저장 및 클라우드 백업 비활성화:</strong> LoyShelf는 100% 오프라인으로 동작하는 멤버십 카드 및 바코드 지갑입니다. 계정 생성이 필요 없으며 자동 클라우드 백업이 비활성화되어 있습니다(<code>allowBackup="false"</code>). 모든 카드, 바코드, 메모, 카드 사진 및 설정은 사용자의 기기 내부에만 로컬로 저장됩니다. 개발자는 개인 데이터를 수집·전송·판매하는 자체 서버를 운영하지 않습니다.</p>
+      </div>
+      <ul>
+        <li><strong>광고 SDK 미사용:</strong> 본 앱은 제3자 광고 SDK, 광고 네트워크 또는 광고 추적 라이브러리를 전혀 포함하지 않습니다.</li>
+        <li><strong>분석 및 추적 미사용:</strong> 통계 분석, 충돌 원격 측정 또는 행동 추적 SDK를 일절 포함하지 않습니다.</li>
+        <li><strong>외부 전송 없음:</strong> 사용자가 직접 암호화된 백업을 내보내지 않는 한 카드 번호, 바코드 및 첨부 이미지는 기기 외부로 전송되지 않습니다.</li>
+      </ul>
+
+      <h2>3. 권한, 온디바이스 처리 및 보안 기능</h2>
+      <p>본 앱은 최소 권한 원칙을 준수하며 모든 미디어 및 보안 기능을 기기 내부에서만 처리합니다:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 카메라 권한 (<code>CAMERA</code>)</h3>
+        <ul>
+          <li><strong>이용 목적:</strong> 실물 멤버십 카드의 바코드 및 QR 코드를 오프라인으로 스캔하기 위해 기기 내부에서만 엄격하게 사용됩니다.</li>
+          <li><strong>개인정보 보호:</strong> 카메라 영상은 기기 내에서 실시간으로 처리되며 외부로 전송되거나 공유되지 않습니다.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Android 사진 선택기 (<code>PickVisualMedia</code>)</h3>
+        <ul>
+          <li><strong>이용 목적:</strong> 스크린샷에서 바코드를 인식하고 선택적인 카드 앞/뒷면 사진을 첨부하기 위해 기기 내부에서만 엄격하게 사용됩니다.</li>
+          <li><strong>최소 권한:</strong> 기기의 전체 사진첩 접근 권한을 요청하지 않으며, Android 시스템 사진 선택기를 통해 사용자가 명시적으로 선택한 이미지만 읽어 기기 내 앱 전용 공간에 저장합니다.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 암호화된 로컬 백업 (Pro 기능)</h3>
+        <ul>
+          <li><strong>AES-256-GCM 암호화:</strong> Pro 백업 기능 사용 시 카드 데이터는 사용자가 설정한 암호 문구로 기기 내에서 <strong>AES-256-GCM</strong> 방식으로 암호화됩니다.</li>
+          <li><strong>사용자 지정 저장 위치:</strong> 암호화된 백업 파일은 Android의 <strong>Storage Access Framework(SAF)</strong>를 통해 사용자가 직접 선택한 위치로만 내보내거나 가져옵니다. 암호 문구 및 백업 내용은 개발자에게 전송되지 않습니다.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.4 생체 인식 잠금 (Pro 기능)</h3>
+        <ul>
+          <li><strong>OS 수준 인증:</strong> 선택적 앱 잠금 기능의 생체 인식 인증은 Android 운영체제에서 전적으로 로컬 처리됩니다.</li>
+          <li><strong>생체 데이터 미접근:</strong> LoyShelf는 사용자의 지문, 얼굴 데이터 등 어떠한 생체 인식 정보도 접근·열람·저장하지 않습니다.</li>
+        </ul>
+      </div>
+
+      <h2>4. 인앱 결제 (Google Play Billing)</h2>
+      <div class="sdk-card">
+        <h3>4.1 일회성 Pro 잠금 해제 (<code>loyshelf_pro_unlock</code>)</h3>
+        <ul>
+          <li><strong>이용 목적:</strong> 선택적 일회성(영구 소장) Pro 잠금 해제(<code>loyshelf_pro_unlock</code>) 결제 처리 및 구매 내역 복원.</li>
+          <li><strong>결제 보안:</strong> 모든 결제 거래 및 청구 정보는 Google 개인정보처리방침에 따라 Google Play에서 안전하게 직접 처리됩니다. 개발자는 사용자의 신용카드 번호나 결제 계좌 정보를 수신·열람·저장하지 않습니다.</li>
+          <li><strong>공식 방침:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a></li>
+        </ul>
+      </div>
+
+      <h2>5. 데이터 보관 및 삭제</h2>
+      <p>모든 지갑 데이터는 사용자의 기기 내부에만 저장됩니다. 앱 내에서 개별 카드나 사진을 언제든지 삭제할 수 있으며, LoyShelf를 제거하면 기기 내의 모든 로컬 앱 데이터가 완전히 삭제됩니다(Storage Access Framework를 통해 수동으로 내보낸 암호화 백업 파일은 사용자가 직접 관리합니다).</p>
+
+      <h2>6. 면책 조항</h2>
+      <p>본 앱은 "있는 그대로" 제공됩니다. 관련 법령에서 금지하는 경우를 제외하고, 기기 결함, OS 업데이트, 앱 삭제, 암호화 암호 분실 또는 불가항력으로 인해 기기 내에 저장된 로컬 데이터나 백업 접근 권한이 손실되더라도 개발자는 책임을 지지 않습니다.</p>
+
+      <h2>7. 개인정보 처리방침 변경</h2>
+      <p>개발자는 기능 업데이트나 법적 요구사항에 따라 본 개인정보 처리방침을 개정할 수 있으며, 변경 사항은 본 페이지에 게시되는 즉시 효력이 발생합니다.</p>
+
+      <h2>8. 문의하기</h2>
+      <p>본 개인정보 처리방침에 대한 문의나 요청 사항은 <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>으로 연락해 주시기 바랍니다.</p>
+    </section>
+
+    <!-- 6. Spanish (Español) -->
+    <section id="content-es" class="lang-content">
+      <h2>1. Introducción e Información del Desarrollador</h2>
+      <p>Gracias por utilizar <strong>LoyShelf</strong> (nombre de paquete: <code>jp.tpp.t9s.loyshelf</code>, en adelante "la Aplicación"), una cartera sin conexión para tarjetas de fidelidad y códigos de barras en Android desarrollada por <strong>jp.tpp.t9s / T9Star</strong> ("nosotros" o "el Desarrollador"). Esta Política de Privacidad explica cómo se gestiona la información cuando utilizas la Aplicación.</p>
+      <ul>
+        <li><strong>Fecha de entrada en vigor:</strong> 12 de diciembre de 2026</li>
+        <li><strong>Desarrollador:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>Correo de contacto:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Arquitectura 100% Offline, Cero Anuncios y Cero Rastreo</h2>
+      <div class="highlight-card">
+        <p><strong>Almacenamiento Estricto en el Dispositivo y Sin Copia en la Nube:</strong> LoyShelf está diseñada como una cartera de tarjetas y códigos de barras 100% sin conexión. No requiere crear cuenta y la copia de seguridad automática en la nube está desactivada (<code>allowBackup="false"</code>). Todas las tarjetas, códigos de barras, notas, fotos y ajustes se almacenan localmente en tu dispositivo. No operamos servidores propios ni recopilamos, transmitimos o vendemos datos personales.</p>
+      </div>
+      <ul>
+        <li><strong>Sin SDKs de Publicidad:</strong> La Aplicación <strong>no</strong> incluye SDKs publicitarios de terceros, redes de anuncios ni bibliotecas de seguimiento publicitario.</li>
+        <li><strong>Sin Analítica ni Telemetría:</strong> La Aplicación <strong>no</strong> contiene SDKs de analítica, telemetría de fallos ni seguimiento de comportamiento.</li>
+        <li><strong>Sin Transmisión Externa:</strong> Tus números de tarjeta, códigos de barras e imágenes adjuntas nunca salen de tu dispositivo, salvo que exportes manualmente una copia de seguridad cifrada.</li>
+      </ul>
+
+      <h2>3. Permisos, Procesamiento Local y Funciones de Seguridad</h2>
+      <p>LoyShelf aplica el principio de mínimo privilegio y procesa todas las operaciones multimedia y de seguridad estrictamente en tu dispositivo:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Permiso de Cámara (<code>CAMERA</code>)</h3>
+        <ul>
+          <li><strong>Finalidad:</strong> Se utiliza estrictamente en el dispositivo para escanear sin conexión códigos de barras y códigos QR de tarjetas físicas.</li>
+          <li><strong>Garantía de Privacidad:</strong> Las imágenes de la cámara se procesan localmente en tiempo real y nunca se transmiten ni se comparten fuera del dispositivo.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Selector de Fotos de Android (<code>PickVisualMedia</code>)</h3>
+        <ul>
+          <li><strong>Finalidad:</strong> Se utiliza estrictamente en el dispositivo para detectar códigos de barras en capturas de pantalla y adjuntar fotos opcionales del anverso y reverso de las tarjetas.</li>
+          <li><strong>Mínimo Privilegio:</strong> En lugar de solicitar acceso completo a tu galería, la Aplicación usa el Selector de Fotos del sistema Android para acceder únicamente a las imágenes que selecciones de forma explícita.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Copia de Seguridad Local Cifrada (Función Pro)</h3>
+        <ul>
+          <li><strong>Cifrado AES-256-GCM:</strong> Al utilizar la función de copia de seguridad Pro, tus datos se cifran localmente en el dispositivo mediante <strong>AES-256-GCM</strong> con la frase de contraseña que elijas.</li>
+          <li><strong>Ubicación Elegida por el Usuario:</strong> Los archivos cifrados se exportan o importan únicamente desde la ubicación que elijas a través de <strong>Storage Access Framework (SAF)</strong> de Android. Tu contraseña y los datos de respaldo nunca se envían al Desarrollador.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.4 Bloqueo Biométrico (Función Pro)</h3>
+        <ul>
+          <li><strong>Autenticación del Sistema:</strong> El bloqueo opcional de la aplicación es gestionado íntegramente de forma local por el sistema operativo Android.</li>
+          <li><strong>Sin Acceso Biométrico:</strong> LoyShelf nunca accede, lee, recopila ni almacena tus huellas dactilares, datos faciales u otras credenciales biométricas.</li>
+        </ul>
+      </div>
+
+      <h2>4. Compras en la Aplicación (Google Play Billing)</h2>
+      <div class="sdk-card">
+        <h3>4.1 Desbloqueo Pro Único (<code>loyshelf_pro_unlock</code>)</h3>
+        <ul>
+          <li><strong>Finalidad:</strong> Procesar y restaurar el desbloqueo Pro único opcional (<code>loyshelf_pro_unlock</code>) mediante Google Play Billing.</li>
+          <li><strong>Seguridad de Pago:</strong> Todas las transacciones de pago y datos de facturación son procesados directa y seguramente por Google Play conforme a la Política de Privacidad de Google. El Desarrollador nunca recibe, visualiza ni almacena tus números de tarjeta de crédito ni datos bancarios.</li>
+          <li><strong>Política:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a></li>
+        </ul>
+      </div>
+
+      <h2>5. Conservación y Eliminación de Datos</h2>
+      <p>Todos los datos residen exclusivamente en el almacenamiento local de tu dispositivo. Puedes eliminar tarjetas individuales o imágenes desde la Aplicación en cualquier momento, o borrar permanentemente todos los datos locales desinstalando LoyShelf (los archivos cifrados exportados manualmente mediante Storage Access Framework permanecen bajo tu gestión).</p>
+
+      <h2>6. Exención de Responsabilidad</h2>
+      <p>La Aplicación se proporciona "tal cual". Salvo que la legislación aplicable disponga lo contrario, el Desarrollador no será responsable de la pérdida de datos almacenados localmente o acceso a copias de seguridad por fallos del dispositivo, actualizaciones del sistema, desinstalación, olvido de la contraseña de cifrado o fuerza mayor.</p>
+
+      <h2>7. Cambios en esta Política de Privacidad</h2>
+      <p>Podemos actualizar esta Política de Privacidad periódicamente para reflejar mejoras o requisitos legales. Los cambios entrarán en vigor en el momento de su publicación en esta página.</p>
+
+      <h2>8. Contacto</h2>
+      <p>Si tienes preguntas o solicitudes sobre esta Política de Privacidad, contáctanos en <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 7. Portuguese (Português) -->
+    <section id="content-pt" class="lang-content">
+      <h2>1. Introdução e Informações do Desenvolvedor</h2>
+      <p>Obrigado por usar o <strong>LoyShelf</strong> (nome do pacote: <code>jp.tpp.t9s.loyshelf</code>, doravante "o Aplicativo"), uma carteira offline de cartões de fidelidade e códigos de barras para Android desenvolvida por <strong>jp.tpp.t9s / T9Star</strong> ("nós" ou "o Desenvolvedor"). Esta Política de Privacidade explica como as informações são tratadas ao usar o Aplicativo.</p>
+      <ul>
+        <li><strong>Data de vigência:</strong> 12 de dezembro de 2026</li>
+        <li><strong>Desenvolvedor:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>E-mail de contato:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Arquitetura 100% Offline, Zero Anúncios e Zero Rastreamento</h2>
+      <div class="highlight-card">
+        <p><strong>Armazenamento Estrito no Dispositivo e Sem Backup na Nuvem:</strong> O LoyShelf foi projetado para funcionar 100% offline. Não exige criação de conta e o backup automático na nuvem está desativado (<code>allowBackup="false"</code>). Todos os cartões, códigos de barras, notas, fotos e preferências ficam armazenados localmente no seu dispositivo. Não operamos servidores próprios e não coletamos, transmitimos ou vendemos seus dados pessoais.</p>
+      </div>
+      <ul>
+        <li><strong>Sem SDKs de Publicidade:</strong> O Aplicativo <strong>não</strong> contém SDKs de anúncios de terceiros, redes publicitárias ou bibliotecas de rastreamento.</li>
+        <li><strong>Sem Análise ou Telemetria:</strong> O Aplicativo <strong>não</strong> inclui SDKs de análise de uso, relatórios de falhas ou rastreamento comportamental.</li>
+        <li><strong>Sem Transmissão Externa:</strong> Números de cartão, códigos de barras e imagens anexadas nunca saem do dispositivo, a menos que você exporte manualmente um backup criptografado.</li>
+      </ul>
+
+      <h2>3. Permissões, Processamento Local e Segurança</h2>
+      <p>O LoyShelf segue o princípio do menor privilégio e realiza todas as operações de mídia e segurança estritamente no dispositivo:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Permissão de Câmera (<code>CAMERA</code>)</h3>
+        <ul>
+          <li><strong>Finalidade:</strong> Usada estritamente no dispositivo para leitura offline de códigos de barras e QR codes de cartões físicos.</li>
+          <li><strong>Garantia de Privacidade:</strong> Os quadros da câmera são processados localmente em tempo real e nunca são enviados para fora do dispositivo.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Seletor de Fotos do Android (<code>PickVisualMedia</code>)</h3>
+        <ul>
+          <li><strong>Finalidade:</strong> Usado estritamente no dispositivo para detectar códigos de barras em capturas de tela e anexar fotos opcionais da frente e do verso dos cartões.</li>
+          <li><strong>Menor Privilégio:</strong> Em vez de solicitar acesso amplo a toda a galeria, o Aplicativo utiliza o Seletor de Fotos do sistema Android para acessar somente as imagens selecionadas explicitamente por você.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Backup Local Criptografado (Recurso Pro)</h3>
+        <ul>
+          <li><strong>Criptografia AES-256-GCM:</strong> Ao usar o recurso de backup Pro, seus dados são criptografados localmente com <strong>AES-256-GCM</strong> usando a senha definida por você.</li>
+          <li><strong>Local Escolhido pelo Usuário:</strong> O arquivo criptografado é exportado ou importado apenas no local que você escolher via <strong>Storage Access Framework (SAF)</strong> do Android. Sua senha e seus backups nunca são enviados ao Desenvolvedor.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.4 Bloqueio Biométrico (Recurso Pro)</h3>
+        <ul>
+          <li><strong>Autenticação pelo Sistema:</strong> O bloqueio opcional do aplicativo é tratado inteiramente de forma local pelo sistema operacional Android.</li>
+          <li><strong>Sem Acesso Biométrico:</strong> O LoyShelf nunca acessa, lê, coleta ou armazena impressões digitais, dados faciais ou quaisquer credenciais biométricas.</li>
+        </ul>
+      </div>
+
+      <h2>4. Compras no Aplicativo (Google Play Billing)</h2>
+      <div class="sdk-card">
+        <h3>4.1 Desbloqueio Pro Único (<code>loyshelf_pro_unlock</code>)</h3>
+        <ul>
+          <li><strong>Finalidade:</strong> Processar e restaurar o desbloqueio Pro único opcional (<code>loyshelf_pro_unlock</code>) via Google Play Billing.</li>
+          <li><strong>Segurança de Pagamento:</strong> Todas as transações de pagamento e dados de cobrança são processados diretamente e com segurança pelo Google Play conforme a Política de Privacidade do Google. O Desenvolvedor nunca recebe, visualiza ou armazena números de cartão de crédito ou detalhes financeiros.</li>
+          <li><strong>Política:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a></li>
+        </ul>
+      </div>
+
+      <h2>5. Retenção e Exclusão de Dados</h2>
+      <p>Todos os dados ficam armazenados exclusivamente no seu dispositivo. Você pode excluir cartões ou imagens individuais a qualquer momento dentro do Aplicativo ou remover permanentemente todos os dados locais desinstalando o LoyShelf (arquivos de backup criptografados salvos manualmente via Storage Access Framework permanecem sob seu controle).</p>
+
+      <h2>6. Isenção de Responsabilidade</h2>
+      <p>O Aplicativo é fornecido "como está". Exceto quando proibido pela legislação aplicável, o Desenvolvedor não se responsabiliza pela perda de dados locais ou acesso a backups causada por falhas no dispositivo, atualizações do sistema, desinstalação do app, esquecimento da senha de criptografia ou força maior.</p>
+
+      <h2>7. Alterações nesta Política de Privacidade</h2>
+      <p>Podemos atualizar esta Política de Privacidade periodicamente para refletir melhorias ou exigências legais. As alterações entram em vigor assim que publicadas nesta página.</p>
+
+      <h2>8. Contato</h2>
+      <p>Se tiver dúvidas ou solicitações sobre esta Política de Privacidade, entre em contato pelo e-mail <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 8. French (Français) -->
+    <section id="content-fr" class="lang-content">
+      <h2>1. Introduction et Informations sur le Développeur</h2>
+      <p>Merci d'utiliser <strong>LoyShelf</strong> (nom du package : <code>jp.tpp.t9s.loyshelf</code>, ci-après « l'Application »), un portefeuille hors ligne de cartes de fidélité et de codes-barres sur Android développé par <strong>jp.tpp.t9s / T9Star</strong> (« nous » ou « le Développeur »). La présente Politique de Confidentialité explique comment vos informations sont traitées lorsque vous utilisez l'Application.</p>
+      <ul>
+        <li><strong>Date d'entrée en vigueur :</strong> 12 décembre 2026</li>
+        <li><strong>Développeur :</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>E-mail de contact :</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Architecture 100 % Hors Ligne, Zéro Publicité et Zéro Suivi</h2>
+      <div class="highlight-card">
+        <p><strong>Stockage Strictement Local et Sans Sauvegarde Cloud :</strong> LoyShelf est conçu comme un portefeuille 100 % hors ligne. Aucune création de compte n'est requise et la sauvegarde cloud automatique est désactivée (<code>allowBackup="false"</code>). Toutes vos cartes, codes-barres, notes, photos et préférences sont enregistrés localement sur votre appareil. Nous n'exploitons aucun serveur et ne collectons, ne transmettons ni ne vendons vos données personnelles.</p>
+      </div>
+      <ul>
+        <li><strong>Aucun SDK Publicitaire :</strong> L'Application ne contient <strong>aucun</strong> SDK publicitaire tiers, réseau d'annonces ou bibliothèque de suivi.</li>
+        <li><strong>Aucune Analyse ni Télémétrie :</strong> L'Application ne comporte <strong>aucun</strong> SDK d'analyse, de télémétrie ou de profilage comportemental.</li>
+        <li><strong>Aucune Transmission Externe :</strong> Vos numéros de carte, codes-barres et images jointes ne quittent jamais votre appareil, sauf exportation manuelle d'une sauvegarde chiffrée.</li>
+      </ul>
+
+      <h2>3. Autorisations, Traitement Local et Sécurité</h2>
+      <p>LoyShelf applique le principe du moindre privilège et exécute l'ensemble des traitements multimédias et de sécurité localement sur votre appareil :</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Autorisation Appareil Photo (<code>CAMERA</code>)</h3>
+        <ul>
+          <li><strong>Finalité :</strong> Utilisée strictement sur l'appareil pour scanner hors ligne les codes-barres et QR codes de vos cartes physiques.</li>
+          <li><strong>Confidentialité :</strong> Les images de la caméra sont analysées localement en temps réel et ne sont jamais envoyées hors de votre appareil.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Sélecteur de Photos Android (<code>PickVisualMedia</code>)</h3>
+        <ul>
+          <li><strong>Finalité :</strong> Utilisé strictement sur l'appareil pour détecter les codes-barres depuis des captures d'écran et joindre des photos recto/verso facultatives aux cartes.</li>
+          <li><strong>Moindre Privilège :</strong> Plutôt que de demander l'accès à toute votre photothèque, l'Application utilise le sélecteur de photos système d'Android afin de lire uniquement les images que vous sélectionnez explicitement.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Sauvegarde Locale Chiffrée (Fonction Pro)</h3>
+        <ul>
+          <li><strong>Chiffrement AES-256-GCM :</strong> Avec la sauvegarde Pro, vos données sont chiffrées localement avec <strong>AES-256-GCM</strong> à l'aide de la phrase secrète de votre choix.</li>
+          <li><strong>Emplacement Choisi par l'Utilisateur :</strong> Le fichier chiffré est exporté ou importé uniquement vers/depuis l'emplacement que vous choisissez via le <strong>Storage Access Framework (SAF)</strong> d'Android. Votre phrase secrète et vos sauvegardes ne sont jamais transmises au Développeur.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.4 Verrouillage Biométrique (Fonction Pro)</h3>
+        <ul>
+          <li><strong>Authentification Locale par l'OS :</strong> Le verrouillage facultatif de l'application est entièrement géré localement par le système Android.</li>
+          <li><strong>Aucun Accès Biométrique :</strong> LoyShelf n'accède jamais à vos empreintes digitales, données faciales ou autres identifiants biométriques et ne les stocke pas.</li>
+        </ul>
+      </div>
+
+      <h2>4. Achats Intégrés (Google Play Billing)</h2>
+      <div class="sdk-card">
+        <h3>4.1 Déblocage Pro Unique (<code>loyshelf_pro_unlock</code>)</h3>
+        <ul>
+          <li><strong>Finalité :</strong> Traitement et restauration du déblocage Pro ponctuel facultatif (<code>loyshelf_pro_unlock</code>) via Google Play Billing.</li>
+          <li><strong>Sécurité :</strong> Toutes les transactions de paiement et données de facturation sont traitées directement et en toute sécurité par Google Play conformément aux Règles de confidentialité de Google. Le Développeur ne reçoit, ne consulte ni ne stocke jamais vos numéros de carte bancaire.</li>
+          <li><strong>Règles :</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Règles de confidentialité de Google</a></li>
+        </ul>
+      </div>
+
+      <h2>5. Conservation et Suppression des Données</h2>
+      <p>Toutes les données résident exclusivement sur votre appareil. Vous pouvez supprimer des cartes ou des images à tout moment depuis l'Application, ou effacer définitivement toutes les données locales en désinstallant LoyShelf (les fichiers chiffrés exportés manuellement via le Storage Access Framework restent sous votre gestion).</p>
+
+      <h2>6. Limitation de Responsabilité</h2>
+      <p>L'Application est fournie « telle quelle ». Sauf disposition légale impérative contraire, le Développeur décline toute responsabilité en cas de perte des données locales ou d'accès aux sauvegardes due à une panne matérielle, une mise à jour système, la désinstallation, l'oubli du mot de passe de chiffrement ou un cas de force majeure.</p>
+
+      <h2>7. Modifications de cette Politique</h2>
+      <p>Nous pouvons mettre à jour la présente Politique de Confidentialité afin de refléter les évolutions fonctionnelles ou légales. Toute modification prend effet dès sa publication sur cette page.</p>
+
+      <h2>8. Contact</h2>
+      <p>Pour toute question ou demande concernant cette Politique de Confidentialité, veuillez nous contacter à <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 9. German (Deutsch) -->
+    <section id="content-de" class="lang-content">
+      <h2>1. Einführung &amp; Entwicklerinformationen</h2>
+      <p>Vielen Dank, dass Sie <strong>LoyShelf</strong> (Paketname: <code>jp.tpp.t9s.loyshelf</code>, nachfolgend „die App“) nutzen, eine Offline-Wallet für Kundenkarten und Barcodes für Android von <strong>jp.tpp.t9s / T9Star</strong> („wir“ oder „der Entwickler“). Diese Datenschutzerklärung erläutert den Umgang mit Informationen bei der Nutzung der App.</p>
+      <ul>
+        <li><strong>Datum des Inkrafttretens:</strong> 12. Dezember 2026</li>
+        <li><strong>Entwickler:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>Kontakt-E-Mail:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. 100 % Offline-Architektur, Keine Werbung &amp; Kein Tracking</h2>
+      <div class="highlight-card">
+        <p><strong>Reine Gerätespeicherung &amp; Deaktiviertes Cloud-Backup:</strong> LoyShelf funktioniert zu 100 % offline. Es ist kein Benutzerkonto erforderlich, und automatische Cloud-Backups sind deaktiviert (<code>allowBackup="false"</code>). Alle Kundenkarten, Barcodes, Notizen, Kartenfotos und Einstellungen werden ausschließlich lokal auf Ihrem Gerät gespeichert. Wir betreiben keine eigenen Server und erheben, übertragen oder verkaufen keine personenbezogenen Daten.</p>
+      </div>
+      <ul>
+        <li><strong>Keine Werbe-SDKs:</strong> Die App enthält <strong>keine</strong> Werbe-SDKs von Drittanbietern, Werbenetzwerke oder Werbe-Tracking-Bibliotheken.</li>
+        <li><strong>Keine Analyse oder Telemetrie:</strong> Die App enthält <strong>keine</strong> Analyse-, Absturztelemetrie- oder Verhaltens-Tracking-SDKs.</li>
+        <li><strong>Keine externe Übertragung:</strong> Ihre Kartennummern, Barcodes und angehängten Bilder verlassen Ihr Gerät nicht, es sei denn, Sie exportieren manuell ein verschlüsseltes Backup.</li>
+      </ul>
+
+      <h2>3. Berechtigungen, Lokale Verarbeitung &amp; Sicherheitsfunktionen</h2>
+      <p>LoyShelf folgt dem Prinzip der minimalen Rechtevergabe und verarbeitet alle Medien- und Sicherheitsfunktionen ausschließlich lokal auf Ihrem Gerät:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Kameraberechtigung (<code>CAMERA</code>)</h3>
+        <ul>
+          <li><strong>Zweck:</strong> Wird ausschließlich lokal auf dem Gerät zum Offline-Scannen von Barcodes und QR-Codes physischer Kundenkarten verwendet.</li>
+          <li><strong>Datenschutz:</strong> Kamerabilder werden lokal in Echtzeit verarbeitet und niemals an externe Server gesendet oder weitergegeben.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Android Photo Picker (<code>PickVisualMedia</code>)</h3>
+        <ul>
+          <li><strong>Zweck:</strong> Wird ausschließlich lokal auf dem Gerät verwendet, um Barcodes aus Screenshots zu erkennen und optionale Vorder-/Rückseitenfotos an Karten anzuhängen.</li>
+          <li><strong>Datenminimierung:</strong> Statt vollen Zugriff auf Ihre Fotomediathek anzufordern, nutzt die App den Android-System-Photo-Picker und greift nur auf die Bilder zu, die Sie ausdrücklich auswählen.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Verschlüsseltes lokales Backup (Pro-Funktion)</h3>
+        <ul>
+          <li><strong>AES-256-GCM-Verschlüsselung:</strong> Bei der Pro-Backup-Funktion werden Ihre Kartendaten lokal mit <strong>AES-256-GCM</strong> und Ihrer gewählten Passphrase verschlüsselt.</li>
+          <li><strong>Benutzerdefinierter Speicherort:</strong> Die verschlüsselte Datei wird ausschließlich an den von Ihnen über das <strong>Android Storage Access Framework (SAF)</strong> gewählten Ort exportiert oder von dort importiert. Passphrase und Backups werden niemals an den Entwickler gesendet.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.4 Biometrische Sperre (Pro-Funktion)</h3>
+        <ul>
+          <li><strong>OS-seitige Authentifizierung:</strong> Die optionale App-Sperre wird vollständig lokal vom Android-Betriebssystem durchgeführt.</li>
+          <li><strong>Kein Zugriff auf Biometrie:</strong> LoyShelf greift niemals auf Fingerabdrücke, Gesichtsdaten oder andere biometrische Daten zu und speichert diese nicht.</li>
+        </ul>
+      </div>
+
+      <h2>4. In-App-Käufe (Google Play Billing)</h2>
+      <div class="sdk-card">
+        <h3>4.1 Einmalige Pro-Freischaltung (<code>loyshelf_pro_unlock</code>)</h3>
+        <ul>
+          <li><strong>Zweck:</strong> Abwicklung und Wiederherstellung der optionalen einmaligen Pro-Freischaltung (<code>loyshelf_pro_unlock</code>) über Google Play Billing.</li>
+          <li><strong>Sicherheit:</strong> Alle Zahlungsvorgänge und Abrechnungsdaten werden direkt und sicher von Google Play gemäß der Google Datenschutzerklärung abgewickelt. Der Entwickler erhält, sieht oder speichert niemals Ihre Kreditkartennummern oder Zahlungsdaten.</li>
+          <li><strong>Richtlinie:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Datenschutzerklärung</a></li>
+        </ul>
+      </div>
+
+      <h2>5. Datenspeicherung &amp; Löschung</h2>
+      <p>Alle Daten verbleiben ausschließlich lokal auf Ihrem Gerät. Sie können einzelne Karten oder Fotos jederzeit in der App löschen oder sämtliche lokalen App-Daten durch Deinstallation von LoyShelf dauerhaft entfernen (manuell über das Storage Access Framework gespeicherte Backup-Dateien verbleiben in Ihrer eigenen Verwaltung).</p>
+
+      <h2>6. Haftungsausschluss</h2>
+      <p>Die App wird „wie besehen“ bereitgestellt. Sofern gesetzlich zulässig, haftet der Entwickler nicht für den Verlust lokal gespeicherter Daten oder des Backup-Zugriffs infolge von Gerätedefekten, Systemupdates, Deinstallation, vergessener Verschlüsselungs-Passphrase oder höherer Gewalt.</p>
+
+      <h2>7. Änderungen dieser Datenschutzerklärung</h2>
+      <p>Wir können diese Datenschutzerklärung gelegentlich aktualisieren, um Funktionsänderungen oder rechtlichen Anforderungen zu entsprechen. Änderungen werden mit Veröffentlichung auf dieser Seite wirksam.</p>
+
+      <h2>8. Kontakt</h2>
+      <p>Bei Fragen oder Anliegen zu dieser Datenschutzerklärung wenden Sie sich bitte an <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 10. Indonesian (Bahasa Indonesia) -->
+    <section id="content-id" class="lang-content">
+      <h2>1. Pendahuluan &amp; Informasi Pengembang</h2>
+      <p>Terima kasih telah menggunakan <strong>LoyShelf</strong> (nama paket: <code>jp.tpp.t9s.loyshelf</code>, selanjutnya disebut "Aplikasi"), aplikasi dompet kartu loyalitas dan kode batang offline untuk Android yang dikembangkan oleh <strong>jp.tpp.t9s / T9Star</strong> ("kami" atau "Pengembang"). Kebijakan Privasi ini menjelaskan bagaimana informasi ditangani saat Anda menggunakan Aplikasi.</p>
+      <ul>
+        <li><strong>Tanggal Berlaku:</strong> 12 Desember 2026</li>
+        <li><strong>Pengembang:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>Email Kontak:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Arsitektur 100% Offline, Tanpa Iklan &amp; Tanpa Pelacakan</h2>
+      <div class="highlight-card">
+        <p><strong>Penyimpanan Lokal Ketat &amp; Tanpa Cadangan Cloud:</strong> LoyShelf dirancang sebagai dompet kartu loyalitas dan kode batang 100% offline. Tidak perlu membuat akun, dan pencadangan cloud otomatis dinonaktifkan (<code>allowBackup="false"</code>). Semua kartu, kode batang, catatan, foto kartu, dan preferensi disimpan secara lokal di perangkat Anda. Kami tidak mengoperasikan server sendiri dan tidak mengumpulkan, mengirim, atau menjual data pribadi Anda.</p>
+      </div>
+      <ul>
+        <li><strong>Tanpa SDK Iklan:</strong> Aplikasi ini <strong>tidak</strong> menyertakan SDK iklan pihak ketiga, jaringan iklan, atau pustaka pelacakan iklan.</li>
+        <li><strong>Tanpa Analitik atau Telemetri:</strong> Aplikasi ini <strong>tidak</strong> menyertakan SDK analitik, pelaporan crash, atau pelacakan perilaku.</li>
+        <li><strong>Tanpa Transmisi Eksternal:</strong> Nomor kartu, kode batang, dan gambar lampiran tidak pernah keluar dari perangkat Anda kecuali jika Anda mengekspor file cadangan terenkripsi secara manual.</li>
+      </ul>
+
+      <h2>3. Izin, Pemrosesan di Perangkat &amp; Fitur Keamanan</h2>
+      <p>LoyShelf menerapkan prinsip hak istimewa terkecil dan memproses seluruh media serta fitur keamanan secara lokal di perangkat Anda:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Izin Kamera (<code>CAMERA</code>)</h3>
+        <ul>
+          <li><strong>Tujuan:</strong> Digunakan secara ketat di perangkat untuk pemindaian kode batang dan kode QR kartu fisik secara offline.</li>
+          <li><strong>Jaminan Privasi:</strong> Gambar kamera diproses secara lokal secara real-time dan tidak pernah dikirim atau dibagikan ke luar perangkat.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Pemilih Foto Android (<code>PickVisualMedia</code>)</h3>
+        <ul>
+          <li><strong>Tujuan:</strong> Digunakan secara ketat di perangkat untuk mendeteksi kode batang dari tangkapan layar dan melampirkan foto sisi depan/belakang kartu secara opsional.</li>
+          <li><strong>Hak Istimewa Terkecil:</strong> Alih-alih meminta akses penuh ke seluruh galeri foto, Aplikasi menggunakan Pemilih Foto sistem Android sehingga hanya membaca gambar yang Anda pilih secara eksplisit.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Cadangan Lokal Terenkripsi (Fitur Pro)</h3>
+        <ul>
+          <li><strong>Enkripsi AES-256-GCM:</strong> Saat menggunakan fitur cadangan Pro, data Anda dienkripsi secara lokal menggunakan <strong>AES-256-GCM</strong> dengan frasa sandi pilihan Anda.</li>
+          <li><strong>Lokasi Pilihan Pengguna:</strong> File cadangan terenkripsi hanya diekspor atau diimpor ke/dari lokasi yang Anda pilih melalui <strong>Storage Access Framework (SAF)</strong> Android. Frasa sandi dan data cadangan Anda tidak pernah dikirim ke Pengembang.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.4 Kunci Biometrik (Fitur Pro)</h3>
+        <ul>
+          <li><strong>Autentikasi Sistem OS:</strong> Kunci aplikasi opsional ditangani sepenuhnya secara lokal oleh sistem operasi Android.</li>
+          <li><strong>Tanpa Akses Biometrik:</strong> LoyShelf tidak pernah mengakses, membaca, mengumpulkan, atau menyimpan data sidik jari, wajah, atau kredensial biometrik Anda.</li>
+        </ul>
+      </div>
+
+      <h2>4. Pembelian Dalam Aplikasi (Google Play Billing)</h2>
+      <div class="sdk-card">
+        <h3>4.1 Pembukaan Pro Satu Kali (<code>loyshelf_pro_unlock</code>)</h3>
+        <ul>
+          <li><strong>Tujuan:</strong> Memproses dan memulihkan pembelian satu kali pembukaan Pro opsional (<code>loyshelf_pro_unlock</code>) melalui Google Play Billing.</li>
+          <li><strong>Keamanan Pembayaran:</strong> Semua transaksi pembayaran dan detail penagihan diproses langsung secara aman oleh Google Play sesuai Kebijakan Privasi Google. Pengembang tidak pernah menerima, melihat, atau menyimpan nomor kartu kredit atau detail rekening pembayaran Anda.</li>
+          <li><strong>Kebijakan:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Kebijakan Privasi Google</a></li>
+        </ul>
+      </div>
+
+      <h2>5. Penyimpanan &amp; Penghapusan Data</h2>
+      <p>Semua data dompet tersimpan secara eksklusif di perangkat Anda. Anda dapat menghapus kartu atau gambar tertentu kapan saja di dalam Aplikasi, atau menghapus seluruh data lokal secara permanen dengan mencopot pemasangan LoyShelf (file cadangan terenkripsi yang Anda simpan secara manual melalui Storage Access Framework tetap berada di bawah pengelolaan Anda).</p>
+
+      <h2>6. Penafian</h2>
+      <p>Aplikasi ini disediakan "sebagaimana adanya". Kecuali dilarang oleh hukum yang berlaku, Pengembang tidak bertanggung jawab atas hilangnya data lokal atau akses cadangan akibat kerusakan perangkat, pembaruan OS, pencopotan aplikasi, lupa frasa sandi enkripsi, atau keadaan kahar.</p>
+
+      <h2>7. Perubahan Kebijakan Privasi</h2>
+      <p>Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu untuk mencerminkan pembaruan fitur atau persyaratan hukum. Perubahan berlaku segera setelah dipublikasikan di halaman ini.</p>
+
+      <h2>8. Hubungi Kami</h2>
+      <p>Jika Anda memiliki pertanyaan atau permintaan mengenai Kebijakan Privasi ini, silakan hubungi kami di <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 11. Hindi (हिन्दी) -->
+    <section id="content-hi" class="lang-content">
+      <h2>1. परिचय और डेवलपर जानकारी</h2>
+      <p><strong>LoyShelf</strong> (पैकेज नाम: <code>jp.tpp.t9s.loyshelf</code>, आगे "ऐप") का उपयोग करने के लिए धन्यवाद। यह <strong>jp.tpp.t9s / T9Star</strong> ("हम" या "डेवलपर") द्वारा विकसित Android के लिए एक ऑफ़लाइन लॉयल्टी कार्ड और बारकोड वॉलेट ऐप है। यह गोपनीयता नीति बताती है कि ऐप का उपयोग करते समय जानकारी को कैसे संभाला जाता है।</p>
+      <ul>
+        <li><strong>प्रभावी तिथि:</strong> 12 दिसंबर 2026</li>
+        <li><strong>डेवलपर:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>संपर्क ईमेल:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. 100% ऑफ़लाइन आर्किटेक्चर, शून्य विज्ञापन और शून्य ट्रैकिंग</h2>
+      <div class="highlight-card">
+        <p><strong>केवल डिवाइस पर स्टोरेज और कोई क्लाउड बैकअप नहीं:</strong> LoyShelf को 100% ऑफ़लाइन लॉयल्टी कार्ड और बारकोड वॉलेट के रूप में बनाया गया है। किसी खाता निर्माण की आवश्यकता नहीं है और स्वचालित क्लाउड बैकअप अक्षम है (<code>allowBackup="false"</code>)। सभी कार्ड, बारकोड, नोट्स, कार्ड फ़ोटो और प्राथमिकताएँ आपके डिवाइस पर स्थानीय रूप से संग्रहीत होती हैं। हम व्यक्तिगत डेटा एकत्र करने, भेजने या बेचने के लिए कोई सर्वर नहीं चलाते हैं।</p>
+      </div>
+      <ul>
+        <li><strong>कोई विज्ञापन SDK नहीं:</strong> इस ऐप में कोई भी तृतीय-पक्ष विज्ञापन SDK, विज्ञापन नेटवर्क या विज्ञापन ट्रैकिंग लाइब्रेरी शामिल <strong>नहीं</strong> है।</li>
+        <li><strong>कोई एनालिटिक्स या टेलीमेट्री नहीं:</strong> ऐप में कोई एनालिटिक्स, क्रैश-ट्रैकिंग या व्यवहार प्रोफ़ाइलिंग SDK शामिल <strong>नहीं</strong> है।</li>
+        <li><strong>कोई बाहरी प्रसारण नहीं:</strong> जब तक आप मैन्युअल रूप से एन्क्रिप्टेड बैकअप फ़ाइल निर्यात नहीं करते, आपके कार्ड नंबर, बारकोड और संलग्न चित्र कभी भी आपके डिवाइस से बाहर नहीं जाते हैं।</li>
+      </ul>
+
+      <h2>3. अनुमतियाँ, ऑन-डिवाइस प्रोसेसिंग और सुरक्षा सुविधाएँ</h2>
+      <p>LoyShelf न्यूनतम विशेषाधिकार के सिद्धांत का पालन करता है और सभी मीडिया तथा सुरक्षा कार्यों को पूरी तरह आपके डिवाइस पर ही संसाधित करता है:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 कैमरा अनुमति (<code>CAMERA</code>)</h3>
+        <ul>
+          <li><strong>उद्देश्य:</strong> भौतिक लॉयल्टी कार्ड से ऑफ़लाइन बारकोड और QR कोड स्कैन करने के लिए केवल डिवाइस पर उपयोग किया जाता है।</li>
+          <li><strong>गोपनीयता गारंटी:</strong> कैमरा फ़्रेम रीयल-टाइम में स्थानीय रूप से संसाधित होते हैं और कभी भी बाहरी रूप से प्रसारित नहीं किए जाते हैं।</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Android फ़ोटो पिकर (<code>PickVisualMedia</code>)</h3>
+        <ul>
+          <li><strong>उद्देश्य:</strong> स्क्रीनशॉट से बारकोड पहचानने और कार्ड के आगे/पीछे के वैकल्पिक फ़ोटो संलग्न करने के लिए केवल डिवाइस पर उपयोग किया जाता है।</li>
+          <li><strong>न्यूनतम विशेषाधिकार:</strong> संपूर्ण फ़ोटो लाइब्रेरी तक पहुँच माँगने के बजाय, ऐप Android के सिस्टम फ़ोटो पिकर का उपयोग करता है ताकि वह केवल उन्हीं छवियों को पढ़ सके जिन्हें आप स्पष्ट रूप से चुनते हैं।</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 एन्क्रिप्टेड स्थानीय बैकअप (Pro सुविधा)</h3>
+        <ul>
+          <li><strong>AES-256-GCM एन्क्रिप्शन:</strong> Pro बैकअप सुविधा का उपयोग करते समय, आपका डेटा आपके द्वारा चुने गए पासफ़्रेज़ के साथ डिवाइस पर <strong>AES-256-GCM</strong> का उपयोग करके स्थानीय रूप से एन्क्रिप्ट किया जाता है।</li>
+          <li><strong>उपयोगकर्ता-नियंत्रित स्थान:</strong> एन्क्रिप्टेड बैकअप फ़ाइलें केवल Android के <strong>Storage Access Framework (SAF)</strong> के माध्यम से आपके द्वारा चुने गए स्थान पर निर्यात या आयात की जाती हैं। आपका पासफ़्रेज़ और बैकअप डेटा कभी भी डेवलपर को नहीं भेजा जाता है।</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.4 बायोमेट्रिक लॉक (Pro सुविधा)</h3>
+        <ul>
+          <li><strong>OS-स्तरीय प्रमाणीकरण:</strong> वैकल्पिक ऐप लॉक सुरक्षा पूरी तरह से Android ऑपरेटिंग सिस्टम द्वारा स्थानीय रूप से प्रबंधित की जाती है।</li>
+          <li><strong>कोई बायोमेट्रिक पहुँच नहीं:</strong> LoyShelf कभी भी आपके फ़िंगरप्रिंट, चेहरे के डेटा या अन्य बायोमेट्रिक विवरण तक पहुँचता, पढ़ता या संग्रहीत नहीं करता है।</li>
+        </ul>
+      </div>
+
+      <h2>4. इन-ऐप खरीदारी (Google Play Billing)</h2>
+      <div class="sdk-card">
+        <h3>4.1 वन-टाइम Pro अनलॉक (<code>loyshelf_pro_unlock</code>)</h3>
+        <ul>
+          <li><strong>उद्देश्य:</strong> Google Play Billing के माध्यम से वैकल्पिक वन-टाइम Pro अनलॉक (<code>loyshelf_pro_unlock</code>) को संसाधित और पुनर्स्थापित करने के लिए।</li>
+          <li><strong>भुगतान सुरक्षा:</strong> सभी भुगतान लेनदेन और बिलिंग विवरण Google की गोपनीयता नीति के अनुसार Google Play द्वारा सीधे और सुरक्षित रूप से संसाधित किए जाते हैं। डेवलपर कभी भी आपका क्रेडिट कार्ड नंबर या भुगतान खाता विवरण प्राप्त, देख या संग्रहीत नहीं करता है।</li>
+          <li><strong>नीति:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google गोपनीयता नीति</a></li>
+        </ul>
+      </div>
+
+      <h2>5. डेटा प्रतिधारण और हटाना</h2>
+      <p>सभी वॉलेट डेटा विशेष रूप से आपके डिवाइस पर रहता है। आप किसी भी समय ऐप के भीतर व्यक्तिगत कार्ड या फ़ोटो हटा सकते हैं, या LoyShelf को अनइंस्टॉल करके सभी स्थानीय ऐप डेटा को स्थायी रूप से हटा सकते हैं (Storage Access Framework के माध्यम से मैन्युअल रूप से सहेजी गई एन्क्रिप्टेड बैकअप फ़ाइलें आपके स्वयं के प्रबंधन में रहती हैं)।</p>
+
+      <h2>6. अस्वीकरण</h2>
+      <p>यह ऐप "जैसा है" के आधार पर प्रदान किया जाता है। लागू कानून द्वारा निषिद्ध मामलों को छोड़कर, डिवाइस की खराबी, OS अपडेट, ऐप अनइंस्टॉल, एन्क्रिप्शन पासफ़्रेज़ भूल जाने या अप्रत्याशित घटनाओं के कारण स्थानीय डेटा या बैकअप पहुँच के नुकसान के लिए डेवलपर उत्तरदायी नहीं होगा।</p>
+
+      <h2>7. गोपनीयता नीति में परिवर्तन</h2>
+      <p>हम फ़ीचर अपडेट या कानूनी आवश्यकताओं के अनुसार समय-समय पर इस गोपनीयता नीति को अपडेट कर सकते हैं। कोई भी परिवर्तन इस पृष्ठ पर प्रकाशित होते ही प्रभावी हो जाएगा।</p>
+
+      <h2>8. संपर्क करें</h2>
+      <p>यदि इस गोपनीयता नीति के संबंध में आपके कोई प्रश्न या अनुरोध हैं, तो कृपया <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> पर संपर्क करें।</p>
+    </section>
+
+    <!-- 12. Filipino (tl) -->
+    <section id="content-tl" class="lang-content">
+      <h2>1. Panimula at Impormasyon ng Developer</h2>
+      <p>Salamat sa paggamit ng <strong>LoyShelf</strong> (pangalan ng package: <code>jp.tpp.t9s.loyshelf</code>, tinatawag dito na "ang App"), isang offline na wallet para sa loyalty card at barcode sa Android na ginawa ng <strong>jp.tpp.t9s / T9Star</strong> ("kami" o "ang Developer"). Ipinapaliwanag ng Patakaran sa Privacy na ito kung paano pinangangasiwaan ang impormasyon kapag ginamit mo ang App.</p>
+      <ul>
+        <li><strong>Petsa ng Pagkabisa:</strong> Disyembre 12, 2026</li>
+        <li><strong>Developer:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>Email sa Pakikipag-ugnayan:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Disenyong 100% Offline, Walang Ad at Walang Tracking</h2>
+      <div class="highlight-card">
+        <p><strong>Lokal na Imbakan Lamang at Walang Cloud Backup:</strong> Ginawa ang LoyShelf bilang isang 100% offline na loyalty card at barcode wallet. Hindi kailangan ng paglikha ng account, at naka-disable ang awtomatikong cloud backup (<code>allowBackup="false"</code>). Lahat ng loyalty card, barcode, tala, larawan ng card, at mga kagustuhan ay nakaimbak nang lokal sa iyong device. Wala kaming sariling server upang mangolekta, magpadala, o magbenta ng iyong personal na data.</p>
+      </div>
+      <ul>
+        <li><strong>Walang Advertising SDK:</strong> Ang App ay <strong>hindi</strong> naglalaman ng anumang third-party advertising SDK, ad network, o library ng pagsubaybay sa ad.</li>
+        <li><strong>Walang Analytics o Telemetry:</strong> Ang App ay <strong>hindi</strong> naglalaman ng anumang analytics, crash telemetry, o behavioral tracking SDK.</li>
+        <li><strong>Walang Panlabas na Pagpapadala:</strong> Ang mga numero ng iyong card, barcode, at nakalakip na larawan ay hindi kailanman umaalis sa iyong device maliban kung mano-mano kang mag-export ng naka-encrypt na backup file.</li>
+      </ul>
+
+      <h2>3. Mga Pahintulot, Pagproseso sa Device at Mga Tampok sa Seguridad</h2>
+      <p>Sinusunod ng LoyShelf ang prinsipyo ng least privilege at pinoproseso ang lahat ng media at seguridad nang mahigpit sa iyong device:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Pahintulot sa Camera (<code>CAMERA</code>)</h3>
+        <ul>
+          <li><strong>Layunin:</strong> Ginagamit nang mahigpit sa device para sa offline na pag-scan ng barcode at QR code mula sa mga pisikal na loyalty card.</li>
+          <li><strong>Garantiya sa Privacy:</strong> Pinoproseso nang lokal sa real time ang mga frame ng camera at hindi kailanman ipinapadala o ibinabahagi sa labas ng device.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Android Photo Picker (<code>PickVisualMedia</code>)</h3>
+        <ul>
+          <li><strong>Layunin:</strong> Ginagamit nang mahigpit sa device upang tuklasin ang mga barcode mula sa mga screenshot at maglakip ng opsyonal na larawan sa harap at likod ng card.</li>
+          <li><strong>Least Privilege:</strong> Sa halip na humingi ng access sa buong photo library, ginagamit ng App ang system Photo Picker ng Android upang tanging ang mga larawang malinaw mong pinili ang mabasa.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Naka-encrypt na Lokal na Backup (Pro Feature)</h3>
+        <ul>
+          <li><strong>AES-256-GCM Encryption:</strong> Kapag ginagamit ang Pro backup feature, lokal na ine-encrypt ang data ng iyong wallet sa device gamit ang <strong>AES-256-GCM</strong> at ang passphrase na pinili mo.</li>
+          <li><strong>Lokasyong Pinili ng User:</strong> Ang mga naka-encrypt na backup file ay ine-export o ini-import lamang sa lokasyong pinili mo sa pamamagitan ng <strong>Storage Access Framework (SAF)</strong> ng Android. Hindi kailanman ipinapadala sa Developer ang iyong passphrase o data ng backup.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.4 Biometric Lock (Pro Feature)</h3>
+        <ul>
+          <li><strong>Pagpapatotoo ng Android OS:</strong> Ang opsyonal na app lock ay ganap na pinangangasiwaan nang lokal ng operating system ng Android.</li>
+          <li><strong>Walang Access sa Biometrics:</strong> Kailanman ay hindi ina-access, binabasa, kinokolekta, o iniimbak ng LoyShelf ang iyong fingerprint, facial data, o iba pang biometric credential.</li>
+        </ul>
+      </div>
+
+      <h2>4. Mga In-App Purchase (Google Play Billing)</h2>
+      <div class="sdk-card">
+        <h3>4.1 Isang Beses na Pro Unlock (<code>loyshelf_pro_unlock</code>)</h3>
+        <ul>
+          <li><strong>Layunin:</strong> Pagproseso at pagbabalik ng opsyonal na one-time Pro unlock (<code>loyshelf_pro_unlock</code>) sa pamamagitan ng Google Play Billing.</li>
+          <li><strong>Seguridad sa Pagbabayad:</strong> Ang lahat ng transaksyon sa pagbabayad at detalye ng pagsingil ay direktang at ligtas na pinoproseso ng Google Play alinsunod sa Patakaran sa Privacy ng Google. Kailanman ay hindi natatanggap, nakikita, o iniimbak ng Developer ang iyong numero ng credit card o detalye ng pagbabayad.</li>
+          <li><strong>Patakaran:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Patakaran sa Privacy ng Google</a></li>
+        </ul>
+      </div>
+
+      <h2>5. Pagpapanatili at Pagbura ng Data</h2>
+      <p>Ang lahat ng data ng wallet ay nananatili lamang sa lokal na storage ng iyong device. Maaari kang magbura ng mga indibidwal na card o larawan anumang oras sa loob ng App, o permanenteng burahin ang lahat ng lokal na data sa pamamagitan ng pag-uninstall ng LoyShelf (ang mga naka-encrypt na backup file na mano-mano mong nai-save gamit ang Storage Access Framework ay nananatili sa iyong sariling pamamahala).</p>
+
+      <h2>6. Disclaimer</h2>
+      <p>Ang App ay ibinibigay nang "as is". Maliban kung ipinagbabawal ng naaangkop na batas, hindi mananagot ang Developer para sa anumang pagkawala ng lokal na data o access sa backup dahil sa pagkasira ng device, update sa OS, pag-uninstall ng app, nakalimutang encryption passphrase, o force majeure.</p>
+
+      <h2>7. Mga Pagbabago sa Patakaran sa Privacy na Ito</h2>
+      <p>Maaari naming i-update paminsan-minsan ang Patakaran sa Privacy na ito upang ipakita ang mga bagong feature o legal na kinakailangan. Magkakabisa ang anumang pagbabago sa sandaling mailathala sa pahinang ito.</p>
+
+      <h2>8. Makipag-ugnayan sa Amin</h2>
+      <p>Kung mayroon kang mga katanungan o kahilingan tungkol sa Patakaran sa Privacy na ito, mangyaring makipag-ugnayan sa amin sa <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <!-- 13. Vietnamese (Tiếng Việt) -->
+    <section id="content-vi" class="lang-content">
+      <h2>1. Giới thiệu &amp; Thông tin Nhà phát triển</h2>
+      <p>Cảm ơn bạn đã sử dụng <strong>LoyShelf</strong> (tên gói: <code>jp.tpp.t9s.loyshelf</code>, sau đây gọi là "Ứng dụng"), ví lưu trữ thẻ thành viên và mã vạch ngoại tuyến cho Android được phát triển bởi <strong>jp.tpp.t9s / T9Star</strong> ("chúng tôi" hoặc "Nhà phát triển"). Chính sách Bảo mật này giải thích cách thông tin được xử lý khi bạn sử dụng Ứng dụng.</p>
+      <ul>
+        <li><strong>Ngày có hiệu lực:</strong> 12 tháng 12, 2026</li>
+        <li><strong>Nhà phát triển:</strong> jp.tpp.t9s / T9Star</li>
+        <li><strong>Email liên hệ:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></li>
+      </ul>
+
+      <h2>2. Kiến trúc Ngoại tuyến 100%, Không Quảng cáo &amp; Không Theo dõi</h2>
+      <div class="highlight-card">
+        <p><strong>Lưu trữ Cục bộ Tuyệt đối &amp; Tắt Sao lưu Đám mây:</strong> LoyShelf được xây dựng như một ví thẻ thành viên và mã vạch ngoại tuyến 100%. Không cần tạo tài khoản và tính năng tự động sao lưu đám mây đã bị tắt (<code>allowBackup="false"</code>). Mọi thẻ, mã vạch, ghi chú, ảnh thẻ và tùy chọn đều được lưu trữ cục bộ trên thiết bị của bạn. Chúng tôi không vận hành máy chủ riêng và không thu thập, truyền tải hay bán dữ liệu cá nhân của bạn.</p>
+      </div>
+      <ul>
+        <li><strong>Không SDK Quảng cáo:</strong> Ứng dụng <strong>không</strong> chứa bất kỳ SDK quảng cáo bên thứ ba, mạng quảng cáo hay thư viện theo dõi quảng cáo nào.</li>
+        <li><strong>Không Phân tích hay Đo lường:</strong> Ứng dụng <strong>không</strong> chứa bất kỳ SDK phân tích, báo cáo lỗi từ xa hay theo dõi hành vi nào.</li>
+        <li><strong>Không Truyền tải Ra ngoài:</strong> Số thẻ, mã vạch và hình ảnh đính kèm của bạn không bao giờ rời khỏi thiết bị trừ khi bạn tự xuất tệp sao lưu được mã hóa.</li>
+      </ul>
+
+      <h2>3. Quyền truy cập, Xử lý trên Thiết bị &amp; Tính năng Bảo mật</h2>
+      <p>LoyShelf tuân thủ nguyên tắc đặc quyền tối thiểu và xử lý toàn bộ dữ liệu đa phương tiện cũng như bảo mật ngay trên thiết bị của bạn:</p>
+
+      <div class="sdk-card">
+        <h3>3.1 Quyền Máy ảnh (<code>CAMERA</code>)</h3>
+        <ul>
+          <li><strong>Mục đích:</strong> Chỉ được sử dụng cục bộ trên thiết bị để quét mã vạch và mã QR ngoại tuyến từ thẻ thành viên vật lý.</li>
+          <li><strong>Cam kết Bảo mật:</strong> Hình ảnh từ máy ảnh được xử lý cục bộ theo thời gian thực và không bao giờ được truyền ra bên ngoài thiết bị.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.2 Trình chọn Ảnh Android (<code>PickVisualMedia</code>)</h3>
+        <ul>
+          <li><strong>Mục đích:</strong> Chỉ được sử dụng cục bộ trên thiết bị để nhận diện mã vạch từ ảnh chụp màn hình và đính kèm ảnh mặt trước/sau tùy chọn cho thẻ.</li>
+          <li><strong>Đặc quyền Tối thiểu:</strong> Thay vì yêu cầu quyền truy cập toàn bộ thư viện ảnh, Ứng dụng sử dụng Trình chọn Ảnh hệ thống của Android để chỉ đọc những hình ảnh bạn chọn rõ ràng.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.3 Sao lưu Cục bộ được Mã hóa (Tính năng Pro)</h3>
+        <ul>
+          <li><strong>Mã hóa AES-256-GCM:</strong> Khi sử dụng tính năng sao lưu Pro, dữ liệu của bạn được mã hóa cục bộ trên thiết bị bằng chuẩn <strong>AES-256-GCM</strong> với mật khẩu do bạn đặt.</li>
+          <li><strong>Vị trí do Người dùng Chọn:</strong> Tệp sao lưu được mã hóa chỉ được xuất hoặc nhập từ vị trí bạn chọn thông qua <strong>Storage Access Framework (SAF)</strong> của Android. Mật khẩu và nội dung sao lưu của bạn không bao giờ được gửi tới Nhà phát triển.</li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>3.4 Khóa Sinh trắc học (Tính năng Pro)</h3>
+        <ul>
+          <li><strong>Xác thực cấp Hệ điều hành:</strong> Tính năng khóa ứng dụng tùy chọn được xử lý hoàn toàn cục bộ bởi hệ điều hành Android.</li>
+          <li><strong>Không Truy cập Sinh trắc học:</strong> LoyShelf không bao giờ truy cập, đọc, thu thập hay lưu trữ vân tay, dữ liệu khuôn mặt hoặc thông tin sinh trắc học của bạn.</li>
+        </ul>
+      </div>
+
+      <h2>4. Mua hàng trong Ứng dụng (Google Play Billing)</h2>
+      <div class="sdk-card">
+        <h3>4.1 Mở khóa Pro Một lần (<code>loyshelf_pro_unlock</code>)</h3>
+        <ul>
+          <li><strong>Mục đích:</strong> Xử lý và khôi phục gói mở khóa Pro mua một lần tùy chọn (<code>loyshelf_pro_unlock</code>) qua Google Play Billing.</li>
+          <li><strong>Bảo mật Thanh toán:</strong> Mọi giao dịch thanh toán và thông tin hóa đơn đều được Google Play xử lý trực tiếp và an toàn theo Chính sách Bảo mật của Google. Nhà phát triển không bao giờ nhận, xem hoặc lưu trữ số thẻ tín dụng hay thông tin tài khoản thanh toán của bạn.</li>
+          <li><strong>Chính sách:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Chính sách Bảo mật của Google</a></li>
+        </ul>
+      </div>
+
+      <h2>5. Lưu trữ &amp; Xóa Dữ liệu</h2>
+      <p>Mọi dữ liệu ví đều nằm hoàn toàn trên thiết bị của bạn. Bạn có thể xóa từng thẻ hoặc ảnh trong Ứng dụng bất cứ lúc nào, hoặc xóa vĩnh viễn toàn bộ dữ liệu cục bộ bằng cách gỡ cài đặt LoyShelf (các tệp sao lưu mã hóa mà bạn đã lưu thủ công qua Storage Access Framework vẫn do bạn tự quản lý).</p>
+
+      <h2>6. Miễn trừ Trách nhiệm</h2>
+      <p>Ứng dụng được cung cấp theo nguyên trạng ("as is"). Trừ trường hợp pháp luật hiện hành nghiêm cấm, Nhà phát triển không chịu trách nhiệm đối với việc mất dữ liệu cục bộ hoặc quyền truy cập bản sao lưu do hỏng thiết bị, cập nhật hệ điều hành, gỡ cài đặt ứng dụng, quên mật khẩu mã hóa hoặc sự kiện bất khả kháng.</p>
+
+      <h2>7. Thay đổi Chính sách Bảo mật</h2>
+      <p>Chúng tôi có thể cập nhật Chính sách Bảo mật này theo thời gian để phản ánh các bản cập nhật tính năng hoặc yêu cầu pháp lý. Mọi thay đổi sẽ có hiệu lực ngay khi được đăng trên trang này.</p>
+
+      <h2>8. Liên hệ</h2>
+      <p>Nếu bạn có bất kỳ câu hỏi hoặc yêu cầu nào liên quan đến Chính sách Bảo mật này, vui lòng liên hệ với chúng tôi qua email <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a>.</p>
+    </section>
+
+    <footer class="footer">
+      <p>&copy; 2026 jp.tpp.t9s / T9Star. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    function normalizeLang(lang) {
+      if (!lang) return 'en';
+      if (lang === 'fil') return 'tl';
+      if (lang === 'in') return 'id';
+      return lang;
+    }
+
+    function switchLang(lang, persist) {
+      var safeLang = normalizeLang(lang);
+      var target = document.getElementById('content-' + safeLang);
+      if (!target) {
+        safeLang = 'en';
+        target = document.getElementById('content-en');
+      }
+
+      if (persist) {
+        try {
+          localStorage.setItem('loyshelf_pref_lang', safeLang);
+        } catch (e) {}
+        try {
+          sessionStorage.setItem('loyshelf_pref_lang', safeLang);
+        } catch (e) {}
+      }
+
+      document.querySelectorAll('.lang-content').forEach(function(el) {
+        el.classList.remove('active');
+      });
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+
+      if (target) {
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        if (btn.getAttribute('data-lang') === safeLang) {
+          btn.classList.add('active');
+        }
+      });
+
+      document.documentElement.lang = safeLang;
+    }
+
+    function getQueryLang() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        return params.get('lang') || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function init() {
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var selected = btn.getAttribute('data-lang') || 'en';
+          switchLang(selected, true);
+        });
+      });
+
+      var queryLang = getQueryLang();
+      var savedLang = '';
+
+      if (!queryLang) {
+        try {
+          savedLang = localStorage.getItem('loyshelf_pref_lang') || '';
+        } catch (e) {
+          savedLang = '';
+        }
+        if (!savedLang) {
+          try {
+            savedLang = sessionStorage.getItem('loyshelf_pref_lang') || '';
+          } catch (e) {
+            savedLang = '';
+          }
+        }
+      }
+
+      var initialLang = queryLang || savedLang || 'en';
+      switchLang(initialLang, Boolean(queryLang));
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
