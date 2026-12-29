@@ -15,22 +15,24 @@
       --border: #233554;
       --badge-bg: rgba(56, 189, 248, 0.15);
       --badge-text: #38bdf8;
+      --pill-bg: #1c2a4a;
+      --code-bg: rgba(56, 189, 248, 0.12);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.7;
+      line-height: 1.72;
       color: var(--text);
       background-color: var(--bg);
-      padding: 1.5rem 1rem 3rem;
+      padding: 1.5rem 1rem 3.5rem;
     }
     .container {
-      max-width: 800px;
+      max-width: 860px;
       margin: 0 auto;
       background: var(--card-bg);
-      border-radius: 14px;
-      padding: 2.5rem 2rem;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      border-radius: 16px;
+      padding: 2.25rem 2rem;
+      box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.55);
       border: 1px solid var(--border);
     }
     .nav { margin-bottom: 1.5rem; }
@@ -41,24 +43,49 @@
       font-size: 0.9rem;
       color: var(--primary);
       text-decoration: none;
-      font-weight: 500;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      transition: background-color 0.15s ease;
     }
-    .nav a:hover { text-decoration: underline; }
+    .nav a:hover {
+      background: rgba(56, 189, 248, 0.2);
+      text-decoration: none;
+    }
+    .lang-switcher-wrapper {
+      margin-bottom: 1.75rem;
+    }
+    .lang-switcher-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+      font-weight: 700;
+    }
     .lang-switcher {
       display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.45rem;
     }
     .lang-btn {
-      padding: 0.4rem 1.1rem;
+      padding: 0.4rem 0.85rem;
       border: 1px solid var(--border);
       border-radius: 8px;
-      background: #1c2a4a;
+      background: var(--pill-bg);
       color: var(--text-muted);
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 600;
-      transition: all 0.2s;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .lang-btn:hover {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--primary);
+      border-color: rgba(56, 189, 248, 0.45);
     }
     .lang-btn.active {
       background: var(--primary);
@@ -66,57 +93,87 @@
       border-color: var(--primary);
       font-weight: 700;
     }
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: #f8fafc;
-      margin-bottom: 0.5rem;
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: 0.5rem;
+    .lang-content {
+      display: none;
     }
-    .badge-local {
-      font-size: 0.8rem;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      padding: 0.2rem 0.6rem;
-      border-radius: 9999px;
-      font-weight: 600;
-      vertical-align: middle;
-      margin-left: 0.5rem;
-      border: 1px solid var(--primary);
+    .lang-content.active {
+      display: block;
     }
     .app-tag {
       font-size: 0.85rem;
       color: var(--text-muted);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 0.55rem;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 0.55rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .badge-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .badge-local {
+      font-size: 0.76rem;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 0.2rem 0.65rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      line-height: 1.4;
     }
     .effective-date {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
     }
     h2 {
       font-size: 1.15rem;
       font-weight: 700;
       color: var(--primary);
-      margin: 1.8rem 0 0.6rem;
+      margin: 1.8rem 0 0.65rem;
+      border-left: 3px solid var(--primary);
+      padding-left: 0.65rem;
     }
     p, ul {
-      margin-bottom: 1rem;
+      margin-bottom: 0.95rem;
       color: var(--text-muted);
       font-size: 0.95rem;
     }
     ul { padding-left: 1.4rem; }
-    li { margin-bottom: 0.35rem; }
+    li { margin-bottom: 0.45rem; }
     strong { color: var(--text); }
+    code {
+      background: var(--code-bg);
+      color: #7dd3fc;
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      font-size: 0.85em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
     .callout {
       background: rgba(56, 189, 248, 0.08);
       border-left: 4px solid var(--primary);
-      border-radius: 0 8px 8px 0;
-      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.2rem;
       margin-bottom: 1.5rem;
     }
-    .callout p { margin: 0; color: #e2e8f0; font-size: 0.92rem; }
+    .callout p { margin: 0; color: #e2e8f0; font-size: 0.93rem; }
     .footer {
       margin-top: 2.5rem;
       padding-top: 1.5rem;
@@ -124,6 +181,11 @@
       font-size: 0.85rem;
       color: var(--text-muted);
       text-align: center;
+    }
+    @media (max-width: 640px) {
+      body { padding: 1rem 0.65rem 2.5rem; }
+      .container { padding: 1.5rem 1.15rem; border-radius: 14px; }
+      h1 { font-size: 1.45rem; }
     }
   </style>
 </head>
@@ -133,20 +195,34 @@
       <a href="index.html">&larr; Back to App Policy List</a>
     </div>
 
-    <!-- LANGUAGE SWITCHER -->
-    <div class="lang-switcher">
-      <button class="lang-btn active" onclick="switchLang('en')">English</button>
-      <button class="lang-btn" onclick="switchLang('ja')">日本語</button>
+    <!-- LANGUAGE SWITCHER (13 LANGUAGES) -->
+    <div class="lang-switcher-wrapper">
+      <div class="lang-switcher-title">Select Language / 表示言語の選択</div>
+      <div class="lang-switcher" role="tablist" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang="en" role="tab" aria-selected="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ja" role="tab" aria-selected="false">日本語</button>
+        <button type="button" class="lang-btn" data-lang="zh-CN" role="tab" aria-selected="false">简体中文</button>
+        <button type="button" class="lang-btn" data-lang="zh-TW" role="tab" aria-selected="false">繁體中文</button>
+        <button type="button" class="lang-btn" data-lang="ko" role="tab" aria-selected="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="es" role="tab" aria-selected="false">Español</button>
+        <button type="button" class="lang-btn" data-lang="pt" role="tab" aria-selected="false">Português</button>
+        <button type="button" class="lang-btn" data-lang="fr" role="tab" aria-selected="false">Français</button>
+        <button type="button" class="lang-btn" data-lang="de" role="tab" aria-selected="false">Deutsch</button>
+        <button type="button" class="lang-btn" data-lang="id" role="tab" aria-selected="false">Bahasa Indonesia</button>
+        <button type="button" class="lang-btn" data-lang="hi" role="tab" aria-selected="false">हिन्दी</button>
+        <button type="button" class="lang-btn" data-lang="fil" role="tab" aria-selected="false">Filipino</button>
+        <button type="button" class="lang-btn" data-lang="vi" role="tab" aria-selected="false">Tiếng Việt</button>
+      </div>
     </div>
 
-    <!-- ENGLISH (DEFAULT) -->
-    <div id="content-en">
-      <div class="app-tag">Android Application: jp.tpp.t9s.rebell</div>
-      <h1>Privacy Policy <span class="badge-local">100% On-Device Storage</span></h1>
-      <p class="effective-date">Effective Date: November 3, 2026</p>
+    <!-- 1. ENGLISH (DEFAULT) -->
+    <section id="content-en" class="lang-content active">
+      <div class="app-tag">Android Application: <code>jp.tpp.t9s.rebell</code></div>
+      <h1>Privacy Policy <span class="badge-row"><span class="badge-local">100% On-Device Data</span><span class="badge-local">13 Languages</span></span></h1>
+      <p class="effective-date">Effective / Updated Date: December 29, 2026</p>
 
       <div class="callout">
-        <p><strong>Core Privacy Principle:</strong> <strong>ReBell</strong> is designed with a strict privacy-first architecture. All your task titles, alarm schedules, habit routines, and reminder preferences are processed and stored <strong>entirely on your local device</strong>. We never transmit your personal reminders to any external cloud server.</p>
+        <p><strong>Core Privacy Principle:</strong> <strong>ReBell</strong> is designed with a privacy-first architecture. All your task titles, alarm schedules, habit routines, and reminder preferences are processed and stored <strong>entirely on your local device</strong> with zero cloud sync. We never transmit your personal reminders to any external cloud server.</p>
       </div>
 
       <h2>1. Information We Do NOT Collect</h2>
@@ -159,118 +235,854 @@
       </ul>
 
       <h2>2. Information Stored Locally on Your Device</h2>
-      <p>The following operational data is saved exclusively inside the application's private, encrypted local sandbox database (Android Room and Preferences DataStore):</p>
+      <p>The following operational data is saved exclusively inside the application's private on-device sandbox storage (Android Room and Preferences DataStore):</p>
       <ul>
         <li><strong>Reminder Tasks:</strong> Title, target time, nagging interval, repetition frequency, delay count, and completion timestamps.</li>
         <li><strong>User Preferences:</strong> Character mode on/off, chosen character ID (Clocky, Pastel, Mint, Ao), quiet hours schedule, and Pro unlock status.</li>
+        <li><strong>Home Screen Widget &amp; Quick Settings Tile:</strong> Both the home screen widget and the Android Quick Settings tile operate strictly on local on-device data with zero cloud sync or external network transmission.</li>
       </ul>
       <p>This data never leaves your device and is permanently removed when you delete tasks or uninstall the app.</p>
 
-      <h2>3. Third-Party Services & SDKs</h2>
-      <p>While your reminder tasks and schedules are stored 100% locally on your device, ReBell uses the following industry-standard third-party services for advertising in the free version and Pro billing:</p>
+      <h2>3. Third-Party Services &amp; SDKs</h2>
+      <p>While your reminder tasks, widget, and Quick Settings tile operate 100% locally on your device, ReBell uses the following Google Play and Google advertising services:</p>
       <ul>
-        <li><strong>Google AdMob (Google Mobile Ads SDK / Google LLC):</strong> Used to display banner advertisements in the free version. To deliver ads, improve the geographical relevance of ads, measure ad performance, and prevent fraud, the AdMob SDK may automatically collect and process advertising identifiers (such as Google Advertising ID / AAID), IP addresses and approximate location derived therefrom, device information (model, OS version, carrier, etc.), and app interaction/diagnostic data in accordance with your consent and Google's policies. For more information, please visit <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Google Privacy & Terms</a>.</li>
-        <li><strong>Google Play In-App Billing (Google LLC):</strong> Used to handle the one-time Pro purchase. All transaction processing is securely handled directly by Google Play. We never receive or store your credit card or billing details.</li>
+        <li><strong>Google AdMob &amp; Google User Messaging Platform (UMP) (Google LLC):</strong> Used to display banner advertisements in the free version. For users in the European Economic Area (EEA), the United Kingdom, and other applicable regions, consent preferences are collected and managed via the Google User Messaging Platform (UMP) SDK prior to personalized ad requests. To deliver ads, improve geographical relevance, measure ad performance, and prevent fraud, the AdMob SDK may collect and process advertising identifiers (such as Google Advertising ID / AAID), IP addresses and approximate location derived therefrom, device information (model, OS version, carrier, etc.), and app interaction/diagnostic data in accordance with your consent choices and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy &amp; Terms</a>.</li>
+        <li><strong>Google Play In-App Billing (Google LLC):</strong> Used to handle the one-time Pro unlock purchase. All transaction processing is securely handled directly by Google Play. We never receive or store your credit card or billing details.</li>
+        <li><strong>Google Play In-App Review (Google LLC):</strong> Used to optionally prompt you to rate ReBell within the app. Review prompts and ratings are managed directly by Google Play Services without transmitting your reminder data to the developer.</li>
       </ul>
 
       <h2>4. Permissions Used by the App</h2>
       <p>ReBell requests only the minimum Android system permissions necessary for recurring alarm functionality:</p>
       <ul>
-        <li><strong>POST_NOTIFICATIONS:</strong> Required to display timely reminder notifications and actions in your status bar.</li>
-        <li><strong>SCHEDULE_EXACT_ALARM / USE_EXACT_ALARM:</strong> Required to trigger your reminders precisely at the scheduled second.</li>
-        <li><strong>RECEIVE_BOOT_COMPLETED:</strong> Required to restore active alarms automatically after your device reboots.</li>
-        <li><strong>VIBRATE:</strong> Required to provide haptic feedback when an alarm fires.</li>
+        <li><code>POST_NOTIFICATIONS</code>: Required to display timely reminder notifications and actions in your status bar.</li>
+        <li><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code>: Required to trigger your reminders precisely at the scheduled second.</li>
+        <li><code>RECEIVE_BOOT_COMPLETED</code>: Required to restore active alarms automatically after your device reboots.</li>
+        <li><code>VIBRATE</code>: Required to provide haptic feedback when an alarm fires.</li>
       </ul>
 
-      <h2>5. Data Retention & Deletion</h2>
+      <h2>5. Data Retention &amp; Deletion</h2>
       <p>You retain full control over your data. Completing or deleting a task immediately removes it from active storage. Clearing the app storage or uninstalling ReBell completely and irreversibly deletes all stored task data from your device.</p>
 
       <h2>6. Children's Privacy</h2>
       <p>ReBell does not knowingly collect or solicit personal information from children under the age of 13. The application is a general-purpose productivity utility suitable for all ages.</p>
 
-      <h2>7. Contact Us</h2>
+      <h2>7. Changes to This Privacy Policy</h2>
+      <p>We may update this Privacy Policy from time to time to reflect app updates or legal requirements. Any changes will take effect when posted on this page with an updated effective date.</p>
+
+      <h2>8. Contact Us</h2>
       <p>If you have any questions or inquiries regarding this Privacy Policy, please contact us at:</p>
-      <p><strong>Developer:</strong> T9Star (t9star)<br>
-      <strong>Email:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--primary);">poopoofrog9@gmail.com</a></p>
+      <p><strong>Developer:</strong> T9Star (jp.tpp.t9s / t9star)<br>
+      <strong>Email:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
 
-      <div class="footer">
-        &copy; 2026 ReBell / T9Star. All rights reserved.
-      </div>
-    </div>
-
-    <!-- JAPANESE -->
-    <div id="content-ja" style="display: none;">
-      <div class="app-tag">Androidアプリ: jp.tpp.t9s.rebell</div>
-      <h1>プライバシーポリシー <span class="badge-local">100% 完全ローカル保存</span></h1>
-      <p class="effective-date">制定日: 2026年11月3日</p>
+    <!-- 2. JAPANESE -->
+    <section id="content-ja" class="lang-content">
+      <div class="app-tag">Androidアプリ: <code>jp.tpp.t9s.rebell</code></div>
+      <h1>プライバシーポリシー <span class="badge-row"><span class="badge-local">100% 端末内ローカル保存</span><span class="badge-local">13言語対応</span></span></h1>
+      <p class="effective-date">制定・最終改定日: 2026年12月29日</p>
 
       <div class="callout">
-        <p><strong>基本方針:</strong> <strong>ReBell（リベル）</strong>は、ユーザーのプライバシーを最優先に設計されたオフライン完結型リマインダーアプリです。タスク内容、アラーム設定、ルーティン履歴などのすべてのデータは<strong>お手元の端末内のみに安全に保存</strong>され、外部サーバーへ送信されることは一切ありません。</p>
+        <p><strong>基本方針:</strong> <strong>ReBell（リベル）</strong>は、ユーザーのプライバシーを最優先に設計されたリマインダーアプリです。タスク名、アラームスケジュール、ルーティン履歴、通知設定などの個人データは<strong>すべてお手元の端末内のみに保存</strong>され、クラウド同期や外部サーバーへの送信は一切行われません。</p>
       </div>
 
       <h2>1. 収集しない情報</h2>
       <p>本アプリはユーザー登録やログインを必要とせず、端末のGPS・位置情報権限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>）も要求しません。以下の個人情報を当開発者が収集・保存・追跡・送信することは一切ありません：</p>
       <ul>
-        <li>氏名、メールアドレス、電話番号などの個人識別情報</li>
-        <li>登録されたリマインダーのタイトル、メモ、実行履歴、ルーティン内容</li>
+        <li>氏名、メールアドレス、電話番号、連絡先などの個人識別情報</li>
+        <li>登録されたリマインダーのタイトル、メモ、スケジュール、実行履歴</li>
         <li>端末の精密な位置情報（GPS座標）</li>
-        <li>写真、連絡先、マイク音声などのメディアデータ</li>
+        <li>写真、録音音声、その他メディアファイル</li>
       </ul>
 
       <h2>2. 端末内にのみローカル保存される情報</h2>
-      <p>アプリの正常な動作のため、以下の情報をお使いの端末内の暗号化ローカル領域（RoomデータベースおよびPreferences DataStore）にのみ保存します：</p>
+      <p>アプリの正常な動作のため、以下の情報をお使いの端末内のプライベートローカル領域（RoomデータベースおよびPreferences DataStore）にのみ保存します：</p>
       <ul>
-        <li><strong>タスクデータ:</strong> タイトル、通知予定時刻、催促リピート間隔、繰り返し周期、放置回数、完了履歴</li>
-        <li><strong>アプリ設定情報:</strong> キャラクター煽りモードのON/OFF、選択キャラクター（クロッキー、パステル、ミント、アオ）、おやすみ時間帯設定、Pro版購入フラグ</li>
+        <li><strong>タスクデータ:</strong> タイトル、通知予定時刻、催促リピート間隔、繰り返し周期、放置回数、完了日時。</li>
+        <li><strong>アプリ設定情報:</strong> キャラクターモードのON/OFF、選択キャラクターID（クロッキー、パステル、ミント、アオ）、おやすみ時間帯設定、Pro版購入状態。</li>
+        <li><strong>ホーム画面ウィジェットおよびクイック設定タイル:</strong> ホーム画面ウィジェットとAndroidクイック設定タイルは、クラウド同期を一切行わず、端末内のローカルデータのみを参照・更新して動作します。</li>
       </ul>
       <p>これらのデータはお使いの端末から外部へ送信されることはなく、タスクの削除やアプリのアンインストールによって完全に消去されます。</p>
 
       <h2>3. 外部送信および第三者SDKの利用</h2>
-      <p>リマインダー機能やタスクデータの管理は100%端末内ローカルで完結しますが、無料版の広告表示およびPro版の安全な決済処理のために以下の信頼できる第三者サービスを利用しています：</p>
+      <p>リマインダー、ウィジェット、クイック設定タイルのデータ処理は100%端末内ローカルで完結しますが、無料版の広告表示、Pro版購入、アプリ内レビュー機能のために以下のGoogleサービスを利用しています：</p>
       <ul>
-        <li><strong>Google AdMob（Google Mobile Ads SDK / Google LLC）:</strong> 無料版においてバナー広告を表示するために利用しています。広告の配信、広告の地理的な関連性の向上、効果測定、不正防止のため、AdMob SDKが広告識別子（Google Advertising ID / AAID）、IPアドレスおよびそれに基づくおおよその位置情報（approximate location）、デバイス情報（端末モデル、OSバージョン、通信キャリア等）、アプリ操作・診断データを自動的に収集・処理する場合があります。詳細は <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Googleのプライバシーと規約</a> をご確認ください。</li>
-        <li><strong>Google Play Billing (Google LLC):</strong> 買い切りPro版の決済処理に利用しています。すべての決済はGoogle Playシステムを通じて安全に行われ、開発者がクレジットカード情報等を取得・保持することはありません。</li>
+        <li><strong>Google AdMob および Google User Messaging Platform (UMP) (Google LLC):</strong> 無料版においてバナー広告を表示するために利用しています。EEA（欧州経済領域）・英国および該当地域のユーザーに対しては、パーソナライズ広告のリクエスト前に Google User Messaging Platform（UMP）による同意管理ダイアログを表示・管理します。広告配信、地域関連性の向上、効果測定、不正防止のため、ユーザーの同意および <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Googleのプライバシーと規約</a> に従い、AdMob SDKが広告識別子（AAID）、IPアドレスおよびそれに基づくおおよその位置情報、デバイス情報（機種、OSバージョン、通信キャリア等）、アプリ操作・診断データを収集・処理する場合があります。</li>
+        <li><strong>Google Play アプリ内課金 (Google Play In-App Billing / Google LLC):</strong> 買い切りPro版の購入処理に利用しています。すべての決済はGoogle Playによって安全に処理され、開発者がクレジットカード情報や請求情報を取得・保持することはありません。</li>
+        <li><strong>Google Play アプリ内レビュー (Google Play In-App Review / Google LLC):</strong> アプリ内から任意の評価・レビュー入力を案内するために利用しています。レビュー機能はGoogle Play開発者サービスによって直接処理され、ユーザーのタスクデータが開発者へ送信されることはありません。</li>
       </ul>
 
       <h2>4. アプリが要求する権限</h2>
-      <p>本アプリはリマインダーおよびアラームの正常な作動に必要な最小限の権限のみを要求します：</p>
+      <p>本アプリはリマインダーおよびアラームの正常な作動に必要な最小限のAndroidシステム権限のみを要求します：</p>
       <ul>
-        <li><strong>通知の送信 (POST_NOTIFICATIONS):</strong> 指定時刻にしつこいリピート通知やスヌーズボタンを表示するために使用します。</li>
-        <li><strong>正確なアラームの設定 (SCHEDULE_EXACT_ALARM):</strong> 指定した分・秒に遅延なく正確にアラームを作動させるために使用します。</li>
-        <li><strong>端末起動時の自動再設定 (RECEIVE_BOOT_COMPLETED):</strong> スマホの再起動後も設定済みのアラームを自動的に復元・再登録するために使用します。</li>
-        <li><strong>バイブレーション (VIBRATE):</strong> 通知時に振動でお知らせするために使用します。</li>
+        <li><code>POST_NOTIFICATIONS</code>: 指定時刻にリマインダー通知やアクションボタンをステータスバーへ表示するために使用します。</li>
+        <li><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code>: 指定した分・秒に遅延なく正確にアラームを作動させるために使用します。</li>
+        <li><code>RECEIVE_BOOT_COMPLETED</code>: 端末の再起動後も有効なアラームを自動的に復元・再登録するために使用します。</li>
+        <li><code>VIBRATE</code>: アラーム発火時にバイブレーション通知を行うために使用します。</li>
       </ul>
 
-      <h2>5. データの削除と管理</h2>
-      <p>ユーザーはいつでもアプリ内でタスクを完了・削除できます。また、端末の「設定」からアプリのデータを消去するか、アプリをアンインストールすることで、すべての保存データが即座に完全消去されます。</p>
+      <h2>5. データの保持と削除</h2>
+      <p>ユーザーは自身のデータを完全に管理できます。タスクを完了または削除すると即座にアクティブ領域から削除され、端末設定からアプリのストレージを消去するか、ReBellをアンインストールすることで端末内のすべての保存データが完全に消去されます。</p>
 
-      <h2>6. お問い合わせ</h2>
+      <h2>6. お子様のプライバシー</h2>
+      <p>ReBellは13歳未満のお子様から意図的に個人情報を収集または要求することはありません。本アプリは全年齢向けの汎用生産性向上ツールです。</p>
+
+      <h2>7. プライバシーポリシーの変更</h2>
+      <p>当開発者は、アプリの機能更新や法令上の要件に応じて本プライバシーポリシーを改定することがあります。改定後の内容は本ページに掲載し、改定日を更新した時点で効力を生じます。</p>
+
+      <h2>8. お問い合わせ</h2>
       <p>本プライバシーポリシーに関するご質問やお問い合わせは、下記窓口までご連絡ください：</p>
-      <p><strong>開発者:</strong> T9Star (t9star)<br>
-      <strong>メールアドレス:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--primary);">poopoofrog9@gmail.com</a></p>
+      <p><strong>開発者:</strong> T9Star (jp.tpp.t9s / t9star)<br>
+      <strong>メールアドレス:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
 
-      <div class="footer">
-        &copy; 2026 ReBell / T9Star. All rights reserved.
+    <!-- 3. SIMPLIFIED CHINESE -->
+    <section id="content-zh-CN" class="lang-content">
+      <div class="app-tag">Android 应用：<code>jp.tpp.t9s.rebell</code></div>
+      <h1>隐私政策 <span class="badge-row"><span class="badge-local">100% 本地存储</span><span class="badge-local">支持 13 种语言</span></span></h1>
+      <p class="effective-date">生效/更新日期：2026年12月29日</p>
+
+      <div class="callout">
+        <p><strong>核心隐私原则：</strong><strong>ReBell</strong> 采用隐私优先架构设计。您的所有任务标题、闹钟计划、日常习惯和提醒偏好均<strong>完全在您的本地设备上处理和存储</strong>，零云端同步。我们绝不会将您的个人提醒发送至任何外部云服务器。</p>
       </div>
+
+      <h2>1. 我们不会收集的信息</h2>
+      <p>ReBell 无需用户注册或创建账户，也不请求设备 GPS/定位权限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>）。我们绝不收集、存储、追踪或传输：</p>
+      <ul>
+        <li>您的姓名、电子邮件地址、电话号码或联系信息</li>
+        <li>您的提醒标题、备注、日程安排或日常习惯</li>
+        <li>您设备的精确位置或 GPS 坐标</li>
+        <li>您的照片、录音或媒体文件</li>
+      </ul>
+
+      <h2>2. 仅存储在您设备本地的信息</h2>
+      <p>以下运行数据仅保存在应用私有的本地沙盒存储空间（Android Room 数据库和 Preferences DataStore）中：</p>
+      <ul>
+        <li><strong>提醒任务：</strong>标题、目标时间、重复催促间隔、重复频率、延迟次数及完成时间戳。</li>
+        <li><strong>用户偏好设置：</strong>角色模式开关、所选角色 ID（Clocky、Pastel、Mint、Ao）、勿扰时段设置及 Pro 解锁状态。</li>
+        <li><strong>桌面小组件与快捷设置磁贴：</strong>桌面小组件和 Android 快捷设置磁贴均严格基于本地设备数据运行，没有任何云同步或外部网络传输。</li>
+      </ul>
+      <p>这些数据绝不会离开您的设备，当您删除任务或卸载应用时将被永久清除。</p>
+
+      <h2>3. 第三方服务与 SDK</h2>
+      <p>尽管您的提醒任务、小组件和快捷设置磁贴 100% 在设备本地运行，但 ReBell 使用以下 Google Play 与 Google 广告服务：</p>
+      <ul>
+        <li><strong>Google AdMob 与 Google 用户消息平台 (UMP) (Google LLC)：</strong>用于在免费版中展示横幅广告。对于欧洲经济区（EEA）、英国及其他适用地区的用户，系统会在请求个性化广告前通过 Google User Messaging Platform (UMP) SDK 收集并管理您的同意偏好。为投放广告、提升地理相关性、衡量广告效果并防止欺诈，AdMob SDK 可能会根据您的同意选择及 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隐私权和条款</a>，自动收集并处理广告标识符（如 Google 广告 ID / AAID）、IP 地址及由此推算的大致位置、设备信息（型号、系统版本、运营商等）以及应用交互/诊断数据。</li>
+        <li><strong>Google Play 应用内结算 (Google LLC)：</strong>用于处理一次性买断 Pro 版的购买。所有交易均由 Google Play 直接安全处理，我们绝不会获取或存储您的信用卡或账单信息。</li>
+        <li><strong>Google Play 应用内评价 (Google LLC)：</strong>用于按需提示您在应用内对 ReBell 进行评分。评价提示和评分由 Google Play 服务直接管理，不会将您的提醒数据发送给开发者。</li>
+      </ul>
+
+      <h2>4. 应用使用的权限</h2>
+      <p>ReBell 仅请求实现重复闹钟功能所需的最低限度 Android 系统权限：</p>
+      <ul>
+        <li><code>POST_NOTIFICATIONS</code>：用于在状态栏及时显示提醒通知及操作按钮。</li>
+        <li><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code>：用于在预定秒数准时触发提醒。</li>
+        <li><code>RECEIVE_BOOT_COMPLETED</code>：用于在设备重启后自动恢复有效闹钟。</li>
+        <li><code>VIBRATE</code>：用于在闹钟响起时提供震动反馈。</li>
+      </ul>
+
+      <h2>5. 数据保留与删除</h2>
+      <p>您对自己的数据拥有完全控制权。完成或删除任务会立即将其从活动存储中移除；清除应用存储数据或卸载 ReBell 将彻底且不可逆地删除设备上的所有存储数据。</p>
+
+      <h2>6. 儿童隐私</h2>
+      <p>ReBell 不会有意收集或向 13 岁以下儿童索取个人信息。本应用为适合各年龄段的通用效率工具。</p>
+
+      <h2>7. 本隐私政策的变更</h2>
+      <p>我们可能会不时更新本隐私政策，以反映应用更新或法律要求。任何更改将在本页面发布并更新生效日期后立即生效。</p>
+
+      <h2>8. 联系我们</h2>
+      <p>如果您对本隐私政策有任何疑问或咨询，请通过以下方式联系我们：</p>
+      <p><strong>开发者：</strong>T9Star (jp.tpp.t9s / t9star)<br>
+      <strong>电子邮件：</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 4. TRADITIONAL CHINESE -->
+    <section id="content-zh-TW" class="lang-content">
+      <div class="app-tag">Android 應用程式：<code>jp.tpp.t9s.rebell</code></div>
+      <h1>隱私權政策 <span class="badge-row"><span class="badge-local">100% 裝置端儲存</span><span class="badge-local">支援 13 種語言</span></span></h1>
+      <p class="effective-date">生效／更新日期：2026年12月29日</p>
+
+      <div class="callout">
+        <p><strong>核心隱私原則：</strong><strong>ReBell</strong> 採用隱私優先架構設計。您所有的任務標題、鬧鐘排程、日常習慣與提醒偏好皆<strong>完全在您的本機裝置上處理與儲存</strong>，零雲端同步。我們絕不會將您的個人提醒傳送至任何外部雲端伺服器。</p>
+      </div>
+
+      <h2>1. 我們不會收集的資訊</h2>
+      <p>ReBell 不需要使用者註冊或建立帳號，也不會要求裝置 GPS／定位權限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>）。我們絕不收集、儲存、追蹤或傳送：</p>
+      <ul>
+        <li>您的姓名、電子郵件地址、電話號碼或聯絡資訊</li>
+        <li>您的提醒標題、備忘錄、排程或日常習慣</li>
+        <li>您裝置的精確位置或 GPS 座標</li>
+        <li>您的照片、錄音或媒體檔案</li>
+      </ul>
+
+      <h2>2. 僅儲存於您裝置本機的資訊</h2>
+      <p>以下運作資料僅儲存在應用程式私有的裝置端沙盒儲存空間（Android Room 資料庫與 Preferences DataStore）內：</p>
+      <ul>
+        <li><strong>提醒任務：</strong>標題、目標時間、重複催促間隔、重複頻率、延遲次數及完成時間戳記。</li>
+        <li><strong>使用者偏好設定：</strong>角色模式開關、選擇的角色 ID（Clocky、Pastel、Mint、Ao）、勿擾時段排程及 Pro 解鎖狀態。</li>
+        <li><strong>主畫面小工具與快速設定方塊：</strong>主畫面小工具與 Android 快速設定方塊均嚴格依據本機裝置資料運作，完全無雲端同步或外部網路傳輸。</li>
+      </ul>
+      <p>這些資料絕不會離開您的裝置，當您刪除任務或解除安裝應用程式時將會被永久移除。</p>
+
+      <h2>3. 第三方服務與 SDK</h2>
+      <p>雖然您的提醒任務、小工具與快速設定方塊皆 100% 於裝置本機運作，ReBell 仍使用以下 Google Play 與 Google 廣告服務：</p>
+      <ul>
+        <li><strong>Google AdMob 與 Google User Messaging Platform (UMP) (Google LLC)：</strong>用於在免費版顯示橫幅廣告。針對歐洲經濟區（EEA）、英國及其他適用地區的使用者，系統會在提出個人化廣告請求前透過 Google User Messaging Platform (UMP) SDK 收集並管理您的同意偏好。為提供廣告、提升地理關聯性、衡量廣告成效及防止詐欺，AdMob SDK 可能會依據您的同意選擇與 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隱私權與條款</a>，自動收集並處理廣告識別碼（如 Google 廣告 ID / AAID）、IP 位址及其推算的大約位置、裝置資訊（型號、作業系統版本、電信商等）以及應用程式互動／診斷資料。</li>
+        <li><strong>Google Play 應用程式內購 (Google LLC)：</strong>用於處理一次性買斷 Pro 版的購買交易。所有交易皆由 Google Play 直接安全處理，我們絕不會接收或儲存您的信用卡或帳單資訊。</li>
+        <li><strong>Google Play 應用程式內評論 (Google LLC)：</strong>用於選擇性地提示您在應用程式內為 ReBell 評分。評論提示與評分皆由 Google Play 服務直接管理，不會將您的提醒資料傳送給開發者。</li>
+      </ul>
+
+      <h2>4. 應用程式使用的權限</h2>
+      <p>ReBell 僅請求重複鬧鐘功能所需的最低限度 Android 系統權限：</p>
+      <ul>
+        <li><code>POST_NOTIFICATIONS</code>：用於在狀態列即時顯示提醒通知與操作按鈕。</li>
+        <li><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code>：用於在預定秒數精準觸發提醒。</li>
+        <li><code>RECEIVE_BOOT_COMPLETED</code>：用於在裝置重新啟動後自動恢復啟用中的鬧鐘。</li>
+        <li><code>VIBRATE</code>：用於在鬧鐘響起時提供震動回饋。</li>
+      </ul>
+
+      <h2>5. 資料保留與刪除</h2>
+      <p>您對自己的資料擁有完整控制權。完成或刪除任務會立即將其從使用中儲存空間移除；清除應用程式儲存空間或解除安裝 ReBell 將徹底且不可逆地刪除裝置上儲存的所有任務資料。</p>
+
+      <h2>6. 兒童隱私</h2>
+      <p>ReBell 不會蓄意收集或向 13 歲以下兒童索取個人資訊。本應用程式為適合所有年齡層的通用生產力工具。</p>
+
+      <h2>7. 本隱私權政策的變更</h2>
+      <p>我們可能會不時更新本隱私權政策以反映應用程式更新或法律要求。任何變更將於發佈於本頁面並更新生效日期後生效。</p>
+
+      <h2>8. 聯絡我們</h2>
+      <p>如果您對本隱私權政策有任何疑問或洽詢，請透過以下方式聯絡我們：</p>
+      <p><strong>開發者：</strong>T9Star (jp.tpp.t9s / t9star)<br>
+      <strong>電子郵件：</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 5. KOREAN -->
+    <section id="content-ko" class="lang-content">
+      <div class="app-tag">Android 애플리케이션: <code>jp.tpp.t9s.rebell</code></div>
+      <h1>개인정보 처리방침 <span class="badge-row"><span class="badge-local">100% 기기 내 저장</span><span class="badge-local">13개 언어 지원</span></span></h1>
+      <p class="effective-date">시행일 / 최종 수정일: 2026년 12월 29일</p>
+
+      <div class="callout">
+        <p><strong>핵심 개인정보 보호 원칙:</strong> <strong>ReBell</strong>은 개인정보 보호 우선 아키텍처로 설계되었습니다. 모든 할 일 제목, 알람 일정, 루틴 습관 및 알림 설정은 클라우드 동기화 없이 <strong>전적으로 사용자의 로컬 기기 내에서만 처리 및 저장</strong>됩니다. 당사는 귀하의 개인 알림을 외부 클라우드 서버로 전송하지 않습니다.</p>
+      </div>
+
+      <h2>1. 수집하지 않는 정보</h2>
+      <p>ReBell은 회원 가입이나 계정 생성을 요구하지 않으며, 기기의 GPS/위치 권한(<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>)을 요청하지 않습니다. 당사는 다음 정보를 수집, 저장, 추적 또는 전송하지 않습니다:</p>
+      <ul>
+        <li>성명, 이메일 주소, 전화번호 또는 연락처 정보</li>
+        <li>알림 제목, 메모, 일정 또는 집안일 루틴</li>
+        <li>기기의 정밀한 위치 또는 GPS 좌표</li>
+        <li>사진, 음성 녹음 또는 미디어 파일</li>
+      </ul>
+
+      <h2>2. 기기 내에 로컬로 저장되는 정보</h2>
+      <p>다음 운영 데이터는 애플리케이션의 비공개 온디바이스 샌드박스 저장소(Android Room 및 Preferences DataStore) 내부에만 저장됩니다:</p>
+      <ul>
+        <li><strong>알림 작업:</strong> 제목, 목표 시각, 재촉 알림 간격, 반복 주기, 미룬 횟수 및 완료 타임스탬프.</li>
+        <li><strong>사용자 환경설정:</strong> 캐릭터 모드 켜기/끄기, 선택한 캐릭터 ID(Clocky, Pastel, Mint, Ao), 방해 금지 시간대 설정 및 Pro 잠금 해제 상태.</li>
+        <li><strong>홈 화면 위젯 및 빠른 설정 타일:</strong> 홈 화면 위젯과 Android 빠른 설정 타일은 모두 클라우드 동기화나 외부 네트워크 전송 없이 오직 기기 내 로컬 데이터만을 기반으로 작동합니다.</li>
+      </ul>
+      <p>이 데이터는 기기 외부로 나가지 않으며, 작업을 삭제하거나 앱을 제거하면 영구적으로 삭제됩니다.</p>
+
+      <h2>3. 제3자 서비스 및 SDK</h2>
+      <p>알림 작업, 위젯 및 빠른 설정 타일은 100% 기기 내 로컬에서 작동하지만, ReBell은 무료 버전 광고 및 Pro 결제를 위해 다음 Google 서비스를 사용합니다:</p>
+      <ul>
+        <li><strong>Google AdMob 및 Google User Messaging Platform (UMP) (Google LLC):</strong> 무료 버전에서 배너 광고를 표시하기 위해 사용됩니다. 유럽 경제 지역(EEA), 영국 및 기타 해당 지역 사용자의 경우, 맞춤형 광고 요청 전에 Google User Messaging Platform (UMP) SDK를 통해 동의 환경설정을 수집 및 관리합니다. 광고 제공, 지역 관련성 개선, 광고 성과 측정 및 사기 방지를 위해 AdMob SDK는 귀하의 동의 선택 및 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보 처리방침 및 약관</a>에 따라 광고 식별자(Google 광고 ID / AAID 등), IP 주소 및 이를 통해 추정된 대략적인 위치, 기기 정보(모델, OS 버전, 통신사 등), 앱 상호작용/진단 데이터를 수집 및 처리할 수 있습니다.</li>
+        <li><strong>Google Play 인앱 결제 (Google LLC):</strong> 일회성 Pro 잠금 해제 구매를 처리하는 데 사용됩니다. 모든 거래 처리는 Google Play에서 직접 안전하게 수행되며 당사는 신용카드 또는 청구 정보를 받거나 저장하지 않습니다.</li>
+        <li><strong>Google Play 인앱 리뷰 (Google LLC):</strong> 앱 내에서 ReBell 평가를 선택적으로 요청하는 데 사용됩니다. 리뷰 안내 및 평점은 귀하의 알림 데이터를 개발자에게 전송하지 않고 Google Play 서비스에서 직접 관리됩니다.</li>
+      </ul>
+
+      <h2>4. 앱에서 사용하는 권한</h2>
+      <p>ReBell은 반복 알람 기능에 필요한 최소한의 Android 시스템 권한만을 요청합니다:</p>
+      <ul>
+        <li><code>POST_NOTIFICATIONS</code>: 상태 표시줄에 적시 알림 및 작업 버튼을 표시하는 데 필요합니다.</li>
+        <li><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code>: 예약된 초 단위에 맞춰 정확히 알림을 울리는 데 필요합니다.</li>
+        <li><code>RECEIVE_BOOT_COMPLETED</code>: 기기 재부팅 후 활성 알람을 자동으로 복원하는 데 필요합니다.</li>
+        <li><code>VIBRATE</code>: 알람이 울릴 때 진동 피드백을 제공하는 데 필요합니다.</li>
+      </ul>
+
+      <h2>5. 데이터 보관 및 삭제</h2>
+      <p>사용자는 자신의 데이터에 대한 완전한 통제권을 가집니다. 작업을 완료하거나 삭제하면 즉시 활성 저장소에서 제거되며, 앱 저장공간을 지우거나 ReBell을 제거하면 기기에 저장된 모든 작업 데이터가 완전히 영구 삭제됩니다.</p>
+
+      <h2>6. 아동의 개인정보 보호</h2>
+      <p>ReBell은 만 13세 미만 아동의 개인정보를 고의로 수집하거나 요구하지 않습니다. 본 앱은 모든 연령대에 적합한 범용 생산성 유틸리티입니다.</p>
+
+      <h2>7. 개인정보 처리방침 변경</h2>
+      <p>당사는 앱 업데이트 또는 법적 요구사항을 반영하기 위해 본 개인정보 처리방침을 수시로 업데이트할 수 있습니다. 변경 사항은 시행일이 갱신되어 본 페이지에 게시되는 즉시 효력이 발생합니다.</p>
+
+      <h2>8. 문의처</h2>
+      <p>본 개인정보 처리방침에 관한 질문이나 문의 사항이 있으시면 아래로 연락해 주시기 바랍니다:</p>
+      <p><strong>개발자:</strong> T9Star (jp.tpp.t9s / t9star)<br>
+      <strong>이메일:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 6. SPANISH -->
+    <section id="content-es" class="lang-content">
+      <div class="app-tag">Aplicación Android: <code>jp.tpp.t9s.rebell</code></div>
+      <h1>Política de Privacidad <span class="badge-row"><span class="badge-local">100 % Datos en el Dispositivo</span><span class="badge-local">13 Idiomas</span></span></h1>
+      <p class="effective-date">Fecha de entrada en vigor / actualización: 29 de diciembre de 2026</p>
+
+      <div class="callout">
+        <p><strong>Principio fundamental de privacidad:</strong> <strong>ReBell</strong> está diseñada con una arquitectura centrada en la privacidad. Todos los títulos de tus tareas, horarios de alarmas, rutinas de hábitos y preferencias de recordatorios se procesan y almacenan <strong>íntegramente en tu dispositivo local</strong>, sin sincronización en la nube. Nunca transmitimos tus recordatorios personales a ningún servidor externo.</p>
+      </div>
+
+      <h2>1. Información que NO recopilamos</h2>
+      <p>ReBell no requiere registro de usuario ni creación de cuenta, y NO solicita permisos de ubicación/GPS del dispositivo (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>). NO recopilamos, almacenamos, rastreamos ni transmitimos:</p>
+      <ul>
+        <li>Tu nombre, dirección de correo electrónico, número de teléfono o datos de contacto</li>
+        <li>Los títulos de tus recordatorios, notas, horarios o hábitos de tareas</li>
+        <li>La ubicación precisa o coordenadas GPS de tu dispositivo</li>
+        <li>Tus fotos, grabaciones de audio o archivos multimedia</li>
+      </ul>
+
+      <h2>2. Información almacenada localmente en tu dispositivo</h2>
+      <p>Los siguientes datos operativos se guardan exclusivamente dentro del almacenamiento sandbox privado de la aplicación en el dispositivo (Android Room y Preferences DataStore):</p>
+      <ul>
+        <li><strong>Tareas de recordatorio:</strong> Título, hora objetivo, intervalo de insistencia, frecuencia de repetición, recuento de aplazamientos y marcas de tiempo de finalización.</li>
+        <li><strong>Preferencias de usuario:</strong> Activación/desactivación del modo personaje, ID de personaje elegido (Clocky, Pastel, Mint, Ao), horario de horas de silencio y estado de desbloqueo Pro.</li>
+        <li><strong>Widget de pantalla de inicio y mosaico de Ajustes rápidos:</strong> Tanto el widget de la pantalla de inicio como el mosaico de Ajustes rápidos de Android funcionan estrictamente con datos locales del dispositivo, sin sincronización en la nube ni transmisión de red externa.</li>
+      </ul>
+      <p>Estos datos nunca salen de tu dispositivo y se eliminan de forma permanente cuando borras tareas o desinstalas la aplicación.</p>
+
+      <h2>3. Servicios y SDK de terceros</h2>
+      <p>Aunque tus tareas de recordatorio, el widget y el mosaico de Ajustes rápidos funcionan 100 % de forma local en tu dispositivo, ReBell utiliza los siguientes servicios de Google Play y publicidad de Google:</p>
+      <ul>
+        <li><strong>Google AdMob y Google User Messaging Platform (UMP) (Google LLC):</strong> Se utiliza para mostrar anuncios en banner en la versión gratuita. Para los usuarios del Espacio Económico Europeo (EEE), el Reino Unido y otras regiones aplicables, las preferencias de consentimiento se recopilan y gestionan mediante el SDK Google User Messaging Platform (UMP) antes de realizar solicitudes de anuncios personalizados. Para ofrecer anuncios, mejorar su relevancia geográfica, medir el rendimiento publicitario y prevenir el fraude, el SDK de AdMob puede recopilar y procesar identificadores de publicidad (como Google Advertising ID / AAID), direcciones IP y la ubicación aproximada derivada de ellas, información del dispositivo (modelo, versión del SO, operador, etc.) y datos de interacción/diagnóstico de la aplicación de acuerdo con tus opciones de consentimiento y la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad y Términos de Google</a>.</li>
+        <li><strong>Facturación en la aplicación de Google Play (Google LLC):</strong> Se utiliza para gestionar la compra única de desbloqueo Pro. Todo el procesamiento de transacciones es gestionado de forma segura directamente por Google Play. Nunca recibimos ni almacenamos los datos de tu tarjeta de crédito ni facturación.</li>
+        <li><strong>Reseñas en la aplicación de Google Play (Google LLC):</strong> Se utiliza para invitarte opcionalmente a valorar ReBell dentro de la aplicación. Los avisos de reseña y las valoraciones son gestionados directamente por Google Play Services sin transmitir tus datos de recordatorios al desarrollador.</li>
+      </ul>
+
+      <h2>4. Permisos utilizados por la aplicación</h2>
+      <p>ReBell solicita únicamente los permisos mínimos del sistema Android necesarios para la funcionalidad de alarmas recurrentes:</p>
+      <ul>
+        <li><code>POST_NOTIFICATIONS</code>: Necesario para mostrar notificaciones de recordatorio oportunas y botones de acción en la barra de estado.</li>
+        <li><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code>: Necesario para activar tus recordatorios exactamente en el segundo programado.</li>
+        <li><code>RECEIVE_BOOT_COMPLETED</code>: Necesario para restaurar automáticamente las alarmas activas tras reiniciar el dispositivo.</li>
+        <li><code>VIBRATE</code>: Necesario para proporcionar respuesta háptica cuando suena una alarma.</li>
+      </ul>
+
+      <h2>5. Retención y eliminación de datos</h2>
+      <p>Conservas el control total sobre tus datos. Completar o eliminar una tarea la borra inmediatamente del almacenamiento activo. Borrar el almacenamiento de la aplicación o desinstalar ReBell elimina por completo y de forma irreversible todos los datos almacenados en tu dispositivo.</p>
+
+      <h2>6. Privacidad de los menores</h2>
+      <p>ReBell no recopila ni solicita deliberadamente información personal de niños menores de 13 años. La aplicación es una herramienta de productividad de propósito general apta para todas las edades.</p>
+
+      <h2>7. Cambios en esta Política de Privacidad</h2>
+      <p>Podemos actualizar esta Política de Privacidad ocasionalmente para reflejar actualizaciones de la aplicación o requisitos legales. Cualquier cambio entrará en vigor al publicarse en esta página con la fecha actualizada.</p>
+
+      <h2>8. Contáctanos</h2>
+      <p>Si tienes alguna pregunta o consulta sobre esta Política de Privacidad, contáctanos en:</p>
+      <p><strong>Desarrollador:</strong> T9Star (jp.tpp.t9s / t9star)<br>
+      <strong>Correo electrónico:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 7. PORTUGUESE -->
+    <section id="content-pt" class="lang-content">
+      <div class="app-tag">Aplicativo Android: <code>jp.tpp.t9s.rebell</code></div>
+      <h1>Política de Privacidade <span class="badge-row"><span class="badge-local">100% Dados no Dispositivo</span><span class="badge-local">13 Idiomas</span></span></h1>
+      <p class="effective-date">Data de Vigência / Atualização: 29 de dezembro de 2026</p>
+
+      <div class="callout">
+        <p><strong>Princípio Fundamental de Privacidade:</strong> O <strong>ReBell</strong> foi projetado com uma arquitetura focada em privacidade. Todos os títulos das suas tarefas, horários de alarme, rotinas de hábitos e preferências de lembretes são processados e armazenados <strong>inteiramente no seu dispositivo local</strong>, sem sincronização em nuvem. Nunca transmitimos seus lembretes pessoais para nenhum servidor externo.</p>
+      </div>
+
+      <h2>1. Informações que NÃO coletamos</h2>
+      <p>O ReBell não exige cadastro de usuário nem criação de conta, e NÃO solicita permissões de localização/GPS do dispositivo (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>). NÃO coletamos, armazenamos, rastreamos nem transmitimos:</p>
+      <ul>
+        <li>Seu nome, endereço de e-mail, número de telefone ou dados de contato</li>
+        <li>Títulos de lembretes, anotações, horários ou hábitos de tarefas</li>
+        <li>Localização precisa ou coordenadas GPS do seu dispositivo</li>
+        <li>Suas fotos, gravações de áudio ou arquivos de mídia</li>
+      </ul>
+
+      <h2>2. Informações armazenadas localmente no seu dispositivo</h2>
+      <p>Os seguintes dados operacionais são salvos exclusivamente dentro do armazenamento sandbox privado do aplicativo no dispositivo (Android Room e Preferences DataStore):</p>
+      <ul>
+        <li><strong>Tarefas de Lembrete:</strong> Título, horário-alvo, intervalo de insistência, frequência de repetição, contagem de adiamentos e registros de conclusão.</li>
+        <li><strong>Preferências do Usuário:</strong> Modo de personagem ligado/desligado, ID do personagem escolhido (Clocky, Pastel, Mint, Ao), horário de modo silencioso e status de desbloqueio Pro.</li>
+        <li><strong>Widget da Tela Inicial e Bloco de Configurações Rápidas:</strong> Tanto o widget da tela inicial quanto o bloco de Configurações Rápidas do Android operam estritamente com dados locais do dispositivo, sem sincronização na nuvem ou transmissão de rede externa.</li>
+      </ul>
+      <p>Esses dados nunca saem do seu dispositivo e são removidos permanentemente quando você exclui tarefas ou desinstala o aplicativo.</p>
+
+      <h2>3. Serviços e SDKs de terceiros</h2>
+      <p>Embora suas tarefas de lembrete, widget e bloco de Configurações Rápidas operem 100% localmente no seu dispositivo, o ReBell utiliza os seguintes serviços do Google Play e de publicidade do Google:</p>
+      <ul>
+        <li><strong>Google AdMob e Google User Messaging Platform (UMP) (Google LLC):</strong> Usados para exibir anúncios em banner na versão gratuita. Para usuários no Espaço Econômico Europeu (EEE), Reino Unido e outras regiões aplicáveis, as preferências de consentimento são coletadas e gerenciadas por meio do SDK Google User Messaging Platform (UMP) antes de solicitações de anúncios personalizados. Para exibir anúncios, melhorar a relevância geográfica, medir o desempenho dos anúncios e prevenir fraudes, o SDK da AdMob pode coletar e processar identificadores de publicidade (como Google Advertising ID / AAID), endereços IP e localização aproximada derivada deles, informações do dispositivo (modelo, versão do SO, operadora etc.) e dados de interação/diagnóstico do app de acordo com suas escolhas de consentimento e os <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Termos e Privacidade do Google</a>.</li>
+        <li><strong>Faturamento no App do Google Play (Google LLC):</strong> Usado para processar a compra única de desbloqueio Pro. Todo o processamento de transações é feito diretamente e com segurança pelo Google Play. Nunca recebemos nem armazenamos dados do seu cartão de crédito ou faturamento.</li>
+        <li><strong>Avaliação no App do Google Play (Google LLC):</strong> Usada para convidar você opcionalmente a avaliar o ReBell dentro do aplicativo. Os avisos de avaliação e notas são gerenciados diretamente pelo Google Play Services sem transmitir seus dados de lembretes ao desenvolvedor.</li>
+      </ul>
+
+      <h2>4. Permissões utilizadas pelo aplicativo</h2>
+      <p>O ReBell solicita apenas as permissões mínimas do sistema Android necessárias para o funcionamento de alarmes recorrentes:</p>
+      <ul>
+        <li><code>POST_NOTIFICATIONS</code>: Necessária para exibir notificações oportunas de lembrete e botões de ação na barra de status.</li>
+        <li><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code>: Necessária para disparar seus lembretes exatamente no segundo agendado.</li>
+        <li><code>RECEIVE_BOOT_COMPLETED</code>: Necessária para restaurar alarmes ativos automaticamente após a reinicialização do dispositivo.</li>
+        <li><code>VIBRATE</code>: Necessária para fornecer retorno tátil quando um alarme dispara.</li>
+      </ul>
+
+      <h2>5. Retenção e exclusão de dados</h2>
+      <p>Você mantém controle total sobre seus dados. Concluir ou excluir uma tarefa a remove imediatamente do armazenamento ativo. Limpar os dados do aplicativo ou desinstalar o ReBell apaga completa e irreversivelmente todos os dados armazenados no seu dispositivo.</p>
+
+      <h2>6. Privacidade infantil</h2>
+      <p>O ReBell não coleta nem solicita intencionalmente informações pessoais de crianças menores de 13 anos. O aplicativo é um utilitário de produtividade geral adequado para todas as idades.</p>
+
+      <h2>7. Alterações nesta Política de Privacidade</h2>
+      <p>Podemos atualizar esta Política de Privacidade periodicamente para refletir atualizações do aplicativo ou requisitos legais. Quaisquer alterações entrarão em vigor quando publicadas nesta página com a data atualizada.</p>
+
+      <h2>8. Fale conosco</h2>
+      <p>Se você tiver dúvidas ou solicitações sobre esta Política de Privacidade, entre em contato conosco:</p>
+      <p><strong>Desenvolvedor:</strong> T9Star (jp.tpp.t9s / t9star)<br>
+      <strong>E-mail:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 8. FRENCH -->
+    <section id="content-fr" class="lang-content">
+      <div class="app-tag">Application Android : <code>jp.tpp.t9s.rebell</code></div>
+      <h1>Politique de Confidentialité <span class="badge-row"><span class="badge-local">100 % Données Locales</span><span class="badge-local">13 Langues</span></span></h1>
+      <p class="effective-date">Date d'entrée en vigueur / de mise à jour : 29 décembre 2026</p>
+
+      <div class="callout">
+        <p><strong>Principe fondamental de confidentialité :</strong> <strong>ReBell</strong> est conçu selon une architecture axée sur la confidentialité. Tous les titres de vos tâches, horaires d'alarme, routines d'habitudes et préférences de rappel sont traités et stockés <strong>entièrement sur votre appareil local</strong>, sans aucune synchronisation cloud. Nous ne transmettons jamais vos rappels personnels à un serveur externe.</p>
+      </div>
+
+      <h2>1. Informations que nous ne collectons PAS</h2>
+      <p>ReBell ne nécessite ni inscription ni création de compte, et ne demande AUCUNE autorisation de localisation/GPS (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>). Nous ne collectons, ne stockons, ne suivons ni ne transmettons :</p>
+      <ul>
+        <li>Votre nom, adresse e-mail, numéro de téléphone ou coordonnées</li>
+        <li>Vos titres de rappel, notes, horaires ou routines</li>
+        <li>La localisation précise ou les coordonnées GPS de votre appareil</li>
+        <li>Vos photos, enregistrements audio ou fichiers multimédias</li>
+      </ul>
+
+      <h2>2. Informations stockées localement sur votre appareil</h2>
+      <p>Les données opérationnelles suivantes sont enregistrées exclusivement dans l'espace de stockage sandbox privé de l'application sur l'appareil (Android Room et Preferences DataStore) :</p>
+      <ul>
+        <li><strong>Tâches de rappel :</strong> Titre, heure cible, intervalle de relance, fréquence de répétition, nombre de reports et horodatages d'achèvement.</li>
+        <li><strong>Préférences utilisateur :</strong> Activation/désactivation du mode personnage, ID du personnage choisi (Clocky, Pastel, Mint, Ao), plage horaire de silence et statut de déblocage Pro.</li>
+        <li><strong>Widget d'écran d'accueil et tuile Paramètres rapides :</strong> Le widget de l'écran d'accueil et la tuile des Paramètres rapides Android fonctionnent strictement à partir des données locales de l'appareil, sans aucune synchronisation cloud ni transmission réseau externe.</li>
+      </ul>
+      <p>Ces données ne quittent jamais votre appareil et sont définitivement supprimées lorsque vous supprimez des tâches ou désinstallez l'application.</p>
+
+      <h2>3. Services et SDK tiers</h2>
+      <p>Bien que vos tâches de rappel, votre widget et votre tuile Paramètres rapides fonctionnent à 100 % localement sur votre appareil, ReBell utilise les services Google Play et publicitaires Google suivants :</p>
+      <ul>
+        <li><strong>Google AdMob et Google User Messaging Platform (UMP) (Google LLC) :</strong> Utilisés pour afficher des bannières publicitaires dans la version gratuite. Pour les utilisateurs situés dans l'Espace économique européen (EEE), au Royaume-Uni et dans d'autres régions concernées, les préférences de consentement sont recueillies et gérées via le SDK Google User Messaging Platform (UMP) avant toute requête d'annonce personnalisée. Pour diffuser des annonces, améliorer la pertinence géographique, mesurer les performances publicitaires et prévenir la fraude, le SDK AdMob peut collecter et traiter les identifiants publicitaires (tels que Google Advertising ID / AAID), l'adresse IP et la localisation approximative qui en découle, les informations sur l'appareil (modèle, version du système d'exploitation, opérateur, etc.) et les données d'interaction/diagnostic conformément à vos choix de consentement et aux <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Règles de confidentialité et conditions d'utilisation de Google</a>.</li>
+        <li><strong>Facturation intégrée Google Play (Google LLC) :</strong> Utilisée pour gérer l'achat unique de la version Pro. Tout le traitement des transactions est assuré directement et en toute sécurité par Google Play. Nous ne recevons ni ne stockons jamais vos données de carte bancaire ou de facturation.</li>
+        <li><strong>Avis intégré Google Play (Google LLC) :</strong> Utilisé pour vous proposer éventuellement d'évaluer ReBell dans l'application. Les invites d'évaluation et les notes sont gérées directement par les services Google Play sans transmettre vos données de rappel au développeur.</li>
+      </ul>
+
+      <h2>4. Autorisations utilisées par l'application</h2>
+      <p>ReBell ne demande que les autorisations système Android minimales nécessaires au fonctionnement des alarmes récurrentes :</p>
+      <ul>
+        <li><code>POST_NOTIFICATIONS</code> : Requise pour afficher des notifications de rappel opportunes et des boutons d'action dans la barre d'état.</li>
+        <li><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code> : Requise pour déclencher vos rappels précisément à la seconde prévue.</li>
+        <li><code>RECEIVE_BOOT_COMPLETED</code> : Requise pour restaurer automatiquement les alarmes actives après le redémarrage de votre appareil.</li>
+        <li><code>VIBRATE</code> : Requise pour fournir un retour haptique lorsqu'une alarme retentit.</li>
+      </ul>
+
+      <h2>5. Conservation et suppression des données</h2>
+      <p>Vous conservez un contrôle total sur vos données. Terminer ou supprimer une tâche la retire immédiatement du stockage actif. Effacer le stockage de l'application ou désinstaller ReBell supprime intégralement et de manière irréversible toutes les données stockées sur votre appareil.</p>
+
+      <h2>6. Confidentialité des enfants</h2>
+      <p>ReBell ne collecte ni ne sollicite sciemment d'informations personnelles auprès d'enfants de moins de 13 ans. L'application est un utilitaire de productivité grand public adapté à tous les âges.</p>
+
+      <h2>7. Modifications de cette politique de confidentialité</h2>
+      <p>Nous pouvons mettre à jour cette politique de confidentialité de temps à autre pour refléter les mises à jour de l'application ou les exigences légales. Toute modification prendra effet dès sa publication sur cette page avec une date mise à jour.</p>
+
+      <h2>8. Nous contacter</h2>
+      <p>Si vous avez des questions ou des demandes concernant cette politique de confidentialité, veuillez nous contacter à :</p>
+      <p><strong>Développeur :</strong> T9Star (jp.tpp.t9s / t9star)<br>
+      <strong>E-mail :</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 9. GERMAN -->
+    <section id="content-de" class="lang-content">
+      <div class="app-tag">Android-Anwendung: <code>jp.tpp.t9s.rebell</code></div>
+      <h1>Datenschutzerklärung <span class="badge-row"><span class="badge-local">100 % Lokale Datenspeicherung</span><span class="badge-local">13 Sprachen</span></span></h1>
+      <p class="effective-date">Gültig ab / Aktualisiert am: 29. Dezember 2026</p>
+
+      <div class="callout">
+        <p><strong>Grundsatz des Datenschutzes:</strong> <strong>ReBell</strong> wurde nach einem konsequenten Privacy-First-Prinzip entwickelt. Alle Ihre Aufgabentitel, Weckzeiten, Gewohnheitsroutinen und Erinnerungseinstellungen werden <strong>vollständig lokal auf Ihrem Gerät</strong> verarbeitet und gespeichert – ohne jegliche Cloud-Synchronisierung. Wir übertragen Ihre persönlichen Erinnerungen niemals an externe Cloud-Server.</p>
+      </div>
+
+      <h2>1. Informationen, die wir NICHT erheben</h2>
+      <p>ReBell erfordert keine Benutzerregistrierung oder Kontoerstellung und fordert KEINE GPS-/Standortberechtigungen des Geräts (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) an. Wir erheben, speichern, verfolgen oder übertragen NICHT:</p>
+      <ul>
+        <li>Ihren Namen, Ihre E-Mail-Adresse, Telefonnummer oder Kontaktdaten</li>
+        <li>Ihre Erinnerungstitel, Notizen, Zeitpläne oder Aufgabenroutinen</li>
+        <li>Den genauen Standort oder GPS-Koordinaten Ihres Geräts</li>
+        <li>Ihre Fotos, Audioaufnahmen oder Mediendateien</li>
+      </ul>
+
+      <h2>2. Lokal auf Ihrem Gerät gespeicherte Informationen</h2>
+      <p>Die folgenden Betriebsdaten werden ausschließlich im privaten On-Device-Sandbox-Speicher der Anwendung (Android Room und Preferences DataStore) gespeichert:</p>
+      <ul>
+        <li><strong>Erinnerungsaufgaben:</strong> Titel, Zielzeit, Nachhak-Intervall, Wiederholungsfrequenz, Verzögerungszähler und Abschlusszeitstempel.</li>
+        <li><strong>Benutzereinstellungen:</strong> Charaktermodus ein/aus, gewählte Charakter-ID (Clocky, Pastel, Mint, Ao), Ruhezeiten-Zeitplan und Pro-Freischaltstatus.</li>
+        <li><strong>Startbildschirm-Widget &amp; Schnelleinstellungs-Kachel:</strong> Sowohl das Startbildschirm-Widget als auch die Android-Schnelleinstellungs-Kachel arbeiten strikt auf Basis lokaler Gerätedaten ohne Cloud-Synchronisierung oder externe Netzwerkübertragung.</li>
+      </ul>
+      <p>Diese Daten verlassen niemals Ihr Gerät und werden dauerhaft entfernt, wenn Sie Aufgaben löschen oder die App deinstallieren.</p>
+
+      <h2>3. Dienste und SDKs von Drittanbietern</h2>
+      <p>Während Ihre Erinnerungsaufgaben, das Widget und die Schnelleinstellungs-Kachel zu 100 % lokal auf Ihrem Gerät arbeiten, nutzt ReBell die folgenden Google Play- und Google-Werbedienste:</p>
+      <ul>
+        <li><strong>Google AdMob &amp; Google User Messaging Platform (UMP) (Google LLC):</strong> Dient der Anzeige von Bannerwerbung in der kostenlosen Version. Für Nutzer im Europäischen Wirtschaftsraum (EWR), im Vereinigten Königreich und in weiteren relevanten Regionen werden Einwilligungspräferenzen vor Anfragen für personalisierte Werbung über das Google User Messaging Platform (UMP) SDK eingeholt und verwaltet. Zur Auslieferung von Anzeigen, Verbesserung der geografischen Relevanz, Leistungsmessung und Betrugsprävention kann das AdMob SDK gemäß Ihren Einwilligungseinstellungen und den <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzbestimmungen und Nutzungsbedingungen von Google</a> Werbe-IDs (wie Google Advertising ID / AAID), IP-Adressen und daraus abgeleitete ungefähre Standorte, Geräteinformationen (Modell, Betriebssystemversion, Mobilfunkanbieter usw.) sowie App-Interaktions- und Diagnosedaten verarbeiten.</li>
+        <li><strong>Google Play In-App-Abrechnung (Google LLC):</strong> Dient der Abwicklung des einmaligen Pro-Kaufs. Die gesamte Zahlungsabwicklung erfolgt sicher direkt über Google Play. Wir erhalten oder speichern niemals Ihre Kreditkarten- oder Abrechnungsdaten.</li>
+        <li><strong>Google Play In-App-Bewertung (Google LLC):</strong> Dient dazu, Sie optional innerhalb der App um eine Bewertung von ReBell zu bitten. Bewertungsaufforderungen und Bewertungen werden direkt von Google Play Services verwaltet, ohne dass Ihre Erinnerungsdaten an den Entwickler übertragen werden.</li>
+      </ul>
+
+      <h2>4. Von der App verwendete Berechtigungen</h2>
+      <p>ReBell fordert nur die minimalen Android-Systemberechtigungen an, die für wiederkehrende Alarmfunktionen erforderlich sind:</p>
+      <ul>
+        <li><code>POST_NOTIFICATIONS</code>: Erforderlich, um rechtzeitige Erinnerungsbenachrichtigungen und Aktionen in der Statusleiste anzuzeigen.</li>
+        <li><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code>: Erforderlich, um Ihre Erinnerungen sekundengenau zur geplanten Zeit auszulösen.</li>
+        <li><code>RECEIVE_BOOT_COMPLETED</code>: Erforderlich, um aktive Alarme nach einem Neustart Ihres Geräts automatisch wiederherzustellen.</li>
+        <li><code>VIBRATE</code>: Erforderlich, um beim Auslösen eines Alarms ein haptisches Feedback zu geben.</li>
+      </ul>
+
+      <h2>5. Datenspeicherung &amp; Löschung</h2>
+      <p>Sie behalten jederzeit die volle Kontrolle über Ihre Daten. Das Abschließen oder Löschen einer Aufgabe entfernt diese sofort aus dem aktiven Speicher. Das Löschen des App-Speichers oder die Deinstallation von ReBell löscht alle gespeicherten Aufgabendaten vollständig und unwiderruflich von Ihrem Gerät.</p>
+
+      <h2>6. Datenschutz für Kinder</h2>
+      <p>ReBell erhebt oder erbittet wissentlich keine personenbezogenen Daten von Kindern unter 13 Jahren. Die Anwendung ist ein allgemeines Produktivitätswerkzeug für alle Altersgruppen.</p>
+
+      <h2>7. Änderungen dieser Datenschutzerklärung</h2>
+      <p>Wir können diese Datenschutzerklärung von Zeit zu Zeit aktualisieren, um App-Updates oder gesetzliche Anforderungen widerzuspiegeln. Änderungen treten mit der Veröffentlichung auf dieser Seite und dem aktualisierten Datum in Kraft.</p>
+
+      <h2>8. Kontakt</h2>
+      <p>Wenn Sie Fragen oder Anliegen zu dieser Datenschutzerklärung haben, kontaktieren Sie uns bitte unter:</p>
+      <p><strong>Entwickler:</strong> T9Star (jp.tpp.t9s / t9star)<br>
+      <strong>E-Mail:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 10. INDONESIAN -->
+    <section id="content-id" class="lang-content">
+      <div class="app-tag">Aplikasi Android: <code>jp.tpp.t9s.rebell</code></div>
+      <h1>Kebijakan Privasi <span class="badge-row"><span class="badge-local">100% Data di Perangkat</span><span class="badge-local">13 Bahasa</span></span></h1>
+      <p class="effective-date">Tanggal Berlaku / Pembaruan: 29 Desember 2026</p>
+
+      <div class="callout">
+        <p><strong>Prinsip Utama Privasi:</strong> <strong>ReBell</strong> dirancang dengan arsitektur yang mengutamakan privasi. Semua judul tugas, jadwal alarm, rutinitas kebiasaan, dan preferensi pengingat Anda diproses serta disimpan <strong>sepenuhnya di perangkat lokal Anda</strong> tanpa sinkronisasi cloud sama sekali. Kami tidak pernah mengirimkan pengingat pribadi Anda ke server cloud eksternal mana pun.</p>
+      </div>
+
+      <h2>1. Informasi yang TIDAK Kami Kumpulkan</h2>
+      <p>ReBell tidak memerlukan pendaftaran pengguna atau pembuatan akun, dan TIDAK meminta izin GPS/lokasi perangkat (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>). Kami TIDAK mengumpulkan, menyimpan, melacak, atau mengirimkan:</p>
+      <ul>
+        <li>Nama, alamat email, nomor telepon, atau detail kontak Anda</li>
+        <li>Judul pengingat, catatan, jadwal, atau kebiasaan tugas Anda</li>
+        <li>Lokasi presisi atau koordinat GPS perangkat Anda</li>
+        <li>Foto, rekaman audio, atau file media Anda</li>
+      </ul>
+
+      <h2>2. Informasi yang Disimpan Secara Lokal di Perangkat Anda</h2>
+      <p>Data operasional berikut disimpan secara eksklusif di dalam penyimpanan sandbox privat di perangkat milik aplikasi (Android Room dan Preferences DataStore):</p>
+      <ul>
+        <li><strong>Tugas Pengingat:</strong> Judul, waktu target, interval pengingat berulang, frekuensi pengulangan, jumlah penundaan, dan cap waktu penyelesaian.</li>
+        <li><strong>Preferensi Pengguna:</strong> Status aktif/nonaktif mode karakter, ID karakter pilihan (Clocky, Pastel, Mint, Ao), jadwal jam tenang, dan status buka kunci Pro.</li>
+        <li><strong>Widget Layar Utama &amp; Ubin Pengaturan Cepat:</strong> Baik widget layar utama maupun ubin Pengaturan Cepat Android beroperasi sepenuhnya menggunakan data lokal di perangkat tanpa sinkronisasi cloud atau transmisi jaringan eksternal.</li>
+      </ul>
+      <p>Data ini tidak pernah keluar dari perangkat Anda dan akan dihapus secara permanen saat Anda menghapus tugas atau mencopot pemasangan aplikasi.</p>
+
+      <h2>3. Layanan &amp; SDK Pihak Ketiga</h2>
+      <p>Meskipun tugas pengingat, widget, dan ubin Pengaturan Cepat Anda bekerja 100% secara lokal di perangkat Anda, ReBell menggunakan layanan Google Play dan periklanan Google berikut:</p>
+      <ul>
+        <li><strong>Google AdMob &amp; Google User Messaging Platform (UMP) (Google LLC):</strong> Digunakan untuk menampilkan iklan banner pada versi gratis. Untuk pengguna di Wilayah Ekonomi Eropa (EEA), Inggris Raya, dan wilayah lain yang berlaku, preferensi persetujuan dikumpulkan dan dikelola melalui SDK Google User Messaging Platform (UMP) sebelum permintaan iklan yang dipersonalisasi dilakukan. Untuk menayangkan iklan, meningkatkan relevansi geografis, mengukur performa iklan, dan mencegah penipuan, SDK AdMob dapat mengumpulkan dan memproses pengenal iklan (seperti Google Advertising ID / AAID), alamat IP dan perkiraan lokasi yang diperoleh darinya, informasi perangkat (model, versi OS, operator, dll.), serta data interaksi/diagnostik aplikasi sesuai pilihan persetujuan Anda dan <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privasi &amp; Persyaratan Google</a>.</li>
+        <li><strong>Penagihan Dalam Aplikasi Google Play (Google LLC):</strong> Digunakan untuk menangani pembelian sekali bayar pembukaan versi Pro. Semua pemrosesan transaksi ditangani langsung secara aman oleh Google Play. Kami tidak pernah menerima atau menyimpan detail kartu kredit atau penagihan Anda.</li>
+        <li><strong>Ulasan Dalam Aplikasi Google Play (Google LLC):</strong> Digunakan untuk mengajak Anda secara opsional menilai ReBell di dalam aplikasi. Permintaan ulasan dan peringkat dikelola langsung oleh Google Play Services tanpa mengirimkan data pengingat Anda kepada pengembang.</li>
+      </ul>
+
+      <h2>4. Izin yang Digunakan oleh Aplikasi</h2>
+      <p>ReBell hanya meminta izin sistem Android minimum yang diperlukan untuk fungsi alarm berulang:</p>
+      <ul>
+        <li><code>POST_NOTIFICATIONS</code>: Diperlukan untuk menampilkan notifikasi pengingat tepat waktu dan tombol tindakan di bilah status Anda.</li>
+        <li><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code>: Diperlukan untuk memicu pengingat Anda tepat pada detik yang dijadwalkan.</li>
+        <li><code>RECEIVE_BOOT_COMPLETED</code>: Diperlukan untuk memulihkan alarm aktif secara otomatis setelah perangkat Anda dimulai ulang.</li>
+        <li><code>VIBRATE</code>: Diperlukan untuk memberikan umpan balik getar saat alarm berbunyi.</li>
+      </ul>
+
+      <h2>5. Penyimpanan &amp; Penghapusan Data</h2>
+      <p>Anda memegang kendali penuh atas data Anda. Menyelesaikan atau menghapus tugas akan segera menghapusnya dari penyimpanan aktif. Menghapus data penyimpanan aplikasi atau mencopot pemasangan ReBell akan menghapus seluruh data tugas yang tersimpan di perangkat Anda secara tuntas dan tidak dapat dikembalikan.</p>
+
+      <h2>6. Privasi Anak-Anak</h2>
+      <p>ReBell tidak secara sengaja mengumpulkan atau meminta informasi pribadi dari anak-anak di bawah usia 13 tahun. Aplikasi ini adalah utilitas produktivitas umum yang cocok untuk semua usia.</p>
+
+      <h2>7. Perubahan pada Kebijakan Privasi Ini</h2>
+      <p>Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu untuk mencerminkan pembaruan aplikasi atau persyaratan hukum. Setiap perubahan akan berlaku saat dipublikasikan di halaman ini dengan tanggal yang diperbarui.</p>
+
+      <h2>8. Hubungi Kami</h2>
+      <p>Jika Anda memiliki pertanyaan atau permintaan terkait Kebijakan Privasi ini, silakan hubungi kami di:</p>
+      <p><strong>Pengembang:</strong> T9Star (jp.tpp.t9s / t9star)<br>
+      <strong>Email:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 11. HINDI -->
+    <section id="content-hi" class="lang-content">
+      <div class="app-tag">Android एप्लिकेशन: <code>jp.tpp.t9s.rebell</code></div>
+      <h1>गोपनीयता नीति <span class="badge-row"><span class="badge-local">100% डिवाइस पर डेटा</span><span class="badge-local">13 भाषाएँ</span></span></h1>
+      <p class="effective-date">प्रभावी / अद्यतन तिथि: 29 दिसंबर 2026</p>
+
+      <div class="callout">
+        <p><strong>मूल गोपनीयता सिद्धांत:</strong> <strong>ReBell</strong> को गोपनीयता-प्रथम (privacy-first) आर्किटेक्चर के साथ डिज़ाइन किया गया है। आपके सभी कार्य शीर्षक, अलार्म शेड्यूल, आदतों की दिनचर्या और रिमाइंडर प्राथमिकताएँ बिना किसी क्लाउड सिंक के <strong>पूरी तरह आपके स्थानीय डिवाइस पर संसाधित और संग्रहीत</strong> होती हैं। हम आपके व्यक्तिगत रिमाइंडर कभी भी किसी बाहरी क्लाउड सर्वर पर नहीं भेजते।</p>
+      </div>
+
+      <h2>1. वह जानकारी जो हम एकत्र नहीं करते</h2>
+      <p>ReBell को उपयोगकर्ता पंजीकरण या खाता बनाने की आवश्यकता नहीं है, और यह डिवाइस GPS/स्थान अनुमतियाँ (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) नहीं माँगता। हम निम्नलिखित को एकत्र, संग्रहीत, ट्रैक या प्रेषित नहीं करते हैं:</p>
+      <ul>
+        <li>आपका नाम, ईमेल पता, फ़ोन नंबर या संपर्क विवरण</li>
+        <li>आपके रिमाइंडर शीर्षक, नोट्स, शेड्यूल या दैनिक कार्य आदतें</li>
+        <li>आपके डिवाइस का सटीक स्थान या GPS निर्देशांक</li>
+        <li>आपकी फ़ोटो, ऑडियो रिकॉर्डिंग या मीडिया फ़ाइलें</li>
+      </ul>
+
+      <h2>2. आपके डिवाइस पर स्थानीय रूप से संग्रहीत जानकारी</h2>
+      <p>निम्नलिखित परिचालन डेटा विशेष रूप से ऐप के निजी ऑन-डिवाइस सैंडबॉक्स संग्रहण (Android Room और Preferences DataStore) के भीतर सहेजा जाता है:</p>
+      <ul>
+        <li><strong>रिमाइंडर कार्य:</strong> शीर्षक, लक्ष्य समय, दोहराव अंतराल, आवृत्ति, विलंब गणना और पूर्ण होने का समय।</li>
+        <li><strong>उपयोगकर्ता प्राथमिकताएँ:</strong> कैरेक्टर मोड चालू/बंद, चुना गया कैरेक्टर ID (Clocky, Pastel, Mint, Ao), शांत समय (Quiet Hours) शेड्यूल और Pro अनलॉक स्थिति।</li>
+        <li><strong>होम स्क्रीन विजेट और त्वरित सेटिंग्स टाइल:</strong> होम स्क्रीन विजेट और Android त्वरित सेटिंग्स (Quick Settings) टाइल दोनों बिना किसी क्लाउड सिंक या बाहरी नेटवर्क ट्रांसमिशन के केवल स्थानीय ऑन-डिवाइस डेटा पर सख्ती से काम करते हैं।</li>
+      </ul>
+      <p>यह डेटा कभी आपके डिवाइस से बाहर नहीं जाता और जब आप कार्य हटाते हैं या ऐप को अनइंस्टॉल करते हैं तो स्थायी रूप से हट जाता है।</p>
+
+      <h2>3. तृतीय-पक्ष सेवाएँ और SDK</h2>
+      <p>हालाँकि आपके रिमाइंडर कार्य, विजेट और त्वरित सेटिंग्स टाइल 100% आपके डिवाइस पर स्थानीय रूप से काम करते हैं, ReBell निम्नलिखित Google Play और Google विज्ञापन सेवाओं का उपयोग करता है:</p>
+      <ul>
+        <li><strong>Google AdMob और Google User Messaging Platform (UMP) (Google LLC):</strong> निःशुल्क संस्करण में बैनर विज्ञापन दिखाने के लिए उपयोग किया जाता है। यूरोपीय आर्थिक क्षेत्र (EEA), यूनाइटेड किंगडम और अन्य लागू क्षेत्रों के उपयोगकर्ताओं के लिए, वैयक्तिकृत विज्ञापन अनुरोधों से पहले Google User Messaging Platform (UMP) SDK के माध्यम से सहमति प्राथमिकताएँ एकत्र और प्रबंधित की जाती हैं। विज्ञापन देने, भौगोलिक प्रासंगिकता सुधारने, विज्ञापन प्रदर्शन मापने और धोखाधड़ी रोकने के लिए, AdMob SDK आपकी सहमति और <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google गोपनीयता और शर्तों</a> के अनुसार विज्ञापन पहचानकर्ता (जैसे Google Advertising ID / AAID), IP पता और उससे प्राप्त अनुमानित स्थान, डिवाइस जानकारी (मॉडल, OS संस्करण, कैरियर आदि) तथा ऐप इंटरैक्शन/डायग्नोस्टिक डेटा एकत्र और संसाधित कर सकता है।</li>
+        <li><strong>Google Play इन-ऐप बिलिंग (Google LLC):</strong> एक बार के Pro अनलॉक खरीद को संभालने के लिए उपयोग किया जाता है। सभी लेनदेन सीधे Google Play द्वारा सुरक्षित रूप से संसाधित किए जाते हैं। हम कभी भी आपका क्रेडिट कार्ड या बिलिंग विवरण प्राप्त या संग्रहीत नहीं करते।</li>
+        <li><strong>Google Play इन-ऐप समीक्षा (Google LLC):</strong> ऐप के भीतर ReBell को रेट करने का वैकल्पिक अनुरोध दिखाने के लिए उपयोग किया जाता है। समीक्षा संकेत और रेटिंग सीधे Google Play सेवाओं द्वारा प्रबंधित की जाती हैं और आपका रिमाइंडर डेटा डेवलपर को नहीं भेजा जाता।</li>
+      </ul>
+
+      <h2>4. ऐप द्वारा उपयोग की जाने वाली अनुमतियाँ</h2>
+      <p>ReBell आवर्ती अलार्म कार्यक्षमता के लिए केवल न्यूनतम आवश्यक Android सिस्टम अनुमतियों का अनुरोध करता है:</p>
+      <ul>
+        <li><code>POST_NOTIFICATIONS</code>: आपके स्टेटस बार में समय पर रिमाइंडर सूचनाएँ और क्रियाएँ दिखाने के लिए आवश्यक।</li>
+        <li><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code>: आपके रिमाइंडर को निर्धारित सेकंड पर ठीक समय पर ट्रिगर करने के लिए आवश्यक।</li>
+        <li><code>RECEIVE_BOOT_COMPLETED</code>: डिवाइस रीबूट होने के बाद सक्रिय अलार्म को स्वचालित रूप से पुनर्स्थापित करने के लिए आवश्यक।</li>
+        <li><code>VIBRATE</code>: अलार्म बजने पर हैप्टिक फ़ीडबैक प्रदान करने के लिए आवश्यक।</li>
+      </ul>
+
+      <h2>5. डेटा प्रतिधारण और विलोपन</h2>
+      <p>आपके पास अपने डेटा पर पूरा नियंत्रण रहता है। किसी कार्य को पूर्ण करने या हटाने से वह तुरंत सक्रिय संग्रहण से हट जाता है। ऐप संग्रहण साफ़ करने या ReBell को अनइंस्टॉल करने से आपके डिवाइस से सभी संग्रहीत कार्य डेटा पूरी तरह और अपरिवर्तनीय रूप से हट जाता है।</p>
+
+      <h2>6. बच्चों की गोपनीयता</h2>
+      <p>ReBell जानबूझकर 13 वर्ष से कम आयु के बच्चों से व्यक्तिगत जानकारी एकत्र या अनुरोध नहीं करता है। यह ऐप सभी आयु वर्ग के लिए उपयुक्त एक सामान्य उत्पादकता उपयोगिता है।</p>
+
+      <h2>7. इस गोपनीयता नीति में परिवर्तन</h2>
+      <p>ऐप अपडेट या कानूनी आवश्यकताओं को दर्शाने के लिए हम समय-समय पर इस गोपनीयता नीति को अपडेट कर सकते हैं। कोई भी परिवर्तन अद्यतन तिथि के साथ इस पृष्ठ पर प्रकाशित होने पर प्रभावी होगा।</p>
+
+      <h2>8. हमसे संपर्क करें</h2>
+      <p>यदि इस गोपनीयता नीति के संबंध में आपके कोई प्रश्न या पूछताछ हैं, तो कृपया हमसे संपर्क करें:</p>
+      <p><strong>डेवलपर:</strong> T9Star (jp.tpp.t9s / t9star)<br>
+      <strong>ईमेल:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 12. FILIPINO -->
+    <section id="content-fil" class="lang-content">
+      <div class="app-tag">Android Application: <code>jp.tpp.t9s.rebell</code></div>
+      <h1>Patakaran sa Privacy <span class="badge-row"><span class="badge-local">100% Data sa Device</span><span class="badge-local">13 Wika</span></span></h1>
+      <p class="effective-date">Petsa ng Pagkakabisa / Update: Disyembre 29, 2026</p>
+
+      <div class="callout">
+        <p><strong>Pangunahing Prinsipyo sa Privacy:</strong> Ang <strong>ReBell</strong> ay idinisenyo na inuuna ang privacy. Lahat ng pamagat ng iyong gawain, iskedyul ng alarm, routine ng nakagawian, at kagustuhan sa paalala ay pinoproseso at iniimbak <strong>nang buo sa iyong lokal na device</strong> nang walang anumang cloud sync. Hindi namin kailanman ipinapadala ang iyong personal na paalala sa anumang panlabas na cloud server.</p>
+      </div>
+
+      <h2>1. Impormasyong HINDI Namin Kinokolekta</h2>
+      <p>Hindi nangangailangan ang ReBell ng pagpaparehistro ng user o paggawa ng account, at HINDI humihingi ng mga pahintulot sa GPS/lokasyon ng device (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>). HINDI kami nangongolekta, nag-iimbak, sumusubaybay, o nagpapadala ng:</p>
+      <ul>
+        <li>Iyong pangalan, email address, numero ng telepono, o mga detalye ng contact</li>
+        <li>Mga pamagat ng paalala, tala, iskedyul, o nakagawiang gawain</li>
+        <li>Eksaktong lokasyon o mga GPS coordinate ng iyong device</li>
+        <li>Iyong mga larawan, audio recording, o media file</li>
+      </ul>
+
+      <h2>2. Impormasyong Lokal na Nakaimbak sa Iyong Device</h2>
+      <p>Ang sumusunod na data ng pagpapatakbo ay eksklusibong nakaimbak sa loob ng pribadong on-device sandbox storage ng application (Android Room at Preferences DataStore):</p>
+      <ul>
+        <li><strong>Mga Gawain sa Paalala:</strong> Pamagat, target na oras, agwat ng paulit-ulit na pagpaalala, dalas ng pag-ulit, bilang ng pagkaantala, at mga timestamp ng pagkumpleto.</li>
+        <li><strong>Mga Kagustuhan ng User:</strong> Naka-on/off ang character mode, napiling character ID (Clocky, Pastel, Mint, Ao), iskedyul ng quiet hours, at status ng Pro unlock.</li>
+        <li><strong>Home Screen Widget at Quick Settings Tile:</strong> Ang home screen widget at ang Android Quick Settings tile ay parehong mahigpit na gumagana gamit lamang ang lokal na data sa device nang walang cloud sync o panlabas na pagpapadala sa network.</li>
+      </ul>
+      <p>Hindi kailanman umaalis sa iyong device ang data na ito at permanenteng nabubura kapag nagbura ka ng mga gawain o nag-uninstall ng app.</p>
+
+      <h2>3. Mga Serbisyo at SDK ng Third-Party</h2>
+      <p>Bagama't 100% lokal na gumagana sa iyong device ang iyong mga paalala, widget, at Quick Settings tile, gumagamit ang ReBell ng sumusunod na mga serbisyo ng Google Play at pag-advertise ng Google:</p>
+      <ul>
+        <li><strong>Google AdMob at Google User Messaging Platform (UMP) (Google LLC):</strong> Ginagamit upang magpakita ng mga banner ad sa libreng bersyon. Para sa mga user sa European Economic Area (EEA), United Kingdom, at iba pang naaangkop na rehiyon, kinokolekta at pinamamahalaan ang mga kagustuhan sa pahintulot sa pamamagitan ng Google User Messaging Platform (UMP) SDK bago ang mga naka-personalize na kahilingan sa ad. Upang maghatid ng mga ad, mapabuti ang kaugnayan sa lokasyon, masukat ang performance ng ad, at maiwasan ang pandaraya, maaaring mangolekta at magproseso ang AdMob SDK ng mga advertising identifier (tulad ng Google Advertising ID / AAID), IP address at tinatayang lokasyong nakukuha mula rito, impormasyon ng device (modelo, bersyon ng OS, carrier, atbp.), at data ng interaksyon/diagnostic ng app alinsunod sa iyong mga napiling pahintulot at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy at Mga Tuntunin ng Google</a>.</li>
+        <li><strong>Google Play In-App Billing (Google LLC):</strong> Ginagamit upang iproseso ang minsanan na pagbili ng Pro unlock. Lahat ng pagproseso ng transaksyon ay ligtas na direktang pinangangasiwaan ng Google Play. Hindi kami kailanman tumatanggap o nag-iimbak ng mga detalye ng iyong credit card o pagsingil.</li>
+        <li><strong>Google Play In-App Review (Google LLC):</strong> Ginagamit upang opsyonal na anyayahan kang i-rate ang ReBell sa loob ng app. Ang mga prompt ng review at rating ay direktang pinamamahalaan ng Google Play Services nang hindi ipinapadala ang iyong data ng paalala sa developer.</li>
+      </ul>
+
+      <h2>4. Mga Pahintulot na Ginagamit ng App</h2>
+      <p>Humihingi lamang ang ReBell ng pinakamababang mga pahintulot ng Android system na kinakailangan para sa paulit-ulit na alarm:</p>
+      <ul>
+        <li><code>POST_NOTIFICATIONS</code>: Kinakailangan upang magpakita ng napapanahong mga notification ng paalala at aksyon sa iyong status bar.</li>
+        <li><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code>: Kinakailangan upang ma-trigger ang iyong mga paalala sa eksaktong nakatakdang segundo.</li>
+        <li><code>RECEIVE_BOOT_COMPLETED</code>: Kinakailangan upang awtomatikong maibalik ang mga aktibong alarm pagkatapos mag-reboot ng iyong device.</li>
+        <li><code>VIBRATE</code>: Kinakailangan upang magbigay ng haptic feedback kapag tumunog ang alarm.</li>
+      </ul>
+
+      <h2>5. Pagpapanatili at Pagbubura ng Data</h2>
+      <p>Nasa iyo ang ganap na kontrol sa iyong data. Ang pagkumpleto o pagbubura ng gawain ay agad na nag-aalis nito sa aktibong storage. Ang pag-clear ng storage ng app o pag-uninstall ng ReBell ay ganap at hindi maibabalik na nagbubura sa lahat ng nakaimbak na data ng gawain mula sa iyong device.</p>
+
+      <h2>6. Privacy ng mga Bata</h2>
+      <p>Hindi sinasadyang nangongolekta o humihingi ang ReBell ng personal na impormasyon mula sa mga batang wala pang 13 taong gulang. Ang application ay isang pangkalahatang productivity utility na angkop para sa lahat ng edad.</p>
+
+      <h2>7. Mga Pagbabago sa Patakaran sa Privacy na Ito</h2>
+      <p>Maaari naming i-update ang Patakaran sa Privacy na ito paminsan-minsan upang ipakita ang mga update sa app o mga legal na kinakailangan. Magkakabisa ang anumang pagbabago kapag nai-post sa pahinang ito na may na-update na petsa.</p>
+
+      <h2>8. Makipag-ugnayan sa Amin</h2>
+      <p>Kung mayroon kang anumang katanungan o pagtatanong tungkol sa Patakaran sa Privacy na ito, mangyaring makipag-ugnayan sa amin sa:</p>
+      <p><strong>Developer:</strong> T9Star (jp.tpp.t9s / t9star)<br>
+      <strong>Email:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 13. VIETNAMESE -->
+    <section id="content-vi" class="lang-content">
+      <div class="app-tag">Ứng dụng Android: <code>jp.tpp.t9s.rebell</code></div>
+      <h1>Chính sách Bảo mật <span class="badge-row"><span class="badge-local">100% Dữ liệu trên Thiết bị</span><span class="badge-local">13 Ngôn ngữ</span></span></h1>
+      <p class="effective-date">Ngày có hiệu lực / Cập nhật: 29 tháng 12 năm 2026</p>
+
+      <div class="callout">
+        <p><strong>Nguyên tắc Bảo mật Cốt lõi:</strong> <strong>ReBell</strong> được thiết kế theo kiến trúc ưu tiên quyền riêng tư. Toàn bộ tiêu đề tác vụ, lịch báo thức, thói quen hằng ngày và tùy chọn nhắc nhở của bạn được xử lý và lưu trữ <strong>hoàn toàn cục bộ trên thiết bị của bạn</strong> mà không đồng bộ đám mây. Chúng tôi không bao giờ truyền lời nhắc cá nhân của bạn lên bất kỳ máy chủ đám mây bên ngoài nào.</p>
+      </div>
+
+      <h2>1. Thông tin Chúng tôi KHÔNG Thu thập</h2>
+      <p>ReBell không yêu cầu đăng ký người dùng hay tạo tài khoản, và KHÔNG yêu cầu quyền vị trí/GPS của thiết bị (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>). Chúng tôi KHÔNG thu thập, lưu trữ, theo dõi hoặc truyền tải:</p>
+      <ul>
+        <li>Tên, địa chỉ email, số điện thoại hoặc thông tin liên hệ của bạn</li>
+        <li>Tiêu đề lời nhắc, ghi chú, lịch trình hoặc thói quen công việc của bạn</li>
+        <li>Vị trí chính xác hoặc tọa độ GPS của thiết bị</li>
+        <li>Ảnh, bản ghi âm hoặc tệp phương tiện của bạn</li>
+      </ul>
+
+      <h2>2. Thông tin Lưu trữ Cục bộ trên Thiết bị của Bạn</h2>
+      <p>Các dữ liệu vận hành sau được lưu độc quyền trong bộ nhớ sandbox riêng tư trên thiết bị của ứng dụng (Android Room và Preferences DataStore):</p>
+      <ul>
+        <li><strong>Tác vụ Nhắc nhở:</strong> Tiêu đề, thời gian mục tiêu, khoảng thời gian nhắc lại liên tục, tần suất lặp lại, số lần hoãn và dấu thời gian hoàn thành.</li>
+        <li><strong>Tùy chọn Người dùng:</strong> Bật/tắt chế độ nhân vật, ID nhân vật đã chọn (Clocky, Pastel, Mint, Ao), lịch giờ yên lặng và trạng thái mở khóa Pro.</li>
+        <li><strong>Tiện ích Màn hình chính &amp; Ô Cài đặt nhanh:</strong> Cả tiện ích màn hình chính và ô Cài đặt nhanh (Quick Settings) trên Android đều hoạt động hoàn toàn dựa trên dữ liệu cục bộ trên thiết bị mà không đồng bộ đám mây hay truyền mạng ra bên ngoài.</li>
+      </ul>
+      <p>Dữ liệu này không bao giờ rời khỏi thiết bị của bạn và sẽ bị xóa vĩnh viễn khi bạn xóa tác vụ hoặc gỡ cài đặt ứng dụng.</p>
+
+      <h2>3. Dịch vụ &amp; SDK của Bên thứ ba</h2>
+      <p>Mặc dù các tác vụ nhắc nhở, tiện ích và ô Cài đặt nhanh của bạn hoạt động 100% cục bộ trên thiết bị, ReBell sử dụng các dịch vụ Google Play và quảng cáo của Google sau đây:</p>
+      <ul>
+        <li><strong>Google AdMob &amp; Google User Messaging Platform (UMP) (Google LLC):</strong> Được sử dụng để hiển thị quảng cáo biểu ngữ trong phiên bản miễn phí. Đối với người dùng tại Khu vực Kinh tế Châu Âu (EEA), Vương quốc Anh và các khu vực áp dụng khác, tùy chọn đồng ý được thu thập và quản lý thông qua SDK Google User Messaging Platform (UMP) trước khi gửi yêu cầu quảng cáo được cá nhân hóa. Để phân phối quảng cáo, cải thiện mức độ phù hợp theo khu vực, đo lường hiệu suất quảng cáo và ngăn chặn gian lận, SDK AdMob có thể thu thập và xử lý mã định danh quảng cáo (như Google Advertising ID / AAID), địa chỉ IP và vị trí gần đúng suy ra từ đó, thông tin thiết bị (kiểu máy, phiên bản hệ điều hành, nhà mạng, v.v.) và dữ liệu tương tác/chẩn đoán ứng dụng theo lựa chọn đồng ý của bạn và <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Quyền riêng tư &amp; Điều khoản của Google</a>.</li>
+        <li><strong>Thanh toán trong ứng dụng Google Play (Google LLC):</strong> Được sử dụng để xử lý giao dịch mua một lần mở khóa bản Pro. Mọi giao dịch đều được Google Play xử lý trực tiếp và an toàn. Chúng tôi không bao giờ nhận hoặc lưu trữ thông tin thẻ tín dụng hay thanh toán của bạn.</li>
+        <li><strong>Đánh giá trong ứng dụng Google Play (Google LLC):</strong> Được sử dụng để tùy chọn mời bạn xếp hạng ReBell ngay trong ứng dụng. Lời nhắc đánh giá và xếp hạng do Google Play Services quản lý trực tiếp mà không truyền dữ liệu nhắc nhở của bạn cho nhà phát triển.</li>
+      </ul>
+
+      <h2>4. Quyền được Ứng dụng Sử dụng</h2>
+      <p>ReBell chỉ yêu cầu các quyền hệ thống Android tối thiểu cần thiết cho chức năng báo thức lặp lại:</p>
+      <ul>
+        <li><code>POST_NOTIFICATIONS</code>: Cần thiết để hiển thị thông báo nhắc nhở đúng lúc và các nút thao tác trên thanh trạng thái.</li>
+        <li><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code>: Cần thiết để kích hoạt lời nhắc của bạn chính xác đến từng giây đã hẹn.</li>
+        <li><code>RECEIVE_BOOT_COMPLETED</code>: Cần thiết để tự động khôi phục các báo thức đang hoạt động sau khi thiết bị khởi động lại.</li>
+        <li><code>VIBRATE</code>: Cần thiết để cung cấp phản hồi rung khi báo thức kêu.</li>
+      </ul>
+
+      <h2>5. Lưu giữ &amp; Xóa Dữ liệu</h2>
+      <p>Bạn toàn quyền kiểm soát dữ liệu của mình. Hoàn thành hoặc xóa một tác vụ sẽ ngay lập tức xóa tác vụ đó khỏi bộ nhớ hoạt động. Xóa bộ nhớ ứng dụng hoặc gỡ cài đặt ReBell sẽ xóa hoàn toàn và không thể khôi phục toàn bộ dữ liệu tác vụ đã lưu khỏi thiết bị của bạn.</p>
+
+      <h2>6. Quyền riêng tư của Trẻ em</h2>
+      <p>ReBell không cố ý thu thập hoặc yêu cầu thông tin cá nhân từ trẻ em dưới 13 tuổi. Ứng dụng là công cụ năng suất phổ thông phù hợp cho mọi lứa tuổi.</p>
+
+      <h2>7. Thay đổi đối với Chính sách Bảo mật này</h2>
+      <p>Chúng tôi có thể cập nhật Chính sách Bảo mật này theo thời gian để phản ánh các bản cập nhật ứng dụng hoặc yêu cầu pháp lý. Mọi thay đổi sẽ có hiệu lực khi được đăng trên trang này kèm ngày cập nhật mới.</p>
+
+      <h2>8. Liên hệ với Chúng tôi</h2>
+      <p>Nếu bạn có bất kỳ câu hỏi hoặc thắc mắc nào liên quan đến Chính sách Bảo mật này, vui lòng liên hệ với chúng tôi qua:</p>
+      <p><strong>Nhà phát triển:</strong> T9Star (jp.tpp.t9s / t9star)<br>
+      <strong>Email:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <div class="footer">
+      &copy; 2026 ReBell / T9Star (jp.tpp.t9s). All rights reserved.
     </div>
   </div>
 
   <script>
-    function switchLang(lang) {
-      const en = document.getElementById('content-en');
-      const ja = document.getElementById('content-ja');
-      const btns = document.querySelectorAll('.lang-btn');
-      if (lang === 'ja') {
-        en.style.display = 'none';
-        ja.style.display = 'block';
-        btns[0].classList.remove('active');
-        btns[1].classList.add('active');
-      } else {
-        ja.style.display = 'none';
-        en.style.display = 'block';
-        btns[1].classList.remove('active');
-        btns[0].classList.add('active');
+    function switchLang(lang, persist) {
+      var safeLang = lang || 'en';
+      var target = document.getElementById('content-' + safeLang);
+      if (!target) {
+        safeLang = 'en';
+        target = document.getElementById('content-en');
       }
+
+      if (persist) {
+        try {
+          localStorage.setItem('rebell_pref_lang', safeLang);
+        } catch (e) {}
+        try {
+          sessionStorage.setItem('rebell_pref_lang', safeLang);
+        } catch (e) {}
+      }
+
+      document.querySelectorAll('.lang-content').forEach(function(el) {
+        el.classList.remove('active');
+      });
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-selected', 'false');
+      });
+
+      if (target) {
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        if (btn.getAttribute('data-lang') === safeLang) {
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+        }
+      });
+
+      document.documentElement.lang = safeLang;
+    }
+
+    function getQueryLang() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        return params.get('lang') || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function init() {
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var selected = btn.getAttribute('data-lang') || 'en';
+          switchLang(selected, true);
+        });
+      });
+
+      var queryLang = getQueryLang();
+      var savedLang = '';
+
+      if (!queryLang) {
+        try {
+          savedLang = localStorage.getItem('rebell_pref_lang') || '';
+        } catch (e) {
+          savedLang = '';
+        }
+        if (!savedLang) {
+          try {
+            savedLang = sessionStorage.getItem('rebell_pref_lang') || '';
+          } catch (e) {
+            savedLang = '';
+          }
+        }
+      }
+
+      var initialLang = queryLang || savedLang || 'en';
+      switchLang(initialLang, Boolean(queryLang));
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
     }
   </script>
 </body>
