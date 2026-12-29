@@ -131,7 +131,7 @@
     <div class="header">
       <div>
         <h1>PingRadar</h1>
-        <div class="last-updated">Effective Date: November 20, 2026</div>
+        <div class="last-updated" id="last-updated">Last Updated: December 29, 2026</div>
       </div>
     </div>
 
@@ -148,6 +148,8 @@
       <button class="lang-btn" data-lang="de" onclick="switchLang('de')">Deutsch</button>
       <button class="lang-btn" data-lang="id" onclick="switchLang('id')">Bahasa Indonesia</button>
       <button class="lang-btn" data-lang="hi" onclick="switchLang('hi')">हिन्दी</button>
+      <button class="lang-btn" data-lang="fil" onclick="switchLang('fil')">Filipino</button>
+      <button class="lang-btn" data-lang="vi" onclick="switchLang('vi')">Tiếng Việt</button>
     </div>
 
     <!-- English Version (Default) -->
@@ -159,15 +161,17 @@
       <p>PingRadar scans for nearby Bluetooth Low Energy (BLE) advertisements and measures Received Signal Strength Indication (RSSI) purely in real-time on your device:</p>
       <ul>
         <li><strong>No Cloud Tracking:</strong> All device scanning, signal calculations, distance estimations, and audio ping synthesis occur entirely locally on your phone.</li>
-        <li><strong>No Location Logging:</strong> The App does not record, log, or track your physical GPS coordinates or location history.</li>
+        <li><strong>No Server Location Logging:</strong> The App never uploads, logs, or tracks your physical GPS coordinates or movement history to any developer or external server.</li>
+        <li><strong>Local "Last Seen" Storage:</strong> The "Last Seen" timestamp and location for your devices are stored exclusively locally on your phone (via Android Preferences DataStore) and are never transmitted to any developer server.</li>
         <li><strong>Device Identifiers:</strong> MAC addresses and Bluetooth device names are used strictly in real-time within the active UI and are never sent to any external servers.</li>
       </ul>
 
       <h2>3. Device Permissions Used</h2>
-      <p>The App requests only the permissions necessary to provide device radar and haptic feedback:</p>
+      <p>The App requests only the permissions necessary to provide device radar, alerts, and haptic feedback:</p>
       <ul>
         <li><strong>Bluetooth Scan &amp; Connect (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>):</strong> Required on Android 12+ to detect nearby Bluetooth accessories (e.g., AirPods, smartwatches) and display their broadcasted signal strength.</li>
-        <li><strong>Location Permission (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Essential because the Android operating system classifies Bluetooth device discovery (BLE beacons and Classic Bluetooth radio scanning) as location-related. Without it, Android filters out many nearby devices. PingRadar's own scanning features never record, store, or transmit your GPS coordinates or location history to any developer server. However, in the free version, if you grant location permission to the App, the Google Mobile Ads SDK (AdMob) may collect and use coarse (approximate) location data to improve the geographical relevance of advertisements (see Section 4 for details; the Pro version does not serve ads via the ad SDK).</li>
+        <li><strong>Location Permission (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Essential because the Android operating system classifies Bluetooth device discovery (BLE beacons and Classic Bluetooth radio scanning) as location-related. Without it, Android filters out many nearby devices. PingRadar's own scanning features never transmit your GPS coordinates or location history to any developer server (any "Last Seen" record stays strictly on-device in Preferences DataStore). However, in the free version, if you grant location permission to the App, the Google Mobile Ads SDK (AdMob) may collect and use coarse (approximate) location data to improve the geographical relevance of advertisements (see Section 4 for details; the Pro version does not serve ads via the ad SDK).</li>
+        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used exclusively to deliver Left-Behind (disconnect) alerts and Background Rediscovery alert notifications.</li>
         <li><strong>Vibration (<code>VIBRATE</code>):</strong> Used exclusively to deliver tactile proximity pulses when approaching a tracked device.</li>
         <li><strong>Google Play Billing (<code>BILLING</code>):</strong> Used to securely manage optional one-time Pro purchases through Google Play's official billing system.</li>
       </ul>
@@ -201,15 +205,17 @@
       <p>本アプリは周囲のBluetooth Low Energy (BLE) 電波強度（RSSI）をリアルタイムで測定し、端末ローカル内のみで探査レーダーを処理します：</p>
       <ul>
         <li><strong>完全ローカル処理:</strong> デバイスのスキャン、シグナル強度の計算、距離推定、ガイガー音の生成はすべてお使いの端末内でのみ完結します。</li>
-        <li><strong>位置情報の非追跡:</strong> GPS座標や移動履歴の収集・追跡は一切行いません。</li>
+        <li><strong>サーバーへの位置情報非送信:</strong> GPS座標や移動履歴を外部または開発者サーバーへ収集・送信・追跡することは一切ありません。</li>
+        <li><strong>「最後に確認した時刻・場所（Last Seen）」の端末内保存:</strong> 機器の最後に確認した時刻および場所（Last Seen）のデータは、お使いの端末内（Preferences DataStore）にのみローカル保存され、開発者サーバーへ一切送信されません。</li>
         <li><strong>デバイス識別情報:</strong> 検出されたMACアドレスや機器名は、アプリ画面上の表示および探査のためにのみ一時的に使用され、外部サーバーに送信されることはありません。</li>
       </ul>
 
       <h2>3. 使用する権限について</h2>
-      <p>本アプリは機器探知および触覚フィードバックに必要な最小限の権限のみを使用します：</p>
+      <p>本アプリは機器探知、アラート通知および触覚フィードバックに必要な最小限の権限のみを使用します：</p>
       <ul>
         <li><strong>Bluetooth権限 (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>):</strong> Android 12以降において、付近のイヤホンやスマートウォッチの電波強度を検知・測定するために使用します。</li>
-        <li><strong>位置情報権限 (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> AndroidのOS仕様上、Bluetooth機器の検出（BLEビーコンおよびクラシックBluetooth電波スキャン）に不可欠なため要求されます。許可がない場合、周囲の多くの機器がOSにより除外されます。PingRadar自身の探査機能（開発者側）がユーザーのGPS座標や移動履歴を記録・保存・独自サーバーへ送信することは一切ありません。ただし、無料版においては、ユーザーがアプリに位置情報権限を許可している場合、広告の地理的な関連性を高めるために Google Mobile Ads SDK（AdMob）がおおよその位置情報（coarse / approximate location）を収集・利用する場合があります（詳細は第4項をご確認ください。なお、Pro版では広告SDKによる広告配信自体が行われません）。</li>
+        <li><strong>位置情報権限 (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> AndroidのOS仕様上、Bluetooth機器の検出（BLEビーコンおよびクラシックBluetooth電波スキャン）に不可欠なため要求されます。許可がない場合、周囲の多くの機器がOSにより除外されます。PingRadar自身の機能（開発者側）がユーザーのGPS座標や移動履歴を独自サーバーへ送信することは一切ありません（Last Seen記録も端末内のPreferences DataStoreのみに保存されます）。ただし、無料版においては、ユーザーがアプリに位置情報権限を許可している場合、広告の地理的な関連性を高めるために Google Mobile Ads SDK（AdMob）がおおよその位置情報（coarse / approximate location）を収集・利用する場合があります（詳細は第4項をご確認ください。なお、Pro版では広告SDKによる広告配信自体が行われません）。</li>
+        <li><strong>通知権限 (<code>POST_NOTIFICATIONS</code>):</strong> 置き忘れ防止アラートおよびバックグラウンド再発見アラートの通知を行うためのみに使用します。</li>
         <li><strong>バイブレーション (<code>VIBRATE</code>):</strong> 探査対象に近づいた際の触覚パルス通知にのみ使用します。</li>
         <li><strong>Google Play Billing (<code>BILLING</code>):</strong> Pro版（買い切り）の安全な決済処理にのみ使用します。</li>
       </ul>
@@ -243,15 +249,17 @@
       <p>PingRadar 会实时扫描附近的低功耗蓝牙 (BLE) 广播并测量接收信号强度指示 (RSSI)，所有处理均在您的设备本地完成：</p>
       <ul>
         <li><strong>无云端追踪：</strong>所有设备扫描、信号计算、距离估算及音频 Ping 合成均完全在您的手机本地进行。</li>
-        <li><strong>无位置记录：</strong>本应用不会记录、存储或追踪您的实际 GPS 坐标或位置历史记录。</li>
+        <li><strong>不向服务器上传位置历史：</strong>本应用绝不会将您的物理 GPS 坐标或移动历史上传或追踪至任何开发者或外部服务器。</li>
+        <li><strong>“最后出现时间与位置 (Last Seen)”仅限本地保存：</strong>设备的“最后出现时间与位置 (Last Seen)”数据仅存储在您的设备本地（通过 Preferences DataStore），绝不会发送至任何开发者服务器。</li>
         <li><strong>设备标识符：</strong>MAC 地址和蓝牙设备名称仅在活动界面中实时使用，绝不会发送到任何外部服务器。</li>
       </ul>
 
       <h2>3. 所使用的设备权限</h2>
-      <p>本应用仅申请提供设备雷达和触觉反馈所必需的权限：</p>
+      <p>本应用仅申请提供设备雷达、防丢提醒和触觉反馈所必需的权限：</p>
       <ul>
         <li><strong>蓝牙扫描与连接 (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>)：</strong>在 Android 12+ 上必需，用于检测附近的蓝牙配件（例如 AirPods、智能手表）并显示其广播的信号强度。</li>
-        <li><strong>位置权限 (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>)：</strong>由于 Android 操作系统规范要求，位置权限是检测蓝牙设备（BLE 信标和传统蓝牙无线电扫描）所必需的。若未授予此权限，Android 将过滤掉许多附近设备。PingRadar 自身的扫描功能（开发者侧）绝不会记录、存储您的 GPS 坐标或位置历史记录，也绝不会发送至任何自有服务器。但在免费版中，如果您已向本应用授予位置权限，Google Mobile Ads SDK (AdMob) 可能会收集并使用大致位置信息（coarse / approximate location）以提升广告的地理相关性（详见第 4 节；Pro 版不会通过广告 SDK 投放广告）。</li>
+        <li><strong>位置权限 (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>)：</strong>由于 Android 操作系统规范要求，位置权限是检测蓝牙设备（BLE 信标和传统蓝牙无线电扫描）所必需的。若未授予此权限，Android 将过滤掉许多附近设备。PingRadar 自身的功能（开发者侧）绝不会将您的 GPS 坐标或位置历史发送至任何自有服务器（“最后出现”记录也仅保留在设备本地的 Preferences DataStore 中）。但在免费版中，如果您已向本应用授予位置权限，Google Mobile Ads SDK (AdMob) 可能会收集并使用大致位置信息（coarse / approximate location）以提升广告的地理相关性（详见第 4 节；Pro 版不会通过广告 SDK 投放广告）。</li>
+        <li><strong>通知权限 (<code>POST_NOTIFICATIONS</code>)：</strong>仅用于发送防遗忘（断开连接）提醒及后台重新发现设备的警报通知。</li>
         <li><strong>震动 (<code>VIBRATE</code>)：</strong>仅用于在接近被追踪设备时提供触觉接近脉冲反馈。</li>
         <li><strong>Google Play 结算 (<code>BILLING</code>)：</strong>用于通过 Google Play 官方结算系统安全管理可选的一次性 Pro 购买。</li>
       </ul>
@@ -285,15 +293,17 @@
       <p>PingRadar 會即時掃描附近的低功耗藍牙 (BLE) 廣播並測量接收訊號強度指示 (RSSI)，所有處理均在您的裝置本機完成：</p>
       <ul>
         <li><strong>無雲端追蹤：</strong>所有裝置掃描、訊號計算、距離估算以及音訊 Ping 合成均完全在您的手機本機進行。</li>
-        <li><strong>無位置記錄：</strong>本應用程式不會記錄、儲存或追蹤您的實際 GPS 座標或位置歷史紀錄。</li>
+        <li><strong>不向伺服器上傳位置歷程：</strong>本應用程式絕不會將您的實際 GPS 座標或移動軌跡上傳或追蹤至任何開發者或外部伺服器。</li>
+        <li><strong>「最後出現時間與位置 (Last Seen)」僅限本機儲存：</strong>裝置的「最後出現時間與位置 (Last Seen)」資訊僅儲存於您的裝置本機（透過 Preferences DataStore），絕不會傳送至任何開發者伺服器。</li>
         <li><strong>裝置識別碼：</strong>MAC 位址和藍牙裝置名稱僅在作用中介面中即時使用，絕不會傳送至任何外部伺服器。</li>
       </ul>
 
       <h2>3. 所使用的裝置權限</h2>
-      <p>本應用程式僅要求提供裝置雷達和觸覺回饋所必需的權限：</p>
+      <p>本應用程式僅要求提供裝置雷達、遺落提醒和觸覺回饋所必需的權限：</p>
       <ul>
         <li><strong>藍牙掃描與連線 (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>)：</strong>在 Android 12+ 上為必要權限，用於偵測附近的藍牙配件（例如 AirPods、智慧手錶）並顯示其廣播的訊號強度。</li>
-        <li><strong>位置權限 (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>)：</strong>因 Android 作業系統規範要求，位置權限是偵測藍牙裝置（BLE 信標與傳統藍牙無線電掃描）所必需的權限。若無此權限，Android 將篩除許多附近的裝置。PingRadar 本身的掃描功能（開發者端）絕不會記錄、儲存您的 GPS 座標或位置歷史紀錄，也絕不會傳送至任何自有伺服器。然而，在免費版本中，若您已向本應用程式授予位置權限，Google Mobile Ads SDK (AdMob) 可能會收集並使用約略位置資訊（coarse / approximate location）以提升廣告的地理相關性（詳情請見第 4 節；Pro 版不會透過廣告 SDK 投放廣告）。</li>
+        <li><strong>位置權限 (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>)：</strong>因 Android 作業系統規範要求，位置權限是偵測藍牙裝置（BLE 信標與傳統藍牙無線電掃描）所必需的權限。若無此權限，Android 將篩除許多附近的裝置。PingRadar 本身的功能（開發者端）絕不會將您的 GPS 座標或位置歷史紀錄傳送至任何自有伺服器（「最後出現」紀錄亦僅保留於本機 Preferences DataStore 中）。然而，在免費版本中，若您已向本應用程式授予位置權限，Google Mobile Ads SDK (AdMob) 可能會收集並使用約略位置資訊（coarse / approximate location）以提升廣告的地理相關性（詳情請見第 4 節；Pro 版不會透過廣告 SDK 投放廣告）。</li>
+        <li><strong>通知權限 (<code>POST_NOTIFICATIONS</code>)：</strong>僅用於發送防遺落（斷線）提醒及背景重新發現裝置的警報通知。</li>
         <li><strong>震動 (<code>VIBRATE</code>)：</strong>僅用於在接近受追蹤裝置時提供觸覺接近脈衝。</li>
         <li><strong>Google Play 帳單 (<code>BILLING</code>)：</strong>用於透過 Google Play 官方帳單系統安全管理選購的一次性 Pro 購買。</li>
       </ul>
@@ -327,15 +337,17 @@
       <p>PingRadar는 주변의 BLE(Bluetooth Low Energy) 신호를 스캔하고 실시간으로 수신 신호 강도 표시(RSSI)를 기기 내에서만 측정합니다:</p>
       <ul>
         <li><strong>클라우드 추적 없음:</strong> 모든 기기 스캔, 신호 계산, 거리 추정 및 오디오 핑 합성은 전적으로 휴대폰 내부에서 로컬로 수행됩니다.</li>
-        <li><strong>위치 기록 없음:</strong> 본 앱은 실제 GPS 좌표나 위치 기록을 기록, 로깅 또는 추적하지 않습니다.</li>
+        <li><strong>서버 위치 추적 없음:</strong> 본 앱은 사용자의 실제 GPS 좌표나 이동 경로를 개발자 또는 외부 서버로 업로드·추적하지 않습니다.</li>
+        <li><strong>'마지막 확인 시간·위치(Last Seen)' 기기 내 로컬 저장:</strong> 기기의 마지막 확인 시간 및 위치(Last Seen) 기록은 사용자의 기기 내부(Preferences DataStore)에만 로컬로 저장되며, 개발자 서버로 일절 전송되지 않습니다.</li>
         <li><strong>기기 식별자:</strong> MAC 주소 및 Bluetooth 기기 이름은 활성 UI 내에서 실시간으로만 사용되며 외부 서버로 전송되지 않습니다.</li>
       </ul>
 
       <h2>3. 사용하는 기기 권한</h2>
-      <p>본 앱은 기기 레이더 및 햅틱 피드백을 제공하는 데 필요한 최소한의 권한만 요청합니다:</p>
+      <p>본 앱은 기기 레이더, 알림 및 햅틱 피드백을 제공하는 데 필요한 최소한의 권한만 요청합니다:</p>
       <ul>
         <li><strong>Bluetooth 스캔 및 연결 (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>):</strong> Android 12 이상에서 주변 Bluetooth 액세서리(예: AirPods, 스마트워치)를 감지하고 브로드캐스트되는 신호 강도를 표시하기 위해 필요합니다.</li>
-        <li><strong>위치 권한 (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Android 운영체제 사양상 Bluetooth 기기 검색(BLE 비콘 및 클래식 Bluetooth 전파 스캔)에 필수적이므로 위치 권한을 요청합니다. 이 권한이 없으면 Android에서 주변의 많은 기기를 필터링하여 제외합니다. PingRadar 자체 스캔 기능(개발자 측)은 사용자의 GPS 좌표나 이동 기록을 기록·저장하거나 자체 서버로 전송하지 않습니다. 다만 무료 버전에서는 사용자가 앱에 위치 권한을 허용한 경우, 광고의 지리적 관련성을 높이기 위해 Google Mobile Ads SDK(AdMob)가 대략적인 위치 정보(coarse / approximate location)를 수집·이용할 수 있습니다(자세한 내용은 제4조 참고. Pro 버전에서는 광고 SDK를 통한 광고가 제공되지 않습니다).</li>
+        <li><strong>위치 권한 (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Android 운영체제 사양상 Bluetooth 기기 검색(BLE 비콘 및 클래식 Bluetooth 전파 스캔)에 필수적이므로 위치 권한을 요청합니다. 이 권한이 없으면 Android에서 주변의 많은 기기를 필터링하여 제외합니다. PingRadar 자체 기능(개발자 측)은 사용자의 GPS 좌표나 이동 기록을 자체 서버로 전송하지 않습니다(마지막 확인 기록 또한 기기 내 Preferences DataStore에만 저장됩니다). 다만 무료 버전에서는 사용자가 앱에 위치 권한을 허용한 경우, 광고의 지리적 관련성을 높이기 위해 Google Mobile Ads SDK(AdMob)가 대략적인 위치 정보(coarse / approximate location)를 수집·이용할 수 있습니다(자세한 내용은 제4조 참고. Pro 버전에서는 광고 SDK를 통한 광고가 제공되지 않습니다).</li>
+        <li><strong>알림 권한 (<code>POST_NOTIFICATIONS</code>):</strong> 두고 내림/분실 방지 알림 및 백그라운드 재발견 알림을 전송하기 위해서만 사용됩니다.</li>
         <li><strong>진동 (<code>VIBRATE</code>):</strong> 추적 중인 기기에 접근할 때 촉각 근접 펄스를 전달하기 위해서만 사용됩니다.</li>
         <li><strong>Google Play 결제 (<code>BILLING</code>):</strong> Google Play 공식 결제 시스템을 통해 선택적 1회성 Pro 구매를 안전하게 관리하기 위해 사용됩니다.</li>
       </ul>
@@ -369,15 +381,17 @@
       <p>PingRadar escanea las señales de Bluetooth Low Energy (BLE) cercanas y mide la indicación de intensidad de la señal recibida (RSSI) en tiempo real exclusivamente en su dispositivo:</p>
       <ul>
         <li><strong>Sin seguimiento en la nube:</strong> Todo el escaneo de dispositivos, cálculos de señales, estimaciones de distancia y síntesis de pings de audio ocurren completamente de forma local en su teléfono.</li>
-        <li><strong>Sin registro de ubicación:</strong> La Aplicación no registra, guarda ni rastrea sus coordenadas GPS físicas ni su historial de ubicaciones.</li>
+        <li><strong>Sin seguimiento en servidores:</strong> La Aplicación nunca carga, registra ni rastrea sus coordenadas GPS físicas ni su historial de movimientos en servidores del desarrollador o externos.</li>
+        <li><strong>Almacenamiento local de «Última vez visto» (Last Seen):</strong> La hora y la ubicación de última detección («Last Seen») de sus dispositivos se guardan exclusivamente de forma local en su teléfono (mediante Preferences DataStore) y nunca se transmiten a ningún servidor del desarrollador.</li>
         <li><strong>Identificadores de dispositivo:</strong> Las direcciones MAC y los nombres de dispositivos Bluetooth se utilizan estrictamente en tiempo real dentro de la interfaz activa y nunca se envían a ningún servidor externo.</li>
       </ul>
 
       <h2>3. Permisos del dispositivo utilizados</h2>
-      <p>La Aplicación solicita únicamente los permisos necesarios para proporcionar el radar de dispositivos y la respuesta háptica:</p>
+      <p>La Aplicación solicita únicamente los permisos necesarios para proporcionar el radar de dispositivos, alertas y respuesta háptica:</p>
       <ul>
         <li><strong>Escaneo y conexión Bluetooth (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>):</strong> Requerido en Android 12+ para detectar accesorios Bluetooth cercanos (p. ej., AirPods, relojes inteligentes) y mostrar la intensidad de su señal emitida.</li>
-        <li><strong>Permiso de ubicación (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Esencial porque el sistema operativo Android clasifica el descubrimiento de dispositivos Bluetooth (balizas BLE y escaneo de radio Bluetooth clásico) como relacionado con la ubicación. Sin él, Android filtra y descarta muchos dispositivos cercanos. Las funciones de escaneo propias de PingRadar nunca registran, almacenan ni transmiten sus coordenadas GPS ni su historial de ubicaciones a ningún servidor del desarrollador. Sin embargo, en la versión gratuita, si concede permiso de ubicación a la Aplicación, el SDK de Google Mobile Ads (AdMob) puede recopilar y usar la ubicación aproximada (coarse location) para mejorar la relevancia geográfica de los anuncios (consulte la Sección 4; la versión Pro no muestra anuncios mediante el SDK).</li>
+        <li><strong>Permiso de ubicación (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Esencial porque el sistema operativo Android clasifica el descubrimiento de dispositivos Bluetooth (balizas BLE y escaneo de radio Bluetooth clásico) como relacionado con la ubicación. Sin él, Android filtra y descarta muchos dispositivos cercanos. Las funciones propias de PingRadar nunca transmiten sus coordenadas GPS ni su historial de ubicaciones a ningún servidor del desarrollador (cualquier registro de «Última vez visto» permanece estrictamente en el dispositivo en Preferences DataStore). Sin embargo, en la versión gratuita, si concede permiso de ubicación a la Aplicación, el SDK de Google Mobile Ads (AdMob) puede recopilar y usar la ubicación aproximada (coarse location) para mejorar la relevancia geográfica de los anuncios (consulte la Sección 4; la versión Pro no muestra anuncios mediante el SDK).</li>
+        <li><strong>Notificaciones (<code>POST_NOTIFICATIONS</code>):</strong> Se utiliza exclusivamente para enviar alertas de olvido (desconexión) y alertas de redescubrimiento en segundo plano.</li>
         <li><strong>Vibración (<code>VIBRATE</code>):</strong> Se utiliza exclusivamente para emitir pulsos táctiles de proximidad al acercarse a un dispositivo rastreado.</li>
         <li><strong>Facturación de Google Play (<code>BILLING</code>):</strong> Se utiliza para gestionar de forma segura las compras únicas opcionales de Pro a través del sistema de facturación oficial de Google Play.</li>
       </ul>
@@ -411,15 +425,17 @@
       <p>O PingRadar busca anúncios de Bluetooth Low Energy (BLE) próximos e mede o Indicador de Força do Sinal Recebido (RSSI) puramente em tempo real no seu dispositivo:</p>
       <ul>
         <li><strong>Sem rastreamento na nuvem:</strong> Todas as verificações de dispositivos, cálculos de sinal, estimativas de distância e síntese de pings de áudio ocorrem inteiramente de forma local no seu telefone.</li>
-        <li><strong>Sem registro de localização:</strong> O Aplicativo não registra, armazena nem rastreia suas coordenadas físicas de GPS ou histórico de localização.</li>
+        <li><strong>Sem rastreamento em servidores:</strong> O Aplicativo nunca envia, registra ou rastreia suas coordenadas físicas de GPS ou histórico de deslocamentos para servidores do desenvolvedor ou externos.</li>
+        <li><strong>Armazenamento local de "Visto por último" (Last Seen):</strong> O horário e a localização de última detecção ("Last Seen") dos seus dispositivos são salvos exclusivamente no armazenamento local do seu celular (via Preferences DataStore) e nunca são transmitidos para qualquer servidor do desenvolvedor.</li>
         <li><strong>Identificadores de dispositivo:</strong> Endereços MAC e nomes de dispositivos Bluetooth são usados estritamente em tempo real dentro da interface ativa e nunca são enviados para servidores externos.</li>
       </ul>
 
       <h2>3. Permissões de dispositivo utilizadas</h2>
-      <p>O Aplicativo solicita apenas as permissões necessárias para fornecer o radar do dispositivo e o feedback tátil:</p>
+      <p>O Aplicativo solicita apenas as permissões necessárias para fornecer o radar de dispositivos, alertas e feedback tátil:</p>
       <ul>
         <li><strong>Escaneamento e conexão Bluetooth (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>):</strong> Necessário no Android 12+ para detectar acessórios Bluetooth próximos (por exemplo, AirPods, smartwatches) e exibir a intensidade do sinal transmitido.</li>
-        <li><strong>Permissão de localização (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Essencial porque o sistema operacional Android classifica a descoberta de dispositivos Bluetooth (beacons BLE e verificação de rádio Bluetooth clássico) como relacionada à localização. Sem ela, o Android filtra e oculta muitos dispositivos próximos. Os recursos de varredura do próprio PingRadar nunca registram, armazenam ou enviam suas coordenadas de GPS ou histórico de localização para qualquer servidor do desenvolvedor. No entanto, na versão gratuita, caso você conceda permissão de localização ao Aplicativo, o SDK Google Mobile Ads (AdMob) poderá coletar e usar a localização aproximada (coarse location) para melhorar a relevância geográfica dos anúncios (consulte a Seção 4; a versão Pro não exibe anúncios via SDK).</li>
+        <li><strong>Permissão de localização (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Essencial porque o sistema operacional Android classifica a descoberta de dispositivos Bluetooth (beacons BLE e verificação de rádio Bluetooth clássico) como relacionada à localização. Sem ela, o Android filtra e oculta muitos dispositivos próximos. Os recursos próprios do PingRadar nunca enviam suas coordenadas de GPS ou histórico de localização para qualquer servidor do desenvolvedor (qualquer registro de "Visto por último" permanece estritamente no aparelho, no Preferences DataStore). No entanto, na versão gratuita, caso você conceda permissão de localização ao Aplicativo, o SDK Google Mobile Ads (AdMob) poderá coletar e usar a localização aproximada (coarse location) para melhorar a relevância geográfica dos anúncios (consulte a Seção 4; a versão Pro não exibe anúncios via SDK).</li>
+        <li><strong>Notificações (<code>POST_NOTIFICATIONS</code>):</strong> Usada exclusivamente para enviar alertas de esquecimento (desconexão) e alertas de redescoberta em segundo plano.</li>
         <li><strong>Vibração (<code>VIBRATE</code>):</strong> Usado exclusivamente para fornecer pulsos táteis de proximidade ao se aproximar de um dispositivo rastreado.</li>
         <li><strong>Faturamento do Google Play (<code>BILLING</code>):</strong> Usado para gerenciar com segurança compras opcionais e únicas da versão Pro por meio do sistema oficial de faturamento do Google Play.</li>
       </ul>
@@ -453,15 +469,17 @@
       <p>PingRadar analyse les signaux Bluetooth Low Energy (BLE) à proximité et mesure l'indicateur de puissance du signal reçu (RSSI) en temps réel exclusivement sur votre appareil :</p>
       <ul>
         <li><strong>Aucun suivi dans le cloud :</strong> Toutes les analyses d'appareils, calculs de signaux, estimations de distance et synthèses de signaux sonores (pings) ont lieu entièrement localement sur votre téléphone.</li>
-        <li><strong>Aucun enregistrement de localisation :</strong> L'Application n'enregistre, ne consigne ni ne suit vos coordonnées GPS réelles ou votre historique de localisation.</li>
+        <li><strong>Aucun suivi sur serveur :</strong> L'Application n'envoie, ne consigne ni ne suit vos coordonnées GPS réelles ou votre historique de déplacements sur des serveurs du développeur ou externes.</li>
+        <li><strong>Stockage local « Vu pour la dernière fois » (Last Seen) :</strong> L'heure et le lieu de dernière détection (« Last Seen ») sont stockés exclusivement en local sur votre téléphone (via Preferences DataStore) et ne sont jamais transmis à aucun serveur du développeur.</li>
         <li><strong>Identifiants d'appareil :</strong> Les adresses MAC et les noms d'appareils Bluetooth sont utilisés strictement en temps réel au sein de l'interface active et ne sont jamais envoyés à des serveurs externes.</li>
       </ul>
 
       <h2>3. Autorisations de l'appareil utilisées</h2>
-      <p>L'Application ne demande que les autorisations nécessaires pour fournir le radar d'appareils et le retour haptique :</p>
+      <p>L'Application ne demande que les autorisations nécessaires pour fournir le radar d'appareils, les alertes et le retour haptique :</p>
       <ul>
         <li><strong>Recherche et connexion Bluetooth (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>) :</strong> Requis sous Android 12+ pour détecter les accessoires Bluetooth à proximité (ex. AirPods, montres connectées) et afficher la force de leur signal émis.</li>
-        <li><strong>Autorisation de localisation (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>) :</strong> Indispensable car le système d'exploitation Android classe la détection d'appareils Bluetooth (balises BLE et analyse radio Bluetooth classique) comme liée à la localisation. Sans cette autorisation, Android filtre de nombreux appareils à proximité. Les fonctions de recherche propres à PingRadar n'enregistrent, ne stockent et ne transmettent jamais vos coordonnées GPS ou votre historique de localisation vers un serveur du développeur. Toutefois, dans la version gratuite, si vous accordez l'autorisation de localisation à l'Application, le SDK Google Mobile Ads (AdMob) peut collecter et utiliser la localisation approximative (coarse location) afin d'améliorer la pertinence géographique des annonces (voir la Section 4 ; la version Pro n'affiche pas de publicités via le SDK).</li>
+        <li><strong>Autorisation de localisation (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>) :</strong> Indispensable car le système d'exploitation Android classe la détection d'appareils Bluetooth (balises BLE et analyse radio Bluetooth classique) comme liée à la localisation. Sans cette autorisation, Android filtre de nombreux appareils à proximité. Les fonctions propres à PingRadar ne transmettent jamais vos coordonnées GPS ou votre historique de localisation vers un serveur du développeur (tout enregistrement « Vu pour la dernière fois » reste strictement sur l'appareil dans Preferences DataStore). Toutefois, dans la version gratuite, si vous accordez l'autorisation de localisation à l'Application, le SDK Google Mobile Ads (AdMob) peut collecter et utiliser la localisation approximative (coarse location) afin d'améliorer la pertinence géographique des annonces (voir la Section 4 ; la version Pro n'affiche pas de publicités via le SDK).</li>
+        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>) :</strong> Utilisée exclusivement pour envoyer les alertes d'oubli (déconnexion) et les alertes de redécouverte en arrière-plan.</li>
         <li><strong>Vibration (<code>VIBRATE</code>) :</strong> Utilisée exclusivement pour émettre des impulsions tactiles de proximité à l'approche d'un appareil suivi.</li>
         <li><strong>Facturation Google Play (<code>BILLING</code>) :</strong> Utilisée pour gérer de manière sécurisée les achats ponctuels facultatifs de la version Pro via le système officiel de facturation Google Play.</li>
       </ul>
@@ -495,15 +513,17 @@
       <p>PingRadar sucht nach Bluetooth Low Energy (BLE)-Signalen in der Nähe und misst die Empfangsfeldstärke (RSSI) in Echtzeit ausschließlich auf Ihrem Gerät:</p>
       <ul>
         <li><strong>Kein Cloud-Tracking:</strong> Alle Gerätescans, Signalberechnungen, Entfernungsschätzungen und Audio-Ping-Synthesen erfolgen vollständig lokal auf Ihrem Smartphone.</li>
-        <li><strong>Keine Standorterfassung:</strong> Die App speichert, protokolliert oder verfolgt weder Ihre physischen GPS-Koordinaten noch Ihren Standortverlauf.</li>
+        <li><strong>Keine Server-Standortverfolgung:</strong> Die App überträgt oder verfolgt weder Ihre physischen GPS-Koordinaten noch Ihren Standortverlauf an Entwickler- oder externe Server.</li>
+        <li><strong>Lokale „Zuletzt gesehen“-Speicherung (Last Seen):</strong> Der Zeitstempel und der zuletzt bekannte Standort („Zuletzt gesehen“) Ihrer Geräte werden ausschließlich lokal auf Ihrem Smartphone (über Android Preferences DataStore) gespeichert und niemals an Entwicklerserver übertragen.</li>
         <li><strong>Gerätekennungen:</strong> MAC-Adressen und Bluetooth-Gerätenamen werden ausschließlich in Echtzeit in der aktiven Benutzeroberfläche verwendet und niemals an externe Server gesendet.</li>
       </ul>
 
       <h2>3. Verwendete Geräteberechtigungen</h2>
-      <p>Die App fordert nur die Berechtigungen an, die für das Geräteradar und das haptische Feedback erforderlich sind:</p>
+      <p>Die App fordert nur die Berechtigungen an, die für das Geräteradar, Warnmeldungen und das haptische Feedback erforderlich sind:</p>
       <ul>
         <li><strong>Bluetooth-Scan &amp; -Verbindung (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>):</strong> Erforderlich ab Android 12+, um Bluetooth-Zubehör in der Nähe (z. B. AirPods, Smartwatches) zu erkennen und deren gesendete Signalstärke anzuzeigen.</li>
-        <li><strong>Standortberechtigung (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Unerlässlich, da das Android-Betriebssystem das Erkennen von Bluetooth-Geräten (BLE-Beacons und klassischer Bluetooth-Funkscan) als standortbezogen einstuft. Ohne diese Berechtigung filtert Android viele Geräte in der Nähe heraus. Die eigenen Scanfunktionen von PingRadar erfassen, speichern oder übertragen Ihre GPS-Koordinaten oder Ihren Standortverlauf niemals an Entwicklerserver. Wenn Sie der App jedoch in der kostenlosen Version die Standortberechtigung erteilen, kann das Google Mobile Ads SDK (AdMob) den ungefähren Standort (coarse / approximate location) erheben und nutzen, um die geografische Relevanz von Anzeigen zu verbessern (Details siehe Abschnitt 4; die Pro-Version schaltet keine Werbung über das Ad-SDK).</li>
+        <li><strong>Standortberechtigung (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Unerlässlich, da das Android-Betriebssystem das Erkennen von Bluetooth-Geräten (BLE-Beacons und klassischer Bluetooth-Funkscan) als standortbezogen einstuft. Ohne diese Berechtigung filtert Android viele Geräte in der Nähe heraus. Die eigenen Funktionen von PingRadar übertragen Ihre GPS-Koordinaten oder Ihren Standortverlauf niemals an Entwicklerserver (auch „Zuletzt gesehen“-Einträge verbleiben ausschließlich lokal im Preferences DataStore). Wenn Sie der App jedoch in der kostenlosen Version die Standortberechtigung erteilen, kann das Google Mobile Ads SDK (AdMob) den ungefähren Standort (coarse / approximate location) erheben und nutzen, um die geografische Relevanz von Anzeigen zu verbessern (Details siehe Abschnitt 4; die Pro-Version schaltet keine Werbung über das Ad-SDK).</li>
+        <li><strong>Benachrichtigungen (<code>POST_NOTIFICATIONS</code>):</strong> Wird ausschließlich verwendet, um Vergessenswarnungen (bei Verbindungsabbruch) und Wiedererkennungs-Benachrichtigungen im Hintergrund anzuzeigen.</li>
         <li><strong>Vibration (<code>VIBRATE</code>):</strong> Wird ausschließlich verwendet, um fühlbare Näherungsimpulse auszulösen, wenn Sie sich einem verfolgten Gerät nähern.</li>
         <li><strong>Google Play-Abrechnung (<code>BILLING</code>):</strong> Wird verwendet, um optionale einmalige Pro-Käufe über das offizielle Abrechnungssystem von Google Play sicher zu verwalten.</li>
       </ul>
@@ -537,15 +557,17 @@
       <p>PingRadar memindai sinyal Bluetooth Low Energy (BLE) di sekitar dan mengukur Received Signal Strength Indication (RSSI) murni secara real-time pada perangkat Anda:</p>
       <ul>
         <li><strong>Tanpa Pelacakan Cloud:</strong> Semua pemindaian perangkat, penghitungan sinyal, estimasi jarak, dan sintesis audio ping terjadi sepenuhnya secara lokal di ponsel Anda.</li>
-        <li><strong>Tanpa Pencatatan Lokasi:</strong> Aplikasi tidak merekam, mencatat, atau melacak koordinat GPS fisik atau riwayat lokasi Anda.</li>
+        <li><strong>Tanpa Pelacakan Lokasi ke Server:</strong> Aplikasi tidak pernah mengunggah, mencatat, atau melacak koordinat GPS fisik maupun riwayat lokasi Anda ke server pengembang atau server eksternal.</li>
+        <li><strong>Penyimpanan Lokal "Terakhir Dilihat" (Last Seen):</strong> Waktu dan lokasi terakhir terlihat ("Last Seen") perangkat Anda disimpan secara eksklusif secara lokal di ponsel Anda (melalui Preferences DataStore) dan tidak pernah dikirimkan ke server pengembang mana pun.</li>
         <li><strong>Pengenal Perangkat:</strong> Alamat MAC dan nama perangkat Bluetooth hanya digunakan secara real-time di dalam antarmuka aktif dan tidak pernah dikirim ke server eksternal mana pun.</li>
       </ul>
 
       <h2>3. Izin Perangkat yang Digunakan</h2>
-      <p>Aplikasi hanya meminta izin yang diperlukan untuk menyediakan radar perangkat dan umpan balik haptik:</p>
+      <p>Aplikasi hanya meminta izin yang diperlukan untuk menyediakan radar perangkat, peringatan, dan umpan balik haptik:</p>
       <ul>
         <li><strong>Pemindaian &amp; Sambungan Bluetooth (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>):</strong> Diperlukan pada Android 12+ untuk mendeteksi aksesori Bluetooth terdekat (misalnya AirPods, smartwatch) dan menampilkan kekuatan sinyal siarannya.</li>
-        <li><strong>Izin Lokasi (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Penting karena sistem operasi Android mengklasifikasikan penemuan perangkat Bluetooth (beacon BLE dan pemindaian radio Bluetooth Klasik) sebagai terkait lokasi. Tanpa izin ini, Android akan menyaring banyak perangkat di sekitar. Fitur pemindaian PingRadar sendiri tidak pernah merekam, menyimpan, atau mengirimkan koordinat GPS maupun riwayat lokasi Anda ke server pengembang mana pun. Namun, pada versi gratis, jika Anda memberikan izin lokasi kepada Aplikasi, Google Mobile Ads SDK (AdMob) dapat mengumpulkan dan menggunakan data lokasi perkiraan (coarse / approximate location) untuk meningkatkan relevansi geografis iklan (lihat Bagian 4; versi Pro tidak menayangkan iklan melalui SDK iklan).</li>
+        <li><strong>Izin Lokasi (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Penting karena sistem operasi Android mengklasifikasikan penemuan perangkat Bluetooth (beacon BLE dan pemindaian radio Bluetooth Klasik) sebagai terkait lokasi. Tanpa izin ini, Android akan menyaring banyak perangkat di sekitar. Fitur pemindaian PingRadar sendiri tidak pernah mengirimkan koordinat GPS maupun riwayat lokasi Anda ke server pengembang mana pun (catatan "Terakhir Dilihat" pun tetap tersimpan secara lokal di Preferences DataStore perangkat). Namun, pada versi gratis, jika Anda memberikan izin lokasi kepada Aplikasi, Google Mobile Ads SDK (AdMob) dapat mengumpulkan dan menggunakan data lokasi perkiraan (coarse / approximate location) untuk meningkatkan relevansi geografis iklan (lihat Bagian 4; versi Pro tidak menayangkan iklan melalui SDK iklan).</li>
+        <li><strong>Notifikasi (<code>POST_NOTIFICATIONS</code>):</strong> Digunakan secara eksklusif untuk mengirimkan peringatan tertinggal (putus koneksi) dan notifikasi penemuan kembali di latar belakang.</li>
         <li><strong>Getaran (<code>VIBRATE</code>):</strong> Digunakan secara eksklusif untuk memberikan getaran jarak taktil saat mendekati perangkat yang dilacak.</li>
         <li><strong>Penagihan Google Play (<code>BILLING</code>):</strong> Digunakan untuk mengelola pembelian Pro satu kali secara aman melalui sistem penagihan resmi Google Play.</li>
       </ul>
@@ -579,15 +601,17 @@
       <p>PingRadar आस-पास के Bluetooth Low Energy (BLE) प्रसारणों को स्कैन करता है और आपके डिवाइस पर पूरी तरह से रीयल-टाइम में Received Signal Strength Indication (RSSI) को मापता है:</p>
       <ul>
         <li><strong>कोई क्लाउड ट्रैकिंग नहीं:</strong> सभी डिवाइस स्कैनिंग, सिग्नल गणना, दूरी अनुमान और ऑडियो पिंग संश्लेषण पूरी तरह से आपके फ़ोन पर स्थानीय रूप से होते हैं।</li>
-        <li><strong>कोई स्थान लॉगिंग नहीं:</strong> ऐप आपके भौतिक GPS निर्देशांक या स्थान इतिहास को रिकॉर्ड, लॉग या ट्रैक नहीं करता है।</li>
+        <li><strong>सर्वर पर कोई स्थान ट्रैकिंग नहीं:</strong> ऐप आपके भौतिक GPS निर्देशांक या स्थान इतिहास को किसी डेवलपर या बाहरी सर्वर पर अपलोड या ट्रैक नहीं करता है।</li>
+        <li><strong>स्थानीय "अंतिम बार देखा गया" (Last Seen) संग्रहण:</strong> आपके उपकरणों का अंतिम बार देखा गया समय और स्थान ("Last Seen") केवल आपके फ़ोन पर स्थानीय रूप से (Android Preferences DataStore के माध्यम से) सहेजा जाता है और इसे कभी भी किसी डेवलपर सर्वर पर नहीं भेजा जाता है।</li>
         <li><strong>डिवाइस पहचानकर्ता:</strong> MAC पते और Bluetooth डिवाइस के नाम केवल सक्रिय UI के भीतर रीयल-टाइम में उपयोग किए जाते हैं और उन्हें कभी भी किसी बाहरी सर्वर पर नहीं भेजा जाता है।</li>
       </ul>
 
       <h2>3. उपयोग की जाने वाली डिवाइस अनुमतियाँ</h2>
-      <p>ऐप केवल डिवाइस रडार और हैप्टिक फीडबैक प्रदान करने के लिए आवश्यक अनुमतियों का ही अनुरोध करता है:</p>
+      <p>ऐप केवल डिवाइस रडार, अलर्ट और हैप्टिक फीडबैक प्रदान करने के लिए आवश्यक अनुमतियों का ही अनुरोध करता है:</p>
       <ul>
         <li><strong>Bluetooth स्कैन और कनेक्ट (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>):</strong> Android 12+ पर आस-पास के Bluetooth एक्सेसरीज़ (उदा. AirPods, स्मार्टवॉच) का पता लगाने और उनकी प्रसारित सिग्नल शक्ति प्रदर्शित करने के लिए आवश्यक है।</li>
-        <li><strong>स्थान अनुमति (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> आवश्यक है क्योंकि Android ऑपरेटिंग सिस्टम Bluetooth डिवाइस खोज (BLE बीकन और क्लासिक Bluetooth रेडियो स्कैनिंग) को स्थान से संबंधित के रूप में वर्गीकृत करता है। इसके बिना, Android आस-पास के कई उपकरणों को फ़िल्टर कर देता है। PingRadar की स्वयं की स्कैनिंग सुविधाएँ कभी भी आपके GPS निर्देशांक या स्थान इतिहास को रिकॉर्ड, संग्रहीत या किसी डेवलपर सर्वर पर प्रेषित नहीं करती हैं। हालांकि, मुफ़्त संस्करण में, यदि आप ऐप को स्थान अनुमति प्रदान करते हैं, तो विज्ञापनों की भौगोलिक प्रासंगिकता बेहतर बनाने के लिए Google Mobile Ads SDK (AdMob) अनुमानित स्थान (coarse / approximate location) डेटा एकत्र और उपयोग कर सकता है (विवरण के लिए अनुभाग 4 देखें; Pro संस्करण में विज्ञापन SDK द्वारा विज्ञापन नहीं दिखाए जाते हैं)।</li>
+        <li><strong>स्थान अनुमति (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> आवश्यक है क्योंकि Android ऑपरेटिंग सिस्टम Bluetooth डिवाइस खोज (BLE बीकन और क्लासिक Bluetooth रेडियो स्कैनिंग) को स्थान से संबंधित के रूप में वर्गीकृत करता है। इसके बिना, Android आस-पास के कई उपकरणों को फ़िल्टर कर देता है। PingRadar की स्वयं की सुविधाएँ कभी भी आपके GPS निर्देशांक या स्थान इतिहास को किसी डेवलपर सर्वर पर प्रेषित नहीं करती हैं ("Last Seen" रिकॉर्ड भी केवल डिवाइस के Preferences DataStore में स्थानीय रूप से रहता है)। हालांकि, मुफ़्त संस्करण में, यदि आप ऐप को स्थान अनुमति प्रदान करते हैं, तो विज्ञापनों की भौगोलिक प्रासंगिकता बेहतर बनाने के लिए Google Mobile Ads SDK (AdMob) अनुमानित स्थान (coarse / approximate location) डेटा एकत्र और उपयोग कर सकता है (विवरण के लिए अनुभाग 4 देखें; Pro संस्करण में विज्ञापन SDK द्वारा विज्ञापन नहीं दिखाए जाते हैं)।</li>
+        <li><strong>सूचनाएं (<code>POST_NOTIFICATIONS</code>):</strong> केवल डिवाइस छूटने (डिस्कनेक्ट) के अलर्ट और बैकग्राउंड में पुनः मिलने (Rediscovery) की सूचनाएं भेजने के लिए उपयोग किया जाता है।</li>
         <li><strong>कंपन (<code>VIBRATE</code>):</strong> ट्रैक किए जा रहे डिवाइस के पास पहुंचने पर स्पर्शनीय निकटता पल्स देने के लिए विशेष रूप से उपयोग किया जाता है।</li>
         <li><strong>Google Play बिलिंग (<code>BILLING</code>):</strong> Google Play के आधिकारिक बिलिंग सिस्टम के माध्यम से वैकल्पिक वन-टाइम Pro खरीदारी को सुरक्षित रूप से प्रबंधित करने के लिए उपयोग किया जाता है।</li>
       </ul>
@@ -612,12 +636,116 @@
       <p>ईमेल: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
     </div>
 
+    <!-- Filipino Version -->
+    <div id="content-fil" class="lang-content">
+      <h2>1. Panimula</h2>
+      <p>Salamat sa paggamit ng <strong>PingRadar</strong> ("kami", "amin", o "ang App"), na binuo ng <strong>T9Star</strong>. Seryoso naming pinahahalagahan ang iyong privacy. Ang PingRadar ay idinisenyo bilang isang standalone, client-side utility tool upang matulungan kang mahanap ang nawawalang mga Bluetooth device. <strong>Kami mismo ay hindi nangongolekta, nagpapadala, o nagbebenta ng anumang personal na impormasyon.</strong> Gayunpaman, ang libreng bersyon ay nagpapakita ng mga ad sa pamamagitan ng Google AdMob, na maaaring magproseso ng mga advertising identifier, tinatayang lokasyon (approximate location), at kaugnay na teknikal na data tulad ng inilarawan sa Seksyon 4.</p>
+
+      <h2>2. Bluetooth Signal at On-Device Processing</h2>
+      <p>Sinusuri ng PingRadar ang kalapit na mga Bluetooth Low Energy (BLE) advertisement at sinusukat ang Received Signal Strength Indication (RSSI) nang real-time sa iyong device lamang:</p>
+      <ul>
+        <li><strong>Walang Cloud Tracking:</strong> Lahat ng pag-scan ng device, pagkalkula ng signal, pagtantiya ng distansya, at pagbuo ng audio ping ay ganap na nagaganap nang lokal sa iyong telepono.</li>
+        <li><strong>Walang Pag-upload ng Lokasyon sa Server:</strong> Hindi kailanman nag-a-upload, nagla-log, o sumusubaybay ang App ng iyong pisikal na GPS coordinates o history ng lokasyon sa anumang server ng developer o panlabas na server.</li>
+        <li><strong>Lokal na Imbakan ng "Last Seen":</strong> Ang oras at lokasyon ng huling pagkakita ("Last Seen") para sa iyong mga device ay eksklusibong nakaimbak nang lokal sa iyong telepono (sa pamamagitan ng Android Preferences DataStore) at hindi kailanman ipinapadala sa anumang server ng developer.</li>
+        <li><strong>Mga Device Identifier:</strong> Ang mga MAC address at pangalan ng Bluetooth device ay ginagamit lamang nang real-time sa loob ng aktibong UI at hindi kailanman ipinapadala sa anumang panlabas na server.</li>
+      </ul>
+
+      <h2>3. Mga Ginagamit na Pahintulot sa Device</h2>
+      <p>Hinihiling lamang ng App ang mga pahintulot na kinakailangan upang magbigay ng device radar, mga alerto, at haptic feedback:</p>
+      <ul>
+        <li><strong>Bluetooth Scan at Connect (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>):</strong> Kinakailangan sa Android 12+ upang matukoy ang mga kalapit na Bluetooth accessory (hal., AirPods, smartwatch) at maipakita ang lakas ng kanilang broadcast signal.</li>
+        <li><strong>Pahintulot sa Lokasyon (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Mahalaga dahil itinuturing ng Android operating system na may kaugnayan sa lokasyon ang pagtuklas ng mga Bluetooth device (mga BLE beacon at pag-scan ng Classic Bluetooth radio). Kung wala ito, sinasala at itinatago ng Android ang maraming kalapit na device. Ang sariling mga feature ng pag-scan ng PingRadar ay hindi kailanman nagpapadala ng iyong GPS coordinates o history ng lokasyon sa anumang server ng developer (anumang rekord ng "Last Seen" ay nananatiling lokal lamang sa device sa Preferences DataStore). Gayunpaman, sa libreng bersyon, kung bibigyan mo ng pahintulot sa lokasyon ang App, maaaring mangolekta at gumamit ang Google Mobile Ads SDK (AdMob) ng tinatayang lokasyon (coarse / approximate location) upang mapabuti ang kaugnayan ng mga ad sa iyong lugar (tingnan ang Seksyon 4 para sa mga detalye; hindi nagpapakita ng mga ad sa pamamagitan ng ad SDK ang Pro version).</li>
+        <li><strong>Mga Abiso (<code>POST_NOTIFICATIONS</code>):</strong> Ginagamit lamang upang maghatid ng mga Left-Behind (pagkakadiskonekta) alert at Background Rediscovery alert notification.</li>
+        <li><strong>Vibration (<code>VIBRATE</code>):</strong> Eksklusibong ginagamit upang maghatid ng mga tactile proximity pulse kapag papalapit sa sinusubaybayang device.</li>
+        <li><strong>Google Play Billing (<code>BILLING</code>):</strong> Ginagamit upang ligtas na pamahalaan ang opsyonal na isang beses na pagbili ng Pro sa pamamagitan ng opisyal na sistema ng pagsingil ng Google Play.</li>
+      </ul>
+
+      <h2>4. Mga Serbisyo ng Third-Party</h2>
+      <p>Ang App ay nakikipag-ugnayan lamang sa mga opisyal at sertipikadong serbisyo ng Google:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> Ginagamit upang magpakita ng mga banner ad sa libreng bersyon (ang pag-upgrade sa Pro ay nagpapahinto sa pagpapakita ng mga ad). Upang makapaghatid ng mga ad, mapabuti ang kaugnayan sa lokasyon, masukat ang performance ng ad, at maiwasan ang panloloko, maaaring awtomatikong mangolekta at magproseso ang AdMob SDK ng:
+          <ul>
+            <li>Mga advertising identifier (tulad ng Google Advertising ID)</li>
+            <li>Tinatayang impormasyon ng lokasyon (tinantiya mula sa iyong IP address, pati na rin ang tinatayang lokasyon ng device kapag nabigyan ng pahintulot sa lokasyon ang App)</li>
+            <li>Impormasyon ng device (modelo ng device, bersyon ng OS, mga setting ng wika, atbp.)</li>
+            <li>Data ng pakikipag-ugnayan sa ad at mga diagnostic</li>
+          </ul>
+          Maaari mong baguhin o limitahan ang mga setting na ito anumang oras sa pamamagitan ng <strong>"Ad Privacy Settings"</strong> (UMP consent form) sa screen ng mga setting ng App, o sa mga setting ng iyong device (pamamahala ng pahintulot ng app at mga setting ng Google Ads). (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy &amp; Terms</a>)
+        </li>
+        <li><strong>Google Play In-App Billing:</strong> Ligtas na pinoproseso ang pagbili ng lisensya ng Pro nang hindi nagbabahagi ng mga detalye ng pagbabayad sa amin (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Patakaran sa Privacy ng Google</a>).</li>
+      </ul>
+
+      <h2>5. Makipag-ugnayan sa Amin</h2>
+      <p>Kung mayroon kang anumang katanungan o puna tungkol sa Patakaran sa Privacy na ito, mangyaring makipag-ugnayan sa amin sa:</p>
+      <p>Email: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </div>
+
+    <!-- Vietnamese Version -->
+    <div id="content-vi" class="lang-content">
+      <h2>1. Giới thiệu</h2>
+      <p>Cảm ơn bạn đã sử dụng <strong>PingRadar</strong> ("chúng tôi", "của chúng tôi" hoặc "Ứng dụng"), được phát triển bởi <strong>T9Star</strong>. Chúng tôi rất coi trọng quyền riêng tư của bạn. PingRadar được thiết kế như một công cụ tiện ích độc lập phía máy khách nhằm giúp bạn định vị các thiết bị Bluetooth bị thất lạc. <strong>Bản thân chúng tôi không thu thập, truyền tải hay bán bất kỳ thông tin cá nhân nào.</strong> Tuy nhiên, phiên bản miễn phí có hiển thị quảng cáo qua Google AdMob, dịch vụ này có thể xử lý mã nhận dạng quảng cáo, vị trí gần đúng (approximate location) và dữ liệu kỹ thuật liên quan như được mô tả ở Mục 4.</p>
+
+      <h2>2. Tín hiệu Bluetooth &amp; Xử lý trên thiết bị</h2>
+      <p>PingRadar quét các tín hiệu quảng bá Bluetooth Low Energy (BLE) ở gần và đo Chỉ báo cường độ tín hiệu nhận được (RSSI) hoàn toàn theo thời gian thực ngay trên thiết bị của bạn:</p>
+      <ul>
+        <li><strong>Không theo dõi trên đám mây:</strong> Mọi thao tác quét thiết bị, tính toán tín hiệu, ước lượng khoảng cách và tổng hợp âm thanh ping đều diễn ra hoàn toàn cục bộ trên điện thoại của bạn.</li>
+        <li><strong>Không tải lên vị trí lên máy chủ:</strong> Ứng dụng không bao giờ tải lên, ghi nhật ký hay theo dõi tọa độ GPS thực tế hoặc lịch sử vị trí của bạn lên bất kỳ máy chủ nào của nhà phát triển hoặc bên thứ ba.</li>
+        <li><strong>Lưu trữ cục bộ "Lần thấy cuối" (Last Seen):</strong> Thời gian và vị trí thấy lần cuối ("Last Seen") của thiết bị được lưu trữ hoàn toàn cục bộ trên điện thoại của bạn (thông qua Android Preferences DataStore) và không bao giờ được gửi tới bất kỳ máy chủ nào của nhà phát triển.</li>
+        <li><strong>Mã nhận dạng thiết bị:</strong> Địa chỉ MAC và tên thiết bị Bluetooth chỉ được sử dụng theo thời gian thực trong giao diện đang hoạt động và không bao giờ được gửi ra máy chủ bên ngoài.</li>
+      </ul>
+
+      <h2>3. Quyền thiết bị được sử dụng</h2>
+      <p>Ứng dụng chỉ yêu cầu các quyền cần thiết để cung cấp radar tìm thiết bị, cảnh báo và phản hồi xúc giác:</p>
+      <ul>
+        <li><strong>Quét &amp; Kết nối Bluetooth (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>):</strong> Bắt buộc trên Android 12+ để phát hiện các phụ kiện Bluetooth ở gần (ví dụ: AirPods, đồng hồ thông minh) và hiển thị cường độ tín hiệu phát ra.</li>
+        <li><strong>Quyền vị trí (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Cần thiết vì hệ điều hành Android phân loại việc tìm kiếm thiết bị Bluetooth (BLE beacon và quét sóng vô tuyến Bluetooth cổ điển) là tính năng liên quan đến vị trí. Nếu không có quyền này, Android sẽ lọc bỏ nhiều thiết bị ở gần. Các tính năng quét của riêng PingRadar không bao giờ gửi tọa độ GPS hoặc lịch sử vị trí của bạn lên bất kỳ máy chủ nào của nhà phát triển (mọi dữ liệu "Lần thấy cuối" cũng chỉ lưu cục bộ trong Preferences DataStore). Tuy nhiên, ở phiên bản miễn phí, nếu bạn cấp quyền vị trí cho Ứng dụng, Google Mobile Ads SDK (AdMob) có thể thu thập và sử dụng vị trí gần đúng (coarse / approximate location) để cải thiện mức độ phù hợp địa lý của quảng cáo (xem Mục 4 để biết chi tiết; phiên bản Pro không hiển thị quảng cáo qua SDK).</li>
+        <li><strong>Thông báo (<code>POST_NOTIFICATIONS</code>):</strong> Chỉ được sử dụng để gửi cảnh báo bỏ quên thiết bị (khi mất kết nối) và cảnh báo tìm thấy lại ở chế độ nền.</li>
+        <li><strong>Rung (<code>VIBRATE</code>):</strong> Chỉ được sử dụng để phát xung rung xúc giác khi bạn tiến gần đến thiết bị đang theo dõi.</li>
+        <li><strong>Thanh toán Google Play (<code>BILLING</code>):</strong> Được sử dụng để quản lý an toàn giao dịch mua bản Pro một lần tùy chọn thông qua hệ thống thanh toán chính thức của Google Play.</li>
+      </ul>
+
+      <h2>4. Dịch vụ của bên thứ ba</h2>
+      <p>Ứng dụng chỉ tích hợp với các dịch vụ chính thức, được chứng nhận của Google:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> Được dùng để hiển thị quảng cáo biểu ngữ trong phiên bản miễn phí (nâng cấp lên Pro sẽ tắt hoàn toàn quảng cáo). Để phân phối quảng cáo, cải thiện mức độ phù hợp theo khu vực, đo lường hiệu quả và ngăn chặn gian lận, AdMob SDK có thể tự động thu thập và xử lý:
+          <ul>
+            <li>Mã nhận dạng quảng cáo (như Google Advertising ID)</li>
+            <li>Thông tin vị trí gần đúng (ước tính từ địa chỉ IP của bạn, cũng như vị trí gần đúng của thiết bị khi Ứng dụng được cấp quyền vị trí)</li>
+            <li>Thông tin thiết bị (mẫu máy, phiên bản hệ điều hành, cài đặt ngôn ngữ, v.v.)</li>
+            <li>Dữ liệu tương tác quảng cáo và chẩn đoán</li>
+          </ul>
+          Bạn có thể điều chỉnh hoặc giới hạn các cài đặt này bất kỳ lúc nào qua mục <strong>"Cài đặt quyền riêng tư quảng cáo"</strong> (biểu mẫu chấp thuận UMP) trong màn hình cài đặt của Ứng dụng, hoặc trong cài đặt thiết bị (quản lý quyền ứng dụng và cài đặt Quảng cáo Google). (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Quyền riêng tư &amp; Điều khoản của Google</a>)
+        </li>
+        <li><strong>Thanh toán trong ứng dụng Google Play:</strong> Xử lý giao dịch mua bản quyền Pro một cách an toàn mà không chia sẻ thông tin thanh toán của bạn với chúng tôi (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách quyền riêng tư của Google</a>).</li>
+      </ul>
+
+      <h2>5. Liên hệ với chúng tôi</h2>
+      <p>Nếu bạn có bất kỳ câu hỏi hoặc phản hồi nào về Chính sách quyền riêng tư này, vui lòng liên hệ với chúng tôi qua:</p>
+      <p>Email: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </div>
+
     <div class="footer">
       &copy; 2026 T9Star. All rights reserved.
     </div>
   </div>
 
   <script>
+    var LAST_UPDATED_DATES = {
+      'en': 'Last Updated: December 29, 2026',
+      'ja': '最終更新日: 2026年12月29日',
+      'zh-CN': '最后更新日期：2026年12月29日',
+      'zh-TW': '最後更新日期：2026年12月29日',
+      'ko': '최종 업데이트: 2026년 12월 29일',
+      'es': 'Última actualización: 29 de diciembre de 2026',
+      'pt-BR': 'Última atualização: 29 de dezembro de 2026',
+      'fr': 'Dernière mise à jour : 29 décembre 2026',
+      'de': 'Zuletzt aktualisiert: 29. Dezember 2026',
+      'id': 'Terakhir diperbarui: 29 Desember 2026',
+      'hi': 'अंतिम अपडेट: 29 दिसंबर 2026',
+      'fil': 'Huling Na-update: Disyembre 29, 2026',
+      'vi': 'Cập nhật lần cuối: 29 tháng 12, 2026'
+    };
+
     function switchLang(lang) {
       try {
         localStorage.setItem('pingradar_pref_lang', lang);
@@ -636,6 +764,11 @@
         target = document.getElementById('content-en');
       }
       if (target) target.classList.add('active');
+
+      var dateEl = document.getElementById('last-updated');
+      if (dateEl) {
+        dateEl.textContent = LAST_UPDATED_DATES[lang] || LAST_UPDATED_DATES['en'];
+      }
 
       document.querySelectorAll('.lang-btn').forEach(function(btn) {
         if (btn.getAttribute('data-lang') === lang) {
