@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>T9Star - アプリ プライバシーポリシー一覧</title>
+  <title>T9Star - App Privacy Policies</title>
   <style>
     :root {
       --primary: #2563eb;
@@ -32,13 +32,55 @@
     }
     .header {
       text-align: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .header-top {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 1rem;
+    }
+    .lang-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 0.3rem 0.45rem 0.3rem 0.85rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    .lang-bar label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: #eff6ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 0.65rem center;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 9999px;
+      padding: 0.32rem 2rem 0.32rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .lang-select:hover {
+      border-color: var(--primary);
+    }
+    .lang-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
     .badge {
       display: inline-block;
       background: #eff6ff;
       color: var(--primary);
-      padding: 0.3rem 0.8rem;
+      padding: 0.3rem 0.85rem;
       border-radius: 9999px;
       font-size: 0.85rem;
       font-weight: 600;
@@ -53,7 +95,7 @@
     .subtitle {
       font-size: 1rem;
       color: var(--text-muted);
-      max-width: 700px;
+      max-width: 720px;
       margin: 0 auto;
     }
     .app-grid {
@@ -129,13 +171,6 @@
     .btn:hover {
       background: var(--primary-hover);
     }
-    .btn-secondary {
-      background: #f3f4f6;
-      color: #374151;
-    }
-    .btn-secondary:hover {
-      background: #e5e7eb;
-    }
     .info-section {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -163,6 +198,9 @@
       body {
         padding: 1.5rem 0.75rem 3rem;
       }
+      .header-top {
+        justify-content: center;
+      }
       h1 {
         font-size: 1.6rem;
       }
@@ -175,394 +213,1055 @@
 <body>
   <div class="container">
     <header class="header">
-      <span class="badge">Privacy Policies</span>
-      <h1>アプリケーション プライバシーポリシー</h1>
-      <p class="subtitle">
-        個人開発者 <strong>jp.app.t9s / jp.tpp.t9s / T9Star</strong> が提供する各アプリケーションのプライバシーポリシーです。アプリごとの詳細は以下のリンクよりご確認ください。
+      <div class="header-top">
+        <div class="lang-bar">
+          <label for="lang-select" id="i18n-lang-label">Language</label>
+          <select id="lang-select" class="lang-select" aria-label="Language Selector"></select>
+        </div>
+      </div>
+      <span class="badge" id="i18n-badge">Privacy Policies (13 Languages)</span>
+      <h1 id="i18n-heading">Application Privacy Policies</h1>
+      <p class="subtitle" id="i18n-subtitle">
+        Privacy policies for applications developed by independent developer <strong>jp.app.t9s / jp.tpp.t9s / T9Star</strong>. Select an app below to view its policy in 13 languages with automatic device-language detection.
       </p>
     </header>
 
     <div class="app-grid">
       <!-- ClipShrink -->
-      <div class="app-card">
+      <div class="app-card" data-app="clipshrink">
         <div>
           <div class="app-header">
-            <h2 class="app-title">ClipShrink (完全オフライン 動画圧縮・トリミング)</h2>
-            <span class="app-tag">Android</span>
+            <h2 class="app-title">ClipShrink (Offline Video Compressor &amp; Trimmer)</h2>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            動画を外部サーバーへ送信せず端末内で完結して圧縮・トリミング・音声削除。透かしなし・アカウント不要・広告SDKなしの100%オンデバイス動画圧縮ツールおよびGoogle Play買い切り課金に関するプライバシー保護規定です（13言語対応）。
+            Compress, trim, and mute videos 100% locally on your device without uploading to external servers. No watermark, no account, no ad SDK, plus Google Play one-time purchase terms (13 languages, auto device language).
           </p>
         </div>
-        <a href="clipshrink.html" class="btn">プライバシーポリシーを見る &rarr;</a>
+        <a href="clipshrink.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- LoyShelf -->
-      <div class="app-card">
+      <div class="app-card" data-app="loyshelf">
         <div>
           <div class="app-header">
-            <h2 class="app-title">LoyShelf (完全オフライン ポイントカード＆バーコードウォレット)</h2>
-            <span class="app-tag">Android</span>
+            <h2 class="app-title">LoyShelf (Offline Loyalty Card &amp; Barcode Wallet)</h2>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            アカウント登録・クラウドバックアップ・広告・トラッキング一切なしの100%オフラインカードウォレット。カメラ/Photo Picker端末内処理、AES-256-GCM暗号化バックアップ、生体認証ロック、Google Play買い切り課金に関するプライバシー保護規定です（13言語対応）。
+            100% offline card wallet with no account, cloud backup, ads, or tracking. Covers on-device camera/Photo Picker, AES-256-GCM encrypted backup, biometric lock, and Google Play one-time purchase (13 languages, auto device language).
           </p>
         </div>
-        <a href="loyshelf.html" class="btn">プライバシーポリシーを見る &rarr;</a>
+        <a href="loyshelf.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- DripGlide -->
-      <div class="app-card">
+      <div class="app-card" data-app="dripglide">
         <div>
           <div class="app-header">
-            <h2 class="app-title">DripGlide (ドロップ誘導・オフライン物理パズル)</h2>
-            <span class="app-tag app-tag-game">Game</span>
+            <h2 class="app-title">DripGlide (Drop-Guided Offline Physics Puzzle)</h2>
+            <span class="app-tag app-tag-game" data-tag="game">Game</span>
           </div>
           <p class="app-desc">
-            オフライン中心設計・広告SDK不使用のAndroidパズルゲーム。ローカルデータ保存およびGoogle Play Games Services（リーダーボード・実績・クラウドセーブ）・Google Play Billing（買い切り課金）に関するプライバシー保護規定です（13言語対応）。
+            Offline-focused Android puzzle game with zero ad SDKs. Covers local save data, Google Play Games Services (leaderboards, achievements, cloud save), and Google Play Billing one-time purchase (13 languages, auto device language).
           </p>
         </div>
-        <a href="dripglide.html" class="btn">プライバシーポリシーを見る &rarr;</a>
+        <a href="dripglide.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- Nordic Prism -->
-      <div class="app-card">
+      <div class="app-card" data-app="nordic-prism">
         <div>
           <div class="app-header">
-            <h2 class="app-title">Nordic Prism (北欧パステル幾何学・物理リコシェパズル)</h2>
-            <span class="app-tag app-tag-game">Game</span>
+            <h2 class="app-title">Nordic Prism (Nordic Pastel Physics Ricochet Puzzle)</h2>
+            <span class="app-tag app-tag-game" data-tag="game">Game</span>
           </div>
           <p class="app-desc">
-            プリズム倍増ゲートとローグライト強化で連鎖を狙う北欧ミニマル物理パズル。ローカルデータ保存、Google Play Games Services・Google Play買い切り課金・無料版リワード広告（Google AdMob（UMP同意管理））に関するプライバシー保護規定です（11言語対応）。
+            Minimal Nordic physics puzzle with prism multiplier gates and roguelite upgrades. Covers local saves, Play Games Services, Google Play one-time purchase, and free-version rewarded ads via Google AdMob &amp; UMP (13 languages, auto device language).
           </p>
         </div>
-        <a href="nordic-prism.html" class="btn">プライバシーポリシーを見る &rarr;</a>
+        <a href="nordic-prism.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- DocAnvil -->
-      <div class="app-card">
+      <div class="app-card" data-app="docanvil">
         <div>
           <div class="app-header">
-            <h2 class="app-title">DocAnvil (オフラインPDF圧縮・結合・電子署名)</h2>
-            <span class="app-tag">Android</span>
+            <h2 class="app-title">DocAnvil (Offline PDF Compress, Merge &amp; Sign)</h2>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            PDFスマート圧縮・結合・分割・手書き電子署名・AES-256暗号化ツール。100%端末内完結設計（書類の外部送信ゼロ・広告ゼロ）およびGoogle Play買い切り課金に関するプライバシー保護規定です（13言語対応）。
+            Smart PDF compression, merging, splitting, handwritten e-signatures, and AES-256 encryption. 100% on-device processing (zero document uploads, zero ads) and Google Play one-time purchase terms (13 languages, auto device language).
           </p>
         </div>
-        <a href="docanvil.html" class="btn">プライバシーポリシーを見る &rarr;</a>
+        <a href="docanvil.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- NotchTone -->
-      <div class="app-card">
+      <div class="app-card" data-app="notchtone">
         <div>
           <div class="app-header">
-            <h2 class="app-title">NotchTone (ブラウンノイズ＆耳鳴り集中音)</h2>
-            <span class="app-tag">Android</span>
+            <h2 class="app-title">NotchTone (Brown Noise &amp; Focus Sound)</h2>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            数学的リアルタイムDSP波形合成による心地よいブラウンノイズとカスタマイズ可能なノッチ音。100%完全オンデバイス・個人情報非収集のプライバシー保護規定および医療免責事項です（11言語対応）。
+            Soothing brown noise and customizable notch-filtered tones synthesized via real-time mathematical DSP. 100% on-device, zero personal data collection, and medical disclaimer (13 languages, auto device language).
           </p>
         </div>
-        <a href="notchtone.html" class="btn">プライバシーポリシーを見る &rarr;</a>
+        <a href="notchtone.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- PingRadar -->
-      <div class="app-card">
+      <div class="app-card" data-app="pingradar">
         <div>
           <div class="app-header">
-            <h2 class="app-title">PingRadar (Bluetooth機器・イヤホン探知レーダー)</h2>
-            <span class="app-tag">Android</span>
+            <h2 class="app-title">PingRadar (Bluetooth &amp; Earbud Finder Radar)</h2>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            BLE電波強度（RSSI）とガイガー音で紛失したイヤホンやスマートウォッチを探知。Bluetooth探査処理の端末内完結設計および無料版Google AdMob（UMP同意管理）・利用権限に関するプライバシー保護規定です（11言語対応）。
+            Locate lost earbuds or smartwatches using BLE signal strength (RSSI) and Geiger audio cues. Covers on-device Bluetooth scanning, permissions, and free-version Google AdMob with UMP consent (13 languages, auto device language).
           </p>
         </div>
-        <a href="pingradar.html" class="btn">プライバシーポリシーを見る &rarr;</a>
+        <a href="pingradar.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
+
       <!-- NotiBatch -->
-      <div class="app-card">
+      <div class="app-card" data-app="notibatch">
         <div>
           <div class="app-header">
-            <h2 class="app-title">NotiBatch (通知まとめ・集中タイマー)</h2>
-            <span class="app-tag">Android</span>
+            <h2 class="app-title">NotiBatch (Notification Digest &amp; Focus Timer)</h2>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            指定アプリの通知を保留し決まった時間にまとめてダイジェスト配信。外部サーバー送信・広告・トラッキング一切なしの100%完全オフライン・端末内完結プライバシー保護規定です（多言語対応）。
+            Hold selected app notifications and deliver them in scheduled digests. 100% offline and on-device with zero external servers, ads, or tracking (13 languages, auto device language).
           </p>
         </div>
-        <a href="notibatch.html" class="btn">
-          プライバシーポリシーを見る →
-        </a>
+        <a href="notibatch.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- ReBell -->
-      <div class="app-card">
+      <div class="app-card" data-app="rebell">
         <div>
           <div class="app-header">
-            <h2 class="app-title">ReBell (しつこいリマインダー・繰り返し通知)</h2>
-            <span class="app-tag">Android</span>
+            <h2 class="app-title">ReBell (Persistent Repeating Reminder)</h2>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            タスクを完了するまで指定間隔で通知を連鎖リピート。端末内ローカル保存（Room / DataStore）、ウィジェット・クイック設定タイルのオフライン動作、無料版Google AdMob（UMP同意管理）・Google Play買い切り課金・アプリ内レビューに関するプライバシー保護規定です（13言語対応）。
+            Repeat reminders at set intervals until completed. Covers local storage (Room/DataStore), offline widgets/Quick Settings tiles, Google AdMob (UMP), Google Play one-time purchase, and In-App Review (13 languages, auto device language).
           </p>
         </div>
-        <a href="rebell.html" class="btn">
-          プライバシーポリシーを見る →
-        </a>
+        <a href="rebell.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- SnoreWhisper -->
-      <div class="app-card">
+      <div class="app-card" data-app="snorewhisper">
         <div>
           <div class="app-header">
-            <h2 class="app-title">SnoreWhisper (スマートいびき・寝言レコーダー)</h2>
-            <span class="app-tag">Android</span>
+            <h2 class="app-title">SnoreWhisper (Smart Snore &amp; Sleep Talk Recorder)</h2>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            睡眠中の音声（いびき・寝言・咳）を完全ローカルで安全に記録・分析。外部サーバー送信一切なしの100%オンデバイス・プライバシー保護規定および免責事項（多言語対応）。
+            Safely record and analyze sleep audio (snoring, sleep talking, coughing) locally on your device with zero external server uploads and safety disclaimers (13 languages, auto device language).
           </p>
         </div>
-        <a href="snorewhisper.html" class="btn">
-          プライバシーポリシーを見る →
-        </a>
+        <a href="snorewhisper.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- PocketBlack -->
-      <div class="app-card">
+      <div class="app-card" data-app="pocketblack">
         <div>
           <div class="app-header">
-            <h2 class="app-title">PocketBlack (画面OFF風タッチガード &amp; 有機EL節電)</h2>
-            <span class="app-tag">Android</span>
+            <h2 class="app-title">PocketBlack (Screen-Off Touch Guard &amp; OLED Saver)</h2>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            動画・音楽再生中の画面消灯風ブラックカーテン＆透明タッチロック。設定・センサー処理の端末内ローカル動作および無料版Google AdMob・UMP利用に関するプライバシー保護規定です（多言語対応）。
+            Black screen overlay and transparent touch lock during video/music playback. Covers local sensor/setting processing and free-version Google AdMob &amp; UMP consent (13 languages, auto device language).
           </p>
         </div>
-        <a href="pocketblack.html" class="btn">
-          プライバシーポリシーを見る →
-        </a>
+        <a href="pocketblack.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- NoExif -->
-      <div class="app-card">
+      <div class="app-card" data-app="noexif">
         <div>
           <div class="app-header">
-            <h2 class="app-title">NoExif: Photo Location Remover (写真の位置情報・Exif削除)</h2>
-            <span class="app-tag">Android</span>
+            <h2 class="app-title">NoExif: Photo Location Remover (Exif &amp; GPS Eraser)</h2>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            写真や動画に含まれるGPS位置情報・Exifメタデータを完全ローカルで安全に削除。100%オフライン動作による個人情報保護方針および利用権限に関する規定です（多言語対応）。
+            Safely strip GPS location data and Exif metadata from photos and videos completely locally. Covers 100% offline privacy protection and permissions (13 languages, auto device language).
           </p>
         </div>
-        <a href="noexif.html" class="btn">
-          プライバシーポリシーを見る →
-        </a>
+        <a href="noexif.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- FloatCalc -->
-      <div class="app-card">
+      <div class="app-card" data-app="floatcalc">
         <div>
           <div class="app-header">
-            <h2 class="app-title">FloatCalc (フローティング電卓 &amp; 定型文)</h2>
-            <span class="app-tag">Android</span>
+            <h2 class="app-title">FloatCalc (Floating Calculator &amp; Snippets)</h2>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            他アプリの上に浮かぶ電卓と定型文クリップボード。完全ローカル保存によるプライバシー保護方針および利用権限に関する規定です（多言語対応）。
+            Floating calculator and quick-paste phrase clipboard over other apps. Covers 100% local data storage and required permissions (13 languages, auto device language).
           </p>
         </div>
-        <a href="floatcalc.html" class="btn">
-          プライバシーポリシーを見る →
-        </a>
+        <a href="floatcalc.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- NoSaveCrop -->
-      <div class="app-card">
+      <div class="app-card" data-app="nosavecrop">
         <div>
           <div class="app-header">
-            <h2 class="app-title">NoSaveCrop (保存しない画像切り抜き &amp; 一時共有)</h2>
-            <span class="app-tag">Android</span>
+            <h2 class="app-title">NoSaveCrop (Temporary Image Crop &amp; Share)</h2>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            写真や画像を一時的にトリミング・切り抜きしてアプリ間共有。端末ストレージへの不要な保存を行わない完全オフライン・ゼロデータ保持設計（多言語対応）。
+            Crop images temporarily and share directly between apps without cluttering device storage. 100% offline with zero data retention (13 languages, auto device language).
           </p>
         </div>
-        <a href="nosavecrop.html" class="btn">
-          プライバシーポリシーを見る →
-        </a>
+        <a href="nosavecrop.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- Offline Photo Shrink -->
-      <div class="app-card">
+      <div class="app-card" data-app="photoshrink">
         <div>
           <div class="app-header">
-            <h2 class="app-title">Offline Photo Shrink (オフライン画像リサイズ・圧縮)</h2>
-            <span class="app-tag">Android</span>
+            <h2 class="app-title">Offline Photo Shrink (Image Resize &amp; Compress)</h2>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            端末内完結の高速画像リサイズ・容量軽量化ユーティリティ。画像処理の端末内ローカル完結および無料版Google AdMob（UMP同意管理）等の外部サービス利用に関するプライバシー保護規定です（8言語対応）。
+            Fast on-device image resizing and file size reduction utility. Covers 100% local image processing and free-version Google AdMob (UMP consent) &amp; Play Billing (13 languages, auto device language).
           </p>
         </div>
-        <a href="photoshrink.html" class="btn">
-          プライバシーポリシーを見る →
-        </a>
+        <a href="photoshrink.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- SonicFix -->
-      <div class="app-card">
+      <div class="app-card" data-app="sonicfix">
         <div>
           <div class="app-header">
-            <h2 class="app-title">SonicFix (スピーカー水抜き &amp; 音波クリーナー)</h2>
-            <span class="app-tag">Android</span>
+            <h2 class="app-title">SonicFix (Speaker Water Eject &amp; Cleaner)</h2>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            特殊周波数スイープ音と微細バイブレーションによりスマホのスピーカーに侵入した水滴やホコリを排出。音声処理の端末内完結および無料版Google AdMob（UMP同意管理）利用に関する規定（英語）。
+            Expel water droplets and dust from phone speakers using frequency sweeps and micro-vibrations. Covers on-device audio synthesis and free-version Google AdMob with UMP consent (13 languages, auto device language).
           </p>
         </div>
-        <a href="sonicfix.html" class="btn">
-          プライバシーポリシーを見る →
-        </a>
+        <a href="sonicfix.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- LedgerPad -->
-      <div class="app-card">
+      <div class="app-card" data-app="ledgerpad">
         <div>
           <div class="app-header">
-            <h2 class="app-title">LedgerPad (個人商店・店舗向けオフライン売掛帳・出納帳)</h2>
-            <span class="app-tag">Android</span>
+            <h2 class="app-title">LedgerPad (Offline Credit Ledger &amp; Cashbook)</h2>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            小規模事業者・個人商店向けのオフライン信用台帳・出納帳。顧客・財務データの端末内ローカル管理および無料版Google AdMob（UMP同意管理）等の外部サービス利用に関するプライバシー保護規定です（英語）。
+            Offline credit ledger and cashbook for small businesses and local shops. Covers local customer/financial record management and free-version Google AdMob with UMP consent (13 languages, auto device language).
           </p>
         </div>
-        <a href="ledgerpad.html" class="btn">
-          プライバシーポリシーを見る →
-        </a>
+        <a href="ledgerpad.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
-      <!-- 禅禅 (Zen Zen) -->
-      <div class="app-card">
+      <!-- Zen Zen -->
+      <div class="app-card" data-app="zenzen">
         <div>
           <div class="app-header">
-            <h2 class="app-title">禅禅 (Zen Zen - 集中・瞑想・デジタルデトックス)</h2>
-            <span class="app-tag">Android</span>
+            <h2 class="app-title">Zen Zen (Meditation, Focus &amp; Digital Detox)</h2>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            心を静め集中力を高める瞑想・フォーカス支援アプリ。センサー・設定の端末内ローカル処理および無料版Google AdMob（UMP同意管理）利用に関するプライバシー保護規定です（日英対応）。
+            Mindfulness, focus, and digital detox support app. Covers local sensor/setting handling and free-version Google AdMob with UMP consent (13 languages, auto device language).
           </p>
         </div>
-        <a href="zenzen.html" class="btn">
-          プライバシーポリシーを見る →
-        </a>
+        <a href="zenzen.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- Ink Slider -->
-      <div class="app-card">
+      <div class="app-card" data-app="inkslider">
         <div>
           <div class="app-header">
-            <h2 class="app-title">Ink Slider: Physics Puzzle (インクスライダー)</h2>
-            <span class="app-tag app-tag-game">Game</span>
+            <h2 class="app-title">Ink Slider: Physics Puzzle</h2>
+            <span class="app-tag app-tag-game" data-tag="game">Game</span>
           </div>
           <p class="app-desc">
-            描いたインクの線で球をゴールに導く物理パズル。ローカルプレイ、「みんなのステージ」共有機能、および無料版Google AdMob（UMP同意管理）等の利用に関するプライバシー保護規定です（日英対応）。
+            Guide the ball to the goal with drawn ink lines. Covers local play, community stage sharing, and free-version Google AdMob with UMP consent (13 languages, auto device language).
           </p>
         </div>
-        <a href="inkslider.html" class="btn">
-          プライバシーポリシーを見る →
-        </a>
+        <a href="inkslider.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- NetBash: Idle Terminal -->
-      <div class="app-card">
+      <div class="app-card" data-app="netbash">
         <div>
           <div class="app-header">
-            <h2 class="app-title">NetBash: Idle Terminal (ハッカー風放置シミュレーション)</h2>
-            <span class="app-tag app-tag-game">Game</span>
+            <h2 class="app-title">NetBash: Idle Terminal (Idle Hacking Sim)</h2>
+            <span class="app-tag app-tag-game" data-tag="game">Game</span>
           </div>
           <p class="app-desc">
-            ターミナル風のレトロサイバーUIで進める放置系ハッキングシミュレーター。ローカル保存データおよびGoogle AdMob（UMP同意管理）・Play Games Services等の利用に関するプライバシー保護規定です（日英対応）。
+            Retro cyber terminal idle hacking simulator. Covers local save data, Google AdMob (UMP consent), and Google Play Games Services (13 languages, auto device language).
           </p>
         </div>
-        <a href="netbash.html" class="btn">
-          プライバシーポリシーを見る →
-        </a>
+        <a href="netbash.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- Singularity Spin -->
-      <div class="app-card">
+      <div class="app-card" data-app="singularity-spin">
         <div>
           <div class="app-header">
-            <h2 class="app-title">Singularity Spin (SFサイバーパンク・リールゲーム)</h2>
-            <span class="app-tag app-tag-game">Game</span>
+            <h2 class="app-title">Singularity Spin (Sci-Fi Cyberpunk Reel Game)</h2>
+            <span class="app-tag app-tag-game" data-tag="game">Game</span>
           </div>
           <p class="app-desc">
-            近未来SFの世界観でスピンを楽しむカジュアルゲーム。Google AdMob（UMP同意管理）・Play Games Services等の利用およびプライバシー保護に関する規定です（日英対応）。
+            Casual sci-fi cyberpunk reel spin game. Covers privacy protection, Google AdMob (UMP consent), and Google Play Games Services (13 languages, auto device language).
           </p>
         </div>
-        <a href="singularity-spin.html" class="btn">
-          プライバシーポリシーを見る →
-        </a>
+        <a href="singularity-spin.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- DopaClicker -->
-      <div class="app-card">
+      <div class="app-card" data-app="dopaclicker">
         <div>
           <div class="app-header">
-            <h2 class="app-title">DopaClicker (爽快タップ・クリッカーゲーム)</h2>
-            <span class="app-tag app-tag-game">Game</span>
+            <h2 class="app-title">DopaClicker (Satisfying Tap Clicker Game)</h2>
+            <span class="app-tag app-tag-game" data-tag="game">Game</span>
           </div>
           <p class="app-desc">
-            タップするたびにドーパミンが溢れ出る爽快クリッカーゲーム。プレイデータの端末ローカル保存およびGoogle AdMob（UMP同意管理）利用に関するプライバシー保護規定です（日英対応）。
+            Fast-paced satisfying tap clicker game. Covers local gameplay data storage and Google AdMob with UMP consent (13 languages, auto device language).
           </p>
         </div>
-        <a href="dopaclicker.html" class="btn">
-          プライバシーポリシーを見る →
-        </a>
+        <a href="dopaclicker.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
-      <!-- 小役カウンター PRO -->
-      <div class="app-card">
+      <!-- Koyaku Counter PRO -->
+      <div class="app-card" data-app="koyaku-counter">
         <div>
           <div class="app-header">
-            <h2 class="app-title">小役カウンター PRO</h2>
-            <span class="app-tag">Android</span>
+            <h2 class="app-title">Koyaku Counter PRO (Probability Counter)</h2>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            パチスロ向け小役確率計算・カウントアプリケーション。ユーザーのプライバシー保護方針およびGoogle AdMob（UMP同意管理）等の利用サービスに関する規定です。
+            Probability calculation and role counter utility for pachislot players. Covers user privacy protection and Google AdMob with UMP consent (13 languages, auto device language).
           </p>
         </div>
-        <a href="koyaku-counter.html" class="btn">
-          プライバシーポリシーを見る →
-        </a>
+        <a href="koyaku-counter.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
 
       <!-- electricfan2 -->
-      <div class="app-card">
+      <div class="app-card" data-app="electricfan2">
         <div>
           <div class="app-header">
             <h2 class="app-title">electricfan2</h2>
-            <span class="app-tag">Android</span>
+            <span class="app-tag" data-tag="android">Android</span>
           </div>
           <p class="app-desc">
-            Privacy policy for the electricfan2 mobile application and related services.
+            Privacy policy for the electricfan2 mobile application and related services (13 languages, auto device language).
           </p>
         </div>
-        <a href="electricfan2.html" class="btn btn-secondary">
-          Privacy Policy (English) →
-        </a>
+        <a href="electricfan2.html" class="btn">View Privacy Policy &rarr;</a>
       </div>
     </div>
 
     <div class="info-section">
-      <h3 class="info-title">お問い合わせについて</h3>
-      <p class="info-text">
-        各アプリケーションにおける個人情報やデータの取り扱いに関するご質問・ご要望は、Google Play ストアの各アプリページに記載の開発者連絡先、または <code>poopoofrog9@gmail.com</code> までお問い合わせください。
+      <h3 class="info-title" id="i18n-contact-title">Contact Us</h3>
+      <p class="info-text" id="i18n-contact-text">
+        If you have any questions or requests regarding personal information or data handling in any application, please reach out via the developer contact listed on Google Play Store or email <code>poopoofrog9@gmail.com</code>.
       </p>
     </div>
 
     <footer class="footer">
-      <p>&copy; 2026 T9Star. All rights reserved.</p>
+      <p id="i18n-footer">&copy; 2026 T9Star. All rights reserved.</p>
     </footer>
   </div>
+
+  <script src="lang-auto.js?v=1"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var LANG_NAMES = {
+        'en': 'English',
+        'ja': '日本語',
+        'zh-CN': '简体中文',
+        'zh-TW': '繁體中文',
+        'ko': '한국어',
+        'es': 'Español',
+        'pt': 'Português',
+        'fr': 'Français',
+        'de': 'Deutsch',
+        'id': 'Bahasa Indonesia',
+        'hi': 'हिन्दी',
+        'fil': 'Filipino',
+        'vi': 'Tiếng Việt'
+      };
+
+      var UI_I18N = {
+        'en': {
+          pageTitle: 'T9Star - App Privacy Policies',
+          langLabel: 'Language',
+          autoLabel: 'Auto',
+          badge: 'Privacy Policies (13 Languages)',
+          heading: 'Application Privacy Policies',
+          subtitle: 'Privacy policies for applications developed by independent developer <strong>jp.app.t9s / jp.tpp.t9s / T9Star</strong>. Select an app below to view its policy in 13 languages with automatic device-language detection.',
+          tagAndroid: 'Android',
+          tagGame: 'Game',
+          cta: 'View Privacy Policy →',
+          contactTitle: 'Contact Us',
+          contactText: 'If you have any questions or requests regarding personal information or data handling in any application, please reach out via the developer contact listed on Google Play Store or email <code>poopoofrog9@gmail.com</code>.',
+          footer: '© 2026 T9Star. All rights reserved.'
+        },
+        'ja': {
+          pageTitle: 'T9Star - アプリ プライバシーポリシー一覧',
+          langLabel: '表示言語',
+          autoLabel: '自動',
+          badge: 'プライバシーポリシー (13言語対応)',
+          heading: 'アプリケーション プライバシーポリシー',
+          subtitle: '個人開発者 <strong>jp.app.t9s / jp.tpp.t9s / T9Star</strong> が提供する各アプリケーションのプライバシーポリシーです。すべてのポリシーは端末言語の自動判定に対応した13言語で閲覧できます。',
+          tagAndroid: 'Android',
+          tagGame: 'ゲーム',
+          cta: 'プライバシーポリシーを見る →',
+          contactTitle: 'お問い合わせについて',
+          contactText: '各アプリケーションにおける個人情報やデータの取り扱いに関するご質問・ご要望は、Google Play ストアの各アプリページに記載の開発者連絡先、または <code>poopoofrog9@gmail.com</code> までお問い合わせください。',
+          footer: '© 2026 T9Star. All rights reserved.'
+        },
+        'zh-CN': {
+          pageTitle: 'T9Star - 应用隐私政策列表',
+          langLabel: '语言',
+          autoLabel: '自动',
+          badge: '隐私政策 (支持13种语言)',
+          heading: '应用程序隐私政策',
+          subtitle: '由独立开发者 <strong>jp.app.t9s / jp.tpp.t9s / T9Star</strong> 提供的各应用程序隐私政策。所有政策均支持根据设备语言自动切换的13种语言。',
+          tagAndroid: 'Android',
+          tagGame: '游戏',
+          cta: '查看隐私政策 →',
+          contactTitle: '联系我们',
+          contactText: '如对任何应用程序的个人信息或数据处理有任何疑问或建议，请通过 Google Play 商店中各应用页面的开发者联系方式或发送邮件至 <code>poopoofrog9@gmail.com</code> 与我们联系。',
+          footer: '© 2026 T9Star. 保留所有权利。'
+        },
+        'zh-TW': {
+          pageTitle: 'T9Star - 應用程式隱私權政策一覽',
+          langLabel: '語言',
+          autoLabel: '自動',
+          badge: '隱私權政策 (支援13種語言)',
+          heading: '應用程式隱私權政策',
+          subtitle: '由獨立開發者 <strong>jp.app.t9s / jp.tpp.t9s / T9Star</strong> 提供的各應用程式隱私權政策。所有政策皆支援依裝置語言自動切換的13種語言。',
+          tagAndroid: 'Android',
+          tagGame: '遊戲',
+          cta: '查看隱私權政策 →',
+          contactTitle: '聯絡我們',
+          contactText: '若對各應用程式的個人資訊或資料處理有任何疑問或需求，請透過 Google Play 商店中各應用程式頁面的開發人員聯絡方式，或寄信至 <code>poopoofrog9@gmail.com</code> 與我們聯絡。',
+          footer: '© 2026 T9Star. 保留所有權利。'
+        },
+        'ko': {
+          pageTitle: 'T9Star - 앱 개인정보 처리방침 목록',
+          langLabel: '언어',
+          autoLabel: '자동',
+          badge: '개인정보 처리방침 (13개 언어 지원)',
+          heading: '애플리케이션 개인정보 처리방침',
+          subtitle: '개인 개발자 <strong>jp.app.t9s / jp.tpp.t9s / T9Star</strong>가 제공하는 각 애플리케이션의 개인정보 처리방침입니다. 모든 방침은 기기 언어 자동 감지를 통해 13개 언어로 제공됩니다.',
+          tagAndroid: 'Android',
+          tagGame: '게임',
+          cta: '개인정보 처리방침 보기 →',
+          contactTitle: '문의하기',
+          contactText: '각 애플리케이션의 개인정보 및 데이터 처리에 관한 문의나 요청 사항은 Google Play 스토어의 각 앱 페이지에 기재된 개발자 연락처 또는 <code>poopoofrog9@gmail.com</code>으로 문의해 주세요.',
+          footer: '© 2026 T9Star. All rights reserved.'
+        },
+        'es': {
+          pageTitle: 'T9Star - Políticas de Privacidad de Aplicaciones',
+          langLabel: 'Idioma',
+          autoLabel: 'Auto',
+          badge: 'Políticas de Privacidad (13 idiomas)',
+          heading: 'Políticas de Privacidad de Aplicaciones',
+          subtitle: 'Políticas de privacidad de las aplicaciones desarrolladas por <strong>jp.app.t9s / jp.tpp.t9s / T9Star</strong>. Todas las políticas admiten 13 idiomas con detección automática del idioma del dispositivo.',
+          tagAndroid: 'Android',
+          tagGame: 'Juego',
+          cta: 'Ver Política de Privacidad →',
+          contactTitle: 'Contacto',
+          contactText: 'Si tienes preguntas o solicitudes sobre el tratamiento de datos personales en cualquier aplicación, contáctanos mediante la información del desarrollador en Google Play Store o escribe a <code>poopoofrog9@gmail.com</code>.',
+          footer: '© 2026 T9Star. Todos los derechos reservados.'
+        },
+        'pt': {
+          pageTitle: 'T9Star - Políticas de Privacidade dos Aplicativos',
+          langLabel: 'Idioma',
+          autoLabel: 'Auto',
+          badge: 'Políticas de Privacidade (13 idiomas)',
+          heading: 'Políticas de Privacidade dos Aplicativos',
+          subtitle: 'Políticas de privacidade dos aplicativos desenvolvidos por <strong>jp.app.t9s / jp.tpp.t9s / T9Star</strong>. Todas as políticas oferecem suporte a 13 idiomas com detecção automática do idioma do dispositivo.',
+          tagAndroid: 'Android',
+          tagGame: 'Jogo',
+          cta: 'Ver Política de Privacidade →',
+          contactTitle: 'Contato',
+          contactText: 'Caso tenha dúvidas ou solicitações sobre o tratamento de dados pessoais em qualquer aplicativo, entre em contato pela página do desenvolvedor na Google Play Store ou envie um e-mail para <code>poopoofrog9@gmail.com</code>.',
+          footer: '© 2026 T9Star. Todos os direitos reservados.'
+        },
+        'fr': {
+          pageTitle: 'T9Star - Politiques de Confidentialité des Applications',
+          langLabel: 'Langue',
+          autoLabel: 'Auto',
+          badge: 'Politiques de Confidentialité (13 langues)',
+          heading: 'Politiques de Confidentialité des Applications',
+          subtitle: 'Politiques de confidentialité des applications développées par <strong>jp.app.t9s / jp.tpp.t9s / T9Star</strong>. Toutes les politiques prennent en charge 13 langues avec détection automatique de la langue de l’appareil.',
+          tagAndroid: 'Android',
+          tagGame: 'Jeu',
+          cta: 'Voir la Politique de Confidentialité →',
+          contactTitle: 'Nous contacter',
+          contactText: 'Pour toute question ou demande concernant le traitement des données personnelles dans nos applications, veuillez utiliser les coordonnées du développeur sur le Google Play Store ou écrire à <code>poopoofrog9@gmail.com</code>.',
+          footer: '© 2026 T9Star. Tous droits réservés.'
+        },
+        'de': {
+          pageTitle: 'T9Star - Datenschutzerklärungen der Apps',
+          langLabel: 'Sprache',
+          autoLabel: 'Auto',
+          badge: 'Datenschutzerklärungen (13 Sprachen)',
+          heading: 'Datenschutzerklärungen der Anwendungen',
+          subtitle: 'Datenschutzerklärungen für Anwendungen des unabhängigen Entwicklers <strong>jp.app.t9s / jp.tpp.t9s / T9Star</strong>. Alle Erklärungen unterstützen 13 Sprachen mit automatischer Erkennung der Gerätesprache.',
+          tagAndroid: 'Android',
+          tagGame: 'Spiel',
+          cta: 'Datenschutzerklärung ansehen →',
+          contactTitle: 'Kontakt',
+          contactText: 'Bei Fragen oder Anliegen zum Datenschutz oder zur Datenverarbeitung in unseren Apps wenden Sie sich bitte an den Entwicklerkontakt im Google Play Store oder per E-Mail an <code>poopoofrog9@gmail.com</code>.',
+          footer: '© 2026 T9Star. Alle Rechte vorbehalten.'
+        },
+        'id': {
+          pageTitle: 'T9Star - Kebijakan Privasi Aplikasi',
+          langLabel: 'Bahasa',
+          autoLabel: 'Otomatis',
+          badge: 'Kebijakan Privasi (13 Bahasa)',
+          heading: 'Kebijakan Privasi Aplikasi',
+          subtitle: 'Kebijakan privasi untuk aplikasi yang dikembangkan oleh <strong>jp.app.t9s / jp.tpp.t9s / T9Star</strong>. Semua kebijakan mendukung 13 bahasa dengan deteksi bahasa perangkat secara otomatis.',
+          tagAndroid: 'Android',
+          tagGame: 'Game',
+          cta: 'Lihat Kebijakan Privasi →',
+          contactTitle: 'Hubungi Kami',
+          contactText: 'Jika Anda memiliki pertanyaan atau permintaan terkait informasi pribadi atau pengelolaan data di aplikasi mana pun, silakan hubungi melalui kontak pengembang di Google Play Store atau email ke <code>poopoofrog9@gmail.com</code>.',
+          footer: '© 2026 T9Star. Hak cipta dilindungi.'
+        },
+        'hi': {
+          pageTitle: 'T9Star - ऐप गोपनीयता नीतियाँ',
+          langLabel: 'भाषा',
+          autoLabel: 'ऑटो',
+          badge: 'गोपनीयता नीतियाँ (13 भाषाएँ)',
+          heading: 'एप्लिकेशन गोपनीयता नीतियाँ',
+          subtitle: 'स्वतंत्र डेवलपर <strong>jp.app.t9s / jp.tpp.t9s / T9Star</strong> द्वारा निर्मित ऐप्स की गोपनीयता नीतियाँ। सभी नीतियाँ स्वचालित डिवाइस भाषा पहचान के साथ 13 भाषाओं में उपलब्ध हैं।',
+          tagAndroid: 'Android',
+          tagGame: 'गेम',
+          cta: 'गोपनीयता नीति देखें →',
+          contactTitle: 'संपर्क करें',
+          contactText: 'किसी भी ऐप में व्यक्तिगत जानकारी या डेटा प्रबंधन से संबंधित प्रश्नों या अनुरोधों के लिए, कृपया Google Play Store पर डेवलपर संपर्क या <code>poopoofrog9@gmail.com</code> के माध्यम से संपर्क करें।',
+          footer: '© 2026 T9Star. सर्वाधिकार सुरक्षित।'
+        },
+        'fil': {
+          pageTitle: 'T9Star - Mga Patakaran sa Privacy ng App',
+          langLabel: 'Wika',
+          autoLabel: 'Auto',
+          badge: 'Mga Patakaran sa Privacy (13 Wika)',
+          heading: 'Mga Patakaran sa Privacy ng Application',
+          subtitle: 'Mga patakaran sa privacy para sa mga app na binuo ng <strong>jp.app.t9s / jp.tpp.t9s / T9Star</strong>. Lahat ng patakaran ay sumusuporta sa 13 wika na may awtomatikong pagtukoy ng wika ng device.',
+          tagAndroid: 'Android',
+          tagGame: 'Laro',
+          cta: 'Tingnan ang Patakaran sa Privacy →',
+          contactTitle: 'Makipag-ugnayan sa Amin',
+          contactText: 'Kung mayroon kang mga tanong o kahilingan tungkol sa personal na impormasyon o pangangasiwa ng data sa alinmang app, makipag-ugnayan sa developer sa Google Play Store o mag-email sa <code>poopoofrog9@gmail.com</code>.',
+          footer: '© 2026 T9Star. Nakalaan ang lahat ng karapatan.'
+        },
+        'vi': {
+          pageTitle: 'T9Star - Chính Sách Bảo Mật Ứng Dụng',
+          langLabel: 'Ngôn ngữ',
+          autoLabel: 'Tự động',
+          badge: 'Chính Sách Bảo Mật (13 Ngôn ngữ)',
+          heading: 'Chính Sách Bảo Mật Ứng Dụng',
+          subtitle: 'Chính sách bảo mật cho các ứng dụng do nhà phát triển độc lập <strong>jp.app.t9s / jp.tpp.t9s / T9Star</strong> phát hành. Mọi chính sách đều hỗ trợ 13 ngôn ngữ với tự động nhận diện ngôn ngữ thiết bị.',
+          tagAndroid: 'Android',
+          tagGame: 'Trò chơi',
+          cta: 'Xem Chính Sách Bảo Mật →',
+          contactTitle: 'Liên hệ với Chúng tôi',
+          contactText: 'Nếu bạn có bất kỳ câu hỏi hoặc yêu cầu nào về thông tin cá nhân hay xử lý dữ liệu trong ứng dụng, vui lòng liên hệ qua trang nhà phát triển trên Google Play Store hoặc email <code>poopoofrog9@gmail.com</code>.',
+          footer: '© 2026 T9Star. Bảo lưu mọi quyền.'
+        }
+      };
+
+      var APPS_I18N = {
+        'clipshrink': {
+          'en': ['ClipShrink (Offline Video Compressor & Trimmer)', 'Compress, trim, and mute videos 100% locally on your device without uploading to external servers. No watermark, no account, no ad SDK, plus Google Play one-time purchase terms (13 languages, auto device language).'],
+          'ja': ['ClipShrink (完全オフライン 動画圧縮・トリミング)', '動画を外部サーバーへ送信せず端末内で完結して圧縮・トリミング・音声削除。透かしなし・アカウント不要・広告SDKなしの100%オンデバイス動画圧縮ツールおよびGoogle Play買い切り課金に関する規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['ClipShrink（完全离线视频压缩与剪辑）', '无需上传外部服务器，100% 在设备本地完成视频压缩、裁剪和去音。无水印、免账号、无广告 SDK 及 Google Play 一次性买断条款（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['ClipShrink（完全離線影片壓縮與剪輯）', '無須上傳外部伺服器，100% 於裝置本機端完成影片壓縮、剪輯與移除音訊。無浮水印、免帳號、無廣告 SDK 及 Google Play 買斷制隱私規定（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['ClipShrink (완전 오프라인 동영상 압축·자르기)', '외부 서버 전송 없이 기기 내에서 동영상을 압축·자르기·음소거합니다. 워터마크·계정·광고 SDK 없는 100% 온디바이스 도구 및 Google Play 일회성 구매 규정입니다(13개 언어·기기 언어 자동 전환).'],
+          'es': ['ClipShrink (Compresor y Recortador de Video Offline)', 'Comprime, recorta y silencia videos 100% en tu dispositivo sin subir archivos a servidores. Sin marcas de agua, sin cuenta ni SDK de anuncios, más términos de compra única en Google Play (13 idiomas, detección automática).'],
+          'pt': ['ClipShrink (Compressor e Cortador de Vídeo Offline)', 'Comprima, corte e remova áudio de vídeos 100% no dispositivo sem envio a servidores externos. Sem marca d’água, conta ou SDK de anúncios, e termos de compra única no Google Play (13 idiomas, idioma automático).'],
+          'fr': ['ClipShrink (Compresseur & Découpeur Vidéo Hors Ligne)', 'Compressez, découpez et coupez le son des vidéos 100% localement sans envoi vers un serveur. Sans filigrane, sans compte ni SDK publicitaire, et conditions d’achat unique Google Play (13 langues, détection automatique).'],
+          'de': ['ClipShrink (Offline-Videokompressor & Trimmer)', 'Videos 100 % lokal auf dem Gerät komprimieren, schneiden und stummschalten ohne Server-Upload. Ohne Wasserzeichen, Konto oder Werbe-SDK sowie Google Play Einmalkauf-Bestimmungen (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['ClipShrink (Kompresor & Pemotong Video Offline)', 'Kompres, potong, dan bisukan video 100% secara lokal tanpa mengunggah ke server eksternal. Tanpa watermark, tanpa akun, tanpa SDK iklan, serta ketentuan pembelian sekali bayar Google Play (13 bahasa, otomatis).'],
+          'hi': ['ClipShrink (ऑफ़लाइन वीडियो कंप्रेसर और ट्रिमर)', 'बिना बाहरी सर्वर पर अपलोड किए 100% डिवाइस पर वीडियो कंप्रेस, ट्रिम और म्यूट करें। बिना वॉटरमार्क, खाते या विज्ञापन SDK के और Google Play एकमुश्त खरीद नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['ClipShrink (Offline Video Compressor at Trimmer)', 'I-compress, i-trim, at i-mute ang mga video nang 100% lokal nang walang upload sa server. Walang watermark, account, o ad SDK, plus mga tuntunin sa Google Play one-time purchase (13 wika, auto device language).'],
+          'vi': ['ClipShrink (Nén & Cắt Video Ngoại Tuyến)', 'Nén, cắt và tắt tiếng video 100% cục bộ trên thiết bị mà không tải lên máy chủ. Không hình mờ, không tài khoản, không SDK quảng cáo và quy định mua một lần trên Google Play (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'loyshelf': {
+          'en': ['LoyShelf (Offline Loyalty Card & Barcode Wallet)', '100% offline card wallet with no account, cloud backup, ads, or tracking. Covers on-device camera/Photo Picker, AES-256-GCM encrypted backup, biometric lock, and Google Play one-time purchase (13 languages, auto device language).'],
+          'ja': ['LoyShelf (完全オフライン ポイントカード＆バーコードウォレット)', 'アカウント登録・クラウドバックアップ・広告・トラッキング一切なしの100%オフラインウォレット。カメラ/Photo Picker端末内処理、AES-256-GCM暗号化バックアップ、生体認証ロック、買い切り課金の規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['LoyShelf（完全离线会员卡与条码钱包）', '100% 离线卡片钱包，无账号、无云备份、无广告和追踪。涵盖本地相机/照片选择器、AES-256-GCM 加密备份、生物识别锁及 Google Play 买断条款（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['LoyShelf（完全離線會員卡與條碼錢包）', '100% 離線卡片錢包，無須帳號、無雲端備份、無廣告與追蹤。涵蓋本機相機/相片選擇器、AES-256-GCM 加密備份、生物辨識鎖及 Google Play 買斷條款（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['LoyShelf (완전 오프라인 멤버십·바코드 지갑)', '계정·클라우드 백업·광고·추적이 전혀 없는 100% 오프라인 카드 지갑입니다. 기기 내 카메라/포토 피커, AES-256-GCM 암호화 백업, 생체 인증 잠금, 일회성 구매 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['LoyShelf (Cartera Offline de Tarjetas y Códigos de Barras)', 'Cartera 100% offline sin cuentas, copias en la nube, anuncios ni rastreo. Cubre cámara/Photo Picker local, respaldo cifrado AES-256-GCM, bloqueo biométrico y compra única en Google Play (13 idiomas, detección automática).'],
+          'pt': ['LoyShelf (Carteira Offline de Cartões e Códigos de Barras)', 'Carteira 100% offline sem conta, backup na nuvem, anúncios ou rastreamento. Cobre câmera/Photo Picker local, backup criptografado AES-256-GCM, bloqueio biométrico e compra única no Google Play (13 idiomas, idioma automático).'],
+          'fr': ['LoyShelf (Portefeuille Hors Ligne de Cartes & Codes-Barres)', 'Portefeuille 100% hors ligne sans compte, sauvegarde cloud, pub ni suivi. Couvre appareil photo/Photo Picker local, sauvegarde chiffrée AES-256-GCM, verrouillage biométrique et achat unique Google Play (13 langues, détection automatique).'],
+          'de': ['LoyShelf (Offline Kundenkarten- & Barcode-Wallet)', '100 % Offline-Karten-Wallet ohne Konto, Cloud-Backup, Werbung oder Tracking. Umfasst lokale Kamera/Photo Picker, AES-256-GCM-verschlüsseltes Backup, Biometrie-Sperre und Einmalkauf (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['LoyShelf (Dompet Kartu Poin & Barcode Offline)', 'Dompet kartu 100% offline tanpa akun, cadangan cloud, iklan, atau pelacakan. Mencakup kamera/Photo Picker lokal, cadangan terenkripsi AES-256-GCM, kunci biometrik, dan pembelian sekali bayar Google Play (13 bahasa, otomatis).'],
+          'hi': ['LoyShelf (ऑफ़लाइन लॉयल्टी कार्ड और बारकोड वॉलेट)', 'बिना खाता, क्लाउड बैकअप, विज्ञापन या ट्रैकिंग के 100% ऑफ़लाइन कार्ड वॉलेट। ऑन-डिवाइस कैमरा/फोटो पिकर, AES-256-GCM एन्क्रिप्टेड बैकअप, बायोमेट्रिक लॉक और Google Play खरीद नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['LoyShelf (Offline Loyalty Card at Barcode Wallet)', '100% offline na card wallet na walang account, cloud backup, ad, o tracking. Saklaw ang lokal na camera/Photo Picker, AES-256-GCM encrypted backup, biometric lock, at Google Play one-time purchase (13 wika, auto device language).'],
+          'vi': ['LoyShelf (Ví Thẻ Tích Điểm & Mã Vạch Ngoại Tuyến)', 'Ví thẻ 100% ngoại tuyến không tài khoản, không sao lưu đám mây, không quảng cáo hay theo dõi. Bao gồm camera/Photo Picker cục bộ, sao lưu mã hóa AES-256-GCM, khóa sinh trắc học và mua một lần Google Play (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'dripglide': {
+          'en': ['DripGlide (Drop-Guided Offline Physics Puzzle)', 'Offline-focused Android puzzle game with zero ad SDKs. Covers local save data, Google Play Games Services (leaderboards, achievements, cloud save), and Google Play Billing one-time purchase (13 languages, auto device language).'],
+          'ja': ['DripGlide (ドロップ誘導・オフライン物理パズル)', 'オフライン中心設計・広告SDK不使用のAndroidパズルゲーム。ローカル保存、Google Play Games Services（リーダーボード・実績・クラウドセーブ）・買い切り課金の規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['DripGlide（水滴引导离线物理益智游戏）', '以离线为核心、无任何广告 SDK 的 Android 益智游戏。涵盖本地存档、Google Play 游戏服务（排行榜、成就、云存档）及 Google Play 买断结算条款（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['DripGlide（水滴引導離線物理益智遊戲）', '以離線為核心、無任何廣告 SDK 的 Android 益智遊戲。涵蓋本機存檔、Google Play 遊戲服務（排行榜、成就、雲端存檔）及 Google Play 買斷結帳條款（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['DripGlide (물방울 유도 오프라인 물리 퍼즐)', '광고 SDK 없는 오프라인 중심 Android 퍼즐 게임입니다. 로컬 저장, Google Play Games Services(리더보드·업적·클라우드 저장) 및 Google Play 일회성 구매 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['DripGlide (Rompecabezas Físico Offline con Gotas)', 'Juego de rompecabezas Android centrado en modo offline y sin SDK de anuncios. Cubre guardado local, Google Play Games Services (marcadores, logros, guardado en la nube) y compra única en Google Play (13 idiomas, detección automática).'],
+          'pt': ['DripGlide (Quebra-Cabeça de Física Offline com Gotas)', 'Jogo Android focado em uso offline e sem SDKs de anúncios. Cobre salvamento local, Google Play Games Services (placares, conquistas, salvamento na nuvem) e compra única no Google Play (13 idiomas, idioma automático).'],
+          'fr': ['DripGlide (Jeu de Physique Hors Ligne à Gouttes)', 'Jeu de réflexion Android hors ligne sans aucun SDK publicitaire. Couvre la sauvegarde locale, Google Play Jeux (classements, succès, sauvegarde cloud) et l’achat unique Google Play (13 langues, détection automatique).'],
+          'de': ['DripGlide (Tropfen-Physik-Puzzle Offline)', 'Offline-orientiertes Android-Puzzlespiel ohne Werbe-SDKs. Umfasst lokale Spielstände, Google Play Games Services (Bestenlisten, Erfolge, Cloud Save) und Google Play Einmalkauf (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['DripGlide (Puzzle Fisika Tetesan Offline)', 'Game puzzle Android berfokus offline tanpa SDK iklan. Mencakup penyimpanan lokal, Google Play Games Services (papan peringkat, pencapaian, simpanan cloud), dan pembelian sekali bayar Google Play (13 bahasa, otomatis).'],
+          'hi': ['DripGlide (ड्रॉप-गाइडेड ऑफ़लाइन फिजिक्स पज़ल)', 'बिना किसी विज्ञापन SDK के ऑफ़लाइन-केंद्रित Android पहेली गेम। स्थानीय सेव डेटा, Google Play Games Services (लीडरबोर्ड, उपलब्धियाँ, क्लाउड सेव) और Google Play खरीद नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['DripGlide (Drop-Guided Offline Physics Puzzle)', 'Offline-focused na Android puzzle game na walang ad SDK. Saklaw ang lokal na save data, Google Play Games Services (mga leaderboard, achievement, cloud save), at Google Play Billing one-time purchase (13 wika, auto device language).'],
+          'vi': ['DripGlide (Giải Đố Vật Lý Dẫn Giọt Nước Ngoại Tuyến)', 'Trò chơi giải đố Android tập trung ngoại tuyến, không SDK quảng cáo. Bao gồm lưu cục bộ, Google Play Games Services (bảng xếp hạng, thành tích, lưu đám mây) và mua một lần Google Play (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'nordic-prism': {
+          'en': ['Nordic Prism (Nordic Pastel Physics Ricochet Puzzle)', 'Minimal Nordic physics puzzle with prism multiplier gates and roguelite upgrades. Covers local saves, Play Games Services, Google Play one-time purchase, and free-version rewarded ads via Google AdMob & UMP (13 languages, auto device language).'],
+          'ja': ['Nordic Prism (北欧パステル幾何学・物理リコシェパズル)', 'プリズム倍増ゲートとローグライト強化で連鎖を狙う北欧ミニマル物理パズル。ローカル保存、Play Games Services、買い切り課金・無料版リワード広告（Google AdMob・UMP同意管理）の規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['Nordic Prism（北欧粉彩几何物理弹射益智游戏）', '结合棱镜倍增门与 Roguelite 强化的北欧极简物理益智游戏。涵盖本地存档、Play 游戏服务、Google Play 买断及免费版激励广告（Google AdMob 与 UMP 同意管理）（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['Nordic Prism（北歐粉彩幾何物理彈射益智遊戲）', '結合稜鏡倍增門與 Roguelite 強化的北歐極簡物理益智遊戲。涵蓋本機存檔、Play 遊戲服務、Google Play 買斷及免費版獎勵廣告（Google AdMob 與 UMP 同意管理）（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['Nordic Prism (북유럽 파스텔 기하학 물리 리코셰 퍼즐)', '프리즘 배수 게이트와 로그라이트 업그레이드를 결합한 북유럽 미니멀 물리 퍼즐입니다. 로컬 저장, Play Games Services, 일회성 구매 및 무료 버전 보상형 광고(Google AdMob·UMP 동의 관리) 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['Nordic Prism (Rompecabezas Físico de Rebote Nórdico)', 'Rompecabezas minimalista nórdico con prismas multiplicadores y mejoras roguelite. Cubre guardado local, Play Games Services, compra única y anuncios recompensados de Google AdMob y UMP en versión gratuita (13 idiomas, detección automática).'],
+          'pt': ['Nordic Prism (Quebra-Cabeça Físico Nórdico de Ricochete)', 'Puzzle nórdico minimalista com portais prismáticos e melhorias roguelite. Cobre salvamento local, Play Games Services, compra única no Google Play e anúncios premiados via Google AdMob e UMP na versão gratuita (13 idiomas, idioma automático).'],
+          'fr': ['Nordic Prism (Puzzle Physique Nordique à Ricochets)', 'Puzzle minimaliste nordique avec portails à prismes et améliorations roguelite. Couvre sauvegarde locale, Play Jeux, achat unique Google Play et annonces récompensées via Google AdMob & UMP (13 langues, détection automatique).'],
+          'de': ['Nordic Prism (Nordisches Pastell-Physik-Abprall-Puzzle)', 'Minimalistisches nordisches Physik-Puzzle mit Prisma-Toren und Roguelite-Upgrades. Umfasst lokale Speicherstände, Play Games Services, Einmalkauf und optionale Rewarded Ads über Google AdMob & UMP (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['Nordic Prism (Puzzle Pantulan Fisika Pastel Nordik)', 'Puzzle fisika minimalis Nordik dengan gerbang prisma dan upgrade roguelite. Mencakup simpanan lokal, Play Games Services, pembelian sekali bayar Google Play, serta iklan berhadiah Google AdMob & UMP (13 bahasa, otomatis).'],
+          'hi': ['Nordic Prism (नॉर्डिक पेस्टल फिजिक्स रिकोशे पज़ल)', 'प्रिज्म मल्टीप्लायर गेट्स और रोगलाइट अपग्रेड के साथ मिनिमल नॉर्डिक फिजिक्स पहेली। स्थानीय सेव, Play Games Services, एकमुश्त खरीद और मुफ्त संस्करण में Google AdMob व UMP पुरस्कृत विज्ञापन नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['Nordic Prism (Nordic Pastel Physics Ricochet Puzzle)', 'Minimalist na Nordic physics puzzle na may prism multiplier gate at roguelite upgrade. Saklaw ang lokal na save, Play Games Services, Google Play one-time purchase, at rewarded ads via Google AdMob at UMP (13 wika, auto device language).'],
+          'vi': ['Nordic Prism (Giải Đố Vật Lý Phản Xạ Bắc Âu)', 'Trò chơi giải đố vật lý tối giản Bắc Âu với cổng lăng kính nhân đôi và nâng cấp roguelite. Bao gồm lưu cục bộ, Play Games Services, mua một lần và quảng cáo có thưởng Google AdMob & UMP (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'docanvil': {
+          'en': ['DocAnvil (Offline PDF Compress, Merge & Sign)', 'Smart PDF compression, merging, splitting, handwritten e-signatures, and AES-256 encryption. 100% on-device processing (zero document uploads, zero ads) and Google Play one-time purchase terms (13 languages, auto device language).'],
+          'ja': ['DocAnvil (オフラインPDF圧縮・結合・電子署名)', 'PDFスマート圧縮・結合・分割・手書き電子署名・AES-256暗号化ツール。100%端末内完結設計（書類の外部送信ゼロ・広告ゼロ）およびGoogle Play買い切り課金に関する規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['DocAnvil（离线 PDF 压缩、合并与电子签名）', 'PDF 智能压缩、合并、拆分、手写电子签名与 AES-256 加密工具。100% 设备本地处理（文档零上传、零广告）及 Google Play 买断条款（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['DocAnvil（離線 PDF 壓縮、合併與電子簽章）', 'PDF 智慧壓縮、合併、分割、手寫電子簽章與 AES-256 加密工具。100% 裝置本機處理（文件零上傳、零廣告）及 Google Play 買斷條款（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['DocAnvil (오프라인 PDF 압축·병합·전자서명)', 'PDF 스마트 압축·병합·분할·자필 전자서명 및 AES-256 암호화 도구입니다. 100% 기기 내 처리(문서 외부 전송·광고 제로) 및 Google Play 일회성 구매 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['DocAnvil (Comprimir, Unir y Firmar PDF Offline)', 'Compresión inteligente de PDF, unión, división, firma electrónica manuscrita y cifrado AES-256. Procesamiento 100% local (cero envíos de documentos, cero anuncios) y compra única en Google Play (13 idiomas, detección automática).'],
+          'pt': ['DocAnvil (Compactar, Mesclar e Assinar PDF Offline)', 'Compressão inteligente de PDF, junção, divisão, assinatura manuscrita e criptografia AES-256. Processamento 100% local (zero envio de documentos, zero anúncios) e compra única no Google Play (13 idiomas, idioma automático).'],
+          'fr': ['DocAnvil (Compresser, Fusionner & Signer PDF Hors Ligne)', 'Compression intelligente, fusion, découpage, signature manuscrite et chiffrement AES-256 de PDF. Traitement 100% local (zéro envoi, zéro pub) et achat unique Google Play (13 langues, détection automatique).'],
+          'de': ['DocAnvil (Offline-PDF-Komprimierung, Zusammenführen & Signatur)', 'Intelligente PDF-Komprimierung, Zusammenführung, Teilung, handschriftliche Signatur und AES-256-Verschlüsselung. 100 % lokal (kein Dokument-Upload, keine Werbung) und Einmalkauf (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['DocAnvil (Kompres, Gabung & Tanda Tangan PDF Offline)', 'Kompresi pintar, penggabungan, pemisahan, tanda tangan tulis tangan, dan enkripsi AES-256 PDF. 100% di perangkat (nol unggahan dokumen, nol iklan) dan pembelian sekali bayar Google Play (13 bahasa, otomatis).'],
+          'hi': ['DocAnvil (ऑफ़लाइन PDF कंप्रेस, मर्ज और ई-साइन)', 'स्मार्ट PDF संपीड़न, मर्ज, विभाजन, हस्तलिखित ई-हस्ताक्षर और AES-256 एन्क्रिप्शन। 100% डिवाइस पर प्रोसेसिंग (शून्य अपलोड, शून्य विज्ञापन) और Google Play खरीद नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['DocAnvil (Offline PDF Compress, Merge at Sign)', 'Smart PDF compression, pag-merge, pag-split, handwritten e-signature, at AES-256 encryption. 100% on-device (walang upload ng dokumento, walang ad) at Google Play one-time purchase (13 wika, auto device language).'],
+          'vi': ['DocAnvil (Nén, Ghép & Ký PDF Ngoại Tuyến)', 'Nén thông minh, ghép, tách PDF, chữ ký điện tử viết tay và mã hóa AES-256. Xử lý 100% trên thiết bị (không tải tài liệu lên, không quảng cáo) và mua một lần Google Play (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'notchtone': {
+          'en': ['NotchTone (Brown Noise & Focus Sound)', 'Soothing brown noise and customizable notch-filtered tones synthesized via real-time mathematical DSP. 100% on-device, zero personal data collection, and medical disclaimer (13 languages, auto device language).'],
+          'ja': ['NotchTone (ブラウンノイズ＆耳鳴り集中音)', '数学的リアルタイムDSP波形合成による心地よいブラウンノイズとカスタマイズ可能なノッチ音。100%完全オンデバイス・個人情報非収集のプライバシー保護規定および医療免責事項です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['NotchTone（棕色噪音与专注音）', '通过实时数学 DSP 波形合成的舒适棕色噪音与可自定义陷波滤波音。100% 设备本地运行、零个人数据收集及医疗免责声明（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['NotchTone（棕色噪音與專注音）', '透過即時數學 DSP 波形合成的舒適棕色噪音與可自訂陷波濾波音。100% 裝置本機運作、零個人資料收集及醫療免責聲明（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['NotchTone (브라운 노이즈 & 집중 사운드)', '실시간 수학적 DSP 파형 합성으로 생성되는 편안한 브라운 노이즈와 맞춤형 노치 필터 사운드입니다. 100% 온디바이스·개인정보 비수집 규정 및 의료 면책 조항(13개 언어·기기 언어 자동 전환).'],
+          'es': ['NotchTone (Ruido Marrón y Sonido de Enfoque)', 'Ruido marrón relajante y tonos con filtro notch personalizables mediante síntesis DSP en tiempo real. 100% en el dispositivo, cero recopilación de datos y aviso médico (13 idiomas, detección automática).'],
+          'pt': ['NotchTone (Ruído Marrom e Som para Foco)', 'Ruído marrom relaxante e tons com filtro notch personalizáveis sintetizados via DSP em tempo real. 100% no dispositivo, zero coleta de dados pessoais e aviso médico (13 idiomas, idioma automático).'],
+          'fr': ['NotchTone (Bruit Brun & Son de Concentration)', 'Bruit brun apaisant et fréquences filtrées personnalisables synthétisés par DSP en temps réel. 100% sur l’appareil, zéro collecte de données et avertissement médical (13 langues, détection automatique).'],
+          'de': ['NotchTone (Braunes Rauschen & Fokus-Klang)', 'Beruhigendes braunes Rauschen und anpassbare Notch-Filter-Töne per Echtzeit-DSP-Synthese. 100 % lokal auf dem Gerät, keine Datenerfassung und medizinischer Hinweis (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['NotchTone (Brown Noise & Suara Fokus)', 'Brown noise menenangkan dan nada filter notch yang dapat disesuaikan melalui sintesis DSP real-time. 100% di perangkat, nol pengumpulan data pribadi, dan penyangkalan medis (13 bahasa, otomatis).'],
+          'hi': ['NotchTone (ब्राउन नॉइज़ और फ़ोकस साउंड)', 'रीयल-टाइम गणितीय DSP द्वारा निर्मित सुखदायक ब्राउन नॉइज़ और अनुकूलन योग्य नॉच-फ़िल्टर ध्वनि। 100% ऑन-डिवाइस, शून्य डेटा संग्रह और चिकित्सा अस्वीकरण (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['NotchTone (Brown Noise at Focus Sound)', 'Nakakarelaks na brown noise at nako-customize na notch-filtered tones gamit ang real-time DSP synthesis. 100% on-device, zero pangongolekta ng data, at medikal na disclaimer (13 wika, auto device language).'],
+          'vi': ['NotchTone (Tiếng Ồn Nâu & Âm Thanh Tập Trung)', 'Tiếng ồn nâu êm dịu và âm lọc khía tùy chỉnh tổng hợp bằng DSP thời gian thực. 100% trên thiết bị, không thu thập dữ liệu cá nhân và miễn trừ y tế (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'pingradar': {
+          'en': ['PingRadar (Bluetooth & Earbud Finder Radar)', 'Locate lost earbuds or smartwatches using BLE signal strength (RSSI) and Geiger audio cues. Covers on-device Bluetooth scanning, permissions, and free-version Google AdMob with UMP consent (13 languages, auto device language).'],
+          'ja': ['PingRadar (Bluetooth機器・イヤホン探知レーダー)', 'BLE電波強度（RSSI）とガイガー音で紛失したイヤホンやスマートウォッチを探知。Bluetooth探査処理の端末内完結設計および無料版Google AdMob（UMP同意管理）・利用権限に関する規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['PingRadar（蓝牙设备与耳机探测雷达）', '通过 BLE 信号强度（RSSI）与盖革提示音寻找丢失的耳机或智能手表。涵盖设备本地蓝牙扫描、权限说明以及免费版 Google AdMob（UMP 同意管理）条款（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['PingRadar（藍牙裝置與耳機探測雷達）', '透過 BLE 訊號強度（RSSI）與蓋革提示音尋找遺失的耳機或智慧手錶。涵蓋裝置本機藍牙掃描、權限說明及免費版 Google AdMob（UMP 同意管理）條款（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['PingRadar (블루투스 기기·이어폰 탐지 레이더)', 'BLE 신호 세기(RSSI)와 가이거 사운드로 분실한 이어폰이나 스마트워치를 찾습니다. 기기 내 블루투스 스캔, 권한 및 무료 버전 Google AdMob(UMP 동의 관리) 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['PingRadar (Radar Buscador Bluetooth y Auriculares)', 'Encuentra auriculares o relojes perdidos usando intensidad de señal BLE (RSSI) y sonido tipo Geiger. Cubre escaneo Bluetooth local, permisos y Google AdMob con UMP en versión gratuita (13 idiomas, detección automática).'],
+          'pt': ['PingRadar (Radar Localizador Bluetooth e Fones)', 'Encontre fones ou smartwatches perdidos usando intensidade de sinal BLE (RSSI) e som Geiger. Cobre varredura Bluetooth local, permissões e Google AdMob com UMP na versão gratuita (13 idiomas, idioma automático).'],
+          'fr': ['PingRadar (Radar Bluetooth & Écouteurs Perdus)', 'Retrouvez vos écouteurs ou montres perdus via l’intensité du signal BLE (RSSI) et des bips Geiger. Couvre l’analyse Bluetooth locale, les autorisations et Google AdMob avec UMP (13 langues, détection automatique).'],
+          'de': ['PingRadar (Bluetooth- & Kopfhörer-Suchradar)', 'Verlorene Kopfhörer oder Smartwatches per BLE-Signalstärke (RSSI) und Geiger-Ton finden. Umfasst lokalen Bluetooth-Scan, Berechtigungen und Google AdMob mit UMP-Einwilligung (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['PingRadar (Radar Pelacak Perangkat Bluetooth & Earbud)', 'Temukan earbud atau smartwatch yang hilang dengan kekuatan sinyal BLE (RSSI) dan suara Geiger. Mencakup pemindaian Bluetooth lokal, izin, dan Google AdMob dengan persetujuan UMP (13 bahasa, otomatis).'],
+          'hi': ['PingRadar (ब्लूटूथ और ईयरबड फ़ाइंडर रडार)', 'BLE सिग्नल शक्ति (RSSI) और गीगर ध्वनि से खोए ईयरबड या स्मार्टवॉच खोजें। ऑन-डिवाइस ब्लूटूथ स्कैन, अनुमतियाँ और मुफ्त संस्करण में Google AdMob व UMP सहमति नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['PingRadar (Bluetooth at Earbud Finder Radar)', 'Hanapin ang nawawalang earbuds o smartwatch gamit ang lakas ng signal ng BLE (RSSI) at tunog na Geiger. Saklaw ang lokal na Bluetooth scan, mga pahintulot, at Google AdMob na may UMP (13 wika, auto device language).'],
+          'vi': ['PingRadar (Radar Tìm Thiết Bị Bluetooth & Tai Nghe)', 'Tìm tai nghe hoặc đồng hồ thông minh bị thất lạc qua cường độ tín hiệu BLE (RSSI) và âm thanh Geiger. Bao gồm quét Bluetooth cục bộ, quyền truy cập và Google AdMob với UMP (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'notibatch': {
+          'en': ['NotiBatch (Notification Digest & Focus Timer)', 'Hold selected app notifications and deliver them in scheduled digests. 100% offline and on-device with zero external servers, ads, or tracking (13 languages, auto device language).'],
+          'ja': ['NotiBatch (通知まとめ・集中タイマー)', '指定アプリの通知を保留し決まった時間にまとめてダイジェスト配信。外部サーバー送信・広告・トラッキング一切なしの100%完全オフライン・端末内完結プライバシー保護規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['NotiBatch（通知汇总与专注计时器）', '暂存指定应用的通知并在设定时间汇总推送。100% 完全离线并在设备本地运行，无外部服务器传输、无广告及追踪（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['NotiBatch（通知彙整與專注計時器）', '暫存指定應用程式的通知並於排定時間彙整推播。100% 完全離線且於裝置本機運作，無外部伺服器傳輸、無廣告及追蹤（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['NotiBatch (알림 모아보기·집중 타이머)', '지정한 앱의 알림을 보류했다가 정해진 시간에 한꺼번에 요약 전달합니다. 외부 서버 전송·광고·추적이 전혀 없는 100% 완전 오프라인 온디바이스 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['NotiBatch (Resumen de Notificaciones y Temporizador)', 'Retiene notificaciones de apps seleccionadas y entrégalas en resúmenes programados. 100% offline y en el dispositivo, sin servidores externos, anuncios ni rastreo (13 idiomas, detección automática).'],
+          'pt': ['NotiBatch (Resumo de Notificações e Foco)', 'Retenha notificações de apps selecionados e entregue-as em resumos agendados. 100% offline no dispositivo, sem servidores externos, anúncios ou rastreamento (13 idiomas, idioma automático).'],
+          'fr': ['NotiBatch (Groupement de Notifications & Minuteur Focus)', 'Retenez les notifications d’applications choisies pour les recevoir en résumés planifiés. 100% hors ligne sur l’appareil, sans serveur externe, pub ni suivi (13 langues, détection automatique).'],
+          'de': ['NotiBatch (Benachrichtigungs-Sammeldienst & Fokus-Timer)', 'Benachrichtigungen ausgewählter Apps zurückhalten und zu festen Zeiten gebündelt zustellen. 100 % offline auf dem Gerät ohne Server, Werbung oder Tracking (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['NotiBatch (Ringkasan Notifikasi & Timer Fokus)', 'Tahan notifikasi aplikasi pilihan dan kirimkan sebagai ringkasan terjadwal. 100% offline di perangkat tanpa server eksternal, iklan, atau pelacakan (13 bahasa, otomatis).'],
+          'hi': ['NotiBatch (नोटिफिकेशन डाइजेस्ट और फोकस टाइमर)', 'चयनित ऐप्स की सूचनाएँ रोकें और तय समय पर एक साथ प्राप्त करें। बिना बाहरी सर्वर, विज्ञापन या ट्रैकिंग के 100% ऑफ़लाइन और ऑन-डिवाइस नीति (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['NotiBatch (Notification Digest at Focus Timer)', 'Panatilihin ang mga notification ng napiling app at ihatid sa nakatakdang oras. 100% offline sa device nang walang server, ad, o tracking (13 wika, auto device language).'],
+          'vi': ['NotiBatch (Gom Thông Báo & Hẹn Giờ Tập Trung)', 'Tạm giữ thông báo của ứng dụng đã chọn và gửi gộp theo lịch hẹn. 100% ngoại tuyến trên thiết bị, không máy chủ bên ngoài, không quảng cáo hay theo dõi (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'rebell': {
+          'en': ['ReBell (Persistent Repeating Reminder)', 'Repeat reminders at set intervals until completed. Covers local storage (Room/DataStore), offline widgets/Quick Settings tiles, Google AdMob (UMP), Google Play one-time purchase, and In-App Review (13 languages, auto device language).'],
+          'ja': ['ReBell (しつこいリマインダー・繰り返し通知)', 'タスクを完了するまで指定間隔で通知を連鎖リピート。端末内ローカル保存（Room / DataStore）、ウィジェット・クイック設定タイル、Google AdMob（UMP）・買い切り課金・アプリ内レビューに関する規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['ReBell（强力循环提醒与重复闹铃）', '在任务完成前按设定间隔持续重复提醒。涵盖本地存储（Room/DataStore）、离线小组件/快捷设置磁贴、Google AdMob（UMP）、Google Play 买断及应用内评价条款（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['ReBell（強力循環提醒與重複通知）', '在任務完成前依設定間隔持續重複提醒。涵蓋本機儲存（Room/DataStore）、離線小工具/快速設定圖塊、Google AdMob（UMP）、Google Play 買斷及應用程式內評價條款（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['ReBell (반복 알림 리마인더)', '작업을 완료할 때까지 지정된 간격으로 알림을 계속 반복합니다. 로컬 저장(Room/DataStore), 오프라인 위젯·빠른 설정 타일, Google AdMob(UMP), 일회성 구매 및 인앱 리뷰 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['ReBell (Recordatorio Persistente y Repetitivo)', 'Repite recordatorios a intervalos fijos hasta completarlos. Cubre almacenamiento local (Room/DataStore), widgets offline, Google AdMob (UMP), compra única en Google Play y reseñas integradas (13 idiomas, detección automática).'],
+          'pt': ['ReBell (Lembrete Persistente e Repetitivo)', 'Repita lembretes em intervalos definidos até concluir a tarefa. Cobre armazenamento local (Room/DataStore), widgets offline, Google AdMob (UMP), compra única no Google Play e avaliação no app (13 idiomas, idioma automático).'],
+          'fr': ['ReBell (Rappel Persistant à Répétition)', 'Répétez les rappels à intervalles réguliers jusqu’à validation. Couvre le stockage local (Room/DataStore), widgets hors ligne, Google AdMob (UMP), achat unique Google Play et avis intégré (13 langues, détection automatique).'],
+          'de': ['ReBell (Hartnäckige Wiederholungs-Erinnerung)', 'Erinnerungen in festen Intervallen wiederholen bis zur Erledigung. Umfasst lokale Speicherung (Room/DataStore), Offline-Widgets, Google AdMob (UMP), Einmalkauf und In-App-Bewertung (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['ReBell (Pengingat Berulang Persisten)', 'Ulangi pengingat sesuai interval hingga selesai. Mencakup penyimpanan lokal (Room/DataStore), widget offline, Google AdMob (UMP), pembelian sekali bayar Google Play, dan ulasan dalam aplikasi (13 bahasa, otomatis).'],
+          'hi': ['ReBell (लगातार दोहराने वाला रिमाइंडर)', 'कार्य पूरा होने तक तय अंतराल पर रिमाइंडर दोहराता है। स्थानीय स्टोरेज (Room/DataStore), ऑफ़लाइन विजेट, Google AdMob (UMP), Google Play खरीद और इन-ऐप समीक्षा नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['ReBell (Persistent Repeating Reminder)', 'Ulitin ang mga paalala sa itinakdang pagitan hanggang matapos. Saklaw ang lokal na storage (Room/DataStore), offline widget, Google AdMob (UMP), Google Play one-time purchase, at In-App Review (13 wika, auto device language).'],
+          'vi': ['ReBell (Nhắc Nhở Lặp Lại Liên Tục)', 'Lặp lại thông báo theo chu kỳ cho đến khi hoàn thành. Bao gồm lưu trữ cục bộ (Room/DataStore), widget ngoại tuyến, Google AdMob (UMP), mua một lần Google Play và đánh giá trong ứng dụng (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'snorewhisper': {
+          'en': ['SnoreWhisper (Smart Snore & Sleep Talk Recorder)', 'Safely record and analyze sleep audio (snoring, sleep talking, coughing) locally on your device with zero external server uploads and safety disclaimers (13 languages, auto device language).'],
+          'ja': ['SnoreWhisper (スマートいびき・寝言レコーダー)', '睡眠中の音声（いびき・寝言・咳）を完全ローカルで安全に記録・分析。外部サーバー送信一切なしの100%オンデバイス・プライバシー保護規定および免責事項です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['SnoreWhisper（智能打鼾与梦话记录仪）', '在设备本地安全录制并分析睡眠声音（打鼾、梦话、咳嗽），100% 本地处理绝不上传外部服务器，并含安全免责声明（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['SnoreWhisper（智慧打鼾與夢話錄音機）', '於裝置本機端安全錄製並分析睡眠聲音（打鼾、夢話、咳嗽），100% 本機處理絕不上傳外部伺服器，並附安全免責聲明（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['SnoreWhisper (스마트 코골이·잠꼬대 녹음기)', '수면 중 소리(코골이·잠꼬대·기침)를 외부 서버 전송 없이 기기 내에서 안전하게 녹음·분석합니다. 100% 온디바이스 보호 규정 및 면책 조항(13개 언어·기기 언어 자동 전환).'],
+          'es': ['SnoreWhisper (Grabadora Inteligente de Ronquidos)', 'Graba y analiza sonidos del sueño (ronquidos, somniloquia, tos) localmente en tu dispositivo sin subir audio a servidores externos, junto con avisos de seguridad (13 idiomas, detección automática).'],
+          'pt': ['SnoreWhisper (Gravador Inteligente de Ronco e Sono)', 'Grave e analise sons do sono (ronco, fala noturna, tosse) localmente no dispositivo sem envio a servidores externos, além de avisos de segurança (13 idiomas, idioma automático).'],
+          'fr': ['SnoreWhisper (Enregistreur Intelligent de Ronflements)', 'Enregistrez et analysez les sons nocturnes (ronflements, somniloquie, toux) localement sans aucun envoi vers des serveurs externes, avec avertissements (13 langues, détection automatique).'],
+          'de': ['SnoreWhisper (Smarter Schnarch- & Schlafrekorder)', 'Schlafgeräusche (Schnarchen, Schlafreden, Husten) 100 % lokal aufnehmen und analysieren ohne Server-Upload, inklusive Sicherheitshinweisen (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['SnoreWhisper (Perekam Dengkuran & Mengigau Pintar)', 'Rekam dan analisis suara tidur (mendengkur, mengigau, batuk) secara lokal di perangkat tanpa unggahan server eksternal serta penyangkalan (13 bahasa, otomatis).'],
+          'hi': ['SnoreWhisper (स्मार्ट खर्राटे और नींद रिकॉर्डर)', 'नींद की ध्वनि (खर्राटे, नींद में बोलना, खांसी) को बिना किसी बाहरी सर्वर पर भेजे स्थानीय रूप से रिकॉर्ड और विश्लेषित करें, सुरक्षा अस्वीकरण सहित (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['SnoreWhisper (Smart Snore at Sleep Talk Recorder)', 'Ligtas na i-record at suriin ang tunog ng pagtulog (hilik, pagsasalita sa tulog, ubo) nang lokal nang walang upload sa server, kasama ang mga disclaimer (13 wika, auto device language).'],
+          'vi': ['SnoreWhisper (Ghi Âm Ngáy & Nói Mớ Thông Minh)', 'Ghi âm và phân tích âm thanh giấc ngủ (ngáy, nói mớ, ho) hoàn toàn cục bộ trên thiết bị, không tải lên máy chủ bên ngoài kèm tuyên bố miễn trừ (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'pocketblack': {
+          'en': ['PocketBlack (Screen-Off Touch Guard & OLED Saver)', 'Black screen overlay and transparent touch lock during video/music playback. Covers local sensor/setting processing and free-version Google AdMob & UMP consent (13 languages, auto device language).'],
+          'ja': ['PocketBlack (画面OFF風タッチガード & 有機EL節電)', '動画・音楽再生中の画面消灯風ブラックカーテン＆透明タッチロック。設定・センサー処理の端末内ローカル動作および無料版Google AdMob・UMP利用に関する規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['PocketBlack（息屏防误触护屏与 OLED 省电）', '视频或音乐播放时的黑屏遮罩与透明防误触锁。涵盖本地传感器/设置处理以及免费版 Google AdMob 与 UMP 同意条款（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['PocketBlack（擬似關屏防誤觸與 OLED 省電）', '影片或音樂播放時的黑屏遮罩與透明防誤觸鎖。涵蓋本機感測器/設定處理及免費版 Google AdMob 與 UMP 同意條款（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['PocketBlack (화면 꺼짐 터치 가드 & OLED 절전)', '동영상·음악 재생 중 검은 화면 오버레이 및 투명 터치 잠금을 제공합니다. 로컬 센서/설정 처리 및 무료 버전 Google AdMob·UMP 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['PocketBlack (Bloqueo Táctil Pantalla Negra y Ahorro OLED)', 'Cortina negra y bloqueo táctil transparente al reproducir video o música. Cubre procesamiento local de sensores y Google AdMob con UMP en versión gratuita (13 idiomas, detección automática).'],
+          'pt': ['PocketBlack (Bloqueio de Toque Tela Preta e Economia OLED)', 'Cortina preta e bloqueio de toque transparente durante reprodução de vídeo ou música. Cobre processamento local de sensores e Google AdMob com UMP na versão gratuita (13 idiomas, idioma automático).'],
+          'fr': ['PocketBlack (Écran Noir Tactile & Économie OLED)', 'Voile noir et verrouillage tactile transparent pendant la lecture vidéo ou audio. Couvre le traitement local des capteurs et Google AdMob avec UMP (13 langues, détection automatique).'],
+          'de': ['PocketBlack (Black-Screen-Touch-Sperre & OLED-Stromsparer)', 'Schwarze Bildschirmüberlagerung und Touch-Sperre bei Medienwiedergabe. Umfasst lokale Sensorverarbeitung sowie Google AdMob & UMP in der Gratisversion (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['PocketBlack (Pelindung Sentuh Layar Hitam & Hemat OLED)', 'Layar hitam dan kunci sentuh transparan saat memutar video atau musik. Mencakup pemrosesan sensor lokal serta Google AdMob dan UMP di versi gratis (13 bahasa, otomatis).'],
+          'hi': ['PocketBlack (स्क्रीन-ऑफ़ टच गार्ड और OLED सेवर)', 'वीडियो/संगीत चलाते समय ब्लैक स्क्रीन ओवरले और पारदर्शी टच लॉक। स्थानीय सेंसर/सेटिंग प्रोसेसिंग और मुफ्त संस्करण में Google AdMob व UMP नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['PocketBlack (Screen-Off Touch Guard at OLED Saver)', 'Itim na screen overlay at transparent touch lock habang nagpe-play ng video/musika. Saklaw ang lokal na sensor processing at Google AdMob na may UMP (13 wika, auto device language).'],
+          'vi': ['PocketBlack (Khóa Cảm Ứng Màn Hình Đen & Tiết Kiệm OLED)', 'Lớp phủ màn hình đen và khóa cảm ứng trong suốt khi phát video/nhạc. Bao gồm xử lý cảm biến cục bộ và Google AdMob với UMP ở bản miễn phí (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'noexif': {
+          'en': ['NoExif: Photo Location Remover (Exif & GPS Eraser)', 'Safely strip GPS location data and Exif metadata from photos and videos completely locally. Covers 100% offline privacy protection and permissions (13 languages, auto device language).'],
+          'ja': ['NoExif: Photo Location Remover (写真の位置情報・Exif削除)', '写真や動画に含まれるGPS位置情報・Exifメタデータを完全ローカルで安全に削除。100%オフライン動作による個人情報保護方針および利用権限に関する規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['NoExif：照片位置与 Exif 信息清除工具', '100% 在设备本地安全清除照片和视频中的 GPS 位置信息及 Exif 元数据。涵盖完全离线隐私保护与权限说明（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['NoExif：相片位置與 Exif 資訊清除工具', '100% 於裝置本機端安全清除相片與影片中的 GPS 位置資訊及 Exif 中繼資料。涵蓋完全離線隱私保護與權限說明（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['NoExif: 사진 위치 정보·Exif 삭제기', '사진과 동영상에 포함된 GPS 위치 정보와 Exif 메타데이터를 기기 내에서 안전하게 삭제합니다. 100% 오프라인 개인정보 보호 및 권한 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['NoExif: Eliminador de Ubicación y Exif en Fotos', 'Elimina de forma segura datos GPS y metadatos Exif de fotos y videos 100% localmente. Cubre protección de privacidad offline y permisos (13 idiomas, detección automática).'],
+          'pt': ['NoExif: Removedor de Localização e Exif de Fotos', 'Remova com segurança dados de localização GPS e metadados Exif de fotos e vídeos 100% localmente. Cobre proteção offline e permissões (13 idiomas, idioma automático).'],
+          'fr': ['NoExif : Suppresseur de Localisation & Exif Photo', 'Supprimez en toute sécurité les données GPS et métadonnées Exif des photos et vidéos 100% localement. Couvre la confidentialité hors ligne et les autorisations (13 langues, détection automatique).'],
+          'de': ['NoExif: Foto-Standort- & Exif-Entferner', 'GPS-Standortdaten und Exif-Metadaten aus Fotos und Videos 100 % lokal entfernen. Umfasst vollständigen Offline-Datenschutz und Berechtigungen (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['NoExif: Penghapus Lokasi & Exif Foto', 'Hapus data lokasi GPS dan metadata Exif dari foto dan video secara aman 100% lokal. Mencakup perlindungan privasi offline dan izin (13 bahasa, otomatis).'],
+          'hi': ['NoExif: फोटो लोकेशन और Exif रिमूवर', 'फोटो और वीडियो से GPS स्थान डेटा और Exif मेटाडेटा को 100% स्थानीय रूप से सुरक्षित हटाएँ। ऑफ़लाइन गोपनीयता सुरक्षा और अनुमतियों का विवरण (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['NoExif: Photo Location at Exif Remover', 'Ligtas na tanggalin ang lokasyon ng GPS at Exif metadata sa mga larawan at video nang 100% lokal. Saklaw ang offline na privacy at mga pahintulot (13 wika, auto device language).'],
+          'vi': ['NoExif: Xóa Vị Trí & Dữ Liệu Exif Ảnh', 'Xóa an toàn dữ liệu vị trí GPS và siêu dữ liệu Exif khỏi ảnh và video hoàn toàn cục bộ. Bao gồm bảo vệ quyền riêng tư ngoại tuyến và quyền truy cập (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'floatcalc': {
+          'en': ['FloatCalc (Floating Calculator & Snippets)', 'Floating calculator and quick-paste phrase clipboard over other apps. Covers 100% local data storage and required permissions (13 languages, auto device language).'],
+          'ja': ['FloatCalc (フローティング電卓 & 定型文)', '他アプリの上に浮かぶ電卓と定型文クリップボード。完全ローカル保存によるプライバシー保護方針および利用権限に関する規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['FloatCalc（悬浮计算器与常用语剪贴板）', '可悬浮于其他应用之上的计算器与常用语剪贴板。涵盖 100% 本地数据存储隐私保护及所需权限说明（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['FloatCalc（懸浮計算機與常用語剪貼簿）', '可懸浮於其他應用程式之上的計算機與常用語剪貼簿。涵蓋 100% 本機資料儲存隱私保護與所需權限說明（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['FloatCalc (플로팅 계산기 & 상용구)', '다른 앱 위에 띄우는 계산기와 상용구 클립보드입니다. 100% 로컬 저장 개인정보 보호 방침 및 필수 권한 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['FloatCalc (Calculadora Flotante y Textos Rápidos)', 'Calculadora flotante y portapapeles de frases rápidas sobre otras apps. Cubre almacenamiento 100% local y permisos necesarios (13 idiomas, detección automática).'],
+          'pt': ['FloatCalc (Calculadora Flutuante e Frases Rápidas)', 'Calculadora flutuante e área de transferência de frases sobre outros apps. Cobre armazenamento 100% local e permissões necessárias (13 idiomas, idioma automático).'],
+          'fr': ['FloatCalc (Calculatrice Flottante & Extraits)', 'Calculatrice flottante et presse-papiers d’extraits rapides par-dessus d’autres apps. Couvre le stockage 100% local et les autorisations (13 langues, détection automatique).'],
+          'de': ['FloatCalc (Schwebender Rechner & Textbausteine)', 'Schwebender Rechner und Textbaustein-Zwischenablage über anderen Apps. Umfasst 100 % lokale Speicherung und erforderliche Berechtigungen (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['FloatCalc (Kalkulator Mengambang & Teks Cepat)', 'Kalkulator mengambang dan papan klip frasa cepat di atas aplikasi lain. Mencakup penyimpanan data 100% lokal dan izin yang diperlukan (13 bahasa, otomatis).'],
+          'hi': ['FloatCalc (फ़्लोटिंग कैलकुलेटर और स्निपेट्स)', 'अन्य ऐप्स के ऊपर तैरने वाला कैलकुलेटर और त्वरित वाक्यांश क्लिपबोर्ड। 100% स्थानीय डेटा स्टोरेज और आवश्यक अनुमतियों के नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['FloatCalc (Floating Calculator at Snippets)', 'Lumulutang na calculator at quick-paste clipboard sa ibabaw ng ibang app. Saklaw ang 100% lokal na storage at mga pahintulot (13 wika, auto device language).'],
+          'vi': ['FloatCalc (Máy Tính Nổi & Đoạn Văn Mẫu)', 'Máy tính nổi và bảng nhớ tạm đoạn văn mẫu hiển thị trên ứng dụng khác. Bao gồm lưu trữ 100% cục bộ và quyền cần thiết (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'nosavecrop': {
+          'en': ['NoSaveCrop (Temporary Image Crop & Share)', 'Crop images temporarily and share directly between apps without cluttering device storage. 100% offline with zero data retention (13 languages, auto device language).'],
+          'ja': ['NoSaveCrop (保存しない画像切り抜き & 一時共有)', '写真や画像を一時的にトリミング・切り抜きしてアプリ間共有。端末ストレージへの不要な保存を行わない完全オフライン・ゼロデータ保持設計です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['NoSaveCrop（无保存图片裁剪与临时分享）', '临时裁剪图片并直接分享至其他应用，不向设备存储写入冗余文件。100% 离线且零数据留存设计（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['NoSaveCrop（免儲存圖片裁切與臨時分享）', '臨時裁切圖片並直接分享至其他應用程式，不佔用裝置儲存空間。100% 離線且零資料留存設計（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['NoSaveCrop (저장 없는 이미지 자르기 & 임시 공유)', '사진과 이미지를 임시로 잘라 기기 저장소에 남기지 않고 다른 앱으로 바로 공유합니다. 100% 오프라인·데이터 미보유 설계(13개 언어·기기 언어 자동 전환).'],
+          'es': ['NoSaveCrop (Recorte Temporal de Imágenes sin Guardar)', 'Recorta imágenes temporalmente y compártelas entre apps sin llenar el almacenamiento. 100% offline con cero retención de datos (13 idiomas, detección automática).'],
+          'pt': ['NoSaveCrop (Recorte Temporário de Imagem sem Salvar)', 'Recorte imagens temporariamente e compartilhe entre apps sem acumular arquivos no aparelho. 100% offline com retenção zero de dados (13 idiomas, idioma automático).'],
+          'fr': ['NoSaveCrop (Recadrage Temporaire sans Enregistrement)', 'Recadrez des images temporairement et partagez-les entre apps sans encombrer le stockage. 100% hors ligne sans conservation des données (13 langues, détection automatique).'],
+          'de': ['NoSaveCrop (Temporärer Bildzuschnitt ohne Speichern)', 'Bilder temporär zuschneiden und direkt teilen, ohne den Gerätespeicher zu füllen. 100 % offline ohne Datenspeicherung (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['NoSaveCrop (Potong & Bagikan Gambar Tanpa Simpan)', 'Potong gambar sementara dan bagikan langsung antar aplikasi tanpa memenuhi penyimpanan. 100% offline tanpa penyimpanan data (13 bahasa, otomatis).'],
+          'hi': ['NoSaveCrop (बिना सेव किए इमेज क्रॉप और शेयर)', 'डिवाइस स्टोरेज भरे बिना अस्थायी रूप से इमेज क्रॉप करें और सीधे ऐप्स के बीच साझा करें। 100% ऑफ़लाइन और शून्य डेटा संग्रहण (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['NoSaveCrop (Temporary Image Crop at Share)', 'I-crop ang mga larawan nang pansamantala at direktang ibahagi nang hindi pinupuno ang storage. 100% offline nang walang pagpapanatili ng data (13 wika, auto device language).'],
+          'vi': ['NoSaveCrop (Cắt & Chia Sẻ Ảnh Tạm Thời Không Lưu)', 'Cắt ảnh tạm thời và chia sẻ trực tiếp giữa các ứng dụng mà không làm đầy bộ nhớ. 100% ngoại tuyến, không lưu giữ dữ liệu (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'photoshrink': {
+          'en': ['Offline Photo Shrink (Image Resize & Compress)', 'Fast on-device image resizing and file size reduction utility. Covers 100% local image processing and free-version Google AdMob (UMP consent) & Play Billing (13 languages, auto device language).'],
+          'ja': ['Offline Photo Shrink (オフライン画像リサイズ・圧縮)', '端末内完結の高速画像リサイズ・容量軽量化ユーティリティ。画像処理の端末内ローカル完結および無料版Google AdMob（UMP同意管理）・Play Billing利用に関する規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['Offline Photo Shrink（离线图片缩放与压缩）', '设备端高速图片尺寸调整与体积压缩工具。涵盖 100% 本地图片处理及免费版 Google AdMob（UMP 同意管理）与 Play 结算条款（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['Offline Photo Shrink（離線圖片縮放與壓縮）', '裝置端高速圖片尺寸調整與檔案減肥工具。涵蓋 100% 本機圖片處理及免費版 Google AdMob（UMP 同意管理）與 Play 結帳條款（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['Offline Photo Shrink (오프라인 사진 크기 조절·압축)', '기기 내에서 빠르게 이미지 크기를 조절하고 용량을 줄이는 유틸리티입니다. 100% 로컬 이미지 처리 및 무료 버전 Google AdMob(UMP 동의 관리)·Play Billing 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['Offline Photo Shrink (Redimensionar y Comprimir Fotos Offline)', 'Utilidad rápida para cambiar el tamaño y comprimir imágenes en el dispositivo. Cubre procesamiento 100% local y Google AdMob (UMP) y Play Billing en la versión gratuita (13 idiomas, detección automática).'],
+          'pt': ['Offline Photo Shrink (Redimensionar e Compactar Fotos Offline)', 'Utilitário rápido para redimensionar e reduzir tamanho de imagens no dispositivo. Cobre processamento 100% local e Google AdMob (UMP) e Play Billing na versão gratuita (13 idiomas, idioma automático).'],
+          'fr': ['Offline Photo Shrink (Redimensionner & Compresser Photos Hors Ligne)', 'Utilitaire rapide de redimensionnement et compression d’images sur l’appareil. Couvre le traitement 100% local ainsi que Google AdMob (UMP) et Play Billing (13 langues, détection automatique).'],
+          'de': ['Offline Photo Shrink (Offline-Bildgrößenänderung & Komprimierung)', 'Schnelles Tool zum lokalen Verkleinern und Komprimieren von Bildern. Umfasst 100 % lokale Verarbeitung sowie Google AdMob (UMP) und Play Billing in der Gratisversion (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['Offline Photo Shrink (Ubah Ukuran & Kompres Foto Offline)', 'Utilitas cepat pengubah ukuran dan pengompres gambar di perangkat. Mencakup pemrosesan gambar 100% lokal serta Google AdMob (UMP) dan Play Billing (13 bahasa, otomatis).'],
+          'hi': ['Offline Photo Shrink (ऑफ़लाइन फोटो रीसाइज और कंप्रेस)', 'डिवाइस पर तेज़ छवि रीसाइजिंग और फ़ाइल आकार कम करने का टूल। 100% स्थानीय इमेज प्रोसेसिंग और मुफ्त संस्करण में Google AdMob (UMP) व Play Billing नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['Offline Photo Shrink (Image Resize at Compress)', 'Mabilis na pag-resize at pagpapaliit ng larawan sa device. Saklaw ang 100% lokal na pagproseso at Google AdMob (UMP) at Play Billing sa libreng bersyon (13 wika, auto device language).'],
+          'vi': ['Offline Photo Shrink (Đổi Kích Thước & Nén Ảnh Ngoại Tuyến)', 'Tiện ích thu nhỏ kích thước và giảm dung lượng ảnh nhanh trên thiết bị. Bao gồm xử lý ảnh 100% cục bộ và Google AdMob (UMP) cùng Play Billing ở bản miễn phí (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'sonicfix': {
+          'en': ['SonicFix (Speaker Water Eject & Cleaner)', 'Expel water droplets and dust from phone speakers using frequency sweeps and micro-vibrations. Covers on-device audio synthesis and free-version Google AdMob with UMP consent (13 languages, auto device language).'],
+          'ja': ['SonicFix (スピーカー水抜き & 音波クリーナー)', '特殊周波数スイープ音と微細バイブレーションによりスマホのスピーカーから水滴やホコリを排出。音声処理の端末内完結および無料版Google AdMob（UMP同意管理）利用に関する規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['SonicFix（扬声器排水与声波清洁）', '利用特殊频率扫频音与微震动排出手机扬声器中的水滴和灰尘。涵盖设备本地音频合成及免费版 Google AdMob（UMP 同意管理）条款（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['SonicFix（揚聲器排水與音波清潔）', '利用特殊頻率掃頻音與微震動排出手機揚聲器中的水滴與灰塵。涵蓋裝置本機音訊合成及免費版 Google AdMob（UMP 同意管理）條款（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['SonicFix (스피커 물 빼기 & 음파 클리너)', '특수 주파수 스윕 사운드와 미세 진동으로 스마트폰 스피커의 물기와 먼지를 배출합니다. 온디바이스 오디오 처리 및 무료 버전 Google AdMob(UMP 동의 관리) 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['SonicFix (Expulsor de Agua y Limpiador de Altavoces)', 'Expulsa gotas de agua y polvo de los altavoces mediante barridos de frecuencia y microvibraciones. Cubre síntesis de audio local y Google AdMob con UMP (13 idiomas, detección automática).'],
+          'pt': ['SonicFix (Ejetor de Água e Limpador de Alto-Falante)', 'Expulse gotículas de água e poeira dos alto-falantes com varredura de frequência e microvibrações. Cobre síntese de áudio local e Google AdMob com UMP (13 idiomas, idioma automático).'],
+          'fr': ['SonicFix (Éjection d’Eau & Nettoyage Haut-Parleur)', 'Expulsez l’eau et la poussière des haut-parleurs grâce à des balayages de fréquences et micro-vibrations. Couvre la synthèse audio locale et Google AdMob avec UMP (13 langues, détection automatique).'],
+          'de': ['SonicFix (Lautsprecher-Wasserentfernung & Reiniger)', 'Wasser und Staub mit Frequenz-Sweeps und Mikrovibrationen aus Handylautsprechern entfernen. Umfasst lokale Audiosynthese und Google AdMob mit UMP-Einwilligung (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['SonicFix (Pembersih Air & Debu Speaker)', 'Keluarkan tetesan air dan debu dari speaker ponsel dengan sapuan frekuensi dan getaran mikro. Mencakup sintesis audio lokal dan Google AdMob dengan UMP (13 bahasa, otomatis).'],
+          'hi': ['SonicFix (स्पीकर वॉटर इजेक्ट और क्लीनर)', 'फ़्रीक्वेंसी स्वीप और सूक्ष्म कंपन से फ़ोन स्पीकर से पानी और धूल बाहर निकालें। ऑन-डिवाइस ऑडियो प्रोसेसिंग और मुफ्त संस्करण में Google AdMob व UMP नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['SonicFix (Speaker Water Eject at Cleaner)', 'Palabasin ang tubig at alikabok sa speaker gamit ang frequency sweeps at micro-vibrations. Saklaw ang lokal na pagbuo ng tunog at Google AdMob na may UMP (13 wika, auto device language).'],
+          'vi': ['SonicFix (Đẩy Nước & Làm Sạch Loa Bằng Sóng Âm)', 'Đẩy giọt nước và bụi khỏi loa điện thoại bằng quét tần số và vi rung. Bao gồm xử lý âm thanh trên thiết bị và Google AdMob với UMP ở bản miễn phí (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'ledgerpad': {
+          'en': ['LedgerPad (Offline Credit Ledger & Cashbook)', 'Offline credit ledger and cashbook for small businesses and local shops. Covers local customer/financial record management and free-version Google AdMob with UMP consent (13 languages, auto device language).'],
+          'ja': ['LedgerPad (個人商店・店舗向けオフライン売掛帳・出納帳)', '小規模事業者・個人商店向けのオフライン信用台帳・出納帳。顧客・財務データの端末内ローカル管理および無料版Google AdMob（UMP同意管理）利用に関する規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['LedgerPad（商户离线赊账本与收支账簿）', '面向小微商户与店铺的离线信用台账与现金流水账。涵盖本地客户/财务记录管理及免费版 Google AdMob（UMP 同意管理）条款（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['LedgerPad（個人商店離線應收帳與出納帳）', '專為小型商戶與店家設計的離線信用帳本與出納帳。涵蓋本機客戶/財務資料管理及免費版 Google AdMob（UMP 同意管理）條款（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['LedgerPad (소상공인 오프라인 외상장부·출납장)', '소규모 사업자와 개인 매장을 위한 오프라인 외상·현금 출납 장부입니다. 로컬 고객/재무 데이터 관리 및 무료 버전 Google AdMob(UMP 동의 관리) 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['LedgerPad (Libro de Créditos y Caja Offline)', 'Libro de cuentas por cobrar y caja offline para pequeños negocios y comercios. Cubre gestión local de registros y Google AdMob con UMP en versión gratuita (13 idiomas, detección automática).'],
+          'pt': ['LedgerPad (Livro-Caixa e Fiado Offline para Lojas)', 'Caderneta de fiado e livro-caixa offline para pequenos comércios. Cobre gerenciamento local de clientes/finanças e Google AdMob com UMP na versão gratuita (13 idiomas, idioma automático).'],
+          'fr': ['LedgerPad (Cahier de Crédit & Caisse Hors Ligne)', 'Grand livre de crédit et livre de caisse hors ligne pour petits commerces. Couvre la gestion locale des données clients/financières et Google AdMob avec UMP (13 langues, détection automatique).'],
+          'de': ['LedgerPad (Offline-Kundenbuch & Kassenbuch)', 'Offline-Kredit- und Kassenbuch für kleine Geschäfte. Umfasst lokale Kunden-/Finanzverwaltung sowie Google AdMob mit UMP-Einwilligung in der Gratisversion (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['LedgerPad (Buku Kas & Catatan Piutang Offline)', 'Buku kas dan catatan kredit offline untuk UMKM dan toko lokal. Mencakup pengelolaan data pelanggan/keuangan lokal serta Google AdMob dengan UMP (13 bahasa, otomatis).'],
+          'hi': ['LedgerPad (ऑफ़लाइन उधार खाता और कैशबुक)', 'छोटे व्यवसायों और दुकानों के लिए ऑफ़लाइन उधार बही और कैशबुक। स्थानीय ग्राहक/वित्तीय डेटा प्रबंधन और मुफ्त संस्करण में Google AdMob व UMP नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['LedgerPad (Offline Credit Ledger at Cashbook)', 'Offline na listahan ng utang at cashbook para sa maliliit na tindahan. Saklaw ang lokal na pamamahala ng rekord at Google AdMob na may UMP (13 wika, auto device language).'],
+          'vi': ['LedgerPad (Sổ Công Nợ & Sổ Quỹ Ngoại Tuyến)', 'Sổ ghi nợ và thu chi ngoại tuyến cho cửa hàng nhỏ. Bao gồm quản lý dữ liệu khách hàng/tài chính cục bộ và Google AdMob với UMP ở bản miễn phí (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'zenzen': {
+          'en': ['Zen Zen (Meditation, Focus & Digital Detox)', 'Mindfulness, focus, and digital detox support app. Covers local sensor/setting handling and free-version Google AdMob with UMP consent (13 languages, auto device language).'],
+          'ja': ['禅禅 (Zen Zen - 集中・瞑想・デジタルデトックス)', '心を静め集中力を高める瞑想・フォーカス支援アプリ。センサー・設定の端末内ローカル処理および無料版Google AdMob（UMP同意管理）利用に関するプライバシー保護規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['禅禅 (Zen Zen - 冥想、专注与数字排毒)', '帮助静心与提升专注力的冥想辅助应用。涵盖本地传感器/设置处理以及免费版 Google AdMob（UMP 同意管理）条款（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['禪禪 (Zen Zen - 冥想、專注與數位排毒)', '幫助靜心並提升專注力的冥想輔助應用程式。涵蓋本機感測器/設定處理及免費版 Google AdMob（UMP 同意管理）條款（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['선선 (Zen Zen - 명상·집중·디지털 디톡스)', '마음을 가라앉히고 집중력을 높이는 명상·포커스 지원 앱입니다. 로컬 센서/설정 처리 및 무료 버전 Google AdMob(UMP 동의 관리) 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['Zen Zen (Meditación, Enfoque y Desconexión Digital)', 'Aplicación de meditación, concentración y desconexión digital. Cubre procesamiento local de sensores/ajustes y Google AdMob con UMP en versión gratuita (13 idiomas, detección automática).'],
+          'pt': ['Zen Zen (Meditação, Foco e Detox Digital)', 'Aplicativo de apoio à meditação, concentração e detox digital. Cobre processamento local de sensores/ajustes e Google AdMob com UMP na versão gratuita (13 idiomas, idioma automático).'],
+          'fr': ['Zen Zen (Méditation, Concentration & Détox Numérique)', 'Application de méditation, pleine conscience et détox numérique. Couvre le traitement local des capteurs/réglages et Google AdMob avec UMP (13 langues, détection automatique).'],
+          'de': ['Zen Zen (Meditation, Fokus & Digital Detox)', 'App für Achtsamkeit, Fokus und Digital Detox. Umfasst lokale Sensor-/Einstellungsverarbeitung sowie Google AdMob mit UMP-Einwilligung in der Gratisversion (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['Zen Zen (Meditasi, Fokus & Detoks Digital)', 'Aplikasi pendukung meditasi, fokus, dan detoks digital. Mencakup pemrosesan sensor/pengaturan lokal serta Google AdMob dengan UMP di versi gratis (13 bahasa, otomatis).'],
+          'hi': ['Zen Zen (ध्यान, एकाग्रता और डिजिटल डिटॉक्स)', 'मन को शांत करने और एकाग्रता बढ़ाने वाला ध्यान ऐप। स्थानीय सेंसर/सेटिंग प्रोसेसिंग और मुफ्त संस्करण में Google AdMob व UMP नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['Zen Zen (Meditation, Focus at Digital Detox)', 'App para sa pagninilay, pokus, at digital detox. Saklaw ang lokal na pagproseso ng sensor/setting at Google AdMob na may UMP (13 wika, auto device language).'],
+          'vi': ['Zen Zen (Thiền Định, Tập Trung & Cai Nghiện Số)', 'Ứng dụng hỗ trợ thiền định, tập trung và giảm thời gian dùng thiết bị. Bao gồm xử lý cảm biến/cài đặt cục bộ và Google AdMob với UMP (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'inkslider': {
+          'en': ['Ink Slider: Physics Puzzle', 'Guide the ball to the goal with drawn ink lines. Covers local play, community stage sharing, and free-version Google AdMob with UMP consent (13 languages, auto device language).'],
+          'ja': ['Ink Slider: Physics Puzzle (インクスライダー)', '描いたインクの線で球をゴールに導く物理パズル。ローカルプレイ、「みんなのステージ」共有機能、および無料版Google AdMob（UMP同意管理）利用に関する規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['Ink Slider: Physics Puzzle（墨线滑行物理益智）', '用绘制的墨水线条引导小球到达终点。涵盖本地游玩、玩家关卡分享以及免费版 Google AdMob（UMP 同意管理）条款（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['Ink Slider: Physics Puzzle（墨線滑行物理益智）', '用繪製的墨水線條引導球體抵達終點。涵蓋本機遊玩、玩家關卡分享及免費版 Google AdMob（UMP 同意管理）條款（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['Ink Slider: Physics Puzzle (잉크 슬라이더)', '그린 잉크 선으로 공을 목표까지 이끄는 물리 퍼즐입니다. 로컬 플레이, 커뮤니티 스테이지 공유 및 무료 버전 Google AdMob(UMP 동의 관리) 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['Ink Slider: Physics Puzzle', 'Guía la bola hasta la meta dibujando líneas de tinta. Cubre juego local, compartición de niveles y Google AdMob con UMP en versión gratuita (13 idiomas, detección automática).'],
+          'pt': ['Ink Slider: Physics Puzzle', 'Guie a bola até o objetivo desenhando linhas de tinta. Cobre jogo local, compartilhamento de fases e Google AdMob com UMP na versão gratuita (13 idiomas, idioma automático).'],
+          'fr': ['Ink Slider : Physics Puzzle', 'Guidez la bille jusqu’à l’arrivée avec des traits d’encre. Couvre le jeu local, le partage de niveaux communautaires et Google AdMob avec UMP (13 langues, détection automatique).'],
+          'de': ['Ink Slider: Physics Puzzle', 'Führe die Kugel mit gezeichneten Tintenlinien ins Ziel. Umfasst lokales Spielen, Level-Teilen sowie Google AdMob mit UMP-Einwilligung in der Gratisversion (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['Ink Slider: Physics Puzzle', 'Arahkan bola ke tujuan dengan garis tinta yang digambar. Mencakup permainan lokal, berbagi stage komunitas, dan Google AdMob dengan UMP (13 bahasa, otomatis).'],
+          'hi': ['Ink Slider: Physics Puzzle', 'खींची गई स्याही की रेखाओं से गेंद को लक्ष्य तक पहुँचाएँ। स्थानीय खेल, स्टेज साझाकरण और मुफ्त संस्करण में Google AdMob व UMP नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['Ink Slider: Physics Puzzle', 'Gabayan ang bola patungo sa goal gamit ang iginuhit na linya ng tinta. Saklaw ang lokal na paglalaro, pagbabahagi ng stage, at Google AdMob na may UMP (13 wika, auto device language).'],
+          'vi': ['Ink Slider: Physics Puzzle', 'Vẽ đường mực dẫn bóng về đích. Bao gồm chơi cục bộ, chia sẻ màn chơi cộng đồng và Google AdMob với UMP ở bản miễn phí (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'netbash': {
+          'en': ['NetBash: Idle Terminal (Idle Hacking Sim)', 'Retro cyber terminal idle hacking simulator. Covers local save data, Google AdMob (UMP consent), and Google Play Games Services (13 languages, auto device language).'],
+          'ja': ['NetBash: Idle Terminal (ハッカー風放置シミュレーション)', 'ターミナル風のレトロサイバーUIで進める放置系ハッキングシミュレーター。ローカル保存データおよびGoogle AdMob（UMP同意管理）・Play Games Services利用に関する規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['NetBash: Idle Terminal（终端挂机黑客模拟）', '复古赛博终端风格放置类黑客模拟器。涵盖本地存档数据、Google AdMob（UMP 同意管理）与 Google Play 游戏服务条款（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['NetBash: Idle Terminal（終端機放置駭客模擬）', '復古賽博終端機風格放置類駭客模擬器。涵蓋本機存檔資料、Google AdMob（UMP 同意管理）與 Google Play 遊戲服務條款（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['NetBash: Idle Terminal (방치형 터미널 해킹 시뮬)', '레트로 사이버 터미널 UI의 방치형 해킹 시뮬레이터입니다. 로컬 저장 데이터, Google AdMob(UMP 동의 관리) 및 Play Games Services 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['NetBash: Idle Terminal (Simulador Idle de Hacking)', 'Simulador idle con interfaz retro de terminal cibernética. Cubre guardado local, Google AdMob (UMP) y Google Play Games Services (13 idiomas, detección automática).'],
+          'pt': ['NetBash: Idle Terminal (Simulador Idle de Hacking)', 'Simulador idle com interface retrô de terminal cibernético. Cobre salvamento local, Google AdMob (UMP) e Google Play Games Services (13 idiomas, idioma automático).'],
+          'fr': ['NetBash : Idle Terminal (Simulateur Idle Cyber)', 'Simulateur idle avec interface rétro de terminal cyber. Couvre la sauvegarde locale, Google AdMob (UMP) et Google Play Jeux (13 langues, détection automatique).'],
+          'de': ['NetBash: Idle Terminal (Idle-Hacking-Simulator)', 'Idle-Simulator im Retro-Cyber-Terminal-Stil. Umfasst lokale Spielstände, Google AdMob (UMP) und Google Play Games Services (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['NetBash: Idle Terminal (Simulator Hacking Idle)', 'Simulator idle bergaya terminal siber retro. Mencakup penyimpanan lokal, Google AdMob (UMP), dan Google Play Games Services (13 bahasa, otomatis).'],
+          'hi': ['NetBash: Idle Terminal (आइडल हैकिंग सिम्युलेटर)', 'रेट्रो साइबर टर्मिनल UI वाला आइडल सिम्युलेटर। स्थानीय सेव डेटा, Google AdMob (UMP सहमति) और Google Play Games Services नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['NetBash: Idle Terminal (Idle Hacking Sim)', 'Retro cyber terminal idle simulator. Saklaw ang lokal na save data, Google AdMob (UMP), at Google Play Games Services (13 wika, auto device language).'],
+          'vi': ['NetBash: Idle Terminal (Mô Phỏng Terminal Treo Máy)', 'Trò chơi mô phỏng phong cách terminal mạng cổ điển. Bao gồm dữ liệu lưu cục bộ, Google AdMob (UMP) và Google Play Games Services (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'singularity-spin': {
+          'en': ['Singularity Spin (Sci-Fi Cyberpunk Reel Game)', 'Casual sci-fi cyberpunk reel spin game. Covers privacy protection, Google AdMob (UMP consent), and Google Play Games Services (13 languages, auto device language).'],
+          'ja': ['Singularity Spin (SFサイバーパンク・リールゲーム)', '近未来SFの世界観でスピンを楽しむカジュアルゲーム。Google AdMob（UMP同意管理）・Play Games Services利用およびプライバシー保護に関する規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['Singularity Spin（科幻赛博朋克转轮游戏）', '近未来科幻赛博朋克风格休闲转轮游戏。涵盖隐私保护、Google AdMob（UMP 同意管理）与 Google Play 游戏服务条款（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['Singularity Spin（科幻賽博龐克轉輪遊戲）', '近未來科幻賽博龐克風格休閒轉輪遊戲。涵蓋隱私保護、Google AdMob（UMP 同意管理）與 Google Play 遊戲服務條款（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['Singularity Spin (SF 사이버펑크 릴 게임)', '근미래 SF 사이버펑크 세계관의 캐주얼 스핀 게임입니다. 개인정보 보호, Google AdMob(UMP 동의 관리) 및 Play Games Services 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['Singularity Spin (Juego Cyberpunk de Rodillos Sci-Fi)', 'Juego casual de ciencia ficción cyberpunk. Cubre protección de privacidad, Google AdMob (UMP) y Google Play Games Services (13 idiomas, detección automática).'],
+          'pt': ['Singularity Spin (Jogo Sci-Fi Cyberpunk de Roleta)', 'Jogo casual sci-fi cyberpunk. Cobre proteção de privacidade, Google AdMob (UMP) e Google Play Games Services (13 idiomas, idioma automático).'],
+          'fr': ['Singularity Spin (Jeu de Rouleaux Cyberpunk Sci-Fi)', 'Jeu casual de science-fiction cyberpunk. Couvre la confidentialité, Google AdMob (UMP) et Google Play Jeux (13 langues, détection automatique).'],
+          'de': ['Singularity Spin (Sci-Fi-Cyberpunk-Walzenspiel)', 'Lockeres Sci-Fi-Cyberpunk-Spiel. Umfasst Datenschutz, Google AdMob (UMP) und Google Play Games Services (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['Singularity Spin (Game Reel Cyberpunk Sci-Fi)', 'Game kasual sci-fi cyberpunk. Mencakup perlindungan privasi, Google AdMob (UMP), dan Google Play Games Services (13 bahasa, otomatis).'],
+          'hi': ['Singularity Spin (साइ-फाई साइबरपंक रील गेम)', 'भविष्यवादी साइ-फाई साइबरपंक कैज़ुअल गेम। गोपनीयता सुरक्षा, Google AdMob (UMP सहमति) और Google Play Games Services नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['Singularity Spin (Sci-Fi Cyberpunk Reel Game)', 'Kaswal na sci-fi cyberpunk reel spin game. Saklaw ang proteksyon sa privacy, Google AdMob (UMP), at Google Play Games Services (13 wika, auto device language).'],
+          'vi': ['Singularity Spin (Trò Chơi Vòng Quay Cyberpunk Khoa Học Viễn Tưởng)', 'Trò chơi giải trí chủ đề cyberpunk tương lai. Bao gồm bảo vệ quyền riêng tư, Google AdMob (UMP) và Google Play Games Services (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'dopaclicker': {
+          'en': ['DopaClicker (Satisfying Tap Clicker Game)', 'Fast-paced satisfying tap clicker game. Covers local gameplay data storage and Google AdMob with UMP consent (13 languages, auto device language).'],
+          'ja': ['DopaClicker (爽快タップ・クリッカーゲーム)', 'タップするたびに爽快感が味わえるクリッカーゲーム。プレイデータの端末ローカル保存およびGoogle AdMob（UMP同意管理）利用に関する規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['DopaClicker（爽快点击放置游戏）', '每次点击都畅快十足的休闲点击游戏。涵盖本地游戏进度存储及 Google AdMob（UMP 同意管理）条款（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['DopaClicker（爽快點擊放置遊戲）', '每次點擊都暢快十足的休閒點擊遊戲。涵蓋本機遊戲進度儲存及 Google AdMob（UMP 同意管理）條款（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['DopaClicker (상쾌한 탭 클리커 게임)', '탭할 때마다 쾌감을 주는 클리커 게임입니다. 로컬 플레이 데이터 저장 및 Google AdMob(UMP 동의 관리) 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['DopaClicker (Juego Clicker Satisfactorio)', 'Juego clicker ágil y satisfactorio. Cubre guardado local de datos de juego y Google AdMob con UMP (13 idiomas, detección automática).'],
+          'pt': ['DopaClicker (Jogo Clicker Satisfatório)', 'Jogo clicker ágil e satisfatório. Cobre armazenamento local de progresso e Google AdMob com UMP (13 idiomas, idioma automático).'],
+          'fr': ['DopaClicker (Jeu Clicker Satisfaisant)', 'Jeu clicker dynamique et satisfaisant. Couvre le stockage local des données de jeu et Google AdMob avec UMP (13 langues, détection automatique).'],
+          'de': ['DopaClicker (Befriedigendes Tap-Clicker-Spiel)', 'Temporeiches Tap-Clicker-Spiel. Umfasst lokale Spielstandspeicherung und Google AdMob mit UMP-Einwilligung (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['DopaClicker (Game Tap Clicker Memuaskan)', 'Game clicker cepat dan memuaskan. Mencakup penyimpanan data permainan lokal serta Google AdMob dengan UMP (13 bahasa, otomatis).'],
+          'hi': ['DopaClicker (संतोषजनक टैप क्लिकर गेम)', 'तेज़ और आनंददायक टैप क्लिकर गेम। स्थानीय गेमप्ले डेटा स्टोरेज और Google AdMob व UMP सहमति नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['DopaClicker (Satisfying Tap Clicker Game)', 'Mabilis at nakakatuwang tap clicker game. Saklaw ang lokal na pag-save ng laro at Google AdMob na may UMP (13 wika, auto device language).'],
+          'vi': ['DopaClicker (Trò Chơi Chạm Clicker Cực Đã)', 'Trò chơi chạm clicker nhịp độ nhanh đầy sảng khoái. Bao gồm lưu trữ dữ liệu cục bộ và Google AdMob với UMP (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'koyaku-counter': {
+          'en': ['Koyaku Counter PRO (Probability Counter)', 'Probability calculation and role counter utility for pachislot players. Covers user privacy protection and Google AdMob with UMP consent (13 languages, auto device language).'],
+          'ja': ['小役カウンター PRO', 'パチスロ向け小役確率計算・カウントアプリケーション。ユーザーのプライバシー保護方針およびGoogle AdMob（UMP同意管理）利用に関する規定です（13言語・自動端末言語切替）。'],
+          'zh-CN': ['小役计数器 PRO (Koyaku Counter PRO)', '面向日式老虎机（Pachislot）玩家的小役概率计算与计数工具。涵盖用户隐私保护及 Google AdMob（UMP 同意管理）条款（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['小役計數器 PRO (Koyaku Counter PRO)', '專為柏青嫂玩家設計的小役機率計算與計數應用程式。涵蓋使用者隱私保護及 Google AdMob（UMP 同意管理）條款（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['코야쿠 카운터 PRO (Koyaku Counter PRO)', '파치슬롯용 소역 확률 계산·카운터 앱입니다. 사용자 개인정보 보호 및 Google AdMob(UMP 동의 관리) 규정(13개 언어·기기 언어 자동 전환).'],
+          'es': ['Koyaku Counter PRO (Contador de Probabilidades)', 'Calculadora de probabilidades y contador para jugadores de pachislot. Cubre protección de privacidad y Google AdMob con UMP (13 idiomas, detección automática).'],
+          'pt': ['Koyaku Counter PRO (Contador de Probabilidades)', 'Utilitário de cálculo de probabilidades e contagem para jogadores de pachislot. Cobre privacidade do usuário e Google AdMob com UMP (13 idiomas, idioma automático).'],
+          'fr': ['Koyaku Counter PRO (Compteur de Probabilités)', 'Calculateur de probabilités et compteur pour joueurs de pachislot. Couvre la protection de la vie privée et Google AdMob avec UMP (13 langues, détection automatique).'],
+          'de': ['Koyaku Counter PRO (Wahrscheinlichkeitszähler)', 'Wahrscheinlichkeitsrechner und Zähler-App für Pachislot-Spieler. Umfasst Datenschutz und Google AdMob mit UMP-Einwilligung (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['Koyaku Counter PRO (Penghitung Probabilitas)', 'Aplikasi kalkulator probabilitas dan penghitung untuk pemain pachislot. Mencakup perlindungan privasi pengguna dan Google AdMob dengan UMP (13 bahasa, otomatis).'],
+          'hi': ['Koyaku Counter PRO (प्रायिकता काउंटर)', 'पचिस्लॉट खिलाड़ियों के लिए प्रायिकता गणना और काउंटर ऐप। उपयोगकर्ता गोपनीयता सुरक्षा और Google AdMob व UMP नियम (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['Koyaku Counter PRO (Probability Counter)', 'Utility para sa pagkalkula ng probabilidad at pagbilang para sa mga manlalaro ng pachislot. Saklaw ang proteksyon sa privacy at Google AdMob na may UMP (13 wika, auto device language).'],
+          'vi': ['Koyaku Counter PRO (Bộ Đếm Xác Suất)', 'Ứng dụng tính xác suất và đếm lượt dành cho người chơi pachislot. Bao gồm bảo vệ quyền riêng tư và Google AdMob với UMP (13 ngôn ngữ, tự động nhận diện).']
+        },
+        'electricfan2': {
+          'en': ['electricfan2', 'Privacy policy for the electricfan2 mobile application and related services (13 languages, auto device language).'],
+          'ja': ['electricfan2', 'モバイルアプリケーション「electricfan2」および関連サービスのプライバシーポリシーです（13言語・自動端末言語切替）。'],
+          'zh-CN': ['electricfan2', '适用于移动应用 electricfan2 及相关服务的隐私政策（支持13种语言并自动匹配设备语言）。'],
+          'zh-TW': ['electricfan2', '適用於行動應用程式 electricfan2 及相關服務的隱私權政策（支援13種語言與自動裝置語言切換）。'],
+          'ko': ['electricfan2', 'electricfan2 모바일 애플리케이션 및 관련 서비스에 대한 개인정보 처리방침입니다(13개 언어·기기 언어 자동 전환).'],
+          'es': ['electricfan2', 'Política de privacidad para la aplicación móvil electricfan2 y servicios relacionados (13 idiomas, detección automática).'],
+          'pt': ['electricfan2', 'Política de privacidade para o aplicativo móvel electricfan2 e serviços relacionados (13 idiomas, idioma automático).'],
+          'fr': ['electricfan2', 'Politique de confidentialité pour l’application mobile electricfan2 et les services associés (13 langues, détection automatique).'],
+          'de': ['electricfan2', 'Datenschutzerklärung für die mobile App electricfan2 und zugehörige Dienste (13 Sprachen, automatische Gerätesprache).'],
+          'id': ['electricfan2', 'Kebijakan privasi untuk aplikasi seluler electricfan2 dan layanan terkait (13 bahasa, otomatis).'],
+          'hi': ['electricfan2', 'electricfan2 मोबाइल एप्लिकेशन और संबंधित सेवाओं के लिए गोपनीयता नीति (13 भाषाएँ, स्वचालित भाषा)।'],
+          'fil': ['electricfan2', 'Patakaran sa privacy para sa mobile application na electricfan2 at mga kaugnay na serbisyo (13 wika, auto device language).'],
+          'vi': ['electricfan2', 'Chính sách bảo mật cho ứng dụng di động electricfan2 và các dịch vụ liên quan (13 ngôn ngữ, tự động nhận diện).']
+        }
+      };
+
+      function getT9SLang() {
+        return window.T9SLang || null;
+      }
+
+      function buildSelectOptions(selectEl, uiLang, detectedLang) {
+        if (!selectEl) return;
+        var api = getT9SLang();
+        var supported = api && Array.isArray(api.SUPPORTED_13) ? api.SUPPORTED_13 : Object.keys(LANG_NAMES);
+        var ui = UI_I18N[uiLang] || UI_I18N.en;
+        var detectedName = LANG_NAMES[detectedLang] || detectedLang;
+        var currentVal = selectEl.value;
+
+        selectEl.innerHTML = '';
+
+        var autoOpt = document.createElement('option');
+        autoOpt.value = 'auto';
+        autoOpt.textContent = '🌐 ' + ui.autoLabel + ' (' + detectedName + ')';
+        selectEl.appendChild(autoOpt);
+
+        for (var i = 0; i < supported.length; i++) {
+          var code = supported[i];
+          var opt = document.createElement('option');
+          opt.value = code;
+          opt.textContent = LANG_NAMES[code] || code;
+          selectEl.appendChild(opt);
+        }
+
+        if (currentVal) {
+          selectEl.value = currentVal;
+        }
+      }
+
+      function applyLanguage(lang, isAutoMode) {
+        var ui = UI_I18N[lang] || UI_I18N.en;
+        var api = getT9SLang();
+        var detected = api ? api.detectDeviceLanguage(api.SUPPORTED_13) : 'en';
+
+        document.documentElement.setAttribute('lang', lang);
+        document.title = ui.pageTitle;
+
+        var labelEl = document.getElementById('i18n-lang-label');
+        var badgeEl = document.getElementById('i18n-badge');
+        var headingEl = document.getElementById('i18n-heading');
+        var subtitleEl = document.getElementById('i18n-subtitle');
+        var contactTitleEl = document.getElementById('i18n-contact-title');
+        var contactTextEl = document.getElementById('i18n-contact-text');
+        var footerEl = document.getElementById('i18n-footer');
+        var selectEl = document.getElementById('lang-select');
+
+        if (labelEl) labelEl.textContent = ui.langLabel;
+        if (badgeEl) badgeEl.textContent = ui.badge;
+        if (headingEl) headingEl.textContent = ui.heading;
+        if (subtitleEl) subtitleEl.innerHTML = ui.subtitle;
+        if (contactTitleEl) contactTitleEl.textContent = ui.contactTitle;
+        if (contactTextEl) contactTextEl.innerHTML = ui.contactText;
+        if (footerEl) footerEl.textContent = ui.footer;
+
+        var cards = document.querySelectorAll('.app-card[data-app]');
+        for (var i = 0; i < cards.length; i++) {
+          var card = cards[i];
+          var appId = card.getAttribute('data-app');
+          var appDict = APPS_I18N[appId];
+          var entry = appDict ? (appDict[lang] || appDict.en) : null;
+
+          var titleEl = card.querySelector('.app-title');
+          var descEl = card.querySelector('.app-desc');
+          var tagEl = card.querySelector('.app-tag');
+          var btnEl = card.querySelector('.btn');
+
+          if (entry) {
+            if (titleEl) titleEl.textContent = entry[0];
+            if (descEl) descEl.textContent = entry[1];
+          }
+          if (tagEl) {
+            var tagType = tagEl.getAttribute('data-tag');
+            tagEl.textContent = tagType === 'game' ? ui.tagGame : ui.tagAndroid;
+          }
+          if (btnEl) {
+            btnEl.textContent = ui.cta;
+          }
+        }
+
+        if (selectEl) {
+          buildSelectOptions(selectEl, lang, detected);
+          selectEl.value = isAutoMode ? 'auto' : lang;
+        }
+      }
+
+      function initHubPage() {
+        var api = getT9SLang();
+        var supported = api ? api.SUPPORTED_13 : Object.keys(LANG_NAMES);
+        var initial = api ? api.resolveInitialLanguage(supported) : { lang: 'en', source: 'device' };
+        var selectEl = document.getElementById('lang-select');
+
+        applyLanguage(initial.lang, initial.source === 'device');
+
+        if (selectEl) {
+          selectEl.addEventListener('change', function () {
+            var chosen = selectEl.value;
+            if (chosen === 'auto') {
+              if (api) api.clearSavedLang();
+              var detected = api ? api.detectDeviceLanguage(supported) : 'en';
+              applyLanguage(detected, true);
+            } else {
+              if (api) api.saveLang(chosen);
+              applyLanguage(chosen, false);
+            }
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initHubPage);
+      } else {
+        initHubPage();
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -729,67 +729,6 @@
     </div>
   </div>
 
-  <script>
-    var LAST_UPDATED_DATES = {
-      'en': 'Last Updated: December 30, 2026',
-      'ja': '最終更新日: 2026年12月30日',
-      'zh-CN': '最后更新日期：2026年12月30日',
-      'zh-TW': '最後更新日期：2026年12月30日',
-      'ko': '최종 업데이트: 2026년 12월 30일',
-      'es': 'Última actualización: 30 de diciembre de 2026',
-      'pt-BR': 'Última atualização: 30 de dezembro de 2026',
-      'fr': 'Dernière mise à jour : 30 décembre 2026',
-      'de': 'Zuletzt aktualisiert: 30. Dezember 2026',
-      'id': 'Terakhir diperbarui: 30 Desember 2026',
-      'hi': 'अंतिम अपडेट: 30 दिसंबर 2026',
-      'fil': 'Huling Na-update: Disyembre 30, 2026',
-      'vi': 'Cập nhật lần cuối: 30 tháng 12, 2026'
-    };
-
-    function switchLang(lang) {
-      try {
-        localStorage.setItem('pingradar_pref_lang', lang);
-      } catch (e) {}
-
-      document.querySelectorAll('.lang-content').forEach(function(el) {
-        el.classList.remove('active');
-      });
-      document.querySelectorAll('.lang-btn').forEach(function(btn) {
-        btn.classList.remove('active');
-      });
-      
-      var target = document.getElementById('content-' + lang);
-      if (!target) {
-        lang = 'en';
-        target = document.getElementById('content-en');
-      }
-      if (target) target.classList.add('active');
-
-      var dateEl = document.getElementById('last-updated');
-      if (dateEl) {
-        dateEl.textContent = LAST_UPDATED_DATES[lang] || LAST_UPDATED_DATES['en'];
-      }
-
-      document.querySelectorAll('.lang-btn').forEach(function(btn) {
-        if (btn.getAttribute('data-lang') === lang) {
-          btn.classList.add('active');
-        }
-      });
-    }
-
-    function init() {
-      var saved = 'en';
-      try {
-        saved = localStorage.getItem('pingradar_pref_lang') || 'en';
-      } catch (e) {}
-      switchLang(saved);
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-    } else {
-      init();
-    }
-  </script>
+  <script src="lang-auto.js?v=1"></script>
 </body>
 </html>

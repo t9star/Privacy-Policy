@@ -252,21 +252,23 @@
       </div>
     </div>
 
-    <!-- Language Switcher Tabs (11 Languages) -->
+    <!-- Language Switcher Tabs (13 Languages) -->
     <div class="lang-switcher-wrapper">
       <div class="lang-switcher-title">Select Language / 表示言語の選択</div>
       <div class="lang-switcher">
-        <button class="lang-btn active" data-lang="en" onclick="switchLang('en')">English</button>
-        <button class="lang-btn" data-lang="ja" onclick="switchLang('ja')">日本語</button>
-        <button class="lang-btn" data-lang="zh-CN" onclick="switchLang('zh-CN')">简体中文</button>
-        <button class="lang-btn" data-lang="zh-TW" onclick="switchLang('zh-TW')">繁體中文</button>
-        <button class="lang-btn" data-lang="ko" onclick="switchLang('ko')">한국어</button>
-        <button class="lang-btn" data-lang="es" onclick="switchLang('es')">Español</button>
-        <button class="lang-btn" data-lang="pt-BR" onclick="switchLang('pt-BR')">Português</button>
-        <button class="lang-btn" data-lang="fr" onclick="switchLang('fr')">Français</button>
-        <button class="lang-btn" data-lang="de" onclick="switchLang('de')">Deutsch</button>
-        <button class="lang-btn" data-lang="id" onclick="switchLang('id')">Bahasa Indonesia</button>
-        <button class="lang-btn" data-lang="hi" onclick="switchLang('hi')">हिन्दी</button>
+        <button type="button" class="lang-btn active" data-lang="en">English</button>
+        <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+        <button type="button" class="lang-btn" data-lang="zh-CN">简体中文</button>
+        <button type="button" class="lang-btn" data-lang="zh-TW">繁體中文</button>
+        <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+        <button type="button" class="lang-btn" data-lang="es">Español</button>
+        <button type="button" class="lang-btn" data-lang="pt-BR">Português</button>
+        <button type="button" class="lang-btn" data-lang="fr">Français</button>
+        <button type="button" class="lang-btn" data-lang="de">Deutsch</button>
+        <button type="button" class="lang-btn" data-lang="id">Bahasa Indonesia</button>
+        <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+        <button type="button" class="lang-btn" data-lang="fil">Filipino</button>
+        <button type="button" class="lang-btn" data-lang="vi">Tiếng Việt</button>
       </div>
     </div>
 
@@ -875,55 +877,121 @@
       </p>
     </div>
 
+    <!-- 12. Filipino (fil) -->
+    <div id="content-fil" class="lang-content">
+      <h2>1. Pangkalahatang-ideya at 100% On-Device Architecture</h2>
+      <p>
+        Ang <strong>NotchTone: Brown Noise &amp; Focus</strong> ay isang acoustic wellness at concentration support application na idinisenyo upang makabuo ng nakakarelaks na brown noise at nako-customize na mga notch-filtered tone nang direkta sa iyong device.
+      </p>
+      <p>
+        Lahat ng audio waveform ay lokal na nililikha sa real time gamit ang mga mathematical digital signal processing (DSP) algorithm. Hindi nag-i-stream o nagda-download ang NotchTone ng mga pre-recorded na audio mula sa mga panlabas na server at gumagana ito nang ganap na offline nang hindi nangangailangan ng aktibong koneksyon sa internet para sa sound synthesis.
+      </p>
+
+      <h2>2. Zero Pangongolekta ng Personal na Data</h2>
+      <p>Ang iyong privacy ang aming pangunahing prinsipyo. Ang NotchTone ay dinisenyo upang walang anumang personal na impormasyong kolektahin:</p>
+      <ul>
+        <li><strong>Walang Kinakailangang Account:</strong> Hindi mo kailangang magrehistro, mag-log in, o magbigay ng anumang personal na pagkakakilanlan upang magamit ang app.</li>
+        <li><strong>Zero Pagpapadala ng Data:</strong> HINDI nangongolekta, nagpapadala, nag-iimbak, o nagbebenta ang NotchTone ng iyong pangalan, email address, pisikal na lokasyon, IP address, mga serial number ng device, o kasaysayan ng paggamit.</li>
+        <li><strong>Walang Third-Party Tracker o Advertisement:</strong> Ang application ay walang mga advertising SDK, walang behavioral tracker, at walang third-party telemetry o marketing analytics library.</li>
+      </ul>
+
+      <h2>3. Lokal na Nakaimbak na Data</h2>
+      <p>
+        Lahat ng kagustuhan ng user—kabilang ang mga notch center frequency, bandwidth, volume ng tunog, at mga custom preset—ay eksklusibong iniimbak sa lokal na storage ng iyong device (sa pamamagitan ng Android Room Database at DataStore). Ang data na ito ay nananatili lamang sa iyong hardware, hindi kailanman ina-upload sa anumang remote server, at hindi maa-access ng developer.
+      </p>
+
+      <h2>4. Mga Pahintulot ng Android App at Layunin</h2>
+      <p>Hinihiling lamang ng NotchTone ang mga mahahalagang pahintulot ng system na kinakailangan upang maihatid ang mga pangunahing feature nito sa pag-playback ng tunog:</p>
+      <ul>
+        <li>
+          <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>: Nagbibigay-daan sa app na mapanatili ang maayos at tuloy-tuloy na pagbuo ng background noise habang naka-off ang screen ng iyong device o habang gumagawa ng iba pang gawain sa ibang mga app.
+        </li>
+        <li>
+          <code>POST_NOTIFICATIONS</code>: Nagbibigay-daan sa NotchTone na ipakita ang mga patuloy na kontrol sa pag-playback ng media (i-play, i-pause, ihinto, sleep timer countdown) sa system notification shade at sa lock screen.
+        </li>
+        <li>
+          <code>com.android.vending.BILLING</code>: Pinangangasiwaan lamang sa pamamagitan ng opisyal na imprastraktura ng in-app billing ng Google Play upang ligtas na maproseso ang isang beses na pagbili at maibalik ang mga lisensya para sa NotchTone Pro. Hindi kailanman natatanggap o iniimbak ng developer ang mga detalye ng iyong credit card o impormasyong pinansyal.
+        </li>
+      </ul>
+
+      <div class="disclaimer-card">
+        <h3>Medikal na Disclaimer (Mahalaga)</h3>
+        <p>
+          Ang NotchTone ay idinisenyo lamang bilang isang pangkalahatang tool para sa acoustic wellness, pagrerelaks, at pagtuon sa tunog. <strong>Ang NotchTone ay HINDI isang medikal na device, ni isang instrumento para sa diagnostic o klinikal na therapy.</strong>
+        </p>
+        <p>
+          HINDI ito nilalayon upang mag-diagnose, gumamot, magpagaling, magpagaan, o pumigil sa tinnitus, hyperacusis, pagkawala ng pandinig, o anumang kondisyon sa pandinig o medikal. Kung nakakaranas ka ng matagalang ugong sa tainga, biglaang pagkawala ng pandinig, pagkahilo, o pananakit ng tainga, mangyaring kumonsulta kaagad sa isang sertipikadong audiologist o doktor ng tainga, ilong, at lalamunan (ENT). Palaging makinig sa katamtaman at komportableng lakas ng tunog upang maprotektahan ang iyong pandinig.
+        </p>
+      </div>
+
+      <h2>5. Makipag-ugnayan sa Amin</h2>
+      <p>Kung mayroon kang anumang mga tanong o katanungan tungkol sa Patakaran sa Privacy na ito, huwag mag-atubiling makipag-ugnayan sa developer:</p>
+      <p>
+        <strong>Developer:</strong> t9star<br>
+        <strong>Email:</strong> <a href="mailto:frog9@users.noreply.github.com">frog9@users.noreply.github.com</a>
+      </p>
+    </div>
+
+    <!-- 13. Tiếng Việt (vi) -->
+    <div id="content-vi" class="lang-content">
+      <h2>1. Tổng quan &amp; Kiến trúc 100% Trên Thiết bị</h2>
+      <p>
+        <strong>NotchTone: Brown Noise &amp; Focus</strong> là ứng dụng hỗ trợ sức khỏe âm thanh và tăng cường sự tập trung, được thiết kế để tạo ra tiếng ồn nâu (brown noise) êm dịu và các âm thanh lọc khía (notch-filtered tones) có thể tùy chỉnh trực tiếp trên thiết bị của bạn.
+      </p>
+      <p>
+        Mọi dạng sóng âm thanh đều được tổng hợp cục bộ theo thời gian thực bằng các thuật toán xử lý tín hiệu số (DSP) toán học. NotchTone không phát trực tuyến hay tải xuống âm thanh ghi sẵn từ máy chủ bên ngoài và hoạt động hoàn toàn ngoại tuyến mà không cần kết nối internet để tổng hợp âm thanh.
+      </p>
+
+      <h2>2. Không Thu thập Dữ liệu Cá nhân</h2>
+      <p>Quyền riêng tư của bạn là nguyên tắc cốt lõi của chúng tôi. NotchTone được thiết kế để hoàn toàn không thu thập bất kỳ thông tin cá nhân nào:</p>
+      <ul>
+        <li><strong>Không cần Tài khoản:</strong> Bạn không cần đăng ký, đăng nhập hay cung cấp bất kỳ thông tin nhận dạng cá nhân nào để sử dụng ứng dụng.</li>
+        <li><strong>Không Truyền tải Dữ liệu:</strong> NotchTone KHÔNG thu thập, truyền tải, lưu trữ hoặc bán tên, địa chỉ email, vị trí thực tế, địa chỉ IP, số sê-ri thiết bị hay lịch sử sử dụng của bạn.</li>
+        <li><strong>Không Trình theo dõi hay Quảng cáo Bên thứ ba:</strong> Ứng dụng không chứa SDK quảng cáo, không có trình theo dõi hành vi và không có thư viện phân tích tiếp thị hay đo từ xa của bên thứ ba.</li>
+      </ul>
+
+      <h2>3. Dữ liệu Lưu trữ Cục bộ</h2>
+      <p>
+        Tất cả tùy chọn của người dùng—bao gồm tần số trung tâm lọc khía, băng thông, âm lượng và các thiết lập sẵn tùy chỉnh—chỉ được lưu trữ độc quyền trong bộ nhớ cục bộ của thiết bị (thông qua Android Room Database và DataStore). Dữ liệu này chỉ nằm trên phần cứng của bạn, không bao giờ được tải lên máy chủ từ xa và nhà phát triển không thể truy cập.
+      </p>
+
+      <h2>4. Quyền Ứng dụng Android &amp; Mục đích</h2>
+      <p>NotchTone chỉ yêu cầu các quyền hệ thống thiết yếu cần thiết để cung cấp các tính năng phát âm thanh cốt lõi:</p>
+      <ul>
+        <li>
+          <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>: Cho phép ứng dụng duy trì quá trình tổng hợp tiếng ồn nền mượt mà, không bị gián đoạn ngay cả khi màn hình thiết bị tắt hoặc khi bạn đa nhiệm trên các ứng dụng khác.
+        </li>
+        <li>
+          <code>POST_NOTIFICATIONS</code>: Cho phép NotchTone hiển thị các điều khiển phát phương tiện đang chạy (phát, tạm dừng, dừng, đếm ngược hẹn giờ ngủ) trong khay thông báo hệ thống và trên màn hình khóa.
+        </li>
+        <li>
+          <code>com.android.vending.BILLING</code>: Được xử lý nghiêm ngặt thông qua hạ tầng thanh toán trong ứng dụng chính thức của Google Play để xử lý an toàn giao dịch mua một lần và khôi phục giấy phép cho NotchTone Pro. Nhà phát triển không bao giờ nhận hoặc lưu trữ thông tin thẻ tín dụng hay dữ liệu tài chính của bạn.
+        </li>
+      </ul>
+
+      <div class="disclaimer-card">
+        <h3>Tuyên bố Miễn trừ Y tế (Quan trọng)</h3>
+        <p>
+          NotchTone được thiết kế thuần túy như một công cụ hỗ trợ thư giãn, sức khỏe âm thanh và tập trung thông thường. <strong>NotchTone KHÔNG phải là thiết bị y tế, cũng không phải công cụ chẩn đoán hay trị liệu lâm sàng.</strong>
+        </p>
+        <p>
+          Ứng dụng KHÔNG nhằm mục đích chẩn đoán, điều trị, chữa khỏi, làm giảm nhẹ hoặc ngăn ngừa chứng ù tai, tăng nhạy cảm âm thanh, mất thính lực hay bất kỳ tình trạng thính giác hoặc y tế nào. Nếu bạn bị ù tai mãn tính, mất thính lực đột ngột, chóng mặt hoặc đau tai, vui lòng tham khảo ý kiến ngay của bác sĩ chuyên khoa thính học hoặc bác sĩ tai mũi họng (ENT) được cấp phép. Luôn nghe ở mức âm lượng vừa phải, thoải mái để bảo vệ thính giác của bạn.
+        </p>
+      </div>
+
+      <h2>5. Liên hệ với Chúng tôi</h2>
+      <p>Nếu bạn có bất kỳ câu hỏi hoặc thắc mắc nào liên quan đến Chính sách Bảo mật này, vui lòng liên hệ với nhà phát triển:</p>
+      <p>
+        <strong>Nhà phát triển:</strong> t9star<br>
+        <strong>Email:</strong> <a href="mailto:frog9@users.noreply.github.com">frog9@users.noreply.github.com</a>
+      </p>
+    </div>
+
     <div class="footer">
       &copy; 2026 T9Star. All rights reserved. &bull; NotchTone (jp.tpp.t9s.notchtone)
     </div>
   </div>
 
-  <script>
-    function switchLang(lang) {
-      try {
-        localStorage.setItem('notchtone_pref_lang', lang);
-      } catch (e) {}
-
-      document.querySelectorAll('.lang-content').forEach(function(el) {
-        el.classList.remove('active');
-      });
-      document.querySelectorAll('.lang-btn').forEach(function(btn) {
-        btn.classList.remove('active');
-      });
-
-      var target = document.getElementById('content-' + lang);
-      if (!target) {
-        lang = 'en';
-        target = document.getElementById('content-en');
-      }
-      if (target) {
-        target.classList.add('active');
-      }
-
-      document.querySelectorAll('.lang-btn').forEach(function(btn) {
-        if (btn.getAttribute('data-lang') === lang) {
-          btn.classList.add('active');
-        }
-      });
-
-      document.documentElement.lang = lang;
-    }
-
-    function init() {
-      var saved = 'en';
-      try {
-        saved = localStorage.getItem('notchtone_pref_lang') || 'en';
-      } catch (e) {}
-      switchLang(saved);
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-    } else {
-      init();
-    }
-  </script>
+  <script src="lang-auto.js?v=1"></script>
 </body>
 </html>

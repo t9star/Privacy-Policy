@@ -1,132 +1,802 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - SonicFix</title>
-    <style>
-        :root {
-            --bg-color: #0b111e;
-            --card-bg: #131d2e;
-            --accent: #00e5ff;
-            --text-primary: #f0f4f8;
-            --text-secondary: #90a4ae;
-            --border: #1b283d;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            line-height: 1.6;
-            padding: 40px 20px;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            padding: 40px;
-            border-radius: 16px;
-            border: 1px solid var(--border);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-        h1 {
-            color: var(--accent);
-            font-size: 2rem;
-            margin-bottom: 8px;
-        }
-        .updated {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            margin-bottom: 30px;
-        }
-        h2 {
-            color: var(--text-primary);
-            font-size: 1.3rem;
-            margin-top: 28px;
-            margin-bottom: 12px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 6px;
-        }
-        p, li {
-            color: var(--text-secondary);
-            font-size: 1rem;
-            margin-bottom: 14px;
-        }
-        ul {
-            padding-left: 24px;
-            margin-bottom: 16px;
-        }
-        li strong {
-            color: var(--text-primary);
-        }
-        a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        .footer {
-            margin-top: 40px;
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            border-top: 1px solid var(--border);
-            padding-top: 20px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - SonicFix</title>
+  <style>
+    :root {
+      --bg-color: #0b111e;
+      --card-bg: #131d2e;
+      --accent: #00e5ff;
+      --text-primary: #f0f4f8;
+      --text-secondary: #90a4ae;
+      --border: #1b283d;
+      --pill-bg: #19263c;
+      --code-bg: rgba(0, 229, 255, 0.1);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.65;
+      padding: 1.5rem 1rem 3.5rem;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 2.25rem 2rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .nav {
+      margin-bottom: 1.5rem;
+    }
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      transition: background-color 0.15s ease;
+    }
+    .nav a:hover {
+      background: rgba(0, 229, 255, 0.2);
+      text-decoration: none;
+    }
+    .lang-switcher-wrapper {
+      margin-bottom: 1.75rem;
+    }
+    .lang-switcher-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 0.55rem;
+      font-weight: 700;
+    }
+    .lang-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .lang-btn {
+      padding: 0.4rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--pill-bg);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .lang-btn:hover {
+      background: rgba(0, 229, 255, 0.15);
+      color: var(--accent);
+      border-color: rgba(0, 229, 255, 0.45);
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #0b111e;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .lang-content {
+      display: none;
+    }
+    .lang-content.active {
+      display: block;
+    }
+    h1 {
+      color: var(--accent);
+      font-size: 1.85rem;
+      margin-bottom: 0.45rem;
+    }
+    .updated {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1.6rem;
+    }
+    h2 {
+      color: var(--text-primary);
+      font-size: 1.22rem;
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+    }
+    p, li {
+      color: var(--text-secondary);
+      font-size: 0.97rem;
+      margin-bottom: 0.85rem;
+    }
+    ul {
+      padding-left: 1.45rem;
+      margin-bottom: 1rem;
+    }
+    ul ul {
+      margin-top: 0.45rem;
+      margin-bottom: 0.45rem;
+    }
+    strong {
+      color: var(--text-primary);
+    }
+    code {
+      background: var(--code-bg);
+      color: var(--accent);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      font-size: 0.85em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      border: 1px solid rgba(0, 229, 255, 0.22);
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+    }
+    @media (max-width: 640px) {
+      body {
+        padding: 1rem 0.65rem 2.5rem;
+      }
+      .container {
+        padding: 1.5rem 1.2rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-<div style="margin-bottom: 1.5rem;"><a href="index.html" style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; color: #38bdf8; text-decoration: none; font-weight: 500;">← 一覧に戻る / All Policies</a></div>
-
-        <h1>Privacy Policy for SonicFix</h1>
-        <div class="updated">Last Updated: December 30, 2026</div>
-
-        <p>This Privacy Policy describes how <strong>SonicFix</strong> ("the Application", "we", "our") handles user information and device permissions.</p>
-
-        <h2>1. Zero Personal Data Collection (On-Device Audio Processing)</h2>
-        <p>SonicFix is designed with a privacy-first architecture. All acoustic sweep generation and speaker diagnostics are processed 100% locally on your device. The Application does <strong>NOT</strong> request device GPS/location permissions (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), and we do <strong>NOT</strong> collect, store, transmit, or sell any personal data, precise location, audio recordings, or usage history to any developer server.</p>
-
-        <h2>2. Device Permissions Usage</h2>
-        <p>The Application requests only the essential hardware permissions required to provide its core utility functions:</p>
-        <ul>
-            <li><strong>Audio Recording (RECORD_AUDIO)</strong>: Used exclusively in the Diagnostics screen to calculate real-time decibel (dB) levels and sound pressure from the speaker. Audio is processed strictly in volatile memory (RAM) and is <strong>NEVER recorded, saved, or uploaded</strong> to any server.</li>
-            <li><strong>Vibration (VIBRATE)</strong>: Used to generate micro-vibration pulses synchronized with audio sweeps to physically dislodge water droplets and dust particles from the device's speakers.</li>
-            <li><strong>In-App Purchases / Billing (com.android.vending.BILLING)</strong>: Used by the official Google Play Billing Library to process one-time purchases for the optional SonicFix Pro upgrade. All payment processing is securely handled by Google Play.</li>
-        </ul>
-
-        <h2>3. Third-Party Services &amp; Advertisements</h2>
-        <p>While core audio cleaning and diagnostics are processed entirely on-device without external transmission, the free version uses third-party monetization libraries that may automatically collect technical information in accordance with their respective privacy policies:</p>
-        <ul>
-            <li><strong>Google AdMob (Google Mobile Ads SDK)</strong>: Used to display advertisements in the free tier. To deliver ads, improve the geographical relevance of ads, measure ad performance, and prevent fraud, the AdMob SDK may automatically collect and process advertising identifiers (Google Advertising ID / AAID), IP addresses and approximate location derived therefrom, device information (device model, OS version, carrier, etc.), and app interaction/diagnostic data. For more information, please review the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google Advertising Terms</a>.</li>
-            <li><strong>Ad Privacy &amp; Consent Management (Google User Messaging Platform / UMP)</strong>: To comply with regional privacy regulations, the Application uses Google's User Messaging Platform (UMP) SDK alongside Google AdMob:
-                <ul>
-                    <li><strong>Europe (EEA, UK, and Switzerland):</strong> Users in the European Economic Area (EEA), the United Kingdom, and Switzerland are shown a consent prompt to review and manage their preferences for personalized advertising and data processing by Google and its advertising partners.</li>
-                    <li><strong>US State Privacy Regulations:</strong> Users in applicable US states (including California under CPRA/CCPA, Texas, Virginia, Colorado, and other jurisdictions with similar state privacy laws) are provided with options to opt out of the sale or sharing of personal information and targeted advertising.</li>
-                    <li><strong>Managing Preferences Anytime:</strong> Users in applicable regions can review, change, or withdraw their consent, or opt out of data sale or sharing at any time via the in-app <strong>"Ad Privacy Settings"</strong> option.</li>
-                </ul>
-            </li>
-            <li><strong>Google Play In-App Billing</strong>: Used for secure payment processing. We do not store or have access to your credit card or financial details.</li>
-        </ul>
-
-        <h2>4. Children's Privacy</h2>
-        <p>The Application does not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children.</p>
-
-        <h2>5. Changes to This Privacy Policy</h2>
-        <p>We may update our Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date.</p>
-
-        <h2>6. Contact Us</h2>
-        <p>If you have any questions or suggestions about our Privacy Policy, please contact us through the <a href="https://github.com/t9star/SonicFix/issues" target="_blank" rel="noopener">SonicFix GitHub Repository Issues</a>.</p>
-
-        <div class="footer">
-            &copy; 2026 SonicFix. All rights reserved.
-        </div>
+  <div class="container">
+    <div class="nav">
+      <a href="index.html">&larr; All Privacy Policies</a>
     </div>
+
+    <div class="lang-switcher-wrapper">
+      <div class="lang-switcher-title">Language / 表示言語</div>
+      <div class="lang-switcher" role="tablist" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang="en" role="tab" aria-selected="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ja" role="tab" aria-selected="false">日本語</button>
+        <button type="button" class="lang-btn" data-lang="zh-CN" role="tab" aria-selected="false">简体中文</button>
+        <button type="button" class="lang-btn" data-lang="zh-TW" role="tab" aria-selected="false">繁體中文</button>
+        <button type="button" class="lang-btn" data-lang="ko" role="tab" aria-selected="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="es" role="tab" aria-selected="false">Español</button>
+        <button type="button" class="lang-btn" data-lang="pt" role="tab" aria-selected="false">Português</button>
+        <button type="button" class="lang-btn" data-lang="fr" role="tab" aria-selected="false">Français</button>
+        <button type="button" class="lang-btn" data-lang="de" role="tab" aria-selected="false">Deutsch</button>
+        <button type="button" class="lang-btn" data-lang="id" role="tab" aria-selected="false">Bahasa Indonesia</button>
+        <button type="button" class="lang-btn" data-lang="hi" role="tab" aria-selected="false">हिन्दी</button>
+        <button type="button" class="lang-btn" data-lang="fil" role="tab" aria-selected="false">Filipino</button>
+        <button type="button" class="lang-btn" data-lang="vi" role="tab" aria-selected="false">Tiếng Việt</button>
+      </div>
+    </div>
+
+    <!-- 1. ENGLISH (DEFAULT) -->
+    <section id="content-en" class="lang-content active">
+      <h1>Privacy Policy for SonicFix</h1>
+      <div class="updated">Last Updated: December 30, 2026</div>
+
+      <p>This Privacy Policy describes how <strong>SonicFix</strong> ("the Application", "we", "our") handles user information and device permissions.</p>
+
+      <h2>1. Zero Personal Data Collection (On-Device Audio Processing)</h2>
+      <p>SonicFix is designed with a privacy-first architecture. All acoustic sweep generation and speaker diagnostics are processed 100% locally on your device. The Application does <strong>NOT</strong> request device GPS/location permissions (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), and we do <strong>NOT</strong> collect, store, transmit, or sell any personal data, precise location, audio recordings, or usage history to any developer server.</p>
+
+      <h2>2. Device Permissions Usage</h2>
+      <p>The Application requests only the essential hardware permissions required to provide its core utility functions:</p>
+      <ul>
+        <li><strong>Audio Recording (<code>RECORD_AUDIO</code>)</strong>: Used exclusively in the Diagnostics screen to calculate real-time decibel (dB) levels and sound pressure from the speaker. Audio is processed strictly in volatile memory (RAM) and is <strong>NEVER recorded, saved, or uploaded</strong> to any server.</li>
+        <li><strong>Vibration (<code>VIBRATE</code>)</strong>: Used to generate micro-vibration pulses synchronized with audio sweeps to physically dislodge water droplets and dust particles from the device's speakers.</li>
+        <li><strong>In-App Purchases / Billing (<code>com.android.vending.BILLING</code>)</strong>: Used by the official Google Play Billing Library to process one-time purchases for the optional SonicFix Pro upgrade. All payment processing is securely handled by Google Play.</li>
+      </ul>
+
+      <h2>3. Third-Party Services &amp; Advertisements</h2>
+      <p>While core audio cleaning and diagnostics are processed entirely on-device without external transmission, the free version uses third-party monetization libraries that may automatically collect technical information in accordance with their respective privacy policies:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK)</strong>: Used to display advertisements in the free tier. To deliver ads, improve the geographical relevance of ads, measure ad performance, and prevent fraud, the AdMob SDK may automatically collect and process advertising identifiers (Google Advertising ID / AAID), IP addresses and approximate location derived therefrom, device information (device model, OS version, carrier, etc.), and app interaction/diagnostic data. For more information, please review the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Advertising Terms</a>.</li>
+        <li><strong>Ad Privacy &amp; Consent Management (Google User Messaging Platform / UMP)</strong>: To comply with regional privacy regulations, the Application uses Google's User Messaging Platform (UMP) SDK alongside Google AdMob:
+          <ul>
+            <li><strong>Europe (EEA, UK, and Switzerland):</strong> Users in the European Economic Area (EEA), the United Kingdom, and Switzerland are shown a consent prompt to review and manage their preferences for personalized advertising and data processing by Google and its advertising partners.</li>
+            <li><strong>US State Privacy Regulations:</strong> Users in applicable US states (including California under CPRA/CCPA, Texas, Virginia, Colorado, and other jurisdictions with similar state privacy laws) are provided with options to opt out of the sale or sharing of personal information and targeted advertising.</li>
+            <li><strong>Managing Preferences Anytime:</strong> Users in applicable regions can review, change, or withdraw their consent, or opt out of data sale or sharing at any time via the in-app <strong>"Ad Privacy Settings"</strong> option.</li>
+          </ul>
+        </li>
+        <li><strong>Google Play In-App Billing</strong>: Used for secure payment processing. We do not store or have access to your credit card or financial details.</li>
+      </ul>
+
+      <h2>4. Children's Privacy</h2>
+      <p>The Application does not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children.</p>
+
+      <h2>5. Changes to This Privacy Policy</h2>
+      <p>We may update our Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date.</p>
+
+      <h2>6. Contact Us</h2>
+      <p>If you have any questions or suggestions about our Privacy Policy, please contact us through the <a href="https://github.com/t9star/SonicFix/issues" target="_blank" rel="noopener noreferrer">SonicFix GitHub Repository Issues</a>.</p>
+
+      <div class="footer">
+        &copy; 2026 SonicFix. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 2. JAPANESE -->
+    <section id="content-ja" class="lang-content">
+      <h1>SonicFix プライバシーポリシー</h1>
+      <div class="updated">最終更新日: 2026年12月30日</div>
+
+      <p>本プライバシーポリシーは、<strong>SonicFix</strong>（以下「本アプリ」「当開発者」）がユーザー情報および端末の権限をどのように取り扱うかについて説明するものです。</p>
+
+      <h2>1. 個人データの非収集（端末内オーディオ処理）</h2>
+      <p>SonicFix はプライバシーファーストの設計を採用しています。音響スイープの生成およびスピーカー診断は、すべてお使いの端末内で 100% ローカル処理されます。本アプリは端末の GPS・位置情報権限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>）を<strong>要求せず</strong>、個人データ、精密な位置情報、音声録音、利用履歴などを開発者サーバーへ収集、保存、送信、または販売することは<strong>一切ありません</strong>。</p>
+
+      <h2>2. 端末権限の利用目的</h2>
+      <p>本アプリは、主要なユーティリティ機能を提供するために必要な最小限のハードウェア権限のみを要求します。</p>
+      <ul>
+        <li><strong>録音（<code>RECORD_AUDIO</code>）</strong>: 診断画面において、スピーカーからのリアルタイムのデシベル（dB）値および音圧を算出するためだけに使用されます。音声は揮発性メモリ（RAM）内でのみ処理され、いかなるサーバーにも<strong>録音・保存・アップロードされることは決してありません</strong>。</li>
+        <li><strong>バイブレーション（<code>VIBRATE</code>）</strong>: 音響スイープと同期した微振動パルスを生成し、端末のスピーカーから水滴やホコリを物理的に除去するために使用されます。</li>
+        <li><strong>アプリ内課金（<code>com.android.vending.BILLING</code>）</strong>: 任意の SonicFix Pro アップグレードの買い切り購入を処理するため、公式の Google Play Billing Library によって使用されます。すべての決済処理は Google Play によって安全に管理されます。</li>
+      </ul>
+
+      <h2>3. 第三者サービスおよび広告</h2>
+      <p>音声クリーニングおよび診断の主要機能は外部送信なしで完全に端末内で処理されますが、無料版では各社のプライバシーポリシーに従って技術情報を自動的に収集する場合がある第三者製マネタイズライブラリを使用しています。</p>
+      <ul>
+        <li><strong>Google AdMob（Google Mobile Ads SDK）</strong>: 無料版で広告を表示するために使用されます。広告の配信、地理的な関連性の向上、広告効果の測定、および不正防止のため、AdMob SDK は広告識別子（Google Advertising ID / AAID）、IPアドレスおよびそれに基づくおおよその位置情報、デバイス情報（端末モデル、OSバージョン、通信キャリア等）、ならびにアプリ操作・診断データを自動的に収集・処理する場合があります。詳細については、<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a>および <a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener noreferrer">Google 広告規約</a>をご参照ください。</li>
+        <li><strong>広告プライバシーおよび同意管理（Google User Messaging Platform / UMP）</strong>: 各地域のプライバシー法規を遵守するため、本アプリは Google AdMob と連携して Google の User Messaging Platform（UMP）SDK を使用しています。
+          <ul>
+            <li><strong>欧州（EEA、英国、およびスイス）:</strong> 欧州経済領域（EEA）、英国、およびスイスのユーザーには、Google およびその広告パートナーによるパーソナライズド広告やデータ処理に関する設定を確認・管理するための同意プロンプトが表示されます。</li>
+            <li><strong>米国各州のプライバシー法規:</strong> 該当する米国各州（カリフォルニア州の CPRA/CCPA、テキサス州、バージニア州、コロラド州、および類似の州プライバシー法を有するその他の法域を含む）のユーザーには、個人情報の販売または共有、およびターゲティング広告をオプトアウトするためのオプションが提供されます。</li>
+            <li><strong>いつでも設定を管理可能:</strong> 対象地域のユーザーは、アプリ内の<strong>「広告プライバシー設定（Ad Privacy Settings）」</strong>オプションから、いつでも同意内容の確認、変更、撤回、またはデータ販売・共有のオプトアウトを行うことができます。</li>
+          </ul>
+        </li>
+        <li><strong>Google Play アプリ内課金（Google Play In-App Billing）</strong>: 安全な決済処理のために使用されます。当開発者がお客様のクレジットカードや金融情報を保存したり、それらにアクセスしたりすることはありません。</li>
+      </ul>
+
+      <h2>4. お子様のプライバシー</h2>
+      <p>本アプリは 13歳未満の方を対象としていません。当開発者がお子様から個人識別情報を意図的に収集することはありません。</p>
+
+      <h2>5. 本プライバシーポリシーの変更</h2>
+      <p>当開発者は本プライバシーポリシーを随時更新することがあります。変更がある場合は、更新された改定日とともにこのページに掲載されます。</p>
+
+      <h2>6. お問い合わせ</h2>
+      <p>本プライバシーポリシーに関するご質問やご提案がございましたら、<a href="https://github.com/t9star/SonicFix/issues" target="_blank" rel="noopener noreferrer">SonicFix GitHub リポジトリ Issues</a>よりお問い合わせください。</p>
+
+      <div class="footer">
+        &copy; 2026 SonicFix. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 3. SIMPLIFIED CHINESE -->
+    <section id="content-zh-CN" class="lang-content">
+      <h1>SonicFix 隐私政策</h1>
+      <div class="updated">最后更新：2026年12月30日</div>
+
+      <p>本隐私政策说明 <strong>SonicFix</strong>（以下简称“本应用”、“我们”）如何处理用户信息和设备权限。</p>
+
+      <h2>1. 零个人数据收集（设备端音频处理）</h2>
+      <p>SonicFix 采用隐私优先架构设计。所有声波扫频生成与扬声器诊断均 100% 在您的设备本地处理。本应用<strong>不会</strong>请求设备的 GPS 或位置权限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>），我们也<strong>绝不会</strong>收集、存储、传输或出售任何个人数据、精确位置、录音或使用历史记录至任何开发者服务器。</p>
+
+      <h2>2. 设备权限使用说明</h2>
+      <p>本应用仅请求提供核心实用功能所必需的基本硬件权限：</p>
+      <ul>
+        <li><strong>录音权限（<code>RECORD_AUDIO</code>）</strong>：仅用于诊断界面，以实时计算来自扬声器的分贝（dB）水平和声压。音频严格在易失性内存（RAM）中处理，<strong>绝不会录制、保存或上传</strong>至任何服务器。</li>
+        <li><strong>振动权限（<code>VIBRATE</code>）</strong>：用于生成与音频扫频同步的微振动脉冲，从而物理排出设备扬声器中的水滴和灰尘颗粒。</li>
+        <li><strong>应用内购买/结算权限（<code>com.android.vending.BILLING</code>）</strong>：由官方 Google Play Billing Library 使用，用于处理可选 SonicFix Pro 升级的一次性购买。所有支付处理均由 Google Play 安全处理。</li>
+      </ul>
+
+      <h2>3. 第三方服务与广告</h2>
+      <p>尽管核心音频清洁和诊断完全在设备端处理而无外部传输，但免费版使用了可能会依据其各自隐私政策自动收集技术信息的第三方变现库：</p>
+      <ul>
+        <li><strong>Google AdMob（Google Mobile Ads SDK）</strong>：用于在免费版中展示广告。为投放广告、提升广告的地理位置相关性、衡量广告效果及防止欺诈，AdMob SDK 可能会自动收集并处理广告标识符（Google Advertising ID / AAID）、IP 地址及由此推算的大致位置、设备信息（设备型号、操作系统版本、运营商等）以及应用交互/诊断数据。如需了解更多信息，请参阅 <a href="https://policies.google.com/privacy?hl=zh-CN" target="_blank" rel="noopener noreferrer">Google 隐私政策</a> 及 <a href="https://policies.google.com/technologies/ads?hl=zh-CN" target="_blank" rel="noopener noreferrer">Google 广告条款</a>。</li>
+        <li><strong>广告隐私与同意管理（Google User Messaging Platform / UMP）</strong>：为遵守各地区的隐私法规，本应用配合 Google AdMob 使用了 Google 的 User Messaging Platform（UMP）SDK：
+          <ul>
+            <li><strong>欧洲（EEA、英国和瑞士）：</strong> 向欧洲经济区（EEA）、英国和瑞士的用户显示同意提示，以便查看并管理 Google 及其广告合作伙伴在个性化广告及数据处理方面的偏好设置。</li>
+            <li><strong>美国各州隐私法规：</strong> 向适用美国各州隐私法律地区（包括加利福尼亚州 CPRA/CCPA、得克萨斯州、弗吉尼亚州、科罗拉多州及其他具有类似州隐私法的司法管辖区）的用户提供选择退出出售或共享个人信息及定向广告的选项。</li>
+            <li><strong>随时管理偏好：</strong> 适用地区的用户可随时通过应用内的<strong>“广告隐私设置（Ad Privacy Settings）”</strong>选项查看、更改或撤回同意，或选择退出数据出售或共享。</li>
+          </ul>
+        </li>
+        <li><strong>Google Play 应用内结算</strong>：用于安全处理支付。我们不会存储也无法访问您的信用卡或财务详情。</li>
+      </ul>
+
+      <h2>4. 儿童隐私</h2>
+      <p>本应用不面向 13 岁以下的任何人。我们不会故意向儿童收集可识别个人身份的信息。</p>
+
+      <h2>5. 本隐私政策的变更</h2>
+      <p>我们可能会不时更新本隐私政策。任何变更都将连同更新后的修订日期一并发布在本页面上。</p>
+
+      <h2>6. 联系我们</h2>
+      <p>如果您对我们的隐私政策有任何疑问或建议，请通过 <a href="https://github.com/t9star/SonicFix/issues" target="_blank" rel="noopener noreferrer">SonicFix GitHub 仓库 Issues</a> 与我们联系。</p>
+
+      <div class="footer">
+        &copy; 2026 SonicFix. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 4. TRADITIONAL CHINESE -->
+    <section id="content-zh-TW" class="lang-content">
+      <h1>SonicFix 隱私權政策</h1>
+      <div class="updated">最後更新：2026年12月30日</div>
+
+      <p>本隱私權政策說明 <strong>SonicFix</strong>（以下簡稱「本應用程式」、「我們」）如何處理使用者資訊與裝置權限。</p>
+
+      <h2>1. 零個人資料收集（裝置端音訊處理）</h2>
+      <p>SonicFix 採用隱私優先架構設計。所有聲波掃頻生成與揚聲器診斷皆 100% 於您的裝置本機處理。本應用程式<strong>不會</strong>要求裝置的 GPS 或位置權限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>），我們亦<strong>絕不會</strong>收集、儲存、傳輸或出售任何個人資料、精確位置、錄音或使用歷程至任何開發者伺服器。</p>
+
+      <h2>2. 裝置權限使用說明</h2>
+      <p>本應用程式僅要求提供核心實用功能所必需的基本硬體權限：</p>
+      <ul>
+        <li><strong>錄音權限（<code>RECORD_AUDIO</code>）</strong>：僅用於診斷畫面，以即時計算來自揚聲器的分貝（dB）數值與聲壓。音訊嚴格在揮發性記憶體（RAM）中處理，<strong>絕不會錄製、儲存或上傳</strong>至任何伺服器。</li>
+        <li><strong>震動權限（<code>VIBRATE</code>）</strong>：用於產生與音訊掃頻同步的微震動脈衝，以物理方式清除裝置揚聲器中的水滴與灰塵顆粒。</li>
+        <li><strong>應用程式內購買/結帳權限（<code>com.android.vending.BILLING</code>）</strong>：由官方 Google Play Billing Library 使用，用於處理選購 SonicFix Pro 升級的一次性購買。所有付款交易均由 Google Play 安全處理。</li>
+      </ul>
+
+      <h2>3. 第三方服務與廣告</h2>
+      <p>儘管核心音訊清潔與診斷完全於裝置本機處理而無對外傳輸，免費版使用了可能會依據各自隱私權政策自動收集技術資訊的第三方營利程式庫：</p>
+      <ul>
+        <li><strong>Google AdMob（Google Mobile Ads SDK）</strong>：用於在免費版中顯示廣告。為投放廣告、提升廣告的地理位置相關性、衡量廣告成效及防範詐欺，AdMob SDK 可能會自動收集並處理廣告識別碼（Google Advertising ID / AAID）、IP 位址及據此推算的約略位置、裝置資訊（裝置型號、作業系統版本、電信業者等），以及應用程式互動與診斷資料。如需更多資訊，請參閱 <a href="https://policies.google.com/privacy?hl=zh-TW" target="_blank" rel="noopener noreferrer">Google 隱私權政策</a> 及 <a href="https://policies.google.com/technologies/ads?hl=zh-TW" target="_blank" rel="noopener noreferrer">Google 廣告條款</a>。</li>
+        <li><strong>廣告隱私權與同意管理（Google User Messaging Platform / UMP）</strong>：為遵守各地區隱私法規，本應用程式搭配 Google AdMob 使用 Google 的 User Messaging Platform（UMP）SDK：
+          <ul>
+            <li><strong>歐洲（EEA、英國與瑞士）：</strong> 位於歐洲經濟區（EEA）、英國及瑞士的使用者會看到同意提示，以檢視並管理 Google 及其廣告合作夥伴進行個人化廣告與資料處理的偏好設定。</li>
+            <li><strong>美國各州隱私法規：</strong> 位於適用美國各州隱私法律地區（包括加州 CPRA/CCPA、德州、維吉尼亞州、科羅拉多州及其他具有類似州隱私法之司法管轄區）的使用者，皆享有選擇退出個人資訊出售或分享及目標式廣告的選項。</li>
+            <li><strong>隨時管理偏好設定：</strong> 適用地區的使用者可隨時透過應用程式內的<strong>「廣告隱私設定（Ad Privacy Settings）」</strong>選項，檢視、變更或撤回同意，或選擇退出資料出售或分享。</li>
+          </ul>
+        </li>
+        <li><strong>Google Play 應用程式內結帳</strong>：用於安全處理付款。我們不會儲存亦無法存取您的信用卡或財務詳細資訊。</li>
+      </ul>
+
+      <h2>4. 兒童隱私權</h2>
+      <p>本應用程式不適用於 13 歲以下的任何人。我們不會故意向兒童收集可識別個人身分的資訊。</p>
+
+      <h2>5. 本隱私權政策的變更</h2>
+      <p>我們可能會不時更新本隱私權政策。任何變更都將連同更新後的修訂日期一併公布於本頁面。</p>
+
+      <h2>6. 聯絡我們</h2>
+      <p>若您對我們的隱私權政策有任何疑問或建議，請透過 <a href="https://github.com/t9star/SonicFix/issues" target="_blank" rel="noopener noreferrer">SonicFix GitHub 儲存庫 Issues</a> 與我們聯繫。</p>
+
+      <div class="footer">
+        &copy; 2026 SonicFix. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 5. KOREAN -->
+    <section id="content-ko" class="lang-content">
+      <h1>SonicFix 개인정보 처리방침</h1>
+      <div class="updated">최종 수정일: 2026년 12월 30일</div>
+
+      <p>본 개인정보 처리방침은 <strong>SonicFix</strong>(이하 "애플리케이션", "당사")가 사용자 정보 및 기기 권한을 어떻게 처리하는지 설명합니다.</p>
+
+      <h2>1. 개인 데이터 무수집(기기 내 오디오 처리)</h2>
+      <p>SonicFix는 개인정보 보호 우선 아키텍처로 설계되었습니다. 모든 음향 스윕 생성 및 스피커 진단은 귀하의 기기에서 100% 로컬로 처리됩니다. 애플리케이션은 기기의 GPS/위치 권한(<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>)을 요청하지 <strong>않으며</strong>, 당사는 개인정보, 정밀 위치 정보, 오디오 녹음 또는 사용 기록을 개발자 서버로 수집, 저장, 전송 또는 판매하지 <strong>않습니다</strong>.</p>
+
+      <h2>2. 기기 권한 사용 안내</h2>
+      <p>애플리케이션은 핵심 유틸리티 기능을 제공하는 데 필요한 필수 하드웨어 권한만을 요청합니다.</p>
+      <ul>
+        <li><strong>오디오 녹음(<code>RECORD_AUDIO</code>)</strong>: 진단 화면에서 스피커의 실시간 데시벨(dB) 수준 및 음압을 계산하기 위한 용도로만 사용됩니다. 오디오는 휘발성 메모리(RAM)에서만 엄격하게 처리되며, 어떠한 서버로도 <strong>녹음, 저장 또는 업로드되지 않습니다</strong>.</li>
+        <li><strong>진동(<code>VIBRATE</code>)</strong>: 오디오 스윕과 동기화된 미세 진동 펄스를 생성하여 기기 스피커에서 물방울과 먼지 입자를 물리적으로 제거하는 데 사용됩니다.</li>
+        <li><strong>인앱 구매 / 결제(<code>com.android.vending.BILLING</code>)</strong>: 선택적 SonicFix Pro 업그레이드의 일회성 구매를 처리하기 위해 공식 Google Play 결제 라이브러리에서 사용합니다. 모든 결제 처리는 Google Play에서 안전하게 처리됩니다.</li>
+      </ul>
+
+      <h2>3. 제3자 서비스 및 광고</h2>
+      <p>핵심 오디오 클리닝 및 진단은 외부 전송 없이 전적으로 기기 내에서 처리되지만, 무료 버전은 각자의 개인정보 처리방침에 따라 기술적 정보를 자동으로 수집할 수 있는 제3자 수익화 라이브러리를 사용합니다.</p>
+      <ul>
+        <li><strong>Google AdMob(Google Mobile Ads SDK)</strong>: 무료 버전에서 광고를 표시하는 데 사용됩니다. 광고 게재, 지역적 관련성 향상, 광고 성과 측정 및 사기 방지를 위해 AdMob SDK는 광고 식별자(Google Advertising ID / AAID), IP 주소 및 이에 기반한 대략적인 위치 정보, 기기 정보(기기 모델, OS 버전, 통신사 등) 및 앱 상호작용/진단 데이터를 자동으로 수집 및 처리할 수 있습니다. 자세한 내용은 <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a> 및 <a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener noreferrer">Google 광고 약관</a>을 검토해 주십시오.</li>
+        <li><strong>광고 개인정보 보호 및 동의 관리(Google User Messaging Platform / UMP)</strong>: 지역별 개인정보 보호 규정을 준수하기 위해 애플리케이션은 Google AdMob과 함께 Google의 User Messaging Platform(UMP) SDK를 사용합니다.
+          <ul>
+            <li><strong>유럽(EEA, 영국 및 스위스):</strong> 유럽경제지역(EEA), 영국 및 스위스 사용자에게는 Google 및 광고 파트너의 맞춤형 광고 및 데이터 처리에 대한 기본 설정을 검토하고 관리할 수 있는 동의 프롬프트가 표시됩니다.</li>
+            <li><strong>미국 주별 개인정보 보호 규정:</strong> 해당 미국 주(CPRA/CCPA에 따른 캘리포니아, 텍사스, 버지니아, 콜로라도 및 유사한 주 개인정보 보호법을 시행하는 기타 관할권 포함)의 사용자에게는 개인정보 판매 또는 공유 및 타겟 광고를 거부(opt-out)할 수 있는 옵션이 제공됩니다.</li>
+            <li><strong>언제든지 설정 관리:</strong> 해당 지역의 사용자는 앱 내 <strong>"광고 개인정보 설정(Ad Privacy Settings)"</strong> 옵션을 통해 언제든지 동의를 검토, 변경 또는 철회하거나 데이터 판매 또는 공유를 거부할 수 있습니다.</li>
+          </ul>
+        </li>
+        <li><strong>Google Play 인앱 결제</strong>: 안전한 결제 처리를 위해 사용됩니다. 당사는 귀하의 신용카드나 금융 세부 정보를 저장하거나 이에 접근하지 않습니다.</li>
+      </ul>
+
+      <h2>4. 아동의 개인정보 보호</h2>
+      <p>애플리케이션은 만 13세 미만의 아동을 대상으로 하지 않습니다. 당사는 고의로 아동으로부터 개인 식별 정보를 수집하지 않습니다.</p>
+
+      <h2>5. 본 개인정보 처리방침의 변경</h2>
+      <p>당사는 수시로 개인정보 처리방침을 업데이트할 수 있습니다. 모든 변경 사항은 업데이트된 개정일과 함께 이 페이지에 게시됩니다.</p>
+
+      <h2>6. 문의하기</h2>
+      <p>당사의 개인정보 처리방침에 대한 질문이나 제안 사항이 있는 경우 <a href="https://github.com/t9star/SonicFix/issues" target="_blank" rel="noopener noreferrer">SonicFix GitHub 저장소 Issues</a>를 통해 문의해 주십시오.</p>
+
+      <div class="footer">
+        &copy; 2026 SonicFix. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 6. SPANISH -->
+    <section id="content-es" class="lang-content">
+      <h1>Política de Privacidad de SonicFix</h1>
+      <div class="updated">Última actualización: 30 de diciembre de 2026</div>
+
+      <p>Esta Política de Privacidad describe cómo <strong>SonicFix</strong> ("la Aplicación", "nosotros", "nuestro") gestiona la información del usuario y los permisos del dispositivo.</p>
+
+      <h2>1. Cero recopilación de datos personales (Procesamiento de audio en el dispositivo)</h2>
+      <p>SonicFix está diseñado con una arquitectura centrada en la privacidad. Toda la generación de barridos acústicos y el diagnóstico de altavoces se procesan al 100% localmente en su dispositivo. La Aplicación <strong>NO</strong> solicita permisos de GPS o ubicación del dispositivo (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), y <strong>NO</strong> recopilamos, almacenamos, transmitimos ni vendemos ningún dato personal, ubicación precisa, grabación de audio ni historial de uso a ningún servidor del desarrollador.</p>
+
+      <h2>2. Uso de permisos del dispositivo</h2>
+      <p>La Aplicación solicita únicamente los permisos de hardware esenciales necesarios para ofrecer sus funciones utilitarias principales:</p>
+      <ul>
+        <li><strong>Grabación de audio (<code>RECORD_AUDIO</code>)</strong>: Se utiliza exclusivamente en la pantalla de Diagnóstico para calcular en tiempo real los niveles de decibelios (dB) y la presión sonora procedente del altavoz. El audio se procesa estrictamente en la memoria volátil (RAM) y <strong>NUNCA se graba, guarda ni sube</strong> a ningún servidor.</li>
+        <li><strong>Vibración (<code>VIBRATE</code>)</strong>: Se utiliza para generar pulsos de microvibración sincronizados con los barridos de audio para expulsar físicamente las gotas de agua y las partículas de polvo de los altavoces del dispositivo.</li>
+        <li><strong>Compras integradas / Facturación (<code>com.android.vending.BILLING</code>)</strong>: Utilizado por la biblioteca oficial de Google Play Billing para procesar compras únicas de la actualización opcional a SonicFix Pro. Todo el procesamiento de pagos es gestionado de forma segura por Google Play.</li>
+      </ul>
+
+      <h2>3. Servicios de terceros y publicidad</h2>
+      <p>Aunque la limpieza principal de audio y el diagnóstico se procesan íntegramente en el dispositivo sin transmisión externa, la versión gratuita utiliza bibliotecas de monetización de terceros que pueden recopilar automáticamente información técnica de conformidad con sus respectivas políticas de privacidad:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK)</strong>: Se utiliza para mostrar anuncios en la versión gratuita. Para entregar anuncios, mejorar su relevancia geográfica, medir su rendimiento y prevenir el fraude, el SDK de AdMob puede recopilar y procesar automáticamente identificadores publicitarios (Google Advertising ID / AAID), direcciones IP y ubicación aproximada derivada de ellas, información del dispositivo (modelo de dispositivo, versión del SO, operador, etc.) y datos de interacción/diagnóstico de la aplicación. Para obtener más información, consulte la <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a> y las <a href="https://policies.google.com/technologies/ads?hl=es" target="_blank" rel="noopener noreferrer">Condiciones de Publicidad de Google</a>.</li>
+        <li><strong>Privacidad publicitaria y gestión del consentimiento (Google User Messaging Platform / UMP)</strong>: Para cumplir con las normativas regionales de privacidad, la Aplicación utiliza el SDK User Messaging Platform (UMP) de Google junto con Google AdMob:
+          <ul>
+            <li><strong>Europa (EEE, Reino Unido y Suiza):</strong> A los usuarios del Espacio Económico Europeo (EEE), el Reino Unido y Suiza se les muestra un aviso de consentimiento para revisar y gestionar sus preferencias respecto a la publicidad personalizada y el tratamiento de datos por parte de Google y sus socios publicitarios.</li>
+            <li><strong>Normativas de privacidad estatales de EE. UU.:</strong> A los usuarios de los estados aplicables de EE. UU. (incluidos California bajo CPRA/CCPA, Texas, Virginia, Colorado y otras jurisdicciones con leyes estatales de privacidad similares) se les proporcionan opciones para oponerse a la venta o intercambio de información personal y a la publicidad dirigida.</li>
+            <li><strong>Gestión de preferencias en cualquier momento:</strong> Los usuarios en regiones aplicables pueden revisar, cambiar o retirar su consentimiento, u oponerse a la venta o intercambio de datos en cualquier momento a través de la opción <strong>"Ad Privacy Settings"</strong> (Configuración de privacidad de anuncios) dentro de la aplicación.</li>
+          </ul>
+        </li>
+        <li><strong>Facturación integrada de Google Play</strong>: Se utiliza para el procesamiento seguro de pagos. No almacenamos ni tenemos acceso a su tarjeta de crédito ni a sus datos financieros.</li>
+      </ul>
+
+      <h2>4. Privacidad de los menores</h2>
+      <p>La Aplicación no está dirigida a ninguna persona menor de 13 años. No recopilamos conscientemente información de identificación personal de menores.</p>
+
+      <h2>5. Cambios en esta Política de Privacidad</h2>
+      <p>Podemos actualizar nuestra Política de Privacidad periódicamente. Cualquier cambio se publicará en esta página con una fecha de revisión actualizada.</p>
+
+      <h2>6. Contacto</h2>
+      <p>Si tiene alguna pregunta o sugerencia sobre nuestra Política de Privacidad, póngase en contacto con nosotros a través de <a href="https://github.com/t9star/SonicFix/issues" target="_blank" rel="noopener noreferrer">SonicFix GitHub Repository Issues</a>.</p>
+
+      <div class="footer">
+        &copy; 2026 SonicFix. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 7. PORTUGUESE -->
+    <section id="content-pt" class="lang-content">
+      <h1>Política de Privacidade do SonicFix</h1>
+      <div class="updated">Última atualização: 30 de dezembro de 2026</div>
+
+      <p>Esta Política de Privacidade descreve como o <strong>SonicFix</strong> ("o Aplicativo", "nós", "nosso") trata as informações do usuário e as permissões do dispositivo.</p>
+
+      <h2>1. Coleta zero de dados pessoais (Processamento de áudio no dispositivo)</h2>
+      <p>O SonicFix foi desenvolvido com uma arquitetura focada em privacidade. Toda a geração de varreduras acústicas e o diagnóstico dos alto-falantes são processados 100% localmente no seu dispositivo. O Aplicativo <strong>NÃO</strong> solicita permissões de GPS/localização do dispositivo (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), e nós <strong>NÃO</strong> coletamos, armazenamos, transmitimos ou vendemos quaisquer dados pessoais, localização precisa, gravações de áudio ou histórico de uso para nenhum servidor do desenvolvedor.</p>
+
+      <h2>2. Uso de permissões do dispositivo</h2>
+      <p>O Aplicativo solicita apenas as permissões essenciais de hardware necessárias para fornecer suas funções utilitárias principais:</p>
+      <ul>
+        <li><strong>Gravação de áudio (<code>RECORD_AUDIO</code>)</strong>: Usada exclusivamente na tela de Diagnóstico para calcular em tempo real os níveis de decibéis (dB) e a pressão sonora do alto-falante. O áudio é processado estritamente na memória volátil (RAM) e <strong>NUNCA é gravado, salvo ou enviado</strong> para nenhum servidor.</li>
+        <li><strong>Vibração (<code>VIBRATE</code>)</strong>: Usada para gerar pulsos de microvibração sincronizados com as varreduras de áudio a fim de desalojar fisicamente gotículas de água e partículas de poeira dos alto-falantes do dispositivo.</li>
+        <li><strong>Compras no aplicativo / Faturamento (<code>com.android.vending.BILLING</code>)</strong>: Usada pela biblioteca oficial Google Play Billing Library para processar compras únicas da atualização opcional para o SonicFix Pro. Todo o processamento de pagamento é tratado com segurança pelo Google Play.</li>
+      </ul>
+
+      <h2>3. Serviços de terceiros e publicidade</h2>
+      <p>Embora a limpeza principal de áudio e os diagnósticos sejam processados inteiramente no dispositivo sem transmissão externa, a versão gratuita usa bibliotecas de monetização de terceiros que podem coletar automaticamente informações técnicas de acordo com suas respectivas políticas de privacidade:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK)</strong>: Usado para exibir anúncios na versão gratuita. Para exibir anúncios, melhorar sua relevância geográfica, medir seu desempenho e prevenir fraudes, o SDK da AdMob pode coletar e processar automaticamente identificadores de publicidade (Google Advertising ID / AAID), endereços IP e localização aproximada derivada deles, informações do dispositivo (modelo do dispositivo, versão do SO, operadora etc.) e dados de interação/diagnóstico do aplicativo. Para mais informações, consulte a <a href="https://policies.google.com/privacy?hl=pt" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a> e os <a href="https://policies.google.com/technologies/ads?hl=pt" target="_blank" rel="noopener noreferrer">Termos de Publicidade do Google</a>.</li>
+        <li><strong>Privacidade de anúncios e gerenciamento de consentimento (Google User Messaging Platform / UMP)</strong>: Para cumprir os regulamentos regionais de privacidade, o Aplicativo utiliza o SDK User Messaging Platform (UMP) do Google em conjunto com o Google AdMob:
+          <ul>
+            <li><strong>Europa (EEE, Reino Unido e Suíça):</strong> Usuários no Espaço Econômico Europeu (EEE), Reino Unido e Suíça recebem um aviso de consentimento para revisar e gerenciar suas preferências de publicidade personalizada e processamento de dados pelo Google e seus parceiros de publicidade.</li>
+            <li><strong>Regulamentações estaduais de privacidade dos EUA:</strong> Usuários em estados aplicáveis dos EUA (incluindo Califórnia sob CPRA/CCPA, Texas, Virgínia, Colorado e outras jurisdições com leis estaduais de privacidade semelhantes) recebem opções para optar por sair da venda ou compartilhamento de informações pessoais e de publicidade direcionada.</li>
+            <li><strong>Gerenciamento de preferências a qualquer momento:</strong> Usuários em regiões aplicáveis podem revisar, alterar ou retirar seu consentimento, ou optar por não participar da venda ou compartilhamento de dados a qualquer momento pela opção <strong>"Ad Privacy Settings"</strong> (Configurações de privacidade de anúncios) no aplicativo.</li>
+          </ul>
+        </li>
+        <li><strong>Faturamento no aplicativo do Google Play</strong>: Usado para processamento seguro de pagamentos. Não armazenamos nem temos acesso ao seu cartão de crédito ou dados financeiros.</li>
+      </ul>
+
+      <h2>4. Privacidade infantil</h2>
+      <p>O Aplicativo não se destina a menores de 13 anos. Não coletamos intencionalmente informações pessoalmente identificáveis de crianças.</p>
+
+      <h2>5. Alterações nesta Política de Privacidade</h2>
+      <p>Podemos atualizar nossa Política de Privacidade periodicamente. Quaisquer alterações serão publicadas nesta página com uma data de revisão atualizada.</p>
+
+      <h2>6. Contato</h2>
+      <p>Se você tiver dúvidas ou sugestões sobre nossa Política de Privacidade, entre em contato conosco por meio de <a href="https://github.com/t9star/SonicFix/issues" target="_blank" rel="noopener noreferrer">SonicFix GitHub Repository Issues</a>.</p>
+
+      <div class="footer">
+        &copy; 2026 SonicFix. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 8. FRENCH -->
+    <section id="content-fr" class="lang-content">
+      <h1>Politique de Confidentialité de SonicFix</h1>
+      <div class="updated">Dernière mise à jour : 30 décembre 2026</div>
+
+      <p>La présente Politique de Confidentialité décrit la manière dont <strong>SonicFix</strong> (« l'Application », « nous », « notre ») traite les informations utilisateur et les autorisations de l'appareil.</p>
+
+      <h2>1. Aucune collecte de données personnelles (Traitement audio sur l'appareil)</h2>
+      <p>SonicFix est conçu avec une architecture axée sur la confidentialité. Toute génération de balayage acoustique et tout diagnostic de haut-parleur sont traités à 100 % localement sur votre appareil. L'Application ne demande <strong>PAS</strong> les autorisations GPS/de localisation de l'appareil (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), et nous ne collectons, ne stockons, ne transmettons ni ne vendons <strong>AUCUNE</strong> donnée personnelle, position précise, enregistrement audio ou historique d'utilisation vers un quelconque serveur du développeur.</p>
+
+      <h2>2. Utilisation des autorisations de l'appareil</h2>
+      <p>L'Application demande uniquement les autorisations matérielles essentielles requises pour assurer ses fonctions utilitaires principales :</p>
+      <ul>
+        <li><strong>Enregistrement audio (<code>RECORD_AUDIO</code>)</strong> : Utilisé exclusivement dans l'écran Diagnostics pour calculer en temps réel les niveaux en décibels (dB) et la pression acoustique émise par le haut-parleur. L'audio est traité strictement en mémoire volatile (RAM) et n'est <strong>JAMAIS enregistré, sauvegardé ni téléversé</strong> sur un quelconque serveur.</li>
+        <li><strong>Vibration (<code>VIBRATE</code>)</strong> : Utilisé pour générer des impulsions de micro-vibrations synchronisées avec les balayages audio afin d'expulser physiquement les gouttelettes d'eau et les particules de poussière des haut-parleurs de l'appareil.</li>
+        <li><strong>Achats intégrés / Facturation (<code>com.android.vending.BILLING</code>)</strong> : Utilisé par la bibliothèque officielle Google Play Billing Library pour traiter les achats uniques liés à la mise à niveau optionnelle SonicFix Pro. Tout le traitement des paiements est géré en toute sécurité par Google Play.</li>
+      </ul>
+
+      <h2>3. Services tiers et publicités</h2>
+      <p>Bien que le nettoyage audio principal et les diagnostics soient traités entièrement sur l'appareil sans transmission externe, la version gratuite utilise des bibliothèques de monétisation tierces qui peuvent collecter automatiquement des informations techniques conformément à leurs politiques de confidentialité respectives :</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK)</strong> : Utilisé pour afficher des publicités dans la version gratuite. Pour diffuser des annonces, améliorer leur pertinence géographique, mesurer leurs performances et prévenir la fraude, le SDK AdMob peut collecter et traiter automatiquement les identifiants publicitaires (Google Advertising ID / AAID), les adresses IP et la localisation approximative qui en découle, les informations sur l'appareil (modèle d'appareil, version du système d'exploitation, opérateur, etc.) ainsi que les données d'interaction/de diagnostic de l'application. Pour en savoir plus, veuillez consulter les <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener noreferrer">Règles de confidentialité de Google</a> et les <a href="https://policies.google.com/technologies/ads?hl=fr" target="_blank" rel="noopener noreferrer">Conditions de publicité Google</a>.</li>
+        <li><strong>Confidentialité publicitaire et gestion du consentement (Google User Messaging Platform / UMP)</strong> : Pour se conformer aux réglementations régionales en matière de confidentialité, l'Application utilise le SDK User Messaging Platform (UMP) de Google parallèlement à Google AdMob :
+          <ul>
+            <li><strong>Europe (EEE, Royaume-Uni et Suisse) :</strong> Les utilisateurs de l'Espace économique européen (EEE), du Royaume-Uni et de la Suisse voient s'afficher une invite de consentement leur permettant d'examiner et de gérer leurs préférences concernant la publicité personnalisée et le traitement des données par Google et ses partenaires publicitaires.</li>
+            <li><strong>Réglementations de confidentialité des États américains :</strong> Les utilisateurs des États américains concernés (notamment la Californie au titre de la CPRA/CCPA, le Texas, la Virginie, le Colorado et d'autres juridictions dotées de lois étatiques similaires) disposent d'options leur permettant de refuser la vente ou le partage d'informations personnelles et la publicité ciblée.</li>
+            <li><strong>Gestion des préférences à tout moment :</strong> Les utilisateurs des régions concernées peuvent consulter, modifier ou retirer leur consentement, ou s'opposer à la vente ou au partage de données à tout moment via l'option <strong>« Ad Privacy Settings »</strong> (Paramètres de confidentialité des annonces) dans l'application.</li>
+          </ul>
+        </li>
+        <li><strong>Facturation intégrée Google Play</strong> : Utilisée pour un traitement sécurisé des paiements. Nous ne stockons pas et n'avons pas accès à votre carte de crédit ou à vos coordonnées financières.</li>
+      </ul>
+
+      <h2>4. Confidentialité des enfants</h2>
+      <p>L'Application ne s'adresse à aucune personne âgée de moins de 13 ans. Nous ne collectons pas sciemment d'informations personnellement identifiables auprès d'enfants.</p>
+
+      <h2>5. Modifications de cette Politique de Confidentialité</h2>
+      <p>Nous pouvons mettre à jour notre Politique de Confidentialité de temps à autre. Toute modification sera publiée sur cette page avec une date de révision mise à jour.</p>
+
+      <h2>6. Nous contacter</h2>
+      <p>Si vous avez des questions ou des suggestions concernant notre Politique de Confidentialité, veuillez nous contacter via <a href="https://github.com/t9star/SonicFix/issues" target="_blank" rel="noopener noreferrer">SonicFix GitHub Repository Issues</a>.</p>
+
+      <div class="footer">
+        &copy; 2026 SonicFix. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 9. GERMAN -->
+    <section id="content-de" class="lang-content">
+      <h1>Datenschutzerklärung für SonicFix</h1>
+      <div class="updated">Zuletzt aktualisiert: 30. Dezember 2026</div>
+
+      <p>Diese Datenschutzerklärung beschreibt, wie <strong>SonicFix</strong> („die Anwendung“, „wir“, „unser“) mit Nutzerinformationen und Geräteberechtigungen umgeht.</p>
+
+      <h2>1. Keine Erhebung personenbezogener Daten (Audioverarbeitung auf dem Gerät)</h2>
+      <p>SonicFix ist nach einer Privacy-First-Architektur konzipiert. Alle akustischen Sweep-Erzeugungen und Lautsprecherdiagnosen werden zu 100 % lokal auf Ihrem Gerät verarbeitet. Die Anwendung fordert <strong>KEINE</strong> GPS- oder Standortberechtigungen des Geräts an (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), und wir erheben, speichern, übermitteln oder verkaufen <strong>KEINE</strong> personenbezogenen Daten, genauen Standortdaten, Audioaufnahmen oder Nutzungsverläufe an einen Entwickler-Server.</p>
+
+      <h2>2. Verwendung von Geräteberechtigungen</h2>
+      <p>Die Anwendung fordert ausschließlich die wesentlichen Hardware-Berechtigungen an, die zur Bereitstellung ihrer Kernfunktionen erforderlich sind:</p>
+      <ul>
+        <li><strong>Audioaufnahme (<code>RECORD_AUDIO</code>)</strong>: Wird ausschließlich auf dem Diagnose-Bildschirm verwendet, um Echtzeit-Dezibelpegel (dB) und den Schalldruck des Lautsprechers zu berechnen. Audio wird streng im flüchtigen Arbeitsspeicher (RAM) verarbeitet und <strong>NIEMALS aufgezeichnet, gespeichert oder auf einen Server hochgeladen</strong>.</li>
+        <li><strong>Vibration (<code>VIBRATE</code>)</strong>: Wird verwendet, um Mikrovibrationsimpulse synchron zu den Audio-Sweeps zu erzeugen, um Wassertropfen und Staubpartikel physisch aus den Lautsprechern des Geräts zu lösen.</li>
+        <li><strong>In-App-Käufe / Abrechnung (<code>com.android.vending.BILLING</code>)</strong>: Wird von der offiziellen Google Play Billing Library verwendet, um einmalige Käufe für das optionale Upgrade auf SonicFix Pro abzuwickeln. Die gesamte Zahlungsabwicklung erfolgt sicher über Google Play.</li>
+      </ul>
+
+      <h2>3. Dienste von Drittanbietern &amp; Werbung</h2>
+      <p>Während die zentrale Audioreinigung und Diagnose vollständig auf dem Gerät ohne externe Übertragung verarbeitet werden, nutzt die kostenlose Version Monetarisierungsbibliotheken von Drittanbietern, die gemäß ihren jeweiligen Datenschutzrichtlinien automatisch technische Informationen erfassen können:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK)</strong>: Wird zur Anzeige von Werbung in der kostenlosen Version verwendet. Um Anzeigen auszuliefern, deren geografische Relevanz zu verbessern, die Anzeigenleistung zu messen und Betrug zu verhindern, kann das AdMob-SDK automatisch Werbekennungen (Google Advertising ID / AAID), IP-Adressen und den daraus abgeleiteten ungefähren Standort, Geräteinformationen (Gerätemodell, Betriebssystemversion, Mobilfunkanbieter usw.) sowie App-Interaktions-/Diagnosedaten erfassen und verarbeiten. Weitere Informationen finden Sie in der <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Google-Datenschutzerklärung</a> und den <a href="https://policies.google.com/technologies/ads?hl=de" target="_blank" rel="noopener noreferrer">Google-Werbebedingungen</a>.</li>
+        <li><strong>Anzeigen-Datenschutz &amp; Einwilligungsverwaltung (Google User Messaging Platform / UMP)</strong>: Zur Einhaltung regionaler Datenschutzbestimmungen nutzt die Anwendung zusammen mit Google AdMob das User Messaging Platform (UMP) SDK von Google:
+          <ul>
+            <li><strong>Europa (EWR, Vereinigtes Königreich und Schweiz):</strong> Nutzern im Europäischen Wirtschaftsraum (EWR), im Vereinigten Königreich und in der Schweiz wird eine Einwilligungsabfrage angezeigt, um ihre Einstellungen für personalisierte Werbung und die Datenverarbeitung durch Google und seine Werbepartner zu überprüfen und zu verwalten.</li>
+            <li><strong>Datenschutzgesetze der US-Bundesstaaten:</strong> Nutzern in den jeweiligen US-Bundesstaaten (einschließlich Kalifornien gemäß CPRA/CCPA, Texas, Virginia, Colorado und anderer Rechtsordnungen mit ähnlichen einzelstaatlichen Datenschutzgesetzen) werden Optionen bereitgestellt, um dem Verkauf oder der Weitergabe personenbezogener Daten sowie zielgerichteter Werbung zu widersprechen.</li>
+            <li><strong>Einstellungen jederzeit verwalten:</strong> Nutzer in den betreffenden Regionen können ihre Einwilligung jederzeit über die In-App-Option <strong>„Ad Privacy Settings“</strong> (Anzeigen-Datenschutzeinstellungen) überprüfen, ändern oder widerrufen oder dem Verkauf bzw. der Weitergabe von Daten widersprechen.</li>
+          </ul>
+        </li>
+        <li><strong>Google Play In-App-Abrechnung</strong>: Wird für die sichere Zahlungsabwicklung verwendet. Wir speichern keine Kreditkarten- oder Finanzdaten und haben keinen Zugriff darauf.</li>
+      </ul>
+
+      <h2>4. Datenschutz für Kinder</h2>
+      <p>Die Anwendung richtet sich an niemanden unter 13 Jahren. Wir erheben wissentlich keine personenbezogenen Daten von Kindern.</p>
+
+      <h2>5. Änderungen dieser Datenschutzerklärung</h2>
+      <p>Wir können unsere Datenschutzerklärung von Zeit zu Zeit aktualisieren. Alle Änderungen werden auf dieser Seite mit einem aktualisierten Überarbeitungsdatum veröffentlicht.</p>
+
+      <h2>6. Kontakt</h2>
+      <p>Wenn Sie Fragen oder Anregungen zu unserer Datenschutzerklärung haben, kontaktieren Sie uns bitte über <a href="https://github.com/t9star/SonicFix/issues" target="_blank" rel="noopener noreferrer">SonicFix GitHub Repository Issues</a>.</p>
+
+      <div class="footer">
+        &copy; 2026 SonicFix. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 10. INDONESIAN -->
+    <section id="content-id" class="lang-content">
+      <h1>Kebijakan Privasi untuk SonicFix</h1>
+      <div class="updated">Terakhir Diperbarui: 30 Desember 2026</div>
+
+      <p>Kebijakan Privasi ini menjelaskan bagaimana <strong>SonicFix</strong> ("Aplikasi", "kami", "milik kami") menangani informasi pengguna dan izin perangkat.</p>
+
+      <h2>1. Nol Pengumpulan Data Pribadi (Pemrosesan Audio di Perangkat)</h2>
+      <p>SonicFix dirancang dengan arsitektur yang mengutamakan privasi. Semua pembuatan sapuan akustik dan diagnostik speaker diproses 100% secara lokal di perangkat Anda. Aplikasi <strong>TIDAK</strong> meminta izin GPS/lokasi perangkat (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), dan kami <strong>TIDAK</strong> mengumpulkan, menyimpan, mengirimkan, atau menjual data pribadi, lokasi persis, rekaman audio, atau riwayat penggunaan apa pun ke server pengembang mana pun.</p>
+
+      <h2>2. Penggunaan Izin Perangkat</h2>
+      <p>Aplikasi hanya meminta izin perangkat keras esensial yang diperlukan untuk menyediakan fungsi utilitas intinya:</p>
+      <ul>
+        <li><strong>Perekaman Audio (<code>RECORD_AUDIO</code>)</strong>: Digunakan secara eksklusif di layar Diagnostik untuk menghitung tingkat desibel (dB) waktu nyata dan tekanan suara dari speaker. Audio diproses secara ketat di memori volatil (RAM) dan <strong>TIDAK PERNAH direkam, disimpan, atau diunggah</strong> ke server mana pun.</li>
+        <li><strong>Getaran (<code>VIBRATE</code>)</strong>: Digunakan untuk menghasilkan pulsa getaran mikro yang disinkronkan dengan sapuan audio guna melepaskan tetesan air dan partikel debu secara fisik dari speaker perangkat.</li>
+        <li><strong>Pembelian Dalam Aplikasi / Penagihan (<code>com.android.vending.BILLING</code>)</strong>: Digunakan oleh Google Play Billing Library resmi untuk memproses pembelian satu kali bagi peningkatan opsional SonicFix Pro. Semua pemrosesan pembayaran ditangani dengan aman oleh Google Play.</li>
+      </ul>
+
+      <h2>3. Layanan Pihak Ketiga &amp; Iklan</h2>
+      <p>Meskipun pembersihan audio inti dan diagnostik diproses sepenuhnya di perangkat tanpa transmisi eksternal, versi gratis menggunakan pustaka monetisasi pihak ketiga yang dapat secara otomatis mengumpulkan informasi teknis sesuai dengan kebijakan privasi masing-masing:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK)</strong>: Digunakan untuk menampilkan iklan di tingkat gratis. Untuk menayangkan iklan, meningkatkan relevansi geografis iklan, mengukur kinerja iklan, dan mencegah penipuan, SDK AdMob dapat secara otomatis mengumpulkan dan memproses pengidentifikasi iklan (Google Advertising ID / AAID), alamat IP dan perkiraan lokasi yang diturunkan darinya, informasi perangkat (model perangkat, versi OS, operator, dll.), serta data interaksi/diagnostik aplikasi. Untuk informasi lebih lanjut, harap tinjau <a href="https://policies.google.com/privacy?hl=id" target="_blank" rel="noopener noreferrer">Kebijakan Privasi Google</a> dan <a href="https://policies.google.com/technologies/ads?hl=id" target="_blank" rel="noopener noreferrer">Persyaratan Periklanan Google</a>.</li>
+        <li><strong>Privasi Iklan &amp; Manajemen Persetujuan (Google User Messaging Platform / UMP)</strong>: Untuk mematuhi peraturan privasi regional, Aplikasi menggunakan SDK User Messaging Platform (UMP) Google bersama dengan Google AdMob:
+          <ul>
+            <li><strong>Eropa (EEA, Inggris Raya, dan Swiss):</strong> Pengguna di Wilayah Ekonomi Eropa (EEA), Inggris Raya, dan Swiss ditampilkan perintah persetujuan untuk meninjau dan mengelola preferensi mereka terkait iklan yang dipersonalisasi dan pemrosesan data oleh Google beserta mitra iklannya.</li>
+            <li><strong>Peraturan Privasi Negara Bagian AS:</strong> Pengguna di negara bagian AS yang berlaku (termasuk California di bawah CPRA/CCPA, Texas, Virginia, Colorado, dan yurisdiksi lain dengan undang-undang privasi negara bagian serupa) diberikan opsi untuk memilih keluar dari penjualan atau pembagian informasi pribadi dan iklan bertarget.</li>
+            <li><strong>Mengelola Preferensi Kapan Saja:</strong> Pengguna di wilayah yang berlaku dapat meninjau, mengubah, atau menarik persetujuan mereka, atau memilih keluar dari penjualan atau pembagian data kapan saja melalui opsi <strong>"Ad Privacy Settings"</strong> (Pengaturan Privasi Iklan) di dalam aplikasi.</li>
+          </ul>
+        </li>
+        <li><strong>Penagihan Dalam Aplikasi Google Play</strong>: Digunakan untuk pemrosesan pembayaran yang aman. Kami tidak menyimpan atau memiliki akses ke kartu kredit atau detail keuangan Anda.</li>
+      </ul>
+
+      <h2>4. Privasi Anak</h2>
+      <p>Aplikasi ini tidak ditujukan untuk siapa pun yang berusia di bawah 13 tahun. Kami tidak secara sadar mengumpulkan informasi pengenal pribadi dari anak-anak.</p>
+
+      <h2>5. Perubahan pada Kebijakan Privasi Ini</h2>
+      <p>Kami dapat memperbarui Kebijakan Privasi kami dari waktu ke waktu. Setiap perubahan akan dipublikasikan di halaman ini dengan tanggal revisi yang diperbarui.</p>
+
+      <h2>6. Hubungi Kami</h2>
+      <p>Jika Anda memiliki pertanyaan atau saran tentang Kebijakan Privasi kami, silakan hubungi kami melalui <a href="https://github.com/t9star/SonicFix/issues" target="_blank" rel="noopener noreferrer">SonicFix GitHub Repository Issues</a>.</p>
+
+      <div class="footer">
+        &copy; 2026 SonicFix. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 11. HINDI -->
+    <section id="content-hi" class="lang-content">
+      <h1>SonicFix के लिए गोपनीयता नीति</h1>
+      <div class="updated">अंतिम अपडेट: 30 दिसंबर 2026</div>
+
+      <p>यह गोपनीयता नीति बताती है कि <strong>SonicFix</strong> ("एप्लिकेशन", "हम", "हमारा") उपयोगकर्ता की जानकारी और डिवाइस अनुमतियों को कैसे संभालता है।</p>
+
+      <h2>1. शून्य व्यक्तिगत डेटा संग्रह (ऑन-डिवाइस ऑडियो प्रोसेसिंग)</h2>
+      <p>SonicFix को गोपनीयता-प्रथम आर्किटेक्चर के साथ डिज़ाइन किया गया है। सभी ध्वनिक स्वीप जनरेशन और स्पीकर डायग्नोस्टिक्स आपके डिवाइस पर 100% स्थानीय रूप से संसाधित किए जाते हैं। एप्लिकेशन डिवाइस की GPS/स्थान अनुमतियों (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) का अनुरोध <strong>नहीं</strong> करता है, और हम किसी भी डेवलपर सर्वर पर कोई भी व्यक्तिगत डेटा, सटीक स्थान, ऑडियो रिकॉर्डिंग या उपयोग इतिहास एकत्र, संग्रहीत, प्रेषित या विक्रय <strong>नहीं</strong> करते हैं।</p>
+
+      <h2>2. डिवाइस अनुमतियों का उपयोग</h2>
+      <p>एप्लिकेशन केवल अपने मुख्य उपयोगिता कार्य प्रदान करने के लिए आवश्यक बुनियादी हार्डवेयर अनुमतियों का अनुरोध करता है:</p>
+      <ul>
+        <li><strong>ऑडियो रिकॉर्डिंग (<code>RECORD_AUDIO</code>)</strong>: स्पीकर से रीयल-टाइम डेसिबल (dB) स्तर और ध्वनि दबाव की गणना करने के लिए विशेष रूप से डायग्नोस्टिक्स स्क्रीन में उपयोग किया जाता है। ऑडियो को पूरी तरह से अस्थायी मेमोरी (RAM) में संसाधित किया जाता है और इसे किसी भी सर्वर पर <strong>कभी भी रिकॉर्ड, सहेजा या अपलोड नहीं किया जाता है</strong>।</li>
+        <li><strong>कंपन (<code>VIBRATE</code>)</strong>: डिवाइस के स्पीकर से पानी की बूंदों और धूल के कणों को भौतिक रूप से बाहर निकालने के लिए ऑडियो स्वीप के साथ समकालिक सूक्ष्म-कंपन पल्स उत्पन्न करने के लिए उपयोग किया जाता है।</li>
+        <li><strong>इन-ऐप खरीदारी / बिलिंग (<code>com.android.vending.BILLING</code>)</strong>: वैकल्पिक SonicFix Pro अपग्रेड के लिए एकमुश्त खरीदारी की प्रक्रिया करने हेतु आधिकारिक Google Play Billing Library द्वारा उपयोग किया जाता है। सभी भुगतान प्रसंस्करण Google Play द्वारा सुरक्षित रूप से संभाले जाते हैं।</li>
+      </ul>
+
+      <h2>3. तृतीय-पक्ष सेवाएं और विज्ञापन</h2>
+      <p>जबकि मुख्य ऑडियो सफाई और डायग्नोस्टिक्स बिना किसी बाहरी प्रसारण के पूरी तरह से डिवाइस पर संसाधित किए जाते हैं, मुफ़्त संस्करण तृतीय-पक्ष मुद्रीकरण लाइब्रेरी का उपयोग करता है जो अपनी संबंधित गोपनीयता नीतियों के अनुसार स्वचालित रूप से तकनीकी जानकारी एकत्र कर सकती हैं:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK)</strong>: मुफ़्त स्तर में विज्ञापन प्रदर्शित करने के लिए उपयोग किया जाता है। विज्ञापन वितरित करने, विज्ञापनों की भौगोलिक प्रासंगिकता में सुधार करने, विज्ञापन प्रदर्शन मापने और धोखाधड़ी रोकने के लिए, AdMob SDK स्वचालित रूप से विज्ञापन पहचानकर्ता (Google Advertising ID / AAID), IP पते और उससे प्राप्त अनुमानित स्थान, डिवाइस जानकारी (डिवाइस मॉडल, OS संस्करण, कैरियर आदि) तथा ऐप इंटरैक्शन/डायग्नोस्टिक डेटा एकत्र और संसाधित कर सकता है। अधिक जानकारी के लिए, कृपया <a href="https://policies.google.com/privacy?hl=hi" target="_blank" rel="noopener noreferrer">Google गोपनीयता नीति</a> और <a href="https://policies.google.com/technologies/ads?hl=hi" target="_blank" rel="noopener noreferrer">Google विज्ञापन शर्तें</a> देखें।</li>
+        <li><strong>विज्ञापन गोपनीयता और सहमति प्रबंधन (Google User Messaging Platform / UMP)</strong>: क्षेत्रीय गोपनीयता विनियमों का पालन करने के लिए, एप्लिकेशन Google AdMob के साथ Google के User Messaging Platform (UMP) SDK का उपयोग करता है:
+          <ul>
+            <li><strong>यूरोप (EEA, यूके और स्विट्जरलैंड):</strong> यूरोपीय आर्थिक क्षेत्र (EEA), यूनाइटेड किंगडम और स्विट्जरलैंड के उपयोगकर्ताओं को Google और उसके विज्ञापन भागीदारों द्वारा वैयक्तिकृत विज्ञापन और डेटा प्रसंस्करण के लिए अपनी प्राथमिकताओं की समीक्षा करने और उन्हें प्रबंधित करने हेतु सहमति संकेत दिखाया जाता है।</li>
+            <li><strong>अमेरिकी राज्य गोपनीयता विनियम:</strong> लागू अमेरिकी राज्यों (जिनमें CPRA/CCPA के तहत कैलिफ़ोर्निया, टेक्सास, वर्जीनिया, कोलोराडो और समान राज्य गोपनीयता कानूनों वाले अन्य क्षेत्राधिकार शामिल हैं) के उपयोगकर्ताओं को व्यक्तिगत जानकारी की बिक्री या साझाकरण तथा लक्षित विज्ञापन से बाहर निकलने (opt-out) के विकल्प प्रदान किए जाते हैं।</li>
+            <li><strong>किसी भी समय प्राथमिकताओं का प्रबंधन:</strong> लागू क्षेत्रों के उपयोगकर्ता किसी भी समय इन-ऐप <strong>"Ad Privacy Settings"</strong> (विज्ञापन गोपनीयता सेटिंग्स) विकल्प के माध्यम से अपनी सहमति की समीक्षा कर सकते हैं, उसे बदल सकते हैं या वापस ले सकते हैं, या डेटा बिक्री या साझाकरण से बाहर निकल सकते हैं।</li>
+          </ul>
+        </li>
+        <li><strong>Google Play इन-ऐप बिलिंग</strong>: सुरक्षित भुगतान प्रसंस्करण के लिए उपयोग किया जाता है। हम आपके क्रेडिट कार्ड या वित्तीय विवरणों को संग्रहीत नहीं करते हैं और न ही उन तक हमारी पहुंच है।</li>
+      </ul>
+
+      <h2>4. बच्चों की गोपनीयता</h2>
+      <p>एप्लिकेशन 13 वर्ष से कम आयु के किसी भी व्यक्ति के लिए नहीं है। हम जानबूझकर बच्चों से व्यक्तिगत रूप से पहचान योग्य जानकारी एकत्र नहीं करते हैं।</p>
+
+      <h2>5. इस गोपनीयता नीति में परिवर्तन</h2>
+      <p>हम समय-समय पर अपनी गोपनीयता नीति को अपडेट कर सकते हैं। कोई भी परिवर्तन अद्यतन संशोधन तिथि के साथ इस पृष्ठ पर पोस्ट किया जाएगा।</p>
+
+      <h2>6. हमसे संपर्क करें</h2>
+      <p>यदि हमारी गोपनीयता नीति के बारे में आपके कोई प्रश्न या सुझाव हैं, तो कृपया <a href="https://github.com/t9star/SonicFix/issues" target="_blank" rel="noopener noreferrer">SonicFix GitHub Repository Issues</a> के माध्यम से हमसे संपर्क करें।</p>
+
+      <div class="footer">
+        &copy; 2026 SonicFix. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 12. FILIPINO -->
+    <section id="content-fil" class="lang-content">
+      <h1>Patakaran sa Privacy para sa SonicFix</h1>
+      <div class="updated">Huling Na-update: Disyembre 30, 2026</div>
+
+      <p>Inilalarawan ng Patakaran sa Privacy na ito kung paano pinangangasiwaan ng <strong>SonicFix</strong> ("ang Application", "kami", "amin") ang impormasyon ng user at mga pahintulot ng device.</p>
+
+      <h2>1. Walang Pangongolekta ng Personal na Data (Pagproseso ng Audio sa Device)</h2>
+      <p>Ang SonicFix ay idinisenyo nang may arkitekturang inuuna ang privacy. Lahat ng pagbuo ng acoustic sweep at diagnostic ng speaker ay pinoproseso nang 100% nang lokal sa iyong device. <strong>HINDI</strong> humihingi ang Application ng mga pahintulot sa GPS/lokasyon ng device (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), at <strong>HINDI</strong> kami nangongolekta, nag-iimbak, nagpapadala, o nagbebenta ng anumang personal na data, eksaktong lokasyon, audio recording, o kasaysayan ng paggamit sa anumang server ng developer.</p>
+
+      <h2>2. Paggamit ng Mga Pahintulot ng Device</h2>
+      <p>Hinihingi lamang ng Application ang mga mahahalagang pahintulot sa hardware na kinakailangan upang maibigay ang mga pangunahing utility function nito:</p>
+      <ul>
+        <li><strong>Pag-record ng Audio (<code>RECORD_AUDIO</code>)</strong>: Eksklusibong ginagamit sa screen ng Diagnostics upang kalkulahin ang real-time na antas ng decibel (dB) at sound pressure mula sa speaker. Mahigpit na pinoproseso ang audio sa volatile memory (RAM) at <strong>HINDI KAILANMAN nire-record, sini-save, o ina-upload</strong> sa anumang server.</li>
+        <li><strong>Vibration (<code>VIBRATE</code>)</strong>: Ginagamit upang makabuo ng mga micro-vibration pulse na naka-synchronize sa mga audio sweep upang pisikal na matanggal ang mga patak ng tubig at butil ng alikabok mula sa mga speaker ng device.</li>
+        <li><strong>Mga In-App Purchase / Billing (<code>com.android.vending.BILLING</code>)</strong>: Ginagamit ng opisyal na Google Play Billing Library upang iproseso ang mga minsanang pagbili para sa opsyonal na pag-upgrade sa SonicFix Pro. Lahat ng pagproseso ng pagbabayad ay ligtas na pinangangasiwaan ng Google Play.</li>
+      </ul>
+
+      <h2>3. Mga Serbisyo ng Third-Party at Mga Advertisement</h2>
+      <p>Bagama't ang pangunahing paglilinis ng audio at mga diagnostic ay ganap na pinoproseso sa device nang walang panlabas na pagpapadala, gumagamit ang libreng bersyon ng mga third-party monetization library na maaaring awtomatikong mangolekta ng teknikal na impormasyon alinsunod sa kani-kanilang mga patakaran sa privacy:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK)</strong>: Ginagamit upang magpakita ng mga advertisement sa libreng tier. Upang makapaghatid ng mga ad, mapabuti ang heograpikal na kaugnayan ng mga ad, masukat ang performance ng ad, at maiwasan ang panloloko, maaaring awtomatikong mangolekta at magproseso ang AdMob SDK ng mga advertising identifier (Google Advertising ID / AAID), mga IP address at tinatayang lokasyon na nagmula rito, impormasyon ng device (modelo ng device, bersyon ng OS, carrier, atbp.), at data ng interaksyon/diagnostic ng app. Para sa karagdagang impormasyon, mangyaring suriin ang <a href="https://policies.google.com/privacy?hl=fil" target="_blank" rel="noopener noreferrer">Patakaran sa Privacy ng Google</a> at <a href="https://policies.google.com/technologies/ads?hl=fil" target="_blank" rel="noopener noreferrer">Mga Tuntunin sa Pag-advertise ng Google</a>.</li>
+        <li><strong>Privacy sa Ad at Pamamahala ng Pahintulot (Google User Messaging Platform / UMP)</strong>: Upang sumunod sa mga panrehiyong regulasyon sa privacy, ginagamit ng Application ang User Messaging Platform (UMP) SDK ng Google kasama ng Google AdMob:
+          <ul>
+            <li><strong>Europe (EEA, UK, at Switzerland):</strong> Ang mga user sa European Economic Area (EEA), United Kingdom, at Switzerland ay pinapapakitaan ng prompt ng pahintulot upang suriin at pamahalaan ang kanilang mga kagustuhan para sa naka-personalize na pag-advertise at pagproseso ng data ng Google at ng mga partner nito sa pag-advertise.</li>
+            <li><strong>Mga Regulasyon sa Privacy ng Estado sa US:</strong> Ang mga user sa mga naaangkop na estado sa US (kabilang ang California sa ilalim ng CPRA/CCPA, Texas, Virginia, Colorado, at iba pang hurisdiksyon na may katulad na mga batas sa privacy ng estado) ay binibigyan ng mga opsyon upang mag-opt out sa pagbebenta o pagbabahagi ng personal na impormasyon at naka-target na pag-advertise.</li>
+            <li><strong>Pamamahala ng Mga Kagustuhan Anumang Oras:</strong> Ang mga user sa mga naaangkop na rehiyon ay maaaring suriin, baguhin, o bawiin ang kanilang pahintulot, o mag-opt out sa pagbebenta o pagbabahagi ng data anumang oras sa pamamagitan ng opsyong <strong>"Ad Privacy Settings"</strong> sa loob ng app.</li>
+          </ul>
+        </li>
+        <li><strong>Google Play In-App Billing</strong>: Ginagamit para sa ligtas na pagproseso ng pagbabayad. Hindi namin iniimbak o ina-access ang iyong credit card o mga pinansyal na detalye.</li>
+      </ul>
+
+      <h2>4. Privacy ng Mga Bata</h2>
+      <p>Hindi nakatuon ang Application sa sinumang wala pang 13 taong gulang. Hindi kami sinasadyang nangongolekta ng personal na nakikilalang impormasyon mula sa mga bata.</p>
+
+      <h2>5. Mga Pagbabago sa Patakaran sa Privacy na Ito</h2>
+      <p>Maaari naming i-update ang aming Patakaran sa Privacy paminsan-minsan. Anumang mga pagbabago ay ipo-post sa pahinang ito nang may na-update na petsa ng rebisyon.</p>
+
+      <h2>6. Makipag-ugnayan sa Amin</h2>
+      <p>Kung mayroon kang anumang tanong o mungkahi tungkol sa aming Patakaran sa Privacy, mangyaring makipag-ugnayan sa amin sa pamamagitan ng <a href="https://github.com/t9star/SonicFix/issues" target="_blank" rel="noopener noreferrer">SonicFix GitHub Repository Issues</a>.</p>
+
+      <div class="footer">
+        &copy; 2026 SonicFix. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 13. VIETNAMESE -->
+    <section id="content-vi" class="lang-content">
+      <h1>Chính sách quyền riêng tư cho SonicFix</h1>
+      <div class="updated">Cập nhật lần cuối: 30 tháng 12, 2026</div>
+
+      <p>Chính sách quyền riêng tư này mô tả cách <strong>SonicFix</strong> ("Ứng dụng", "chúng tôi", "của chúng tôi") xử lý thông tin người dùng và các quyền của thiết bị.</p>
+
+      <h2>1. Không thu thập dữ liệu cá nhân (Xử lý âm thanh trên thiết bị)</h2>
+      <p>SonicFix được thiết kế với kiến trúc ưu tiên quyền riêng tư. Toàn bộ quá trình tạo tần số quét âm thanh và chẩn đoán loa được xử lý 100% cục bộ trên thiết bị của bạn. Ứng dụng <strong>KHÔNG</strong> yêu cầu quyền GPS/vị trí của thiết bị (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), và chúng tôi <strong>KHÔNG</strong> thu thập, lưu trữ, truyền tải hay bán bất kỳ dữ liệu cá nhân, vị trí chính xác, bản ghi âm thanh hoặc lịch sử sử dụng nào tới bất kỳ máy chủ nào của nhà phát triển.</p>
+
+      <h2>2. Sử dụng quyền của thiết bị</h2>
+      <p>Ứng dụng chỉ yêu cầu các quyền phần cứng thiết yếu cần thiết để cung cấp các chức năng tiện ích cốt lõi:</p>
+      <ul>
+        <li><strong>Ghi âm (<code>RECORD_AUDIO</code>)</strong>: Chỉ được sử dụng trong màn hình Chẩn đoán để tính toán mức decibel (dB) theo thời gian thực và áp suất âm thanh từ loa. Âm thanh được xử lý nghiêm ngặt trong bộ nhớ khả biến (RAM) và <strong>KHÔNG BAO GIỜ được ghi lại, lưu trữ hoặc tải lên</strong> bất kỳ máy chủ nào.</li>
+        <li><strong>Rung (<code>VIBRATE</code>)</strong>: Được sử dụng để tạo các xung vi rung đồng bộ với dải quét âm thanh nhằm đẩy các giọt nước và hạt bụi ra khỏi loa của thiết bị về mặt vật lý.</li>
+        <li><strong>Mua hàng trong ứng dụng / Thanh toán (<code>com.android.vending.BILLING</code>)</strong>: Được Thư viện thanh toán Google Play chính thức sử dụng để xử lý các giao dịch mua một lần cho bản nâng cấp SonicFix Pro tùy chọn. Toàn bộ quá trình xử lý thanh toán được Google Play đảm nhiệm an toàn.</li>
+      </ul>
+
+      <h2>3. Dịch vụ của bên thứ ba &amp; Quảng cáo</h2>
+      <p>Mặc dù quá trình làm sạch âm thanh cốt lõi và chẩn đoán được xử lý hoàn toàn trên thiết bị mà không truyền ra bên ngoài, phiên bản miễn phí có sử dụng các thư viện kiếm tiền của bên thứ ba có thể tự động thu thập thông tin kỹ thuật theo chính sách quyền riêng tư tương ứng của họ:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK)</strong>: Được sử dụng để hiển thị quảng cáo trong phiên bản miễn phí. Để phân phối quảng cáo, cải thiện mức độ phù hợp theo vị trí địa lý của quảng cáo, đo lường hiệu quả quảng cáo và ngăn chặn gian lận, SDK AdMob có thể tự động thu thập và xử lý mã nhận dạng quảng cáo (Google Advertising ID / AAID), địa chỉ IP và vị trí gần đúng suy ra từ đó, thông tin thiết bị (mẫu thiết bị, phiên bản hệ điều hành, nhà mạng, v.v.) cùng dữ liệu tương tác/chẩn đoán ứng dụng. Để biết thêm thông tin, vui lòng xem lại <a href="https://policies.google.com/privacy?hl=vi" target="_blank" rel="noopener noreferrer">Chính sách quyền riêng tư của Google</a> và <a href="https://policies.google.com/technologies/ads?hl=vi" target="_blank" rel="noopener noreferrer">Điều khoản quảng cáo của Google</a>.</li>
+        <li><strong>Quyền riêng tư quảng cáo &amp; Quản lý sự đồng ý (Google User Messaging Platform / UMP)</strong>: Để tuân thủ các quy định về quyền riêng tư theo khu vực, Ứng dụng sử dụng SDK User Messaging Platform (UMP) của Google cùng với Google AdMob:
+          <ul>
+            <li><strong>Châu Âu (EEA, Vương quốc Anh và Thụy Sĩ):</strong> Người dùng tại Khu vực Kinh tế Châu Âu (EEA), Vương quốc Anh và Thụy Sĩ được hiển thị thông báo xin phép để xem xét và quản lý tùy chọn của họ đối với quảng cáo được cá nhân hóa và việc xử lý dữ liệu bởi Google cùng các đối tác quảng cáo của Google.</li>
+            <li><strong>Quy định quyền riêng tư cấp bang của Hoa Kỳ:</strong> Người dùng tại các bang áp dụng của Hoa Kỳ (bao gồm California theo CPRA/CCPA, Texas, Virginia, Colorado và các khu vực pháp lý khác có luật quyền riêng tư cấp bang tương tự) được cung cấp tùy chọn từ chối việc bán hoặc chia sẻ thông tin cá nhân và quảng cáo nhắm mục tiêu.</li>
+            <li><strong>Quản lý tùy chọn bất cứ lúc nào:</strong> Người dùng tại các khu vực áp dụng có thể xem xét, thay đổi hoặc rút lại sự đồng ý, hoặc từ chối việc bán hay chia sẻ dữ liệu bất cứ lúc nào thông qua tùy chọn <strong>"Ad Privacy Settings"</strong> (Cài đặt quyền riêng tư quảng cáo) trong ứng dụng.</li>
+          </ul>
+        </li>
+        <li><strong>Thanh toán trong ứng dụng Google Play</strong>: Được sử dụng để xử lý thanh toán an toàn. Chúng tôi không lưu trữ hoặc có quyền truy cập vào thẻ tín dụng hay thông tin tài chính của bạn.</li>
+      </ul>
+
+      <h2>4. Quyền riêng tư của trẻ em</h2>
+      <p>Ứng dụng không hướng đến bất kỳ ai dưới 13 tuổi. Chúng tôi không cố ý thu thập thông tin nhận dạng cá nhân từ trẻ em.</p>
+
+      <h2>5. Thay đổi đối với Chính sách quyền riêng tư này</h2>
+      <p>Chúng tôi có thể cập nhật Chính sách quyền riêng tư theo thời gian. Mọi thay đổi sẽ được đăng trên trang này kèm theo ngày sửa đổi được cập nhật.</p>
+
+      <h2>6. Liên hệ với chúng tôi</h2>
+      <p>Nếu bạn có bất kỳ câu hỏi hoặc đề xuất nào về Chính sách quyền riêng tư của chúng tôi, vui lòng liên hệ với chúng tôi qua <a href="https://github.com/t9star/SonicFix/issues" target="_blank" rel="noopener noreferrer">SonicFix GitHub Repository Issues</a>.</p>
+
+      <div class="footer">
+        &copy; 2026 SonicFix. All rights reserved.
+      </div>
+    </section>
+  </div>
+
+  <script src="lang-auto.js?v=1"></script>
 </body>
 </html>

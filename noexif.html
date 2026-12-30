@@ -43,19 +43,25 @@
     }
     .lang-switcher {
       display: flex;
-      gap: 0.5rem;
+      flex-wrap: wrap;
+      gap: 0.45rem;
       margin-bottom: 1.5rem;
     }
     .lang-btn {
-      padding: 0.4rem 1rem;
+      padding: 0.4rem 0.85rem;
       border: 1px solid var(--border);
       border-radius: 6px;
       background: #f1f5f9;
       color: var(--text-muted);
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .lang-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
     .lang-btn.active {
       background: var(--primary);
@@ -88,6 +94,8 @@
     }
     ul { padding-left: 1.5rem; }
     li { margin-bottom: 0.3rem; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     .highlight-box {
       background: #eff6ff;
       border: 1px solid #bfdbfe;
@@ -115,13 +123,24 @@
       <a href="index.html">← All Privacy Policies</a>
     </div>
 
-    <div class="lang-switcher">
-      <button id="btn-en" class="lang-btn active" onclick="switchLang('en')">English</button>
-      <button id="btn-ja" class="lang-btn" onclick="switchLang('ja')">日本語</button>
+    <div class="lang-switcher" role="tablist" aria-label="Language">
+      <button type="button" class="lang-btn active" data-lang="en" role="tab" aria-selected="true">English</button>
+      <button type="button" class="lang-btn" data-lang="ja" role="tab" aria-selected="false">日本語</button>
+      <button type="button" class="lang-btn" data-lang="zh-CN" role="tab" aria-selected="false">简体中文</button>
+      <button type="button" class="lang-btn" data-lang="zh-TW" role="tab" aria-selected="false">繁體中文</button>
+      <button type="button" class="lang-btn" data-lang="ko" role="tab" aria-selected="false">한국어</button>
+      <button type="button" class="lang-btn" data-lang="es" role="tab" aria-selected="false">Español</button>
+      <button type="button" class="lang-btn" data-lang="pt" role="tab" aria-selected="false">Português</button>
+      <button type="button" class="lang-btn" data-lang="fr" role="tab" aria-selected="false">Français</button>
+      <button type="button" class="lang-btn" data-lang="de" role="tab" aria-selected="false">Deutsch</button>
+      <button type="button" class="lang-btn" data-lang="id" role="tab" aria-selected="false">Bahasa Indonesia</button>
+      <button type="button" class="lang-btn" data-lang="hi" role="tab" aria-selected="false">हिन्दी</button>
+      <button type="button" class="lang-btn" data-lang="fil" role="tab" aria-selected="false">Filipino</button>
+      <button type="button" class="lang-btn" data-lang="vi" role="tab" aria-selected="false">Tiếng Việt</button>
     </div>
 
-    <!-- English Version (Default) -->
-    <div id="content-en" class="lang-content active">
+    <!-- 1. English Version (Default) -->
+    <section id="content-en" class="lang-content active">
       <h1>Privacy Policy for NoExif: Photo Location Remover</h1>
       <p class="app-tag">Application: <strong>NoExif: Photo Location Remover</strong></p>
       <p class="app-tag">Package: <code>jp.tpp.t9s.noexif</code> | Last updated: October 26, 2026</p>
@@ -165,10 +184,10 @@
       <h2>7. Contact Information</h2>
       <p>If you have any questions, concerns, or inquiries regarding this Privacy Policy or NoExif, please contact us at:</p>
       <p>Email: <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> / <a href="mailto:support@t9star.com">support@t9star.com</a></p>
-    </div>
+    </section>
 
-    <!-- Japanese Version -->
-    <div id="content-ja" class="lang-content">
+    <!-- 2. Japanese Version -->
+    <section id="content-ja" class="lang-content">
       <h1>プライバシーポリシー - NoExif: 写真の位置情報・Exif削除</h1>
       <p class="app-tag">対象アプリ: <strong>NoExif: 写真の位置情報・Exif削除 (NoExif: Photo Location Remover)</strong></p>
       <p class="app-tag">パッケージ名: <code>jp.tpp.t9s.noexif</code> | 最終更新日: 2026年10月26日</p>
@@ -212,54 +231,530 @@
       <h2>7. お問い合わせ窓口</h2>
       <p>本プライバシーポリシーまたは本アプリにおけるデータの取り扱いに関するご質問・ご意見は、以下までお問い合わせください：</p>
       <p>メール: <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> / <a href="mailto:support@t9star.com">support@t9star.com</a></p>
-    </div>
+    </section>
+
+    <!-- 3. Simplified Chinese (zh-CN) -->
+    <section id="content-zh-CN" class="lang-content">
+      <h1>NoExif: 照片位置信息清除器隐私政策</h1>
+      <p class="app-tag">应用名称：<strong>NoExif: Photo Location Remover</strong></p>
+      <p class="app-tag">包名：<code>jp.tpp.t9s.noexif</code> | 最后更新日期：2026年10月26日</p>
+
+      <div class="highlight-box">
+        <strong>隐私承诺：</strong> NoExif 采用 100% 离线、隐私优先的架构设计。它不请求互联网网络权限，也绝不会传输或收集您的照片、视频或个人数据。
+      </div>
+
+      <h2>1. 概述</h2>
+      <p>NoExif: Photo Location Remover（以下简称“我们”或“本应用”）旨在通过在分享前清除照片和视频中的敏感 GPS 位置标签与 Exif 元数据，从而保护您的个人隐私。我们尊重您的隐私，并致力于维持最高标准的数据安全。</p>
+
+      <h2>2. 核心隐私原则与离线运行</h2>
+      <ul>
+        <li><strong>设计上 100% 离线：</strong> 本应用不请求 <code>android.permission.INTERNET</code> 权限，完全不具备连接互联网、上传文件或与远程服务器通信的能力。</li>
+        <li><strong>零数据收集与零跟踪：</strong> 我们不会收集、监控、存储或共享您的个人数据、媒体内容或使用情况分析数据。</li>
+        <li><strong>严格在设备本地处理：</strong> 当您选择照片或视频时，所有元数据检查与清除任务均严格在您设备的本地内存和应用临时缓存中执行。任何媒体或元数据都不会离开您的设备。</li>
+      </ul>
+
+      <h2>3. 设备权限与数据访问</h2>
+      <p>本应用仅请求在您设备本地处理媒体文件所绝对必需的权限：</p>
+      <ul>
+        <li><strong>照片与视频访问权限 (READ_MEDIA_IMAGES, READ_MEDIA_VIDEO / 存储访问权限)：</strong> 仅用于允许您从本地设备相册中选择照片和视频以进行元数据检查和清除。仅在您明确操作时才会访问。</li>
+        <li><strong>媒体存储（写入/保存权限）：</strong> 用于将已清除元数据的安全副本保存回您的本地存储或相册。</li>
+        <li><strong>无后台扫描：</strong> 本应用不会对您的照片库进行后台扫描，仅在您直接选择文件时访问相应文件。</li>
+      </ul>
+
+      <h2>4. Google Play 应用内购买</h2>
+      <p>本应用可能通过 Google Play 的应用内计费服务（<code>com.android.vending.BILLING</code>）提供可选的高级功能或授权：</p>
+      <ul>
+        <li>所有付款交易均由 Google Play 直接安全地处理。</li>
+        <li>我们不会接收、处理或存储您的信用卡号、银行账户信息或账单地址。</li>
+        <li>有关 Google 如何处理交易和付款数据的详情，请参阅 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私政策</a>。</li>
+      </ul>
+
+      <h2>5. 第三方服务与广告</h2>
+      <p>本应用不包含任何第三方广告 SDK、跟踪库或分析工具。我们不会向任何第三方出售、出租或交易任何用户信息。</p>
+
+      <h2>6. 本隐私政策的变更</h2>
+      <p>我们可能会不时更新本隐私政策，以反映功能改进或法律要求。任何修改都将随更新后的修订日期发布在本页面上。</p>
+
+      <h2>7. 联系信息</h2>
+      <p>如果您对本隐私政策或 NoExif 有任何疑问、顾虑或咨询，请通过以下方式联系我们：</p>
+      <p>电子邮箱：<a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> / <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 4. Traditional Chinese (zh-TW) -->
+    <section id="content-zh-TW" class="lang-content">
+      <h1>NoExif: 照片位置資訊移除器隱私權政策</h1>
+      <p class="app-tag">應用程式：<strong>NoExif: Photo Location Remover</strong></p>
+      <p class="app-tag">套件名稱：<code>jp.tpp.t9s.noexif</code> | 最後更新日期：2026年10月26日</p>
+
+      <div class="highlight-box">
+        <strong>隱私承諾：</strong> NoExif 採用 100% 離線、隱私優先的架構設計。它不要求網際網路連線權限，也絕不會傳輸或收集您的照片、影片或個人資料。
+      </div>
+
+      <h2>1. 概述</h2>
+      <p>NoExif: Photo Location Remover（以下簡稱「我們」或「本應用程式」）旨在於分享前移除照片和影片中的敏感 GPS 位置標籤與 Exif 中繼資料，以保護您的個人隱私。我們尊重您的隱私權，並致力於維持最高標準的資料安全。</p>
+
+      <h2>2. 核心隱私原則與離線運作</h2>
+      <ul>
+        <li><strong>設計上 100% 離線：</strong> 本應用程式不要求 <code>android.permission.INTERNET</code> 權限。它完全不具備連線至網際網路、上傳檔案或與遠端伺服器通訊的能力。</li>
+        <li><strong>零資料收集與零追蹤：</strong> 我們不會收集、監控、儲存或分享您的個人資料、媒體內容或使用情況分析資料。</li>
+        <li><strong>嚴格於裝置本機處理：</strong> 當您選擇照片或影片時，所有中繼資料檢查與移除作業均嚴格在您裝置的本機記憶體與應用程式暫存快取中執行。任何媒體或中繼資料絕不會離開您的裝置。</li>
+      </ul>
+
+      <h2>3. 裝置權限與資料存取</h2>
+      <p>本應用程式僅要求在您裝置本機處理媒體檔案所絕對必要的權限：</p>
+      <ul>
+        <li><strong>照片與影片存取權限 (READ_MEDIA_IMAGES, READ_MEDIA_VIDEO / 儲存空間存取)：</strong> 僅用於讓您從本機裝置媒體庫選擇照片與影片以進行中繼資料檢查與清除。僅於您明確操作時才會進行存取。</li>
+        <li><strong>媒體儲存空間（寫入／儲存權限）：</strong> 用於將已清除中繼資料的安全副本儲存回您的本機儲存空間或相簿。</li>
+        <li><strong>無背景掃描：</strong> 本應用程式不會對您的相片庫進行背景掃描，僅在您直接選取檔案時存取檔案。</li>
+      </ul>
+
+      <h2>4. Google Play 應用程式內購買</h2>
+      <p>本應用程式可能會透過 Google Play 的應用程式內購服務（<code>com.android.vending.BILLING</code>）提供選用的進階功能或授權：</p>
+      <ul>
+        <li>所有付款交易均由 Google Play 直接且安全地處理。</li>
+        <li>我們不會接收、處理或儲存您的信用卡號碼、銀行帳戶資訊或帳單地址。</li>
+        <li>有關 Google 如何處理交易與付款資料的詳情，請參閱 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私權政策</a>。</li>
+      </ul>
+
+      <h2>5. 第三方服務與廣告</h2>
+      <p>本應用程式不包含任何第三方廣告 SDK、追蹤程式庫或分析工具。我們不會向第三方販售、出租或交易任何使用者資訊。</p>
+
+      <h2>6. 本隱私權政策之變更</h2>
+      <p>我們可能會不時更新本隱私權政策，以反映功能改進或法律規定。任何修改皆會連同更新後的修訂日期發布於本頁面。</p>
+
+      <h2>7. 聯絡資訊</h2>
+      <p>如果您對本隱私權政策或 NoExif 有任何疑問、顧慮或查詢，請聯絡我們：</p>
+      <p>電子郵件：<a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> / <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 5. Korean (ko) -->
+    <section id="content-ko" class="lang-content">
+      <h1>NoExif: 사진 위치 정보 제거기 개인정보 처리방침</h1>
+      <p class="app-tag">애플리케이션: <strong>NoExif: Photo Location Remover</strong></p>
+      <p class="app-tag">패키지: <code>jp.tpp.t9s.noexif</code> | 최종 업데이트: 2026년 10월 26일</p>
+
+      <div class="highlight-box">
+        <strong>개인정보 보호 약속:</strong> NoExif는 100% 오프라인, 개인정보 보호 우선 아키텍처로 설계되었습니다. 인터넷 네트워크 권한을 요청하지 않으며 귀하의 사진, 동영상 또는 개인 데이터를 전송하거나 수집하지 않습니다.
+      </div>
+
+      <h2>1. 개요</h2>
+      <p>NoExif: Photo Location Remover(이하 "당사" 또는 "본 앱")는 공유 전 사진과 동영상에서 민감한 GPS 위치 태그 및 Exif 메타데이터를 제거하여 개인정보를 보호하기 위해 개발되었습니다. 당사는 귀하의 개인정보를 존중하며 최고 수준의 데이터 보안을 유지하기 위해 최선을 다하고 있습니다.</p>
+
+      <h2>2. 핵심 개인정보 보호 원칙 및 오프라인 작동</h2>
+      <ul>
+        <li><strong>설계상 100% 오프라인:</strong> 본 앱은 <code>android.permission.INTERNET</code> 권한을 요청하지 않습니다. 인터넷에 연결하거나 파일을 업로드하거나 원격 서버와 통신할 수 있는 기능이 전혀 없습니다.</li>
+        <li><strong>데이터 수집 및 추적 제로:</strong> 당사는 귀하의 개인 데이터, 미디어 콘텐츠 또는 사용 분석 데이터를 수집, 모니터링, 저장 또는 공유하지 않습니다.</li>
+        <li><strong>엄격한 기기 내 로컬 처리:</strong> 사진이나 동영상을 선택하면 모든 메타데이터 검사 및 제거 작업이 기기의 로컬 메모리와 임시 앱 캐시 내에서만 엄격히 실행됩니다. 어떠한 미디어도 메타데이터도 기기를 벗어나지 않습니다.</li>
+      </ul>
+
+      <h2>3. 기기 권한 및 데이터 액세스</h2>
+      <p>본 앱은 기기에서 미디어 파일을 로컬로 처리하는 데 반드시 필요한 최소한의 권한만 요청합니다:</p>
+      <ul>
+        <li><strong>사진 및 동영상 액세스 권한 (READ_MEDIA_IMAGES, READ_MEDIA_VIDEO / 저장소 액세스):</strong> 메타데이터 검사 및 제거를 위해 로컬 기기 라이브러리에서 사진과 동영상을 선택할 수 있도록 허용하는 데만 필요합니다. 액세스는 귀하의 명시적인 사용자 상호작용 시에만 발생합니다.</li>
+        <li><strong>미디어 저장소 (쓰기/저장 액세스):</strong> 메타데이터가 제거된 안전한 사본을 로컬 저장소나 갤러리에 다시 저장하는 데 필요합니다.</li>
+        <li><strong>백그라운드 스캔 없음:</strong> 본 앱은 사진 라이브러리에 대한 백그라운드 스캔을 수행하지 않으며, 귀하가 직접 선택한 파일에만 액세스합니다.</li>
+      </ul>
+
+      <h2>4. Google Play 인앱 결제</h2>
+      <p>본 앱은 Google Play의 인앱 결제 서비스(<code>com.android.vending.BILLING</code>)를 통해 선택적 프리미엄 기능이나 라이선스를 제공할 수 있습니다:</p>
+      <ul>
+        <li>모든 결제 거래는 Google Play에서 직접 안전하게 처리됩니다.</li>
+        <li>당사는 귀하의 신용카드 번호, 은행 계좌 정보 또는 청구지 주소를 수신, 처리 또는 저장하지 않습니다.</li>
+        <li>Google이 거래 및 결제 데이터를 처리하는 방법에 대한 자세한 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보 처리방침</a>을 확인하세요.</li>
+      </ul>
+
+      <h2>5. 제3자 서비스 및 광고</h2>
+      <p>본 앱에는 제3자 광고 SDK, 추적 라이브러리 또는 분석 도구가 포함되어 있지 않습니다. 당사는 어떠한 사용자 정보도 제3자에게 판매, 임대 또는 거래하지 않습니다.</p>
+
+      <h2>6. 본 개인정보 처리방침의 변경</h2>
+      <p>당사는 기능 개선이나 법적 요구 사항을 반영하기 위해 수시로 본 개인정보 처리방침을 업데이트할 수 있습니다. 모든 수정 사항은 업데이트된 개정 날짜와 함께 본 페이지에 게시됩니다.</p>
+
+      <h2>7. 연락처 정보</h2>
+      <p>본 개인정보 처리방침 또는 NoExif와 관련하여 질문, 우려 사항 또는 문의가 있는 경우 아래로 연락해 주십시오:</p>
+      <p>이메일: <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> / <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 6. Spanish (es) -->
+    <section id="content-es" class="lang-content">
+      <h1>Política de Privacidad de NoExif: Eliminador de Ubicación de Fotos</h1>
+      <p class="app-tag">Aplicación: <strong>NoExif: Photo Location Remover</strong></p>
+      <p class="app-tag">Paquete: <code>jp.tpp.t9s.noexif</code> | Última actualización: 26 de octubre de 2026</p>
+
+      <div class="highlight-box">
+        <strong>Compromiso de privacidad:</strong> NoExif está diseñada con una arquitectura 100 % sin conexión centrada en la privacidad. No solicita permisos de red de Internet y nunca transmite ni recopila sus fotos, vídeos o datos personales.
+      </div>
+
+      <h2>1. Resumen</h2>
+      <p>NoExif: Photo Location Remover ("nosotros", "nuestro" o "la Aplicación") está desarrollada para proteger su privacidad personal eliminando las etiquetas de ubicación GPS sensibles y los metadatos Exif de sus fotos y vídeos antes de compartirlos. Respetamos su privacidad y nos comprometemos a mantener los más altos estándares de seguridad de datos.</p>
+
+      <h2>2. Principios fundamentales de privacidad y funcionamiento sin conexión</h2>
+      <ul>
+        <li><strong>100 % sin conexión por diseño:</strong> La Aplicación no solicita el permiso <code>android.permission.INTERNET</code>. No tiene ninguna capacidad para conectarse a Internet, subir archivos o comunicarse con servidores remotos.</li>
+        <li><strong>Cero recopilación y rastreo de datos:</strong> NO recopilamos, supervisamos, almacenamos ni compartimos sus datos personales, contenido multimedia ni análisis de uso.</li>
+        <li><strong>Procesamiento estrictamente local en el dispositivo:</strong> Cuando selecciona fotos o vídeos, todas las tareas de inspección y eliminación de metadatos se ejecutan estrictamente dentro de la memoria local y la caché temporal de la aplicación en su dispositivo. Ningún archivo multimedia ni metadato sale jamás de su dispositivo.</li>
+      </ul>
+
+      <h2>3. Permisos del dispositivo y acceso a datos</h2>
+      <p>La Aplicación solicita únicamente los permisos estrictamente necesarios para procesar sus archivos multimedia localmente en su dispositivo:</p>
+      <ul>
+        <li><strong>Acceso a fotos y vídeos (READ_MEDIA_IMAGES, READ_MEDIA_VIDEO / Acceso al almacenamiento):</strong> Necesario exclusivamente para permitirle seleccionar fotos y vídeos de la biblioteca local de su dispositivo para inspeccionar y limpiar sus metadatos. El acceso se produce únicamente tras su interacción explícita como usuario.</li>
+        <li><strong>Almacenamiento multimedia (Acceso de escritura/guardado):</strong> Necesario para guardar las copias limpias y sin metadatos de vuelta en su almacenamiento local o galería.</li>
+        <li><strong>Sin escaneo en segundo plano:</strong> La Aplicación no realiza escaneos en segundo plano de su biblioteca de fotos y accede a los archivos únicamente cuando usted los selecciona directamente.</li>
+      </ul>
+
+      <h2>4. Compras dentro de la aplicación de Google Play</h2>
+      <p>La Aplicación puede ofrecer funciones prémium o licencias opcionales a través del servicio de facturación integrada de Google Play (<code>com.android.vending.BILLING</code>):</p>
+      <ul>
+        <li>Todas las transacciones de pago son gestionadas directa y seguramente por Google Play.</li>
+        <li>No recibimos, procesamos ni almacenamos sus números de tarjeta de crédito, información de cuentas bancarias ni dirección de facturación.</li>
+        <li>Para obtener detalles sobre cómo procesa Google los datos de transacciones y pagos, revise la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a>.</li>
+      </ul>
+
+      <h2>5. Servicios de terceros y publicidad</h2>
+      <p>La Aplicación no contiene SDK de publicidad de terceros, bibliotecas de rastreo ni herramientas de análisis. No vendemos, alquilamos ni intercambiamos ninguna información de usuario con terceros.</p>
+
+      <h2>6. Cambios en esta Política de Privacidad</h2>
+      <p>Podemos actualizar esta Política de Privacidad periódicamente para reflejar mejoras funcionales o requisitos legales. Cualquier modificación se publicará en esta página con una fecha de revisión actualizada.</p>
+
+      <h2>7. Información de contacto</h2>
+      <p>Si tiene alguna pregunta, inquietud o consulta sobre esta Política de Privacidad o sobre NoExif, contáctenos en:</p>
+      <p>Correo electrónico: <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> / <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 7. Portuguese (pt) -->
+    <section id="content-pt" class="lang-content">
+      <h1>Política de Privacidade do NoExif: Removedor de Localização de Fotos</h1>
+      <p class="app-tag">Aplicativo: <strong>NoExif: Photo Location Remover</strong></p>
+      <p class="app-tag">Pacote: <code>jp.tpp.t9s.noexif</code> | Última atualização: 26 de outubro de 2026</p>
+
+      <div class="highlight-box">
+        <strong>Compromisso com a privacidade:</strong> O NoExif foi projetado com uma arquitetura 100% offline e focada na privacidade. Ele não solicita permissões de rede de internet e nunca transmite ou coleta suas fotos, vídeos ou dados pessoais.
+      </div>
+
+      <h2>1. Visão geral</h2>
+      <p>NoExif: Photo Location Remover ("nós", "nosso" ou "o Aplicativo") foi desenvolvido para proteger sua privacidade pessoal removendo etiquetas de localização GPS sensíveis e metadados Exif de suas fotos e vídeos antes do compartilhamento. Respeitamos sua privacidade e estamos comprometidos em manter os mais altos padrões de segurança de dados.</p>
+
+      <h2>2. Princípios fundamentais de privacidade e operação offline</h2>
+      <ul>
+        <li><strong>100% offline por design:</strong> O Aplicativo não solicita a permissão <code>android.permission.INTERNET</code>. Ele não possui nenhuma capacidade de se conectar à internet, enviar arquivos ou se comunicar com servidores remotos.</li>
+        <li><strong>Zero coleta e rastreamento de dados:</strong> NÃO coletamos, monitoramos, armazenamos ou compartilhamos seus dados pessoais, conteúdo de mídia ou análises de uso.</li>
+        <li><strong>Processamento estritamente local no dispositivo:</strong> Quando você seleciona fotos ou vídeos, todas as tarefas de inspeção e remoção de metadados são executadas estritamente na memória local e no cache temporário do aplicativo em seu dispositivo. Nenhuma mídia ou metadado jamais sai do seu dispositivo.</li>
+      </ul>
+
+      <h2>3. Permissões do dispositivo e acesso a dados</h2>
+      <p>O Aplicativo solicita apenas as permissões estritamente necessárias para processar seus arquivos de mídia localmente no seu dispositivo:</p>
+      <ul>
+        <li><strong>Acesso a fotos e vídeos (READ_MEDIA_IMAGES, READ_MEDIA_VIDEO / Acesso ao armazenamento):</strong> Necessário exclusivamente para permitir que você selecione fotos e vídeos da biblioteca local do seu dispositivo para inspeção e limpeza de metadados. O acesso ocorre apenas mediante sua interação explícita como usuário.</li>
+        <li><strong>Armazenamento de mídia (Acesso de gravação/salvamento):</strong> Necessário para salvar as cópias limpas e sem metadados de volta no seu armazenamento local ou galeria.</li>
+        <li><strong>Sem verificação em segundo plano:</strong> O Aplicativo não realiza verificações em segundo plano da sua biblioteca de fotos e acessa arquivos apenas quando você os seleciona diretamente.</li>
+      </ul>
+
+      <h2>4. Compras no aplicativo do Google Play</h2>
+      <p>O Aplicativo pode oferecer recursos premium ou licenças opcionais por meio do serviço de faturamento no aplicativo do Google Play (<code>com.android.vending.BILLING</code>):</p>
+      <ul>
+        <li>Todas as transações de pagamento são processadas direta e seguramente pelo Google Play.</li>
+        <li>Não recebemos, processamos nem armazenamos números do seu cartão de crédito, informações de conta bancária ou endereço de cobrança.</li>
+        <li>Para obter detalhes sobre como o Google processa dados de transações e pagamentos, consulte a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google</a>.</li>
+      </ul>
+
+      <h2>5. Serviços de terceiros e publicidade</h2>
+      <p>O Aplicativo não contém SDKs de publicidade de terceiros, bibliotecas de rastreamento ou ferramentas de análise. Não vendemos, alugamos nem negociamos quaisquer informações de usuários com terceiros.</p>
+
+      <h2>6. Alterações nesta Política de Privacidade</h2>
+      <p>Podemos atualizar esta Política de Privacidade periodicamente para refletir melhorias funcionais ou requisitos legais. Quaisquer modificações serão publicadas nesta página com uma data de revisão atualizada.</p>
+
+      <h2>7. Informações de contato</h2>
+      <p>Se você tiver alguma dúvida, preocupação ou consulta sobre esta Política de Privacidade ou o NoExif, entre em contato conosco em:</p>
+      <p>E-mail: <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> / <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 8. French (fr) -->
+    <section id="content-fr" class="lang-content">
+      <h1>Politique de confidentialité pour NoExif : Suppression de localisation photo</h1>
+      <p class="app-tag">Application : <strong>NoExif: Photo Location Remover</strong></p>
+      <p class="app-tag">Paquet : <code>jp.tpp.t9s.noexif</code> | Dernière mise à jour : 26 octobre 2026</p>
+
+      <div class="highlight-box">
+        <strong>Engagement de confidentialité :</strong> NoExif est conçu avec une architecture 100 % hors ligne axée sur la confidentialité. Il ne demande aucune autorisation réseau Internet et ne transmet ni ne collecte jamais vos photos, vidéos ou données personnelles.
+      </div>
+
+      <h2>1. Aperçu</h2>
+      <p>NoExif: Photo Location Remover (« nous », « notre » ou « l'Application ») est développé pour protéger votre vie privée en supprimant les balises de localisation GPS sensibles et les métadonnées Exif de vos photos et vidéos avant leur partage. Nous respectons votre vie privée et nous engageons à maintenir les normes de sécurité des données les plus strictes.</p>
+
+      <h2>2. Principes fondamentaux de confidentialité et fonctionnement hors ligne</h2>
+      <ul>
+        <li><strong>100 % hors ligne par conception :</strong> L'Application ne demande pas l'autorisation <code>android.permission.INTERNET</code>. Elle n'a aucune capacité de se connecter à Internet, de téléverser des fichiers ou de communiquer avec des serveurs distants.</li>
+        <li><strong>Zéro collecte et zéro suivi de données :</strong> Nous ne collectons, ne surveillons, ne stockons ni ne partageons vos données personnelles, contenus multimédias ou analyses d'utilisation.</li>
+        <li><strong>Traitement strictement local sur l'appareil :</strong> Lorsque vous sélectionnez des photos ou des vidéos, toutes les tâches d'inspection et de suppression des métadonnées sont exécutées strictement dans la mémoire locale et le cache temporaire de l'application sur votre appareil. Aucun média ni aucune métadonnée ne quitte jamais votre appareil.</li>
+      </ul>
+
+      <h2>3. Autorisations de l'appareil et accès aux données</h2>
+      <p>L'Application ne demande que les autorisations strictement nécessaires au traitement local de vos fichiers multimédias sur votre appareil :</p>
+      <ul>
+        <li><strong>Accès aux photos et vidéos (READ_MEDIA_IMAGES, READ_MEDIA_VIDEO / Accès au stockage) :</strong> Nécessaire exclusivement pour vous permettre de sélectionner des photos et vidéos depuis la bibliothèque locale de votre appareil afin d'inspecter et de nettoyer leurs métadonnées. L'accès a lieu uniquement à la suite de votre action explicite.</li>
+        <li><strong>Stockage multimédia (Accès en écriture/enregistrement) :</strong> Nécessaire pour enregistrer les copies nettoyées et sans métadonnées dans votre stockage local ou votre galerie.</li>
+        <li><strong>Aucune analyse en arrière-plan :</strong> L'Application n'effectue aucune analyse en arrière-plan de votre photothèque et n'accède aux fichiers que lorsque vous les sélectionnez directement.</li>
+      </ul>
+
+      <h2>4. Achats intégrés Google Play</h2>
+      <p>L'Application peut proposer des fonctionnalités premium ou des licences facultatives via le service de facturation intégrée de Google Play (<code>com.android.vending.BILLING</code>) :</p>
+      <ul>
+        <li>Toutes les transactions de paiement sont gérées directement et en toute sécurité par Google Play.</li>
+        <li>Nous ne recevons, ne traitons ni ne stockons vos numéros de carte bancaire, coordonnées bancaires ou adresse de facturation.</li>
+        <li>Pour plus de détails sur la façon dont Google traite les données de transaction et de paiement, veuillez consulter la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Politique de confidentialité de Google</a>.</li>
+      </ul>
+
+      <h2>5. Services tiers et publicité</h2>
+      <p>L'Application ne contient aucun SDK publicitaire tiers, aucune bibliothèque de suivi ni aucun outil d'analyse. Nous ne vendons, ne louons ni n'échangeons aucune information utilisateur à des tiers.</p>
+
+      <h2>6. Modifications de cette Politique de confidentialité</h2>
+      <p>Nous pouvons mettre à jour cette Politique de confidentialité de temps à autre pour refléter des améliorations fonctionnelles ou des exigences légales. Toute modification sera publiée sur cette page avec une date de révision mise à jour.</p>
+
+      <h2>7. Coordonnées</h2>
+      <p>Si vous avez des questions, des préoccupations ou des demandes concernant cette Politique de confidentialité ou NoExif, veuillez nous contacter à :</p>
+      <p>E-mail : <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> / <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 9. German (de) -->
+    <section id="content-de" class="lang-content">
+      <h1>Datenschutzerklärung für NoExif: Foto-Standort-Entferner</h1>
+      <p class="app-tag">Anwendung: <strong>NoExif: Photo Location Remover</strong></p>
+      <p class="app-tag">Paket: <code>jp.tpp.t9s.noexif</code> | Zuletzt aktualisiert: 26. Oktober 2026</p>
+
+      <div class="highlight-box">
+        <strong>Datenschutzversprechen:</strong> NoExif basiert auf einer zu 100 % offline arbeitenden, datenschutzorientierten Architektur. Die App fordert keine Internet-Netzwerkberechtigungen an und überträgt oder erhebt niemals Ihre Fotos, Videos oder personenbezogenen Daten.
+      </div>
+
+      <h2>1. Überblick</h2>
+      <p>NoExif: Photo Location Remover („wir“, „unser“ oder „die App“) wurde entwickelt, um Ihre Privatsphäre zu schützen, indem sensible GPS-Standort-Tags und Exif-Metadaten vor dem Teilen aus Ihren Fotos und Videos entfernt werden. Wir respektieren Ihre Privatsphäre und verpflichten uns zur Einhaltung höchster Datensicherheitsstandards.</p>
+
+      <h2>2. Grundlegende Datenschutzprinzipien &amp; Offline-Betrieb</h2>
+      <ul>
+        <li><strong>Von Grund auf 100 % offline:</strong> Die App fordert die Berechtigung <code>android.permission.INTERNET</code> nicht an. Sie besitzt keinerlei Möglichkeit, eine Verbindung zum Internet herzustellen, Dateien hochzuladen oder mit entfernten Servern zu kommunizieren.</li>
+        <li><strong>Keine Datenerhebung &amp; kein Tracking:</strong> Wir erheben, überwachen, speichern oder teilen KEINE personenbezogenen Daten, Medieninhalte oder Nutzungsanalysen.</li>
+        <li><strong>Streng lokale Verarbeitung auf dem Gerät:</strong> Wenn Sie Fotos oder Videos auswählen, werden alle Aufgaben zur Prüfung und Entfernung von Metadaten ausschließlich im lokalen Speicher und im temporären App-Cache Ihres Geräts ausgeführt. Keine Medien oder Metadaten verlassen jemals Ihr Gerät.</li>
+      </ul>
+
+      <h2>3. Geräteberechtigungen &amp; Datenzugriff</h2>
+      <p>Die App fordert nur diejenigen Berechtigungen an, die zwingend erforderlich sind, um Ihre Mediendateien lokal auf Ihrem Gerät zu verarbeiten:</p>
+      <ul>
+        <li><strong>Zugriff auf Fotos &amp; Videos (READ_MEDIA_IMAGES, READ_MEDIA_VIDEO / Speicherzugriff):</strong> Ausschließlich erforderlich, damit Sie Fotos und Videos aus Ihrer lokalen Gerätebibliothek zur Prüfung und Bereinigung von Metadaten auswählen können. Der Zugriff erfolgt ausschließlich nach Ihrer ausdrücklichen Benutzerinteraktion.</li>
+        <li><strong>Medienspeicher (Schreib-/Speicherzugriff):</strong> Erforderlich, um die bereinigten, metadatenfreien Kopien wieder in Ihrem lokalen Speicher oder Ihrer Galerie zu sichern.</li>
+        <li><strong>Keine Hintergrund-Scans:</strong> Die App führt keine Hintergrund-Scans Ihrer Fotobibliothek durch und greift nur dann auf Dateien zu, wenn Sie diese direkt auswählen.</li>
+      </ul>
+
+      <h2>4. Google Play In-App-Käufe</h2>
+      <p>Die App kann optionale Premium-Funktionen oder Lizenzen über den In-App-Abrechnungsdienst von Google Play (<code>com.android.vending.BILLING</code>) anbieten:</p>
+      <ul>
+        <li>Alle Zahlungsvorgänge werden direkt und sicher von Google Play abgewickelt.</li>
+        <li>Wir erhalten, verarbeiten oder speichern keine Kreditkartennummern, Bankkontoinformationen oder Rechnungsadressen.</li>
+        <li>Einzelheiten zur Verarbeitung von Transaktions- und Zahlungsdaten durch Google finden Sie in der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</li>
+      </ul>
+
+      <h2>5. Dienste von Drittanbietern &amp; Werbung</h2>
+      <p>Die App enthält keine Werbe-SDKs von Drittanbietern, Tracking-Bibliotheken oder Analyse-Tools. Wir verkaufen, vermieten oder handeln keinerlei Nutzerinformationen an Dritte.</p>
+
+      <h2>6. Änderungen dieser Datenschutzerklärung</h2>
+      <p>Wir können diese Datenschutzerklärung gelegentlich aktualisieren, um funktionale Verbesserungen oder gesetzliche Anforderungen widerzuspiegeln. Alle Änderungen werden auf dieser Seite mit einem aktualisierten Revisionsdatum veröffentlicht.</p>
+
+      <h2>7. Kontaktinformationen</h2>
+      <p>Wenn Sie Fragen, Bedenken oder Anfragen zu dieser Datenschutzerklärung oder zu NoExif haben, kontaktieren Sie uns bitte unter:</p>
+      <p>E-Mail: <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> / <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 10. Indonesian (id) -->
+    <section id="content-id" class="lang-content">
+      <h1>Kebijakan Privasi untuk NoExif: Penghapus Lokasi Foto</h1>
+      <p class="app-tag">Aplikasi: <strong>NoExif: Photo Location Remover</strong></p>
+      <p class="app-tag">Paket: <code>jp.tpp.t9s.noexif</code> | Terakhir diperbarui: 26 Oktober 2026</p>
+
+      <div class="highlight-box">
+        <strong>Komitmen Privasi:</strong> NoExif dirancang dengan arsitektur 100% offline yang mengutamakan privasi. Aplikasi ini tidak meminta izin jaringan internet dan tidak pernah mengirimkan atau mengumpulkan foto, video, atau data pribadi Anda.
+      </div>
+
+      <h2>1. Ringkasan</h2>
+      <p>NoExif: Photo Location Remover ("kami" atau "Aplikasi") dikembangkan untuk melindungi privasi pribadi Anda dengan menghapus tag lokasi GPS sensitif dan metadata Exif dari foto dan video Anda sebelum dibagikan. Kami menghormati privasi Anda dan berkomitmen untuk menjaga standar keamanan data tertinggi.</p>
+
+      <h2>2. Prinsip Privasi Utama &amp; Operasi Offline</h2>
+      <ul>
+        <li><strong>100% Offline Berdasarkan Desain:</strong> Aplikasi ini tidak meminta izin <code>android.permission.INTERNET</code>. Aplikasi ini tidak memiliki kemampuan sama sekali untuk terhubung ke internet, mengunggah file, atau berkomunikasi dengan server jarak jauh.</li>
+        <li><strong>Nol Pengumpulan Data &amp; Pelacakan:</strong> Kami TIDAK mengumpulkan, memantau, menyimpan, atau membagikan data pribadi, konten media, atau analitik penggunaan Anda.</li>
+        <li><strong>Pemrosesan Lokal Sepenuhnya di Perangkat:</strong> Saat Anda memilih foto atau video, semua tugas pemeriksaan dan penghapusan metadata dijalankan sepenuhnya di dalam memori lokal perangkat Anda dan cache aplikasi sementara. Tidak ada media atau metadata yang pernah meninggalkan perangkat Anda.</li>
+      </ul>
+
+      <h2>3. Izin Perangkat &amp; Akses Data</h2>
+      <p>Aplikasi hanya meminta izin yang benar-benar diperlukan untuk memproses file media Anda secara lokal di perangkat Anda:</p>
+      <ul>
+        <li><strong>Akses Foto &amp; Video (READ_MEDIA_IMAGES, READ_MEDIA_VIDEO / Akses Penyimpanan):</strong> Diperlukan secara eksklusif agar Anda dapat memilih foto dan video dari pustaka perangkat lokal untuk pemeriksaan dan pembersihan metadata. Akses hanya terjadi berdasarkan interaksi eksplisit Anda sebagai pengguna.</li>
+        <li><strong>Penyimpanan Media (Akses Tulis/Simpan):</strong> Diperlukan untuk menyimpan salinan yang bersih dan bebas metadata kembali ke penyimpanan lokal atau galeri Anda.</li>
+        <li><strong>Tanpa Pemindaian Latar Belakang:</strong> Aplikasi tidak melakukan pemindaian latar belakang pada pustaka foto Anda dan hanya mengakses file saat Anda memilihnya secara langsung.</li>
+      </ul>
+
+      <h2>4. Pembelian Dalam Aplikasi Google Play</h2>
+      <p>Aplikasi ini dapat menawarkan fitur premium opsional atau lisensi melalui layanan Penagihan Dalam Aplikasi Google Play (<code>com.android.vending.BILLING</code>):</p>
+      <ul>
+        <li>Semua transaksi pembayaran ditangani secara langsung dan aman oleh Google Play.</li>
+        <li>Kami tidak menerima, memproses, atau menyimpan nomor kartu kredit, informasi rekening bank, atau alamat penagihan Anda.</li>
+        <li>Untuk detail tentang cara Google memproses data transaksi dan pembayaran, silakan tinjau <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Kebijakan Privasi Google</a>.</li>
+      </ul>
+
+      <h2>5. Layanan Pihak Ketiga &amp; Periklanan</h2>
+      <p>Aplikasi ini tidak mengandung SDK iklan pihak ketiga, pustaka pelacakan, atau alat analitik. Kami tidak menjual, menyewakan, atau memperdagangkan informasi pengguna apa pun kepada pihak ketiga.</p>
+
+      <h2>6. Perubahan pada Kebijakan Privasi Ini</h2>
+      <p>Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu untuk mencerminkan peningkatan fungsional atau persyaratan hukum. Setiap perubahan akan dipublikasikan di halaman ini dengan tanggal revisi yang diperbarui.</p>
+
+      <h2>7. Informasi Kontak</h2>
+      <p>Jika Anda memiliki pertanyaan, kekhawatiran, atau permintaan mengenai Kebijakan Privasi ini atau NoExif, silakan hubungi kami di:</p>
+      <p>Email: <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> / <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 11. Hindi (hi) -->
+    <section id="content-hi" class="lang-content">
+      <h1>NoExif: फोटो स्थान हटाने वाला के लिए गोपनीयता नीति</h1>
+      <p class="app-tag">एप्लिकेशन: <strong>NoExif: Photo Location Remover</strong></p>
+      <p class="app-tag">पैकेज: <code>jp.tpp.t9s.noexif</code> | अंतिम अद्यतन: 26 अक्टूबर 2026</p>
+
+      <div class="highlight-box">
+        <strong>गोपनीयता प्रतिबद्धता:</strong> NoExif को 100% ऑफ़लाइन, गोपनीयता-प्रथम आर्किटेक्चर के साथ डिज़ाइन किया गया है। यह इंटरनेट नेटवर्क अनुमतियों का अनुरोध नहीं करता है और कभी भी आपकी फ़ोटो, वीडियो या व्यक्तिगत डेटा को प्रसारित या एकत्र नहीं करता है।
+      </div>
+
+      <h2>1. अवलोकन</h2>
+      <p>NoExif: Photo Location Remover ("हम", "हमारा", या "ऐप") को साझा करने से पहले आपकी फ़ोटो और वीडियो से संवेदनशील GPS स्थान टैग और Exif मेटाडेटा हटाकर आपकी व्यक्तिगत गोपनीयता की रक्षा करने के लिए विकसित किया गया है। हम आपकी गोपनीयता का सम्मान करते हैं और डेटा सुरक्षा के उच्चतम मानकों को बनाए रखने के लिए प्रतिबद्ध हैं।</p>
+
+      <h2>2. मुख्य गोपनीयता सिद्धांत और ऑफ़लाइन संचालन</h2>
+      <ul>
+        <li><strong>डिज़ाइन द्वारा 100% ऑफ़लाइन:</strong> ऐप <code>android.permission.INTERNET</code> अनुमति का अनुरोध नहीं करता है। इसमें इंटरनेट से कनेक्ट करने, फ़ाइलें अपलोड करने या दूरस्थ सर्वर के साथ संचार करने की कोई क्षमता नहीं है।</li>
+        <li><strong>शून्य डेटा संग्रह और ट्रैकिंग:</strong> हम आपका व्यक्तिगत डेटा, मीडिया सामग्री या उपयोग विश्लेषण एकत्र, मॉनिटर, संग्रहीत या साझा नहीं करते हैं।</li>
+        <li><strong>पूरी तरह से डिवाइस पर स्थानीय प्रसंस्करण:</strong> जब आप फ़ोटो या वीडियो चुनते हैं, तो सभी मेटाडेटा निरीक्षण और निष्कासन कार्य पूरी तरह से आपके डिवाइस की स्थानीय मेमोरी और अस्थायी ऐप कैश के भीतर निष्पादित होते हैं। कोई भी मीडिया या मेटाडेटा कभी भी आपके डिवाइस से बाहर नहीं जाता है।</li>
+      </ul>
+
+      <h2>3. डिवाइस अनुमतियां और डेटा एक्सेस</h2>
+      <p>ऐप केवल उन अनुमतियों का अनुरोध करता है जो आपके डिवाइस पर स्थानीय रूप से आपकी मीडिया फ़ाइलों को संसाधित करने के लिए अत्यंत आवश्यक हैं:</p>
+      <ul>
+        <li><strong>फ़ोटो और वीडियो एक्सेस (READ_MEDIA_IMAGES, READ_MEDIA_VIDEO / संग्रहण एक्सेस):</strong> केवल आपको मेटाडेटा निरीक्षण और सफाई के लिए अपनी स्थानीय डिवाइस लाइब्रेरी से फ़ोटो और वीडियो चुनने की अनुमति देने के लिए आवश्यक है। एक्सेस केवल आपकी स्पष्ट उपयोगकर्ता सहभागिता पर होता है।</li>
+        <li><strong>मीडिया संग्रहण (लिखने/सहेजने की अनुमति):</strong> साफ़ की गई, मेटाडेटा-मुक्त प्रतियों को आपके स्थानीय संग्रहण या गैलरी में वापस सहेजने के लिए आवश्यक है।</li>
+        <li><strong>कोई पृष्ठभूमि स्कैनिंग नहीं:</strong> ऐप आपकी फ़ोटो लाइब्रेरी का पृष्ठभूमि स्कैन नहीं करता है और केवल तभी फ़ाइलों तक पहुंचता है जब आप उन्हें सीधे चुनते हैं।</li>
+      </ul>
+
+      <h2>4. Google Play इन-ऐप खरीदारी</h2>
+      <p>ऐप Google Play की इन-ऐप बिलिंग सेवा (<code>com.android.vending.BILLING</code>) के माध्यम से वैकल्पिक प्रीमियम सुविधाएं या लाइसेंस प्रदान कर सकता है:</p>
+      <ul>
+        <li>सभी भुगतान लेनदेन सीधे और सुरक्षित रूप से Google Play द्वारा संभाले जाते हैं।</li>
+        <li>हम आपके क्रेडिट कार्ड नंबर, बैंक खाते की जानकारी या बिलिंग पते को प्राप्त, संसाधित या संग्रहीत नहीं करते हैं।</li>
+        <li>Google लेनदेन और भुगतान डेटा को कैसे संसाधित करता है, इसके विवरण के लिए कृपया <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google गोपनीयता नीति</a> की समीक्षा करें।</li>
+      </ul>
+
+      <h2>5. तृतीय-पक्ष सेवाएं और विज्ञापन</h2>
+      <p>ऐप में तृतीय-पक्ष विज्ञापन SDK, ट्रैकिंग लाइब्रेरी या विश्लेषण टूल शामिल नहीं हैं। हम किसी भी उपयोगकर्ता जानकारी को तीसरे पक्ष को बेचते, किराए पर देते या व्यापार नहीं करते हैं।</p>
+
+      <h2>6. इस गोपनीयता नीति में परिवर्तन</h2>
+      <p>हम कार्यात्मक सुधारों या कानूनी आवश्यकताओं को दर्शाने के लिए समय-समय पर इस गोपनीयता नीति को अपडेट कर सकते हैं। कोई भी संशोधन अद्यतन संशोधन तिथि के साथ इस पृष्ठ पर पोस्ट किया जाएगा।</p>
+
+      <h2>7. संपर्क जानकारी</h2>
+      <p>यदि इस गोपनीयता नीति या NoExif के बारे में आपके कोई प्रश्न, चिंताएं या पूछताछ हैं, तो कृपया हमसे यहां संपर्क करें:</p>
+      <p>ईमेल: <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> / <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 12. Filipino (fil) -->
+    <section id="content-fil" class="lang-content">
+      <h1>Patakaran sa Privacy para sa NoExif: Pantanggal ng Lokasyon ng Larawan</h1>
+      <p class="app-tag">Aplikasyon: <strong>NoExif: Photo Location Remover</strong></p>
+      <p class="app-tag">Package: <code>jp.tpp.t9s.noexif</code> | Huling na-update: Oktubre 26, 2026</p>
+
+      <div class="highlight-box">
+        <strong>Pangako sa Privacy:</strong> Ang NoExif ay dinisenyo nang may 100% offline, privacy-first na arkitektura. Hindi ito humihingi ng mga pahintulot sa internet network at hindi kailanman nagpapadala o nangongolekta ng iyong mga larawan, video, o personal na data.
+      </div>
+
+      <h2>1. Pangkalahatang-ideya</h2>
+      <p>Ang NoExif: Photo Location Remover ("kami", "namin", o "ang App") ay binuo upang protektahan ang iyong personal na privacy sa pamamagitan ng pag-aalis ng mga sensitibong GPS location tag at Exif metadata mula sa iyong mga larawan at video bago ibahagi. Iginagalang namin ang iyong privacy at nakatuon kami sa pagpapanatili ng pinakamataas na pamantayan ng seguridad ng data.</p>
+
+      <h2>2. Mga Pangunahing Prinsipyo sa Privacy at Offline na Operasyon</h2>
+      <ul>
+        <li><strong>100% Offline ayon sa Disenyo:</strong> Hindi humihingi ang App ng pahintulot na <code>android.permission.INTERNET</code>. Wala itong kakayahang kumonekta sa internet, mag-upload ng mga file, o makipag-ugnayan sa mga malayuang server.</li>
+        <li><strong>Walang Pangongolekta ng Data at Pagsubaybay:</strong> HINDI kami nangongolekta, sumusubaybay, nag-iimbak, o nagbabahagi ng iyong personal na data, nilalaman ng media, o analytics ng paggamit.</li>
+        <li><strong>Mahigpit na Lokal na Pagproseso sa Device:</strong> Kapag pumili ka ng mga larawan o video, lahat ng gawain sa pagsusuri at pagtanggal ng metadata ay isinasagawa nang mahigpit sa loob ng lokal na memorya ng iyong device at pansamantalang cache ng app. Walang media o metadata ang kailanman umaalis sa iyong device.</li>
+      </ul>
+
+      <h2>3. Mga Pahintulot sa Device at Pag-access sa Data</h2>
+      <p>Humihingi lamang ang App ng mga pahintulot na mahigpit na kinakailangan upang maproseso nang lokal ang iyong mga media file sa iyong device:</p>
+      <ul>
+        <li><strong>Access sa mga Larawan at Video (READ_MEDIA_IMAGES, READ_MEDIA_VIDEO / Access sa Storage):</strong> Kinakailangan lamang upang payagan kang pumili ng mga larawan at video mula sa lokal na library ng iyong device para sa pagsusuri at paglilinis ng metadata. Nagaganap lamang ang access sa iyong tahasang pagpili.</li>
+        <li><strong>Media Storage (Access sa Pagsulat/Pag-save):</strong> Kinakailangan upang mai-save pabalik sa iyong lokal na storage o gallery ang mga nilinis at walang metadata na kopya.</li>
+        <li><strong>Walang Pag-scan sa Background:</strong> Hindi nagsasagawa ng pag-scan sa background ang App sa iyong photo library at ina-access lamang ang mga file kapag direktang pinili mo ang mga ito.</li>
+      </ul>
+
+      <h2>4. Mga In-App Purchase sa Google Play</h2>
+      <p>Maaaring mag-alok ang App ng mga opsyonal na premium feature o lisensya sa pamamagitan ng serbisyo ng In-App Billing ng Google Play (<code>com.android.vending.BILLING</code>):</p>
+      <ul>
+        <li>Lahat ng transaksyon sa pagbabayad ay direkta at ligtas na pinangangasiwaan ng Google Play.</li>
+        <li>Hindi kami tumatanggap, nagpoproseso, o nag-iimbak ng mga numero ng iyong credit card, impormasyon ng bank account, o billing address.</li>
+        <li>Para sa mga detalye kung paano pinoproseso ng Google ang data ng transaksyon at pagbabayad, mangyaring suriin ang <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Patakaran sa Privacy ng Google</a>.</li>
+      </ul>
+
+      <h2>5. Mga Serbisyo ng Third-Party at Pag-aadvertise</h2>
+      <p>Walang nilalamang third-party advertising SDK, tracking library, o analytics tool ang App. Hindi kami nagbebenta, nagpapaupa, o nakikipagpalitan ng anumang impormasyon ng user sa mga third party.</p>
+
+      <h2>6. Mga Pagbabago sa Patakaran sa Privacy na Ito</h2>
+      <p>Maaari naming i-update ang Patakaran sa Privacy na ito paminsan-minsan upang ipakita ang mga pagpapabuti sa paggana o mga kinakailangan sa batas. Ang anumang pagbabago ay ipo-post sa pahinang ito na may na-update na petsa ng rebisyon.</p>
+
+      <h2>7. Impormasyon sa Pakikipag-ugnayan</h2>
+      <p>Kung mayroon kang anumang katanungan, alalahanin, o pagtatanong tungkol sa Patakaran sa Privacy na ito o sa NoExif, mangyaring makipag-ugnayan sa amin sa:</p>
+      <p>Email: <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> / <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 13. Vietnamese (vi) -->
+    <section id="content-vi" class="lang-content">
+      <h1>Chính sách Quyền riêng tư cho NoExif: Xóa vị trí ảnh</h1>
+      <p class="app-tag">Ứng dụng: <strong>NoExif: Photo Location Remover</strong></p>
+      <p class="app-tag">Gói: <code>jp.tpp.t9s.noexif</code> | Cập nhật lần cuối: 26 tháng 10, 2026</p>
+
+      <div class="highlight-box">
+        <strong>Cam kết quyền riêng tư:</strong> NoExif được thiết kế với kiến trúc 100% ngoại tuyến, ưu tiên quyền riêng tư. Ứng dụng không yêu cầu quyền mạng internet và không bao giờ truyền tải hoặc thu thập ảnh, video hay dữ liệu cá nhân của bạn.
+      </div>
+
+      <h2>1. Tổng quan</h2>
+      <p>NoExif: Photo Location Remover ("chúng tôi" hoặc "Ứng dụng") được phát triển để bảo vệ quyền riêng tư cá nhân của bạn bằng cách xóa các thẻ vị trí GPS nhạy cảm và siêu dữ liệu Exif khỏi ảnh và video của bạn trước khi chia sẻ. Chúng tôi tôn trọng quyền riêng tư của bạn và cam kết duy trì các tiêu chuẩn bảo mật dữ liệu cao nhất.</p>
+
+      <h2>2. Nguyên tắc quyền riêng tư cốt lõi &amp; Hoạt động ngoại tuyến</h2>
+      <ul>
+        <li><strong>100% ngoại tuyến theo thiết kế:</strong> Ứng dụng không yêu cầu quyền <code>android.permission.INTERNET</code>. Ứng dụng hoàn toàn không có khả năng kết nối internet, tải tệp lên hoặc giao tiếp với máy chủ từ xa.</li>
+        <li><strong>Không thu thập &amp; theo dõi dữ liệu:</strong> Chúng tôi KHÔNG thu thập, giám sát, lưu trữ hoặc chia sẻ dữ liệu cá nhân, nội dung phương tiện hay dữ liệu phân tích sử dụng của bạn.</li>
+        <li><strong>Xử lý hoàn toàn cục bộ trên thiết bị:</strong> Khi bạn chọn ảnh hoặc video, mọi tác vụ kiểm tra và xóa siêu dữ liệu đều được thực thi nghiêm ngặt trong bộ nhớ cục bộ của thiết bị và bộ nhớ đệm tạm thời của ứng dụng. Không có phương tiện hay siêu dữ liệu nào rời khỏi thiết bị của bạn.</li>
+      </ul>
+
+      <h2>3. Quyền của thiết bị &amp; Quyền truy cập dữ liệu</h2>
+      <p>Ứng dụng chỉ yêu cầu những quyền thực sự cần thiết để xử lý các tệp phương tiện cục bộ trên thiết bị của bạn:</p>
+      <ul>
+        <li><strong>Truy cập Ảnh &amp; Video (READ_MEDIA_IMAGES, READ_MEDIA_VIDEO / Quyền truy cập bộ nhớ):</strong> Chỉ cần thiết để cho phép bạn chọn ảnh và video từ thư viện cục bộ trên thiết bị nhằm kiểm tra và xóa siêu dữ liệu. Quyền truy cập chỉ diễn ra khi có thao tác chọn trực tiếp của bạn.</li>
+        <li><strong>Bộ nhớ phương tiện (Quyền ghi/lưu):</strong> Cần thiết để lưu các bản sao đã được làm sạch và không còn siêu dữ liệu trở lại bộ nhớ cục bộ hoặc thư viện ảnh của bạn.</li>
+        <li><strong>Không quét nền:</strong> Ứng dụng không thực hiện quét nền thư viện ảnh của bạn và chỉ truy cập các tệp khi bạn trực tiếp chọn chúng.</li>
+      </ul>
+
+      <h2>4. Giao dịch mua trong ứng dụng Google Play</h2>
+      <p>Ứng dụng có thể cung cấp các tính năng cao cấp hoặc giấy phép tùy chọn thông qua dịch vụ Thanh toán trong ứng dụng của Google Play (<code>com.android.vending.BILLING</code>):</p>
+      <ul>
+        <li>Mọi giao dịch thanh toán đều được xử lý trực tiếp và an toàn bởi Google Play.</li>
+        <li>Chúng tôi không nhận, xử lý hoặc lưu trữ số thẻ tín dụng, thông tin tài khoản ngân hàng hoặc địa chỉ thanh toán của bạn.</li>
+        <li>Để biết chi tiết về cách Google xử lý dữ liệu giao dịch và thanh toán, vui lòng xem <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách Quyền riêng tư của Google</a>.</li>
+      </ul>
+
+      <h2>5. Dịch vụ bên thứ ba &amp; Quảng cáo</h2>
+      <p>Ứng dụng không chứa SDK quảng cáo bên thứ ba, thư viện theo dõi hay công cụ phân tích. Chúng tôi không bán, cho thuê hoặc trao đổi bất kỳ thông tin người dùng nào cho bên thứ ba.</p>
+
+      <h2>6. Thay đổi đối với Chính sách Quyền riêng tư này</h2>
+      <p>Chúng tôi có thể cập nhật Chính sách Quyền riêng tư này theo thời gian để phản ánh các cải tiến về chức năng hoặc yêu cầu pháp lý. Mọi sửa đổi sẽ được đăng tải trên trang này cùng với ngày sửa đổi được cập nhật.</p>
+
+      <h2>7. Thông tin liên hệ</h2>
+      <p>Nếu bạn có bất kỳ câu hỏi, thắc mắc hoặc yêu cầu nào liên quan đến Chính sách Quyền riêng tư này hoặc NoExif, vui lòng liên hệ với chúng tôi tại:</p>
+      <p>Email: <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a> / <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
 
     <div class="footer">
       &copy; 2026 T9Star. All rights reserved.
     </div>
   </div>
 
-  <script>
-    function switchLang(lang) {
-      document.querySelectorAll('.lang-content').forEach(function(el) {
-        el.classList.remove('active');
-      });
-      document.querySelectorAll('.lang-btn').forEach(function(el) {
-        el.classList.remove('active');
-      });
-
-      var targetContent = document.getElementById('content-' + lang);
-      if (targetContent) {
-        targetContent.classList.add('active');
-      }
-      var targetBtn = document.getElementById('btn-' + lang);
-      if (targetBtn) {
-        targetBtn.classList.add('active');
-      }
-
-      try {
-        localStorage.setItem('t9star_policy_lang', lang);
-      } catch (e) {
-        // Safe fallback for restricted storage environments
-      }
-    }
-
-    function init() {
-      try {
-        var savedLang = localStorage.getItem('t9star_policy_lang');
-        if (savedLang === 'ja' || savedLang === 'en') {
-          switchLang(savedLang);
-        }
-      } catch (e) {
-        // Fallback to default (English)
-      }
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-    } else {
-      init();
-    }
-  </script>
+  <script src="lang-auto.js?v=1"></script>
 </body>
 </html>

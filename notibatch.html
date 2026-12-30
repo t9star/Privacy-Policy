@@ -46,19 +46,25 @@
     .nav a:hover { text-decoration: underline; }
     .lang-switcher {
       display: flex;
-      gap: 0.5rem;
+      flex-wrap: wrap;
+      gap: 0.45rem;
       margin-bottom: 1.5rem;
     }
     .lang-btn {
-      padding: 0.4rem 1.1rem;
+      padding: 0.42rem 0.85rem;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #1c2a4a;
       color: var(--text-muted);
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .lang-btn:hover {
+      border-color: var(--primary);
+      color: var(--text);
     }
     .lang-btn.active {
       background: var(--primary);
@@ -66,6 +72,8 @@
       border-color: var(--primary);
       font-weight: 700;
     }
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
     h1 {
       font-size: 1.75rem;
       font-weight: 800;
@@ -134,13 +142,24 @@
     </div>
 
     <!-- LANGUAGE SWITCHER -->
-    <div class="lang-switcher">
-      <button class="lang-btn active" onclick="switchLang('en')">English</button>
-      <button class="lang-btn" onclick="switchLang('ja')">日本語</button>
+    <div class="lang-switcher" role="tablist">
+      <button type="button" class="lang-btn active" data-lang="en" role="tab" aria-selected="true">English</button>
+      <button type="button" class="lang-btn" data-lang="ja" role="tab" aria-selected="false">日本語</button>
+      <button type="button" class="lang-btn" data-lang="zh-CN" role="tab" aria-selected="false">简体中文</button>
+      <button type="button" class="lang-btn" data-lang="zh-TW" role="tab" aria-selected="false">繁體中文</button>
+      <button type="button" class="lang-btn" data-lang="ko" role="tab" aria-selected="false">한국어</button>
+      <button type="button" class="lang-btn" data-lang="es" role="tab" aria-selected="false">Español</button>
+      <button type="button" class="lang-btn" data-lang="pt" role="tab" aria-selected="false">Português</button>
+      <button type="button" class="lang-btn" data-lang="fr" role="tab" aria-selected="false">Français</button>
+      <button type="button" class="lang-btn" data-lang="de" role="tab" aria-selected="false">Deutsch</button>
+      <button type="button" class="lang-btn" data-lang="id" role="tab" aria-selected="false">Bahasa Indonesia</button>
+      <button type="button" class="lang-btn" data-lang="hi" role="tab" aria-selected="false">हिन्दी</button>
+      <button type="button" class="lang-btn" data-lang="fil" role="tab" aria-selected="false">Filipino</button>
+      <button type="button" class="lang-btn" data-lang="vi" role="tab" aria-selected="false">Tiếng Việt</button>
     </div>
 
-    <!-- ENGLISH (DEFAULT) -->
-    <div id="content-en">
+    <!-- 1. ENGLISH (DEFAULT) -->
+    <section id="content-en" class="lang-content active">
       <div class="app-tag">Android Application: jp.tpp.t9s.notibatch</div>
       <h1>Privacy Policy <span class="badge-local">100% Offline &amp; On-Device Storage</span></h1>
       <p class="effective-date">Effective Date: November 7, 2026</p>
@@ -203,10 +222,10 @@
       <div class="footer">
         &copy; 2026 NotiBatch / T9Star. All rights reserved.
       </div>
-    </div>
+    </section>
 
-    <!-- JAPANESE -->
-    <div id="content-ja" style="display: none;">
+    <!-- 2. JAPANESE -->
+    <section id="content-ja" class="lang-content">
       <div class="app-tag">Androidアプリ: jp.tpp.t9s.notibatch</div>
       <h1>プライバシーポリシー <span class="badge-local">100% 完全オフライン・端末内保存</span></h1>
       <p class="effective-date">制定日: 2026年11月7日</p>
@@ -266,26 +285,735 @@
       <div class="footer">
         &copy; 2026 NotiBatch / T9Star. All rights reserved.
       </div>
-    </div>
+    </section>
+
+    <!-- 3. SIMPLIFIED CHINESE -->
+    <section id="content-zh-CN" class="lang-content">
+      <div class="app-tag">Android 应用：jp.tpp.t9s.notibatch</div>
+      <h1>隐私政策 <span class="badge-local">100% 离线与本地存储</span></h1>
+      <p class="effective-date">生效日期：2026年11月7日</p>
+
+      <div class="callout">
+        <p><strong>核心隐私原则：</strong> <strong>NotiBatch</strong> 采用严格的“隐私优先、零云端”架构设计。所有通知内容、应用选择规则、批量处理计划和历史记录均<strong>完全在您的本地设备上处理和存储</strong>。NotiBatch <strong>不包含任何第三方追踪、广告 SDK 或云端上传</strong>。我们绝不会传输或共享您的个人通知数据。</p>
+      </div>
+
+      <h2>1. 我们不会收集的信息</h2>
+      <p>NotiBatch 不需要创建账户、登录或填写个人资料。我们严格不收集、传输、出售或出租以下任何信息：</p>
+      <ul>
+        <li>个人身份信息（姓名、电子邮件地址、电话号码、实际住址）</li>
+        <li>通知内容（消息、发件人详情、邮件正文、社交媒体提醒）</li>
+        <li>向任何远程服务器发送的已安装应用列表或设备使用统计信息</li>
+        <li>精确或大致的 GPS 位置数据</li>
+        <li>财务、生物特征或通讯录数据</li>
+      </ul>
+
+      <h2>2. 设备本地数据处理</h2>
+      <p>为了实现核心的通知批量处理与定时摘要推送功能，NotiBatch 仅在您设备的私有沙盒存储（Android Room 数据库和加密 SharedPreferences）中临时保存以下数据：</p>
+      <ul>
+        <li><strong>待处理与历史通知：</strong> 已批量处理通知的应用包名、通知标题、摘要文本及时间戳，以便按计划向您展示摘要。</li>
+        <li><strong>用户配置：</strong> 您选择批量处理的应用、定时摘要时间（如早间、午间、晚间）、专注模式状态以及通知历史保留偏好。</li>
+        <li><strong>PRO 购买状态：</strong> 一个本地布尔缓存，用于标识是否已通过 Google Play 购买一次性终身 PRO 升级。</li>
+      </ul>
+      <p>所有存储的通知记录均可随时在应用内删除。卸载应用将立即永久清除所有本地数据库。</p>
+
+      <h2>3. 第三方服务与应用内购买</h2>
+      <p>NotiBatch 完全无广告。唯一使用的外部集成服务为：</p>
+      <ul>
+        <li><strong>Google Play Billing (Google LLC)：</strong> 仅用于处理可选的一次性终身 PRO 应用内购买。交易完全由 Google Play 服务直接安全处理。NotiBatch 开发者绝不会接收、查看或存储您的信用卡或账单凭据。有关更多信息，请访问 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Google 隐私权政策</a>。</li>
+      </ul>
+
+      <h2>4. Android 系统权限及其用途</h2>
+      <p>NotiBatch 仅请求在本地拦截和定时送达通知摘要所必需的系统权限：</p>
+      <ul>
+        <li><strong>通知访问权限 (BIND_NOTIFICATION_LISTENER_SERVICE)：</strong> 用于检测您选择批量处理的应用的传入通知，暂时使其不在状态栏打扰，并将其排入定时摘要队列。全程严格在内存和本地数据库中处理。</li>
+        <li><strong>发送通知 (POST_NOTIFICATIONS)：</strong> 在 Android 13 及以上版本中用于发送定时摘要通知和提醒。</li>
+        <li><strong>精确闹钟 (USE_EXACT_ALARM)：</strong> 用于在您配置的确切分钟（例如中午 12:30 整）准时触发定时摘要推送。</li>
+        <li><strong>开机自启动 (RECEIVE_BOOT_COMPLETED)：</strong> 用于在设备重启后自动恢复您的摘要闹钟计划。</li>
+        <li><strong>振动 (VIBRATE)：</strong> 用于在摘要送达时提供轻微的触觉反馈。</li>
+      </ul>
+
+      <h2>5. 数据保留与用户控制</h2>
+      <p>您始终对自己的数据拥有完全的所有权和控制权：</p>
+      <ul>
+        <li><strong>清除历史记录：</strong> 您可以在历史记录页面中一键立即删除所有待处理和已送达的通知记录。</li>
+        <li><strong>设置导出/导入：</strong> 您可以将配置规则导出为本地 JSON 文件，并在需要时随时恢复。</li>
+        <li><strong>彻底清除：</strong> 在 Android 系统设置中清除应用数据或卸载 NotiBatch，将不可逆转地彻底擦除设备上存储的所有数据。</li>
+      </ul>
+
+      <h2>6. 儿童隐私</h2>
+      <p>NotiBatch 是一款面向普通受众（学生和职场人士）的效率工具。它不针对 13 岁以下儿童，也不会有意收集儿童的任何个人信息。</p>
+
+      <h2>7. 联系我们</h2>
+      <p>如果您对本隐私政策或 NotiBatch 有任何疑问、反馈或顾虑，请联系：</p>
+      <p><strong>开发者：</strong> T9Star<br>
+      <strong>电子邮件：</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--primary);">poopoofrog9@gmail.com</a></p>
+
+      <div class="footer">
+        &copy; 2026 NotiBatch / T9Star. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 4. TRADITIONAL CHINESE -->
+    <section id="content-zh-TW" class="lang-content">
+      <div class="app-tag">Android 應用程式：jp.tpp.t9s.notibatch</div>
+      <h1>隱私權政策 <span class="badge-local">100% 離線與本機儲存</span></h1>
+      <p class="effective-date">生效日期：2026年11月7日</p>
+
+      <div class="callout">
+        <p><strong>核心隱私原則：</strong> <strong>NotiBatch</strong> 採用嚴格的「隱私優先、零雲端」架構設計。所有通知內容、應用程式選擇規則、批次排程與歷史紀錄均<strong>完全在您的本機裝置上處理與儲存</strong>。NotiBatch <strong>不包含任何第三方追蹤、廣告 SDK 或雲端上傳</strong>。我們絕不會傳輸或分享您的個人通知資料。</p>
+      </div>
+
+      <h2>1. 我們不會收集的資訊</h2>
+      <p>NotiBatch 不需要建立帳戶、登入或個人檔案。我們嚴格不收集、傳輸、出售或出租以下任何資訊：</p>
+      <ul>
+        <li>個人識別資訊（姓名、電子郵件地址、電話號碼、實體地址）</li>
+        <li>通知內容（訊息、寄件人資訊、電子郵件內文、社群媒體提醒）</li>
+        <li>傳送至任何遠端伺服器的已安裝應用程式清單或裝置使用統計資料</li>
+        <li>精確或約略的 GPS 位置資料</li>
+        <li>財務、生物特徵或聯絡人資料</li>
+      </ul>
+
+      <h2>2. 裝置本機資料處理</h2>
+      <p>為了提供核心的通知批次處理與排程摘要功能，NotiBatch 僅會將以下資料暫存於您裝置的私人沙盒儲存空間（Android Room 資料庫與加密 SharedPreferences）中：</p>
+      <ul>
+        <li><strong>待處理與歷史通知：</strong> 已批次處理通知的應用程式套件名稱、通知標題、摘要文字與時間戳記，以便依排程向您呈現摘要。</li>
+        <li><strong>使用者設定：</strong> 您選擇批次處理的應用程式、排程摘要時間（例如早上、午餐、晚上）、專注模式狀態以及通知歷史保留偏好。</li>
+        <li><strong>PRO 購買狀態：</strong> 本機布林快取，用於記錄是否已透過 Google Play 購買一次性終身 PRO 升級。</li>
+      </ul>
+      <p>所有儲存的通知紀錄皆可隨時在應用程式內刪除。解除安裝應用程式將立即永久清除所有本機資料庫。</p>
+
+      <h2>3. 第三方服務與應用程式內購買</h2>
+      <p>NotiBatch 完全無廣告。唯一使用的外部整合服務為：</p>
+      <ul>
+        <li><strong>Google Play Billing (Google LLC)：</strong> 僅用於處理選購的一次性終身 PRO 應用程式內購買。交易由 Google Play 服務直接且安全地處理。NotiBatch 開發者絕不會接收、檢視或儲存您的信用卡或帳單憑證。如需更多資訊，請造訪 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Google 隱私權政策</a>。</li>
+      </ul>
+
+      <h2>4. Android 系統權限與用途</h2>
+      <p>NotiBatch 僅請求在本機攔截並依排程傳送通知摘要所需的必要系統權限：</p>
+      <ul>
+        <li><strong>通知存取權 (BIND_NOTIFICATION_LISTENER_SERVICE)：</strong> 用於偵測您選擇批次處理的應用程式傳入通知，暫時使其不在狀態列顯示，並排入您的排程摘要佇列。全程嚴格於記憶體與本機資料庫中處理。</li>
+        <li><strong>傳送通知 (POST_NOTIFICATIONS)：</strong> 在 Android 13 以上版本用於發布排程摘要通知與提醒。</li>
+        <li><strong>精確鬧鐘 (USE_EXACT_ALARM)：</strong> 用於在您設定的精確分鐘（例如中午 12:30 整）準時觸發排程摘要傳送。</li>
+        <li><strong>開機時執行 (RECEIVE_BOOT_COMPLETED)：</strong> 用於在裝置重新啟動後自動還原您的摘要鬧鐘排程。</li>
+        <li><strong>震動 (VIBRATE)：</strong> 用於在傳送摘要時提供細微的觸覺回饋。</li>
+      </ul>
+
+      <h2>5. 資料保留與使用者控制</h2>
+      <p>您始終對自己的資料擁有完全的所有權與控制權：</p>
+      <ul>
+        <li><strong>清除歷史紀錄：</strong> 您可在歷史紀錄畫面中單鍵立即刪除所有待處理及已傳送的通知紀錄。</li>
+        <li><strong>設定匯出/匯入：</strong> 您可將設定規則匯出為本機 JSON 檔案，並在需要時隨時還原。</li>
+        <li><strong>完全抹除：</strong> 在 Android 系統設定中清除應用程式資料或解除安裝 NotiBatch，將不可逆地徹底抹除裝置上儲存的所有資料。</li>
+      </ul>
+
+      <h2>6. 兒童隱私</h2>
+      <p>NotiBatch 是一款面向一般大眾（學生及上班族）的生產力工具。它不針對 13 歲以下兒童，也不會刻意收集兒童的任何個人資訊。</p>
+
+      <h2>7. 聯絡我們</h2>
+      <p>如果您對本隱私權政策或 NotiBatch 有任何疑問、意見回饋或疑慮，請聯絡：</p>
+      <p><strong>開發者：</strong> T9Star<br>
+      <strong>電子郵件：</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--primary);">poopoofrog9@gmail.com</a></p>
+
+      <div class="footer">
+        &copy; 2026 NotiBatch / T9Star. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 5. KOREAN -->
+    <section id="content-ko" class="lang-content">
+      <div class="app-tag">Android 애플리케이션: jp.tpp.t9s.notibatch</div>
+      <h1>개인정보 처리방침 <span class="badge-local">100% 오프라인 및 기기 내 저장</span></h1>
+      <p class="effective-date">시행일: 2026년 11월 7일</p>
+
+      <div class="callout">
+        <p><strong>핵심 개인정보 보호 원칙:</strong> <strong>NotiBatch</strong>는 타협 없는 프라이버시 우선 및 제로 클라우드(Zero-Cloud) 아키텍처로 설계되었습니다. 모든 알림 내용, 앱 선택 규칙, 일괄 처리 일정 및 기록 로그는 <strong>전적으로 사용자의 로컬 기기에서만 처리되고 저장</strong>됩니다. NotiBatch에는 <strong>제3자 추적, 광고 SDK, 클라우드 업로드가 전혀 포함되어 있지 않습니다</strong>. 당사는 사용자의 개인 알림 데이터를 절대 전송하거나 공유하지 않습니다.</p>
+      </div>
+
+      <h2>1. 수집하지 않는 정보</h2>
+      <p>NotiBatch는 계정 생성, 로그인 또는 개인 프로필을 요구하지 않습니다. 당사는 다음 항목을 절대 수집, 전송, 판매 또는 대여하지 않습니다:</p>
+      <ul>
+        <li>개인 식별 정보(이름, 이메일 주소, 전화번호, 실물 주소)</li>
+        <li>알림 내용(메시지, 발신자 정보, 이메일 본문, 소셜 미디어 알림)</li>
+        <li>원격 서버로 전송되는 설치된 앱 목록 또는 기기 사용 통계</li>
+        <li>정확하거나 대략적인 GPS 위치 데이터</li>
+        <li>금융, 생체 인식 또는 연락처 데이터</li>
+      </ul>
+
+      <h2>2. 기기 내 로컬 데이터 처리</h2>
+      <p>핵심 알림 일괄 처리 및 예약 요약 기능을 제공하기 위해 NotiBatch는 다음 데이터를 기기의 비공개 샌드박스 저장소(Android Room 데이터베이스 및 암호화된 SharedPreferences)에만 임시로 저장합니다:</p>
+      <ul>
+        <li><strong>대기 중 및 이전 알림:</strong> 예약된 요약으로 표시할 수 있도록 일괄 처리된 알림의 앱 패키지 이름, 알림 제목, 요약 텍스트 및 타임스탬프.</li>
+        <li><strong>사용자 설정:</strong> 일괄 처리하도록 선택한 앱, 예약된 요약 시간(예: 아침, 점심, 저녁), 집중 모드 상태 및 알림 기록 보관 설정.</li>
+        <li><strong>PRO 구매 상태:</strong> Google Play를 통해 일회성 PRO 평생 업그레이드를 구매했는지 여부를 나타내는 로컬 부울(boolean) 캐시.</li>
+      </ul>
+      <p>저장된 모든 알림 로그는 앱 내에서 언제든지 삭제할 수 있습니다. 앱을 제거하면 모든 로컬 데이터베이스가 즉시 영구 삭제됩니다.</p>
+
+      <h2>3. 제3자 서비스 및 인앱 구매</h2>
+      <p>NotiBatch는 완전히 광고가 없습니다. 사용되는 유일한 외부 연동 서비스는 다음과 같습니다:</p>
+      <ul>
+        <li><strong>Google Play Billing (Google LLC):</strong> 선택적인 일회성 평생 PRO 인앱 구매 처리에만 사용됩니다. 거래는 Google Play 서비스를 통해 직접 안전하게 처리됩니다. NotiBatch 개발자는 사용자의 신용카드 또는 결제 자격 증명을 절대 수신, 열람 또는 저장하지 않습니다. 자세한 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Google 개인정보처리방침</a>을 참조하세요.</li>
+      </ul>
+
+      <h2>4. Android 시스템 권한 및 사용 목적</h2>
+      <p>NotiBatch는 로컬에서 알림을 가로채고 예약된 요약을 전달하는 데 필요한 최소한의 필수 시스템 권한만 요청합니다:</p>
+      <ul>
+        <li><strong>알림 접근 권한 (BIND_NOTIFICATION_LISTENER_SERVICE):</strong> 일괄 처리하기로 선택한 앱에서 수신되는 알림을 감지하여 상태 표시줄에서 일시적으로 숨기고 예약된 요약을 위해 대기열에 추가하는 데 필요합니다. 엄격하게 메모리와 로컬 데이터베이스 내에서만 처리됩니다.</li>
+        <li><strong>알림 게시 (POST_NOTIFICATIONS):</strong> Android 13 이상에서 예약된 요약 다이제스트 알림과 경고를 게시하는 데 필요합니다.</li>
+        <li><strong>정확한 알람 (USE_EXACT_ALARM):</strong> 설정한 정확한 시각(예: 오후 12:30 정각)에 예약된 요약 전달을 트리거하는 데 필요합니다.</li>
+        <li><strong>시작 시 실행 (RECEIVE_BOOT_COMPLETED):</strong> 기기가 재부팅될 때마다 요약 알람 일정을 자동으로 복원하는 데 필요합니다.</li>
+        <li><strong>진동 (VIBRATE):</strong> 요약이 전달될 때 미세한 햅틱 피드백을 제공하는 데 사용됩니다.</li>
+      </ul>
+
+      <h2>5. 데이터 보관 및 사용자 제어</h2>
+      <p>사용자는 언제든지 자신의 데이터에 대한 완전한 소유권과 제어권을 가집니다:</p>
+      <ul>
+        <li><strong>기록 지우기:</strong> 기록 화면에서 탭 한 번으로 대기 중이거나 전달된 모든 알림 로그를 즉시 삭제할 수 있습니다.</li>
+        <li><strong>설정 내보내기/가져오기:</strong> 구성 규칙을 로컬 JSON 파일로 내보내고 필요할 때 언제든지 복원할 수 있습니다.</li>
+        <li><strong>완전 삭제:</strong> Android 시스템 설정에서 앱 데이터를 삭제하거나 NotiBatch를 제거하면 기기에 저장된 모든 데이터가 복구 불가능하게 완전히 삭제됩니다.</li>
+      </ul>
+
+      <h2>6. 아동의 개인정보 보호</h2>
+      <p>NotiBatch는 일반 사용자(학생 및 직장인)를 대상으로 한 생산성 도구입니다. 만 13세 미만 아동을 대상으로 하지 않으며, 아동의 어떠한 개인정보도 고의로 수집하지 않습니다.</p>
+
+      <h2>7. 문의하기</h2>
+      <p>본 개인정보 처리방침 또는 NotiBatch에 관한 질문, 피드백 또는 우려 사항이 있는 경우 아래로 문의해 주세요:</p>
+      <p><strong>개발자:</strong> T9Star<br>
+      <strong>이메일:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--primary);">poopoofrog9@gmail.com</a></p>
+
+      <div class="footer">
+        &copy; 2026 NotiBatch / T9Star. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 6. SPANISH -->
+    <section id="content-es" class="lang-content">
+      <div class="app-tag">Aplicación Android: jp.tpp.t9s.notibatch</div>
+      <h1>Política de Privacidad <span class="badge-local">100 % Sin Conexión y Almacenamiento Local</span></h1>
+      <p class="effective-date">Fecha de entrada en vigor: 7 de noviembre de 2026</p>
+
+      <div class="callout">
+        <p><strong>Principio Fundamental de Privacidad:</strong> <strong>NotiBatch</strong> está diseñado con una arquitectura estricta centrada en la privacidad y sin nube. Todo el contenido de las notificaciones, las reglas de selección de aplicaciones, los horarios de agrupación y los registros del historial se procesan y almacenan <strong>íntegramente en su dispositivo local</strong>. NotiBatch contiene <strong>cero rastreo de terceros, cero SDK de publicidad y cero cargas a la nube</strong>. Nunca transmitimos ni compartimos sus datos personales de notificaciones.</p>
+      </div>
+
+      <h2>1. Información que NO Recopilamos</h2>
+      <p>NotiBatch no requiere creación de cuentas, inicio de sesión ni perfil personal. Estrictamente NO recopilamos, transmitimos, vendemos ni alquilamos ninguno de los siguientes datos:</p>
+      <ul>
+        <li>Información de identificación personal (nombre, dirección de correo electrónico, número de teléfono, dirección física)</li>
+        <li>Contenido de las notificaciones (mensajes, datos del remitente, cuerpos de correos electrónicos, alertas de redes sociales)</li>
+        <li>Listas de aplicaciones instaladas o estadísticas de uso del dispositivo enviadas a ningún servidor remoto</li>
+        <li>Datos de ubicación GPS precisa o aproximada</li>
+        <li>Datos financieros, biométricos o de contactos</li>
+      </ul>
+
+      <h2>2. Procesamiento Local de Datos en el Dispositivo</h2>
+      <p>Para ofrecer sus funciones principales de agrupación de notificaciones y resúmenes programados, NotiBatch almacena temporalmente los siguientes datos exclusivamente en el almacenamiento privado aislado (sandbox) de su dispositivo (base de datos Android Room y SharedPreferences cifrado):</p>
+      <ul>
+        <li><strong>Notificaciones Pendientes e Historial:</strong> Nombre del paquete de la aplicación, título de la notificación, texto de resumen y marca de tiempo de las notificaciones agrupadas, para poder presentárselas como un resumen programado.</li>
+        <li><strong>Configuración del Usuario:</strong> Sus aplicaciones seleccionadas para agrupar, horarios de resumen programados (p. ej., mañana, almuerzo, noche), estado del modo de concentración y preferencias de retención del historial de notificaciones.</li>
+        <li><strong>Estado de Compra PRO:</strong> Una caché booleana local que indica si se ha adquirido la actualización única de por vida a PRO mediante Google Play.</li>
+      </ul>
+      <p>Todos los registros de notificaciones almacenados pueden eliminarse en cualquier momento desde dentro de la aplicación. Desinstalar la aplicación purga de forma permanente todas las bases de datos locales de inmediato.</p>
+
+      <h2>3. Servicios de Terceros y Compras en la Aplicación</h2>
+      <p>NotiBatch está completamente libre de anuncios. La única integración externa utilizada es:</p>
+      <ul>
+        <li><strong>Google Play Billing (Google LLC):</strong> Utilizado únicamente para procesar la compra opcional única dentro de la aplicación de Lifetime PRO. Las transacciones son gestionadas directa y de forma segura por los Servicios de Google Play. Los desarrolladores de NotiBatch nunca reciben, ven ni almacenan su tarjeta de crédito ni sus credenciales de facturación. Para obtener más información, visite la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Política de Privacidad de Google</a>.</li>
+      </ul>
+
+      <h2>4. Permisos del Sistema Android y Propósito</h2>
+      <p>NotiBatch solicita únicamente los permisos esenciales del sistema necesarios para interceptar y entregar resúmenes programados de notificaciones de forma local:</p>
+      <ul>
+        <li><strong>Acceso a Notificaciones (BIND_NOTIFICATION_LISTENER_SERVICE):</strong> Necesario para detectar las notificaciones entrantes de las aplicaciones que decida agrupar, silenciarlas temporalmente en su barra de estado y ponerlas en cola para su resumen programado. Se procesan estrictamente en memoria y en la base de datos local.</li>
+        <li><strong>Publicar Notificaciones (POST_NOTIFICATIONS):</strong> Necesario en Android 13 o superior para publicar notificaciones de resumen programadas y alertas.</li>
+        <li><strong>Alarmas Exactas (USE_EXACT_ALARM):</strong> Necesario para activar las entregas de resúmenes programados exactamente en los minutos que configuró (p. ej., exactamente a las 12:30 p. m.).</li>
+        <li><strong>Ejecutar al Inicio (RECEIVE_BOOT_COMPLETED):</strong> Necesario para restaurar automáticamente sus horarios de alarma de resumen cada vez que se reinicia su dispositivo.</li>
+        <li><strong>Vibración (VIBRATE):</strong> Utilizado para proporcionar una sutil respuesta háptica cuando se entrega un resumen.</li>
+      </ul>
+
+      <h2>5. Retención de Datos y Control del Usuario</h2>
+      <p>Usted tiene la propiedad y el control total sobre sus datos en todo momento:</p>
+      <ul>
+        <li><strong>Borrar Historial:</strong> Puede eliminar todos los registros de notificaciones pendientes y entregados al instante con un solo toque en la pantalla de Historial.</li>
+        <li><strong>Exportar/Importar Configuración:</strong> Puede exportar sus reglas de configuración a un archivo JSON local y restaurarlas cuando lo necesite.</li>
+        <li><strong>Eliminación Completa:</strong> Borrar los datos de la aplicación en los ajustes del sistema Android o desinstalar NotiBatch elimina de manera irrevocable todos los datos almacenados de su dispositivo.</li>
+      </ul>
+
+      <h2>6. Privacidad de los Menores</h2>
+      <p>NotiBatch es una herramienta de productividad destinada al público general (estudiantes y profesionales). No está dirigida a niños menores de 13 años ni recopila deliberadamente ninguna información personal de menores.</p>
+
+      <h2>7. Contáctenos</h2>
+      <p>Si tiene alguna pregunta, comentario o inquietud sobre esta Política de Privacidad o NotiBatch, póngase en contacto con:</p>
+      <p><strong>Desarrollador:</strong> T9Star<br>
+      <strong>Correo electrónico:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--primary);">poopoofrog9@gmail.com</a></p>
+
+      <div class="footer">
+        &copy; 2026 NotiBatch / T9Star. Todos los derechos reservados.
+      </div>
+    </section>
+
+    <!-- 7. PORTUGUESE -->
+    <section id="content-pt" class="lang-content">
+      <div class="app-tag">Aplicativo Android: jp.tpp.t9s.notibatch</div>
+      <h1>Política de Privacidade <span class="badge-local">100% Offline e Armazenamento Local</span></h1>
+      <p class="effective-date">Data de vigência: 7 de novembro de 2026</p>
+
+      <div class="callout">
+        <p><strong>Princípio Fundamental de Privacidade:</strong> O <strong>NotiBatch</strong> foi projetado com uma arquitetura rigorosa de privacidade em primeiro lugar e zero nuvem. Todo o conteúdo das notificações, regras de seleção de aplicativos, horários de agrupamento e registros de histórico são processados e armazenados <strong>inteiramente no seu dispositivo local</strong>. O NotiBatch contém <strong>zero rastreamento de terceiros, zero SDKs de publicidade e zero envios para a nuvem</strong>. Nunca transmitimos nem compartilhamos seus dados pessoais de notificação.</p>
+      </div>
+
+      <h2>1. Informações que NÃO Coletamos</h2>
+      <p>O NotiBatch não exige criação de conta, login nem perfil pessoal. Estritamente NÃO coletamos, transmitimos, vendemos ou alugamos nenhum dos seguintes dados:</p>
+      <ul>
+        <li>Informações de identificação pessoal (nome, endereço de e-mail, número de telefone, endereço físico)</li>
+        <li>Conteúdo de notificações (mensagens, detalhes do remetente, corpo de e-mails, alertas de redes sociais)</li>
+        <li>Listas de aplicativos instalados ou estatísticas de uso do dispositivo enviadas a qualquer servidor remoto</li>
+        <li>Dados de localização GPS precisa ou aproximada</li>
+        <li>Dados financeiros, biométricos ou de contatos</li>
+      </ul>
+
+      <h2>2. Processamento Local de Dados no Dispositivo</h2>
+      <p>Para fornecer seus principais recursos de agrupamento de notificações e resumos agendados, o NotiBatch armazena temporariamente os seguintes dados exclusivamente no armazenamento privado em sandbox do seu dispositivo (banco de dados Android Room e SharedPreferences criptografado):</p>
+      <ul>
+        <li><strong>Notificações Pendentes e Histórico:</strong> Nome do pacote do aplicativo, título da notificação, texto de resumo e carimbo de data/hora das notificações agrupadas, para que possam ser apresentadas a você como um resumo agendado.</li>
+        <li><strong>Configuração do Usuário:</strong> Seus aplicativos selecionados para agrupamento, horários de resumo agendados (por exemplo, manhã, almoço, noite), status do modo de foco e preferências de retenção do histórico de notificações.</li>
+        <li><strong>Status da Compra PRO:</strong> Um cache booleano local indicando se o upgrade único vitalício PRO foi adquirido via Google Play.</li>
+      </ul>
+      <p>Todos os registros de notificação armazenados podem ser excluídos a qualquer momento dentro do aplicativo. Desinstalar o aplicativo apaga permanentemente todos os bancos de dados locais imediatamente.</p>
+
+      <h2>3. Serviços de Terceiros e Compras no Aplicativo</h2>
+      <p>O NotiBatch é totalmente livre de anúncios. A única integração externa utilizada é:</p>
+      <ul>
+        <li><strong>Google Play Billing (Google LLC):</strong> Usado exclusivamente para processar a compra opcional única no aplicativo do Lifetime PRO. As transações são tratadas direta e com segurança pelo Google Play Services. Os desenvolvedores do NotiBatch nunca recebem, visualizam ou armazenam seu cartão de crédito ou credenciais de cobrança. Para mais informações, acesse a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Política de Privacidade do Google</a>.</li>
+      </ul>
+
+      <h2>4. Permissões do Sistema Android e Finalidade</h2>
+      <p>O NotiBatch solicita apenas as permissões essenciais do sistema necessárias para interceptar e entregar resumos agendados de notificações localmente:</p>
+      <ul>
+        <li><strong>Acesso às Notificações (BIND_NOTIFICATION_LISTENER_SERVICE):</strong> Necessário para detectar notificações recebidas dos aplicativos que você escolher agrupar, silenciá-las temporariamente na barra de status e colocá-las na fila para o seu resumo agendado. Processado estritamente em memória e no banco de dados local.</li>
+        <li><strong>Postar Notificações (POST_NOTIFICATIONS):</strong> Necessário no Android 13 ou superior para exibir notificações de resumo agendadas e alertas.</li>
+        <li><strong>Alarmes Exatos (USE_EXACT_ALARM):</strong> Necessário para acionar a entrega dos seus resumos agendados exatamente nos minutos configurados por você (por exemplo, exatamente às 12h30).</li>
+        <li><strong>Executar na Inicialização (RECEIVE_BOOT_COMPLETED):</strong> Necessário para restaurar automaticamente os agendamentos de alarme dos resumos sempre que o dispositivo for reiniciado.</li>
+        <li><strong>Vibração (VIBRATE):</strong> Usado para fornecer um feedback tátil sutil quando um resumo é entregue.</li>
+      </ul>
+
+      <h2>5. Retenção de Dados e Controle do Usuário</h2>
+      <p>Você tem total propriedade e controle sobre seus dados o tempo todo:</p>
+      <ul>
+        <li><strong>Limpar Histórico:</strong> Você pode excluir todos os registros de notificações pendentes e entregues instantaneamente com um único toque na tela de Histórico.</li>
+        <li><strong>Exportar/Importar Configurações:</strong> Você pode exportar suas regras de configuração para um arquivo JSON local e restaurá-las sempre que precisar.</li>
+        <li><strong>Exclusão Completa:</strong> Limpar os dados do aplicativo nas configurações do sistema Android ou desinstalar o NotiBatch apaga de forma irrevogável todos os dados armazenados do seu dispositivo.</li>
+      </ul>
+
+      <h2>6. Privacidade Infantil</h2>
+      <p>O NotiBatch é uma ferramenta de produtividade destinada ao público em geral (estudantes e profissionais). Ele não é direcionado a crianças menores de 13 anos nem coleta intencionalmente qualquer informação pessoal de crianças.</p>
+
+      <h2>7. Fale Conosco</h2>
+      <p>Se você tiver dúvidas, comentários ou preocupações sobre esta Política de Privacidade ou sobre o NotiBatch, entre em contato:</p>
+      <p><strong>Desenvolvedor:</strong> T9Star<br>
+      <strong>E-mail:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--primary);">poopoofrog9@gmail.com</a></p>
+
+      <div class="footer">
+        &copy; 2026 NotiBatch / T9Star. Todos os direitos reservados.
+      </div>
+    </section>
+
+    <!-- 8. FRENCH -->
+    <section id="content-fr" class="lang-content">
+      <div class="app-tag">Application Android : jp.tpp.t9s.notibatch</div>
+      <h1>Politique de Confidentialité <span class="badge-local">100 % Hors Ligne et Stockage Local</span></h1>
+      <p class="effective-date">Date d'entrée en vigueur : 7 novembre 2026</p>
+
+      <div class="callout">
+        <p><strong>Principe Fondamental de Confidentialité :</strong> <strong>NotiBatch</strong> est conçu selon une architecture stricte axée sur la confidentialité et sans cloud. Tous les contenus des notifications, règles de sélection d'applications, horaires de regroupement et journaux d'historique sont traités et stockés <strong>entièrement sur votre appareil local</strong>. NotiBatch ne contient <strong>aucun suivi tiers, aucun SDK publicitaire et aucun envoi vers le cloud</strong>. Nous ne transmettons ni ne partageons jamais vos données personnelles de notification.</p>
+      </div>
+
+      <h2>1. Informations que Nous ne Collectons PAS</h2>
+      <p>NotiBatch ne nécessite aucune création de compte, connexion ou profil personnel. Nous ne collectons, ne transmettons, ne vendons ni ne louons strictement aucune des données suivantes :</p>
+      <ul>
+        <li>Informations personnellement identifiables (nom, adresse e-mail, numéro de téléphone, adresse postale)</li>
+        <li>Contenus des notifications (messages, coordonnées de l'expéditeur, corps des e-mails, alertes des réseaux sociaux)</li>
+        <li>Listes d'applications installées ou statistiques d'utilisation de l'appareil vers tout serveur distant</li>
+        <li>Données de localisation GPS précise ou approximative</li>
+        <li>Données financières, biométriques ou de contacts</li>
+      </ul>
+
+      <h2>2. Traitement Local des Données sur l'Appareil</h2>
+      <p>Pour assurer ses fonctionnalités principales de regroupement des notifications et de résumés planifiés, NotiBatch stocke temporairement les données suivantes exclusivement dans le stockage privé isolé (sandbox) de votre appareil (base de données Android Room et SharedPreferences chiffrées) :</p>
+      <ul>
+        <li><strong>Notifications en Attente et Historique :</strong> Nom du paquet de l'application, titre de la notification, texte de résumé et horodatage des notifications regroupées, afin de vous les présenter sous forme de résumé planifié.</li>
+        <li><strong>Configuration Utilisateur :</strong> Vos applications sélectionnées pour le regroupement, vos horaires de résumé planifiés (p. ex., matin, midi, soir), l'état du mode concentration et vos préférences de conservation de l'historique des notifications.</li>
+        <li><strong>Statut d'Achat PRO :</strong> Un cache booléen local indiquant si la mise à niveau PRO à vie (achat unique) a été effectuée via Google Play.</li>
+      </ul>
+      <p>Tous les journaux de notifications stockés peuvent être supprimés à tout moment depuis l'application. La désinstallation de l'application efface définitivement et immédiatement toutes les bases de données locales.</p>
+
+      <h2>3. Services Tiers et Achats Intégrés</h2>
+      <p>NotiBatch est entièrement sans publicité. La seule intégration externe utilisée est :</p>
+      <ul>
+        <li><strong>Google Play Billing (Google LLC) :</strong> Utilisé uniquement pour traiter l'achat intégré optionnel unique Lifetime PRO. Les transactions sont gérées directement et en toute sécurité par les services Google Play. Les développeurs de NotiBatch ne reçoivent, ne consultent et ne stockent jamais vos informations de carte bancaire ou de facturation. Pour en savoir plus, consultez la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Politique de Confidentialité de Google</a>.</li>
+      </ul>
+
+      <h2>4. Autorisations Système Android et Finalités</h2>
+      <p>NotiBatch demande uniquement les autorisations système essentielles nécessaires pour intercepter et délivrer localement les résumés de notifications planifiés :</p>
+      <ul>
+        <li><strong>Accès aux Notifications (BIND_NOTIFICATION_LISTENER_SERVICE) :</strong> Nécessaire pour détecter les notifications entrantes des applications que vous choisissez de regrouper, les masquer temporairement de votre barre d'état et les placer en file d'attente pour votre résumé planifié. Traitement effectué strictement en mémoire et dans la base de données locale.</li>
+        <li><strong>Publier des Notifications (POST_NOTIFICATIONS) :</strong> Nécessaire sous Android 13+ pour publier les notifications de résumé planifiées et les alertes.</li>
+        <li><strong>Alarmes Exactes (USE_EXACT_ALARM) :</strong> Nécessaire pour déclencher la livraison de vos résumés planifiés précisément aux minutes configurées (par ex. exactement à 12h30).</li>
+        <li><strong>Exécution au Démarrage (RECEIVE_BOOT_COMPLETED) :</strong> Nécessaire pour restaurer automatiquement vos horaires d'alarme de résumé à chaque redémarrage de votre appareil.</li>
+        <li><strong>Vibration (VIBRATE) :</strong> Utilisée pour fournir un léger retour haptique lors de la livraison d'un résumé.</li>
+      </ul>
+
+      <h2>5. Conservation des Données et Contrôle Utilisateur</h2>
+      <p>Vous conservez à tout moment la pleine propriété et le contrôle total de vos données :</p>
+      <ul>
+        <li><strong>Effacer l'Historique :</strong> Vous pouvez supprimer instantanément tous les journaux de notifications en attente et délivrées d'un simple appui sur l'écran Historique.</li>
+        <li><strong>Exporter/Importer les Paramètres :</strong> Vous pouvez exporter vos règles de configuration dans un fichier JSON local et les restaurer à tout moment.</li>
+        <li><strong>Suppression Complète :</strong> L'effacement des données de l'application dans les paramètres système Android ou la désinstallation de NotiBatch supprime irrévocablement toutes les données stockées de votre appareil.</li>
+      </ul>
+
+      <h2>6. Confidentialité des Enfants</h2>
+      <p>NotiBatch est un outil de productivité destiné au grand public (étudiants et professionnels). Il ne cible pas les enfants de moins de 13 ans et ne collecte sciemment aucune information personnelle auprès d'enfants.</p>
+
+      <h2>7. Nous Contacter</h2>
+      <p>Si vous avez des questions, commentaires ou préoccupations concernant cette Politique de Confidentialité ou NotiBatch, veuillez contacter :</p>
+      <p><strong>Développeur :</strong> T9Star<br>
+      <strong>E-mail :</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--primary);">poopoofrog9@gmail.com</a></p>
+
+      <div class="footer">
+        &copy; 2026 NotiBatch / T9Star. Tous droits réservés.
+      </div>
+    </section>
+
+    <!-- 9. GERMAN -->
+    <section id="content-de" class="lang-content">
+      <div class="app-tag">Android-App: jp.tpp.t9s.notibatch</div>
+      <h1>Datenschutzerklärung <span class="badge-local">100 % Offline &amp; Lokale Speicherung</span></h1>
+      <p class="effective-date">Datum des Inkrafttretens: 7. November 2026</p>
+
+      <div class="callout">
+        <p><strong>Zentrales Datenschutzprinzip:</strong> <strong>NotiBatch</strong> wurde mit einer kompromisslosen „Privacy-First“- und Zero-Cloud-Architektur entwickelt. Alle Benachrichtigungsinhalte, App-Auswahlregeln, Bündelungszeitpläne und Verlaufsprotokolle werden <strong>vollständig auf Ihrem lokalen Gerät</strong> verarbeitet und gespeichert. NotiBatch enthält <strong>keinerlei Drittanbieter-Tracking, keine Werbe-SDKs und keine Cloud-Uploads</strong>. Wir übertragen oder teilen niemals Ihre persönlichen Benachrichtigungsdaten.</p>
+      </div>
+
+      <h2>1. Informationen, die wir NICHT erheben</h2>
+      <p>NotiBatch erfordert keine Kontoerstellung, Anmeldung oder ein persönliches Profil. Wir erheben, übertragen, verkaufen oder vermieten ausdrücklich KEINE der folgenden Daten:</p>
+      <ul>
+        <li>Personenbezogene Daten (Name, E-Mail-Adresse, Telefonnummer, Postanschrift)</li>
+        <li>Benachrichtigungsinhalte (Nachrichten, Absenderdetails, E-Mail-Texte, Benachrichtigungen sozialer Netzwerke)</li>
+        <li>Listen installierter Apps oder Gerätenutzungsstatistiken an entfernte Server</li>
+        <li>Genaue oder ungefähre GPS-Standortdaten</li>
+        <li>Finanz-, biometrische oder Kontaktdaten</li>
+      </ul>
+
+      <h2>2. Lokale Datenverarbeitung auf dem Gerät</h2>
+      <p>Um die Kernfunktionen zur Bündelung von Benachrichtigungen und zeitgesteuerten Zusammenfassungen bereitzustellen, speichert NotiBatch folgende Daten vorübergehend ausschließlich im privaten Sandbox-Speicher Ihres Geräts (Android-Room-Datenbank und verschlüsselte SharedPreferences):</p>
+      <ul>
+        <li><strong>Ausstehende &amp; verlaufene Benachrichtigungen:</strong> App-Paketname, Benachrichtigungstitel, Zusammenfassungstext und Zeitstempel gebündelter Benachrichtigungen, um sie Ihnen als geplante Zusammenfassung anzuzeigen.</li>
+        <li><strong>Benutzerkonfiguration:</strong> Ihre für die Bündelung ausgewählten Apps, geplante Zusammenfassungszeiten (z. B. Morgen, Mittag, Abend), Status des Fokusmodus sowie Einstellungen zur Aufbewahrung des Benachrichtigungsverlaufs.</li>
+        <li><strong>PRO-Kaufstatus:</strong> Ein lokaler boolescher Zwischenspeicher, der angibt, ob das einmalige lebenslange PRO-Upgrade über Google Play erworben wurde.</li>
+      </ul>
+      <p>Alle gespeicherten Benachrichtigungsprotokolle können jederzeit in der App gelöscht werden. Durch Deinstallieren der App werden alle lokalen Datenbanken sofort und dauerhaft gelöscht.</p>
+
+      <h2>3. Dienste von Drittanbietern und In-App-Käufe</h2>
+      <p>NotiBatch ist vollständig werbefrei. Die einzige genutzte externe Integration ist:</p>
+      <ul>
+        <li><strong>Google Play Billing (Google LLC):</strong> Wird ausschließlich zur Abwicklung des optionalen einmaligen Lifetime-PRO-In-App-Kaufs verwendet. Transaktionen werden direkt und sicher über Google Play-Dienste abgewickelt. Die Entwickler von NotiBatch erhalten, sehen oder speichern niemals Ihre Kreditkarten- oder Zahlungsdaten. Weitere Informationen finden Sie in der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Datenschutzerklärung von Google</a>.</li>
+      </ul>
+
+      <h2>4. Android-Systemberechtigungen und Verwendungszweck</h2>
+      <p>NotiBatch fordert nur die unbedingt erforderlichen Systemberechtigungen an, um geplante Benachrichtigungszusammenfassungen lokal abzufangen und zuzustellen:</p>
+      <ul>
+        <li><strong>Benachrichtigungszugriff (BIND_NOTIFICATION_LISTENER_SERVICE):</strong> Erforderlich, um eingehende Benachrichtigungen von Apps zu erkennen, die Sie bündeln möchten, diese vorübergehend in der Statusleiste stummzuschalten und für Ihre geplante Zusammenfassung einzureihen. Die Verarbeitung erfolgt ausschließlich im Arbeitsspeicher und in der lokalen Datenbank.</li>
+        <li><strong>Benachrichtigungen senden (POST_NOTIFICATIONS):</strong> Ab Android 13 erforderlich, um geplante Zusammenfassungsbenachrichtigungen und Hinweise anzuzeigen.</li>
+        <li><strong>Genaue Alarme (USE_EXACT_ALARM):</strong> Erforderlich, um Ihre geplanten Zusammenfassungen exakt zur konfigurierten Minute auszulösen (z. B. genau um 12:30 Uhr).</li>
+        <li><strong>Beim Start ausführen (RECEIVE_BOOT_COMPLETED):</strong> Erforderlich, um Ihre Alarmzeitpläne für Zusammenfassungen nach jedem Neustart des Geräts automatisch wiederherzustellen.</li>
+        <li><strong>Vibration (VIBRATE):</strong> Wird verwendet, um bei Zustellung einer Zusammenfassung ein dezentes haptisches Feedback zu geben.</li>
+      </ul>
+
+      <h2>5. Datenspeicherung und Benutzerkontrolle</h2>
+      <p>Sie behalten jederzeit die volle Eigentümerschaft und Kontrolle über Ihre Daten:</p>
+      <ul>
+        <li><strong>Verlauf löschen:</strong> Sie können alle ausstehenden und zugestellten Benachrichtigungsprotokolle im Verlaufsbildschirm mit einem einzigen Tippen sofort löschen.</li>
+        <li><strong>Einstellungen exportieren/importieren:</strong> Sie können Ihre Konfigurationsregeln in eine lokale JSON-Datei exportieren und bei Bedarf jederzeit wiederherstellen.</li>
+        <li><strong>Vollständige Löschung:</strong> Das Löschen der App-Daten in den Android-Systemeinstellungen oder das Deinstallieren von NotiBatch entfernt unwiderruflich alle gespeicherten Daten von Ihrem Gerät.</li>
+      </ul>
+
+      <h2>6. Datenschutz für Kinder</h2>
+      <p>NotiBatch ist ein Produktivitätswerkzeug für ein allgemeines Publikum (Studierende und Berufstätige). Es richtet sich nicht an Kinder unter 13 Jahren und erhebt wissentlich keine personenbezogenen Daten von Kindern.</p>
+
+      <h2>7. Kontakt</h2>
+      <p>Wenn Sie Fragen, Feedback oder Bedenken zu dieser Datenschutzerklärung oder zu NotiBatch haben, wenden Sie sich bitte an:</p>
+      <p><strong>Entwickler:</strong> T9Star<br>
+      <strong>E-Mail:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--primary);">poopoofrog9@gmail.com</a></p>
+
+      <div class="footer">
+        &copy; 2026 NotiBatch / T9Star. Alle Rechte vorbehalten.
+      </div>
+    </section>
+
+    <!-- 10. INDONESIAN -->
+    <section id="content-id" class="lang-content">
+      <div class="app-tag">Aplikasi Android: jp.tpp.t9s.notibatch</div>
+      <h1>Kebijakan Privasi <span class="badge-local">100% Offline &amp; Penyimpanan Lokal</span></h1>
+      <p class="effective-date">Tanggal Berlaku: 7 November 2026</p>
+
+      <div class="callout">
+        <p><strong>Prinsip Privasi Utama:</strong> <strong>NotiBatch</strong> dirancang dengan arsitektur privasi-utama tanpa kompromi dan tanpa cloud. Semua konten notifikasi, aturan pemilihan aplikasi, jadwal pengelompokan, dan log riwayat diproses dan disimpan <strong>sepenuhnya di perangkat lokal Anda</strong>. NotiBatch mengandung <strong>nol pelacakan pihak ketiga, nol SDK iklan, dan nol unggahan cloud</strong>. Kami tidak pernah mengirimkan atau membagikan data notifikasi pribadi Anda.</p>
+      </div>
+
+      <h2>1. Informasi yang TIDAK Kami Kumpulkan</h2>
+      <p>NotiBatch tidak memerlukan pembuatan akun, login, atau profil pribadi. Kami secara tegas TIDAK mengumpulkan, mengirimkan, menjual, atau menyewakan informasi berikut:</p>
+      <ul>
+        <li>Informasi Identifikasi Pribadi (nama, alamat email, nomor telepon, alamat fisik)</li>
+        <li>Konten notifikasi (pesan, detail pengirim, isi email, peringatan media sosial)</li>
+        <li>Daftar aplikasi terinstal atau statistik penggunaan perangkat ke server jarak jauh mana pun</li>
+        <li>Data lokasi GPS yang akurat maupun perkiraan</li>
+        <li>Data keuangan, biometrik, atau kontak</li>
+      </ul>
+
+      <h2>2. Pemrosesan Data Lokal di Perangkat</h2>
+      <p>Untuk menghadirkan fitur utama pengelompokan notifikasi dan ringkasan terjadwal, NotiBatch menyimpan sementara data berikut secara eksklusif di penyimpanan sandbox pribadi perangkat Anda (database Android Room dan SharedPreferences terenkripsi):</p>
+      <ul>
+        <li><strong>Notifikasi Tertunda &amp; Riwayat:</strong> Nama paket aplikasi, judul notifikasi, teks ringkasan, dan stempel waktu dari notifikasi yang dikelompokkan, agar dapat disajikan kepada Anda sebagai ringkasan terjadwal.</li>
+        <li><strong>Konfigurasi Pengguna:</strong> Aplikasi yang Anda pilih untuk dikelompokkan, waktu ringkasan terjadwal (misalnya Pagi, Siang, Malam), status mode fokus, serta preferensi penyimpanan riwayat notifikasi.</li>
+        <li><strong>Status Pembelian PRO:</strong> Cache boolean lokal yang menunjukkan apakah peningkatan seumur hidup PRO sekali bayar telah dibeli melalui Google Play.</li>
+      </ul>
+      <p>Semua log notifikasi yang tersimpan dapat dihapus kapan saja dari dalam aplikasi. Mencopot pemasangan aplikasi akan menghapus semua database lokal secara permanen dengan segera.</p>
+
+      <h2>3. Layanan Pihak Ketiga dan Pembelian Dalam Aplikasi</h2>
+      <p>NotiBatch sepenuhnya bebas iklan. Satu-satunya integrasi eksternal yang digunakan adalah:</p>
+      <ul>
+        <li><strong>Google Play Billing (Google LLC):</strong> Digunakan semata-mata untuk memproses pembelian dalam aplikasi Lifetime PRO sekali bayar yang bersifat opsional. Transaksi ditangani secara langsung dan aman oleh Layanan Google Play. Pengembang NotiBatch tidak pernah menerima, melihat, atau menyimpan kartu kredit atau kredensial penagihan Anda. Untuk informasi lebih lanjut, kunjungi <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Kebijakan Privasi Google</a>.</li>
+      </ul>
+
+      <h2>4. Izin Sistem Android dan Tujuannya</h2>
+      <p>NotiBatch hanya meminta izin sistem penting yang diperlukan untuk mencegat dan mengirimkan ringkasan notifikasi terjadwal secara lokal:</p>
+      <ul>
+        <li><strong>Akses Notifikasi (BIND_NOTIFICATION_LISTENER_SERVICE):</strong> Diperlukan untuk mendeteksi notifikasi masuk dari aplikasi yang Anda pilih untuk dikelompokkan, membisukannya sementara dari bilah status, dan memasukkannya ke antrean ringkasan terjadwal Anda. Diproses secara ketat di memori dan database lokal.</li>
+        <li><strong>Kirim Notifikasi (POST_NOTIFICATIONS):</strong> Diperlukan pada Android 13+ untuk menampilkan notifikasi ringkasan terjadwal dan peringatan.</li>
+        <li><strong>Alarm Tepat Waktu (USE_EXACT_ALARM):</strong> Diperlukan untuk memicu pengiriman ringkasan terjadwal tepat pada menit yang Anda konfigurasikan (misalnya tepat pukul 12:30).</li>
+        <li><strong>Jalankan saat Mulai (RECEIVE_BOOT_COMPLETED):</strong> Diperlukan untuk memulihkan jadwal alarm ringkasan Anda secara otomatis setiap kali perangkat dimulai ulang.</li>
+        <li><strong>Getaran (VIBRATE):</strong> Digunakan untuk memberikan umpan balik haptik halus saat ringkasan dikirimkan.</li>
+      </ul>
+
+      <h2>5. Retensi Data dan Kontrol Pengguna</h2>
+      <p>Anda memiliki kepemilikan dan kontrol penuh atas data Anda setiap saat:</p>
+      <ul>
+        <li><strong>Hapus Riwayat:</strong> Anda dapat menghapus semua log notifikasi yang tertunda dan terkirim secara instan dengan satu ketukan di layar Riwayat.</li>
+        <li><strong>Ekspor/Impor Pengaturan:</strong> Anda dapat mengekspor aturan konfigurasi ke file JSON lokal dan memulihkannya kapan pun diperlukan.</li>
+        <li><strong>Penghapusan Lengkap:</strong> Menghapus data aplikasi di pengaturan sistem Android atau mencopot pemasangan NotiBatch akan menghapus semua data tersimpan dari perangkat Anda secara permanen.</li>
+      </ul>
+
+      <h2>6. Privasi Anak-Anak</h2>
+      <p>NotiBatch adalah alat produktivitas yang ditujukan untuk khalayak umum (pelajar dan profesional). Aplikasi ini tidak ditujukan untuk anak-anak di bawah usia 13 tahun, dan tidak secara sadar mengumpulkan informasi pribadi apa pun dari anak-anak.</p>
+
+      <h2>7. Hubungi Kami</h2>
+      <p>Jika Anda memiliki pertanyaan, masukan, atau kekhawatiran mengenai Kebijakan Privasi ini atau NotiBatch, silakan hubungi:</p>
+      <p><strong>Pengembang:</strong> T9Star<br>
+      <strong>Email:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--primary);">poopoofrog9@gmail.com</a></p>
+
+      <div class="footer">
+        &copy; 2026 NotiBatch / T9Star. Hak cipta dilindungi undang-undang.
+      </div>
+    </section>
+
+    <!-- 11. HINDI -->
+    <section id="content-hi" class="lang-content">
+      <div class="app-tag">Android ऐप: jp.tpp.t9s.notibatch</div>
+      <h1>गोपनीयता नीति <span class="badge-local">100% ऑफ़लाइन और डिवाइस पर संग्रहण</span></h1>
+      <p class="effective-date">प्रभावी तिथि: 7 नवंबर 2026</p>
+
+      <div class="callout">
+        <p><strong>मुख्य गोपनीयता सिद्धांत:</strong> <strong>NotiBatch</strong> को एक सख्त प्राइवेसी-फर्स्ट और ज़ीरो-क्लाउड आर्किटेक्चर के साथ डिज़ाइन किया गया है। सभी सूचना सामग्री, ऐप चयन नियम, बैचिंग शेड्यूल और इतिहास लॉग <strong>पूरी तरह से आपके स्थानीय डिवाइस पर संसाधित और संग्रहीत</strong> किए जाते हैं। NotiBatch में <strong>शून्य तृतीय-पक्ष ट्रैकिंग, शून्य विज्ञापन SDK और शून्य क्लाउड अपलोड</strong> शामिल हैं। हम कभी भी आपका व्यक्तिगत सूचना डेटा प्रसारित या साझा नहीं करते हैं।</p>
+      </div>
+
+      <h2>1. जानकारी जो हम एकत्र नहीं करते</h2>
+      <p>NotiBatch को किसी खाता निर्माण, लॉगिन या व्यक्तिगत प्रोफ़ाइल की आवश्यकता नहीं होती है। हम निम्नलिखित में से किसी भी जानकारी को सख्ती से एकत्र, प्रसारित, बिक्री या किराए पर नहीं देते हैं:</p>
+      <ul>
+        <li>व्यक्तिगत रूप से पहचान योग्य जानकारी (नाम, ईमेल पता, फोन नंबर, भौतिक पता)</li>
+        <li>सूचना सामग्री (संदेश, प्रेषक विवरण, ईमेल बॉडी, सोशल मीडिया अलर्ट)</li>
+        <li>किसी दूरस्थ सर्वर पर भेजी गई इंस्टॉल किए गए ऐप्स की सूची या डिवाइस उपयोग आँकड़े</li>
+        <li>सटीक या अनुमानित GPS स्थान डेटा</li>
+        <li>वित्तीय, बायोमेट्रिक या संपर्क डेटा</li>
+      </ul>
+
+      <h2>2. डिवाइस पर स्थानीय डेटा प्रसंस्करण</h2>
+      <p>अपनी मुख्य सूचना बैचिंग और निर्धारित डाइजेस्ट सुविधाएँ प्रदान करने के लिए, NotiBatch केवल आपके डिवाइस के निजी सैंडबॉक्स स्टोरेज (Android Room डेटाबेस और एन्क्रिप्टेड SharedPreferences) में निम्नलिखित डेटा को अस्थायी रूप से संग्रहीत करता है:</p>
+      <ul>
+        <li><strong>लंबित और ऐतिहासिक सूचनाएँ:</strong> बैच की गई सूचनाओं का ऐप पैकेज नाम, सूचना शीर्षक, सारांश पाठ और टाइमस्टैम्प, ताकि उन्हें आपको निर्धारित डाइजेस्ट के रूप में प्रस्तुत किया जा सके।</li>
+        <li><strong>उपयोगकर्ता कॉन्फ़िगरेशन:</strong> बैचिंग के लिए आपके द्वारा चुने गए ऐप्स, निर्धारित डाइजेस्ट समय (जैसे सुबह, दोपहर, शाम), फ़ोकस मोड स्थिति और सूचना इतिहास प्रतिधारण प्राथमिकताएँ।</li>
+        <li><strong>PRO खरीदारी स्थिति:</strong> एक स्थानीय बूलियन कैश जो दर्शाता है कि Google Play के माध्यम से एकमुश्त PRO लाइफटाइम अपग्रेड खरीदा गया है या नहीं।</li>
+      </ul>
+      <p>संग्रहीत सभी सूचना लॉग ऐप के भीतर से किसी भी समय हटाए जा सकते हैं। ऐप को अनइंस्टॉल करने से सभी स्थानीय डेटाबेस तुरंत स्थायी रूप से मिट जाते हैं।</p>
+
+      <h2>3. तृतीय-पक्ष सेवाएँ और इन-ऐप खरीदारी</h2>
+      <p>NotiBatch पूरी तरह से विज्ञापन-मुक्त है। उपयोग किया जाने वाला एकमात्र बाहरी एकीकरण है:</p>
+      <ul>
+        <li><strong>Google Play Billing (Google LLC):</strong> इसका उपयोग केवल वैकल्पिक एकमुश्त Lifetime PRO इन-ऐप खरीदारी को संसाधित करने के लिए किया जाता है। लेन-देन सीधे और सुरक्षित रूप से Google Play सेवाओं द्वारा संभाले जाते हैं। NotiBatch डेवलपर्स कभी भी आपका क्रेडिट कार्ड या बिलिंग क्रेडेंशियल प्राप्त नहीं करते, देखते नहीं हैं या संग्रहीत नहीं करते हैं। अधिक जानकारी के लिए, कृपया <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Google गोपनीयता नीति</a> देखें।</li>
+      </ul>
+
+      <h2>4. Android सिस्टम अनुमतियाँ और उद्देश्य</h2>
+      <p>NotiBatch स्थानीय रूप से निर्धारित सूचना डाइजेस्ट को इंटरसेप्ट और डिलीवर करने के लिए केवल आवश्यक सिस्टम अनुमतियों का अनुरोध करता है:</p>
+      <ul>
+        <li><strong>सूचना पहुँच (BIND_NOTIFICATION_LISTENER_SERVICE):</strong> आपके द्वारा बैच करने के लिए चुने गए ऐप्स से आने वाली सूचनाओं का पता लगाने, उन्हें अस्थायी रूप से आपके स्टेटस बार से साइलेंट करने और आपके निर्धारित डाइजेस्ट के लिए कतारबद्ध करने के लिए आवश्यक है। यह पूरी तरह से मेमोरी और स्थानीय डेटाबेस में संसाधित होता है।</li>
+        <li><strong>सूचनाएँ पोस्ट करें (POST_NOTIFICATIONS):</strong> Android 13+ पर निर्धारित सारांश डाइजेस्ट सूचनाएँ और अलर्ट पोस्ट करने के लिए आवश्यक है।</li>
+        <li><strong>सटीक अलार्म (USE_EXACT_ALARM):</strong> आपके द्वारा कॉन्फ़िगर किए गए सटीक मिनटों (जैसे ठीक 12:30 PM पर) पर निर्धारित डाइजेस्ट डिलीवरी ट्रिगर करने के लिए आवश्यक है।</li>
+        <li><strong>स्टार्टअप पर चलाएँ (RECEIVE_BOOT_COMPLETED):</strong> जब भी आपका डिवाइस रीबूट होता है, तब आपके डाइजेस्ट अलार्म शेड्यूल को स्वचालित रूप से पुनर्स्थापित करने के लिए आवश्यक है।</li>
+        <li><strong>कंपन (VIBRATE):</strong> डाइजेस्ट डिलीवर होने पर हल्का हैप्टिक फ़ीडबैक प्रदान करने के लिए उपयोग किया जाता है।</li>
+      </ul>
+
+      <h2>5. डेटा प्रतिधारण और उपयोगकर्ता नियंत्रण</h2>
+      <p>आपके पास हर समय अपने डेटा पर पूर्ण स्वामित्व और नियंत्रण है:</p>
+      <ul>
+        <li><strong>इतिहास साफ़ करें:</strong> आप इतिहास स्क्रीन में एक ही टैप से सभी लंबित और डिलीवर किए गए सूचना लॉग तुरंत हटा सकते हैं।</li>
+        <li><strong>सेटिंग्स निर्यात/आयात:</strong> आप अपने कॉन्फ़िगरेशन नियमों को एक स्थानीय JSON फ़ाइल में निर्यात कर सकते हैं और आवश्यकता पड़ने पर उन्हें पुनर्स्थापित कर सकते हैं।</li>
+        <li><strong>पूर्ण विलोपन:</strong> Android सिस्टम सेटिंग्स में ऐप डेटा साफ़ करने या NotiBatch को अनइंस्टॉल करने से आपके डिवाइस से सभी संग्रहीत डेटा अपरिवर्तनीय रूप से मिट जाता है।</li>
+      </ul>
+
+      <h2>6. बच्चों की गोपनीयता</h2>
+      <p>NotiBatch एक उत्पादकता उपकरण है जो सामान्य दर्शकों (छात्रों और कामकाजी पेशेवरों) के लिए है। यह 13 वर्ष से कम उम्र के बच्चों को लक्षित नहीं करता है, और न ही जानबूझकर बच्चों से कोई व्यक्तिगत जानकारी एकत्र करता है।</p>
+
+      <h2>7. हमसे संपर्क करें</h2>
+      <p>यदि इस गोपनीयता नीति या NotiBatch के बारे में आपके कोई प्रश्न, प्रतिक्रिया या चिंताएँ हैं, तो कृपया संपर्क करें:</p>
+      <p><strong>डेवलपर:</strong> T9Star<br>
+      <strong>ईमेल:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--primary);">poopoofrog9@gmail.com</a></p>
+
+      <div class="footer">
+        &copy; 2026 NotiBatch / T9Star. सर्वाधिकार सुरक्षित।
+      </div>
+    </section>
+
+    <!-- 12. FILIPINO -->
+    <section id="content-fil" class="lang-content">
+      <div class="app-tag">Android Application: jp.tpp.t9s.notibatch</div>
+      <h1>Patakaran sa Privacy <span class="badge-local">100% Offline at Storage sa Device</span></h1>
+      <p class="effective-date">Petsa ng Pagkabisa: Nobyembre 7, 2026</p>
+
+      <div class="callout">
+        <p><strong>Pangunahing Prinsipyo sa Privacy:</strong> Ang <strong>NotiBatch</strong> ay dinisenyo nang may mahigpit na arkitekturang privacy-first at zero-cloud. Ang lahat ng nilalaman ng notification, panuntunan sa pagpili ng app, iskedyul ng pag-batch, at mga log ng kasaysayan ay pinoproseso at iniimbak <strong>nang buo sa iyong lokal na device</strong>. Ang NotiBatch ay may <strong>zero na pagsubaybay ng third-party, zero na mga advertising SDK, at zero na pag-upload sa cloud</strong>. Hindi namin kailanman ipinapadala o ibinabahagi ang iyong personal na data ng notification.</p>
+      </div>
+
+      <h2>1. Impormasyong HINDI Namin Kinokolekta</h2>
+      <p>Hindi nangangailangan ang NotiBatch ng paglikha ng account, pag-login, o personal na profile. Mahigpit naming HINDI kinokolekta, ipinapadala, ibinebenta, o pinaparentahan ang alinman sa mga sumusunod:</p>
+      <ul>
+        <li>Impormasyong Nakakakilala sa Sarili (pangalan, email address, numero ng telepono, pisikal na address)</li>
+        <li>Nilalaman ng notification (mga mensahe, detalye ng nagpadala, katawan ng email, alerto sa social media)</li>
+        <li>Listahan ng mga naka-install na application o estadistika ng paggamit ng device sa anumang malayuang server</li>
+        <li>Tiyak o tinatayang data ng lokasyon ng GPS</li>
+        <li>Pinansyal, biometric, o data ng mga contact</li>
+      </ul>
+
+      <h2>2. Lokal na Pagproseso ng Data sa Device</h2>
+      <p>Upang maihatid ang mga pangunahing tampok nito sa pag-batch ng notification at nakaiskedyul na digest, pansamantalang iniimbak ng NotiBatch ang sumusunod na data nang eksklusibo sa pribadong sandbox storage ng iyong device (Android Room database at naka-encrypt na SharedPreferences):</p>
+      <ul>
+        <li><strong>Nakabinbin at Nakaraang mga Notification:</strong> Pangalan ng package ng app, pamagat ng notification, text ng buod, at timestamp ng mga na-batch na notification, upang maiharap ang mga ito sa iyo bilang nakaiskedyul na digest.</li>
+        <li><strong>Kumpigurasyon ng User:</strong> Ang iyong mga napiling app na i-batch, nakaiskedyul na oras ng digest (hal., Umaga, Tanghalian, Gabi), katayuan ng focus mode, at mga kagustuhan sa pagpapanatili ng kasaysayan ng notification.</li>
+        <li><strong>Katayuan ng Pagbili ng PRO:</strong> Isang lokal na boolean cache na nagsasaad kung binili na ang isang beses na PRO lifetime upgrade sa pamamagitan ng Google Play.</li>
+      </ul>
+      <p>Ang lahat ng nakaimbak na log ng notification ay maaaring tanggalin anumang oras mula sa loob ng app. Ang pag-uninstall ng app ay agad at permanenteng nagbubura sa lahat ng lokal na database.</p>
+
+      <h2>3. Mga Serbisyo ng Third-Party at Mga Pagbili sa Loob ng App</h2>
+      <p>Ang NotiBatch ay ganap na walang ad. Ang tanging panlabas na integrasyon na ginagamit ay:</p>
+      <ul>
+        <li><strong>Google Play Billing (Google LLC):</strong> Ginagamit lamang upang iproseso ang opsyonal na isang beses na Lifetime PRO na pagbili sa loob ng app. Ang mga transaksyon ay direktang at ligtas na pinangangasiwaan ng Google Play Services. Ang mga developer ng NotiBatch ay hindi kailanman tumatanggap, nakakakita, o nag-iimbak ng iyong credit card o mga kredensyal sa pagsingil. Para sa higit pang impormasyon, pakibisita ang <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Patakaran sa Privacy ng Google</a>.</li>
+      </ul>
+
+      <h2>4. Mga Pahintulot sa Android System at Layunin</h2>
+      <p>Humihingi lamang ang NotiBatch ng mahahalagang pahintulot ng system na kinakailangan upang maharang at maihatid nang lokal ang mga nakaiskedyul na digest ng notification:</p>
+      <ul>
+        <li><strong>Access sa Notification (BIND_NOTIFICATION_LISTENER_SERVICE):</strong> Kinakailangan upang makita ang mga papasok na notification mula sa mga app na pinili mong i-batch, pansamantalang patahimikin ang mga ito mula sa iyong status bar, at ilagay sa queue para sa iyong nakaiskedyul na digest. Pinoproseso nang mahigpit sa memory at sa lokal na database.</li>
+        <li><strong>Mag-post ng mga Notification (POST_NOTIFICATIONS):</strong> Kinakailangan sa Android 13+ upang mag-post ng mga nakaiskedyul na buod na notification ng digest at mga alerto.</li>
+        <li><strong>Mga Eksaktong Alarm (USE_EXACT_ALARM):</strong> Kinakailangan upang i-trigger ang paghahatid ng iyong nakaiskedyul na digest nang eksakto sa mga minutong na-configure mo (hal., eksaktong alas-12:30 PM).</li>
+        <li><strong>Patakbuhin sa Pagsisimula (RECEIVE_BOOT_COMPLETED):</strong> Kinakailangan upang awtomatikong maibalik ang iyong mga iskedyul ng alarm ng digest tuwing magre-reboot ang iyong device.</li>
+        <li><strong>Vibration (VIBRATE):</strong> Ginagamit upang magbigay ng banayad na haptic feedback kapag naihatid ang isang digest.</li>
+      </ul>
+
+      <h2>5. Pagpapanatili ng Data at Kontrol ng User</h2>
+      <p>Ikaw ay may ganap na pagmamay-ari at kontrol sa iyong data sa lahat ng oras:</p>
+      <ul>
+        <li><strong>I-clear ang Kasaysayan:</strong> Maaari mong tanggalin ang lahat ng nakabinbin at naihatid na log ng notification kaagad sa isang tap sa screen ng Kasaysayan.</li>
+        <li><strong>I-export/I-import ang Mga Setting:</strong> Maaari mong i-export ang iyong mga panuntunan sa kumpigurasyon sa isang lokal na JSON file at ibalik ang mga ito kailanman kailanganin.</li>
+        <li><strong>Ganap na Pagbura:</strong> Ang pag-clear ng data ng app sa mga setting ng Android system o pag-uninstall sa NotiBatch ay permanenteng nagbubura ng lahat ng nakaimbak na data mula sa iyong device.</li>
+      </ul>
+
+      <h2>6. Privacy ng mga Bata</h2>
+      <p>Ang NotiBatch ay isang productivity tool na nilayon para sa pangkalahatang publiko (mga mag-aaral at nagtatrabahong propesyonal). Hindi ito nagta-target ng mga batang wala pang 13 taong gulang, ni sinasadyang nangongolekta ng anumang personal na impormasyon mula sa mga bata.</p>
+
+      <h2>7. Makipag-ugnayan sa Amin</h2>
+      <p>Kung mayroon kang anumang tanong, feedback, o alalahanin tungkol sa Patakaran sa Privacy na ito o sa NotiBatch, mangyaring makipag-ugnayan sa:</p>
+      <p><strong>Developer:</strong> T9Star<br>
+      <strong>Email:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--primary);">poopoofrog9@gmail.com</a></p>
+
+      <div class="footer">
+        &copy; 2026 NotiBatch / T9Star. Nakalaan ang lahat ng karapatan.
+      </div>
+    </section>
+
+    <!-- 13. VIETNAMESE -->
+    <section id="content-vi" class="lang-content">
+      <div class="app-tag">Ứng dụng Android: jp.tpp.t9s.notibatch</div>
+      <h1>Chính sách Quyền riêng tư <span class="badge-local">100% Ngoại tuyến &amp; Lưu trữ trên thiết bị</span></h1>
+      <p class="effective-date">Ngày có hiệu lực: 7 tháng 11, 2026</p>
+
+      <div class="callout">
+        <p><strong>Nguyên tắc Quyền riêng tư Cốt lõi:</strong> <strong>NotiBatch</strong> được thiết kế với kiến trúc ưu tiên quyền riêng tư nghiêm ngặt và không dùng đám mây. Tất cả nội dung thông báo, quy tắc chọn ứng dụng, lịch trình gom nhóm và nhật ký lịch sử đều được xử lý và lưu trữ <strong>hoàn toàn trên thiết bị cục bộ của bạn</strong>. NotiBatch chứa <strong>không có theo dõi bên thứ ba, không có SDK quảng cáo và không có tải lên đám mây</strong>. Chúng tôi không bao giờ truyền tải hoặc chia sẻ dữ liệu thông báo cá nhân của bạn.</p>
+      </div>
+
+      <h2>1. Thông tin Chúng tôi KHÔNG Thu thập</h2>
+      <p>NotiBatch không yêu cầu tạo tài khoản, đăng nhập hay hồ sơ cá nhân. Chúng tôi tuyệt đối KHÔNG thu thập, truyền tải, bán hoặc cho thuê bất kỳ thông tin nào sau đây:</p>
+      <ul>
+        <li>Thông tin nhận dạng cá nhân (tên, địa chỉ email, số điện thoại, địa chỉ thực tế)</li>
+        <li>Nội dung thông báo (tin nhắn, chi tiết người gửi, nội dung email, cảnh báo mạng xã hội)</li>
+        <li>Danh sách ứng dụng đã cài đặt hoặc thống kê sử dụng thiết bị gửi tới bất kỳ máy chủ từ xa nào</li>
+        <li>Dữ liệu vị trí GPS chính xác hoặc gần đúng</li>
+        <li>Dữ liệu tài chính, sinh trắc học hoặc danh bạ</li>
+      </ul>
+
+      <h2>2. Xử lý Dữ liệu Cục bộ trên Thiết bị</h2>
+      <p>Để cung cấp các tính năng cốt lõi về gom nhóm thông báo và bản tin tóm tắt theo lịch trình, NotiBatch tạm thời lưu trữ các dữ liệu sau đây độc quyền trong bộ nhớ sandbox riêng tư trên thiết bị của bạn (cơ sở dữ liệu Android Room và SharedPreferences được mã hóa):</p>
+      <ul>
+        <li><strong>Thông báo Đang chờ &amp; Lịch sử:</strong> Tên gói ứng dụng, tiêu đề thông báo, văn bản tóm tắt và dấu thời gian của các thông báo được gom nhóm, để chúng có thể được trình bày cho bạn dưới dạng bản tóm tắt theo lịch trình.</li>
+        <li><strong>Cấu hình Người dùng:</strong> Các ứng dụng bạn đã chọn để gom nhóm, thời gian tóm tắt theo lịch trình (ví dụ: Sáng, Trưa, Tối), trạng thái chế độ tập trung và tùy chọn lưu giữ lịch sử thông báo.</li>
+        <li><strong>Trạng thái Mua PRO:</strong> Bộ nhớ đệm boolean cục bộ cho biết liệu bản nâng cấp PRO trọn đời một lần đã được mua qua Google Play hay chưa.</li>
+      </ul>
+      <p>Tất cả nhật ký thông báo đã lưu trữ có thể bị xóa bất kỳ lúc nào từ bên trong ứng dụng. Gỡ cài đặt ứng dụng sẽ xóa vĩnh viễn tất cả cơ sở dữ liệu cục bộ ngay lập tức.</p>
+
+      <h2>3. Dịch vụ Bên thứ ba và Mua hàng Trong ứng dụng</h2>
+      <p>NotiBatch hoàn toàn không có quảng cáo. Tích hợp bên ngoài duy nhất được sử dụng là:</p>
+      <ul>
+        <li><strong>Google Play Billing (Google LLC):</strong> Chỉ được sử dụng để xử lý giao dịch mua trong ứng dụng Lifetime PRO một lần tùy chọn. Các giao dịch được xử lý trực tiếp và an toàn bởi Dịch vụ Google Play. Các nhà phát triển NotiBatch không bao giờ nhận, xem hoặc lưu trữ thẻ tín dụng hay thông tin thanh toán của bạn. Để biết thêm thông tin, vui lòng truy cập <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Chính sách Quyền riêng tư của Google</a>.</li>
+      </ul>
+
+      <h2>4. Quyền Hệ thống Android và Mục đích</h2>
+      <p>NotiBatch chỉ yêu cầu các quyền hệ thống thiết yếu cần thiết để chặn và gửi các bản tóm tắt thông báo theo lịch trình tại chỗ:</p>
+      <ul>
+        <li><strong>Truy cập Thông báo (BIND_NOTIFICATION_LISTENER_SERVICE):</strong> Cần thiết để phát hiện thông báo đến từ các ứng dụng bạn chọn gom nhóm, tạm thời tắt tiếng chúng khỏi thanh trạng thái và xếp hàng cho bản tóm tắt theo lịch trình của bạn. Được xử lý nghiêm ngặt trong bộ nhớ và cơ sở dữ liệu cục bộ.</li>
+        <li><strong>Đăng Thông báo (POST_NOTIFICATIONS):</strong> Cần thiết trên Android 13 trở lên để đăng các thông báo tóm tắt theo lịch trình và cảnh báo.</li>
+        <li><strong>Báo thức Chính xác (USE_EXACT_ALARM):</strong> Cần thiết để kích hoạt việc gửi bản tóm tắt theo lịch trình chính xác vào đúng số phút bạn đã cấu hình (ví dụ: đúng 12:30 CH).</li>
+        <li><strong>Chạy khi Khởi động (RECEIVE_BOOT_COMPLETED):</strong> Cần thiết để tự động khôi phục lịch trình báo thức tóm tắt của bạn bất cứ khi nào thiết bị khởi động lại.</li>
+        <li><strong>Rung (VIBRATE):</strong> Được sử dụng để cung cấp phản hồi xúc giác nhẹ nhàng khi bản tóm tắt được gửi đến.</li>
+      </ul>
+
+      <h2>5. Lưu giữ Dữ liệu và Quyền Kiểm soát của Người dùng</h2>
+      <p>Bạn luôn có toàn quyền sở hữu và kiểm soát dữ liệu của mình mọi lúc:</p>
+      <ul>
+        <li><strong>Xóa Lịch sử:</strong> Bạn có thể xóa tất cả nhật ký thông báo đang chờ và đã gửi ngay lập tức chỉ với một lần chạm trong màn hình Lịch sử.</li>
+        <li><strong>Xuất/Nhập Cài đặt:</strong> Bạn có thể xuất các quy tắc cấu hình của mình ra tệp JSON cục bộ và khôi phục bất cứ khi nào cần.</li>
+        <li><strong>Xóa Hoàn toàn:</strong> Xóa dữ liệu ứng dụng trong cài đặt hệ thống Android hoặc gỡ cài đặt NotiBatch sẽ xóa vĩnh viễn không thể khôi phục toàn bộ dữ liệu đã lưu trữ khỏi thiết bị của bạn.</li>
+      </ul>
+
+      <h2>6. Quyền riêng tư của Trẻ em</h2>
+      <p>NotiBatch là công cụ năng suất dành cho đối tượng người dùng phổ thông (học sinh, sinh viên và người đi làm). Ứng dụng không nhắm đến trẻ em dưới 13 tuổi và cũng không cố ý thu thập bất kỳ thông tin cá nhân nào từ trẻ em.</p>
+
+      <h2>7. Liên hệ với Chúng tôi</h2>
+      <p>Nếu bạn có bất kỳ câu hỏi, phản hồi hoặc thắc mắc nào về Chính sách Quyền riêng tư này hoặc NotiBatch, vui lòng liên hệ:</p>
+      <p><strong>Nhà phát triển:</strong> T9Star<br>
+      <strong>Email:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--primary);">poopoofrog9@gmail.com</a></p>
+
+      <div class="footer">
+        &copy; 2026 NotiBatch / T9Star. Bảo lưu mọi quyền.
+      </div>
+    </section>
   </div>
 
-  <script>
-    function switchLang(lang) {
-      const en = document.getElementById('content-en');
-      const ja = document.getElementById('content-ja');
-      const btns = document.querySelectorAll('.lang-btn');
-      if (lang === 'ja') {
-        en.style.display = 'none';
-        ja.style.display = 'block';
-        btns[0].classList.remove('active');
-        btns[1].classList.add('active');
-      } else {
-        ja.style.display = 'none';
-        en.style.display = 'block';
-        btns[1].classList.remove('active');
-        btns[0].classList.add('active');
-      }
-    }
-  </script>
+  <script src="lang-auto.js?v=1"></script>
 </body>
 </html>

@@ -46,19 +46,25 @@
     .nav a:hover { text-decoration: underline; }
     .lang-switcher {
       display: flex;
-      gap: 0.5rem;
+      flex-wrap: wrap;
+      gap: 0.45rem;
       margin-bottom: 1.5rem;
     }
     .lang-btn {
-      padding: 0.4rem 1.1rem;
+      padding: 0.42rem 0.85rem;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #1f2937;
       color: var(--content-muted);
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .lang-btn:hover {
+      border-color: var(--primary);
+      color: var(--content-text);
     }
     .lang-btn.active {
       background: var(--primary);
@@ -120,13 +126,24 @@
       <a href="index.html">← All Privacy Policies</a>
     </div>
 
-    <div class="lang-switcher">
-      <button class="lang-btn active" onclick="switchLang('en')">English</button>
-      <button class="lang-btn" onclick="switchLang('ja')">日本語</button>
+    <div class="lang-switcher" role="tablist">
+      <button type="button" class="lang-btn active" data-lang="en" role="tab" aria-selected="true">English</button>
+      <button type="button" class="lang-btn" data-lang="ja" role="tab" aria-selected="false">日本語</button>
+      <button type="button" class="lang-btn" data-lang="zh-CN" role="tab" aria-selected="false">简体中文</button>
+      <button type="button" class="lang-btn" data-lang="zh-TW" role="tab" aria-selected="false">繁體中文</button>
+      <button type="button" class="lang-btn" data-lang="ko" role="tab" aria-selected="false">한국어</button>
+      <button type="button" class="lang-btn" data-lang="es" role="tab" aria-selected="false">Español</button>
+      <button type="button" class="lang-btn" data-lang="pt" role="tab" aria-selected="false">Português</button>
+      <button type="button" class="lang-btn" data-lang="fr" role="tab" aria-selected="false">Français</button>
+      <button type="button" class="lang-btn" data-lang="de" role="tab" aria-selected="false">Deutsch</button>
+      <button type="button" class="lang-btn" data-lang="id" role="tab" aria-selected="false">Bahasa Indonesia</button>
+      <button type="button" class="lang-btn" data-lang="hi" role="tab" aria-selected="false">हिन्दी</button>
+      <button type="button" class="lang-btn" data-lang="fil" role="tab" aria-selected="false">Filipino</button>
+      <button type="button" class="lang-btn" data-lang="vi" role="tab" aria-selected="false">Tiếng Việt</button>
     </div>
 
-    <!-- English Version (Default) -->
-    <div id="content-en" class="lang-content active">
+    <!-- 1. English Version (Default) -->
+    <section id="content-en" class="lang-content active">
       <h1>Privacy Policy for PocketBlack</h1>
       <p class="app-tag">Application: <strong>PocketBlack - OLED Screen Lock &amp; Battery Saver</strong></p>
       <p class="app-tag">Package: <code>jp.tpp.t9s.pocketblack</code> | Last updated: December 30, 2026</p>
@@ -164,10 +181,10 @@
       <h2>6. Contact Us</h2>
       <p>If you have any questions or feedback regarding this Privacy Policy, please contact us at:</p>
       <p>Email: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
-    </div>
+    </section>
 
-    <!-- Japanese Version -->
-    <div id="content-ja" class="lang-content">
+    <!-- 2. Japanese Version -->
+    <section id="content-ja" class="lang-content">
       <h1>プライバシーポリシー - PocketBlack</h1>
       <p class="app-tag">対象アプリ: <strong>PocketBlack - 画面OFF風タッチガード &amp; 有機EL節電</strong></p>
       <p class="app-tag">パッケージ名: <code>jp.tpp.t9s.pocketblack</code> | 最終更新日: 2026年12月30日</p>
@@ -202,29 +219,464 @@
       <h2>5. お問い合わせ</h2>
       <p>本ポリシーに関するご質問やご不明点がございましたら、下記までお気軽にお問い合わせください：</p>
       <p>メール: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
-    </div>
+    </section>
+
+    <!-- 3. Simplified Chinese -->
+    <section id="content-zh-CN" class="lang-content">
+      <h1>PocketBlack 隐私政策</h1>
+      <p class="app-tag">应用名称：<strong>PocketBlack - OLED Screen Lock &amp; Battery Saver</strong></p>
+      <p class="app-tag">软件包名：<code>jp.tpp.t9s.pocketblack</code> | 最后更新：2026年12月30日</p>
+
+      <h2>1. 概述</h2>
+      <p>PocketBlack（以下简称“我们”或“本应用”）旨在为在音频、视频或导航应用运行期间的 Android 设备提供无缝防误触遮罩、OLED 纯黑省电以及防意外触碰保护。我们高度重视您的隐私，并致力于遵循最高隐私标准。本政策说明了我们的数据处理方式。</p>
+
+      <h2>2. 信息收集与存储</h2>
+      <p><strong>我们不会在外部服务器上收集、传输或存储任何个人或敏感用户数据。</strong> 本应用不会请求设备 GPS/位置权限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>），我们也绝不会收集或追踪您的精确位置。</p>
+      <ul>
+        <li><strong>设备本地偏好设置：</strong> 所有用户设置（例如所选屏幕模式、PIN 码哈希值、调光级别以及解锁手势选项）均严格通过 Android 的安全 DataStore 存储在您的本地设备上，绝不会离开您的设备。</li>
+        <li><strong>传感器与手势：</strong> 距离传感器、加速度计和触控手势仅在内存中实时处理，用于口袋检测与解锁。任何传感器或手势数据都不会被记录、保存日志或上传。</li>
+      </ul>
+
+      <h2>3. 使用的设备权限</h2>
+      <p>本应用仅请求提供核心功能所必需的最少权限：</p>
+      <ul>
+        <li><strong>显示在其他应用上层 (<code>SYSTEM_ALERT_WINDOW</code>)：</strong> 用于在其他正在运行的应用上方绘制全屏纯黑屏幕幕布、透明防误触锁定以及悬浮触发微件。</li>
+        <li><strong>前台服务 (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>)：</strong> 在 Android 14 及以上版本中，用于在您使用其他应用或将设备放入口袋时保持可靠的防误触保护与紧急解锁检测。</li>
+        <li><strong>应用内计费 (<code>com.android.vending.BILLING</code>)：</strong> 支持通过 Google Play 官方计费系统安全购买终身 PRO 解锁功能。我们从不处理也无法访问您的财务或付款详情。</li>
+        <li><strong>振动 (<code>VIBRATE</code>)：</strong> 在解锁或激活幕布时提供轻微的触觉反馈。</li>
+        <li><strong>网络与互联网 (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>)：</strong> 仅用于在免费版中通过 Google AdMob 加载横幅广告，并通过 Google UMP 获取隐私同意。</li>
+      </ul>
+
+      <h2>4. 第三方服务</h2>
+      <p>虽然核心的防误触与屏幕幕布功能 100% 在您的设备本地运行，但本应用使用了标准且经过验证的 Google Play 服务：</p>
+      <ul>
+        <li><strong>Google Play Billing：</strong> 用于安全处理应用内购买。（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私权政策</a>）</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK) 与 UMP（仅限免费版）：</strong> 用于展示横幅广告以及管理地区用户同意和隐私选项。对于欧洲经济区（EEA）、英国和瑞士的用户，在发出个性化广告请求之前，会通过 Google User Messaging Platform (UMP) SDK 收集和管理同意偏好。对于加利福尼亚州（CPRA/CCPA）及其他适用美国各州的用户，Google UMP 还提供选择退出针对定向广告出售或共享个人信息的选项。为投放广告、提升广告的地理相关性、衡量广告效果及防止欺诈，AdMob SDK 可能会根据您的选择自动收集并处理广告标识符（Google Advertising ID / AAID）、IP 地址及由此推算的大致位置（approximate location）、设备信息（型号、操作系统版本、运营商等）以及应用交互/诊断数据。您随时可以通过应用内的<strong>“广告隐私设置 (Ad Privacy Settings)”</strong>选项或设备上的 Google 广告设置查看、更改或撤回您的同意或退出偏好。（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私权政策</a>）</li>
+      </ul>
+
+      <h2>5. 儿童隐私</h2>
+      <p>本应用不会有意向 13 岁以下儿童收集或索取任何个人信息。PIN 锁定功能旨在防止儿童误触，而不会追踪儿童身份。</p>
+
+      <h2>6. 联系我们</h2>
+      <p>如果您对本隐私政策有任何疑问或反馈，请通过以下方式联系我们：</p>
+      <p>电子邮件：<a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 4. Traditional Chinese -->
+    <section id="content-zh-TW" class="lang-content">
+      <h1>PocketBlack 隱私權政策</h1>
+      <p class="app-tag">應用程式：<strong>PocketBlack - OLED Screen Lock &amp; Battery Saver</strong></p>
+      <p class="app-tag">套件名稱：<code>jp.tpp.t9s.pocketblack</code> | 最後更新：2026年12月30日</p>
+
+      <h2>1. 概述</h2>
+      <p>PocketBlack（以下稱「我們」或「本應用程式」）專為 Android 裝置在執行音訊、視訊或導航應用程式時提供流暢的防誤觸遮罩、OLED 純黑省電以及防止意外觸碰功能。我們極為重視您的隱私，並致力於維持最高隱私標準。本政策說明我們的資料處理實務。</p>
+
+      <h2>2. 資訊收集與儲存</h2>
+      <p><strong>我們不會在外部伺服器上收集、傳輸或儲存任何個人或敏感使用者資料。</strong> 本應用程式不會請求裝置 GPS/位置權限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>），我們也絕不會收集或追蹤您的精確位置。</p>
+      <ul>
+        <li><strong>裝置本機偏好設定：</strong> 所有使用者設定（例如所選螢幕模式、PIN 碼雜湊值、調光等級與解鎖手勢選項）均嚴格透過 Android 的安全 DataStore 儲存在您的本機裝置上，絕不會離開您的裝置。</li>
+        <li><strong>感應器與手勢：</strong> 距離感應器、加速度計與觸控手勢僅在記憶體中即時處理，用於口袋偵測與解鎖。任何感應器或手勢資料都不會被記錄、留存日誌或上傳。</li>
+      </ul>
+
+      <h2>3. 使用的裝置權限</h2>
+      <p>本應用程式僅請求提供核心功能所需的最少權限：</p>
+      <ul>
+        <li><strong>顯示在其他應用程式上層 (<code>SYSTEM_ALERT_WINDOW</code>)：</strong> 需要在其他執行中的應用程式上方繪製全螢幕純黑螢幕布幕、透明觸控鎖定及懸浮觸發小工具。</li>
+        <li><strong>前景服務 (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>)：</strong> 在 Android 14 以上版本中，用於在您操作其他應用程式或將裝置放入口袋時維持可靠的防誤觸保護與緊急解鎖偵測。</li>
+        <li><strong>應用程式內計費 (<code>com.android.vending.BILLING</code>)：</strong> 支援透過 Google Play 官方計費系統安全購買終身 PRO 解鎖功能。我們從不處理也無法存取您的財務或付款詳細資訊。</li>
+        <li><strong>震動 (<code>VIBRATE</code>)：</strong> 在解鎖或啟用布幕時提供細微的觸覺回饋。</li>
+        <li><strong>網路與網際網路 (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>)：</strong> 僅用於在免費版中透過 Google AdMob 載入橫幅廣告，以及透過 Google UMP 取得隱私同意。</li>
+      </ul>
+
+      <h2>4. 第三方服務</h2>
+      <p>雖然核心的防誤觸與螢幕布幕功能 100% 在您的裝置本機執行，但本應用程式使用了標準且經過驗證的 Google Play 服務：</p>
+      <ul>
+        <li><strong>Google Play Billing：</strong> 用於安全處理應用程式內購買。（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私權政策</a>）</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK) 與 UMP（僅限免費版）：</strong> 用於顯示橫幅廣告以及管理地區使用者同意與隱私選擇。對於歐洲經濟區（EEA）、英國與瑞士的使用者，在進行個人化廣告請求前，會透過 Google User Messaging Platform (UMP) SDK 收集與管理同意偏好。對於加州（CPRA/CCPA）及其他適用美國各州的使用者，Google UMP 亦提供選擇退出為目標式廣告出售或分享個人資訊的選項。為放送廣告、改善廣告的地理相關性、衡量廣告成效及防止詐欺，AdMob SDK 可能會依據您的選擇自動收集並處理廣告識別碼（Google Advertising ID / AAID）、IP 位址及由此推估的約略位置（approximate location）、裝置資訊（型號、作業系統版本、電信業者等）以及應用程式互動/診斷資料。您隨時可透過應用程式內的<strong>「廣告隱私設定 (Ad Privacy Settings)」</strong>選項或裝置上的 Google 廣告設定檢視、變更或撤回您的同意或退出偏好。（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私權政策</a>）</li>
+      </ul>
+
+      <h2>5. 兒童隱私</h2>
+      <p>本應用程式不會刻意收集或索取 13 歲以下兒童的任何個人資訊。PIN 鎖定功能旨在防止兒童誤觸，而不會追蹤兒童身分。</p>
+
+      <h2>6. 聯絡我們</h2>
+      <p>如果您對本隱私權政策有任何疑問或意見回饋，請透過以下方式聯絡我們：</p>
+      <p>電子郵件：<a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 5. Korean -->
+    <section id="content-ko" class="lang-content">
+      <h1>PocketBlack 개인정보 처리방침</h1>
+      <p class="app-tag">애플리케이션: <strong>PocketBlack - OLED Screen Lock &amp; Battery Saver</strong></p>
+      <p class="app-tag">패키지: <code>jp.tpp.t9s.pocketblack</code> | 최종 업데이트: 2026년 12월 30일</p>
+
+      <h2>1. 개요</h2>
+      <p>PocketBlack("당사" 또는 "앱")은 오디오, 비디오 또는 내비게이션 앱이 실행되는 동안 Android 기기에 원활한 터치 방지 오버레이, OLED 순수 블랙 배터리 절약 및 오작동 터치 방지 기능을 제공하기 위해 개발되었습니다. 당사는 사용자의 개인정보를 매우 소중하게 여기며 최고 수준의 개인정보 보호 기준을 유지하기 위해 최선을 다하고 있습니다. 본 방침은 당사의 데이터 처리 관행을 설명합니다.</p>
+
+      <h2>2. 정보 수집 및 저장</h2>
+      <p><strong>당사는 외부 서버에 개인 또는 민감한 사용자 데이터를 수집, 전송 또는 저장하지 않습니다.</strong> 앱은 기기 GPS/위치 권한(<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>)을 요청하지 않으며, 당사는 사용자의 정확한 위치를 절대 수집하거나 추적하지 않습니다.</p>
+      <ul>
+        <li><strong>기기 내 환경설정:</strong> 모든 사용자 설정(선택한 화면 모드, PIN 코드 해시, 밝기 조절 수준 및 잠금 해제 제스처 선택 등)은 Android의 안전한 DataStore 저장소를 통해 로컬 기기에만 엄격하게 저장됩니다. 기기 외부로 유출되지 않습니다.</li>
+        <li><strong>센서 및 제스처:</strong> 근접 센서, 가속도계 및 터치 제스처는 주머니 감지 및 잠금 해제를 위해서만 메모리에서 실시간으로 처리됩니다. 센서 또는 제스처 데이터는 절대 기록, 로깅 또는 업로드되지 않습니다.</li>
+      </ul>
+
+      <h2>3. 사용되는 기기 권한</h2>
+      <p>앱은 핵심 기능을 제공하는 데 필요한 최소한의 권한만 요청합니다:</p>
+      <ul>
+        <li><strong>다른 앱 위에 표시 (<code>SYSTEM_ALERT_WINDOW</code>):</strong> 다른 활성 애플리케이션 위에 전체 화면 순수 블랙 화면 커튼, 투명 터치 잠금 및 플로팅 트리거 위젯을 그리는 데 필요합니다.</li>
+        <li><strong>포그라운드 서비스 (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>):</strong> Android 14 이상에서 다른 앱을 사용하거나 기기를 주머니에 넣어 둔 동안에도 안정적인 터치 가드 보호 및 비상 잠금 해제 감지기를 유지하기 위해 필요합니다.</li>
+        <li><strong>인앱 결제 (<code>com.android.vending.BILLING</code>):</strong> Google Play의 공식 결제 시스템을 통해 평생 PRO 잠금 해제를 안전하게 인앱 구매할 수 있도록 지원합니다. 당사는 사용자의 금융 또는 결제 세부 정보를 절대 처리하거나 접근하지 않습니다.</li>
+        <li><strong>진동 (<code>VIBRATE</code>):</strong> 잠금 해제 또는 커튼 활성화 시 미세한 햅틱 피드백을 제공합니다.</li>
+        <li><strong>네트워크 및 인터넷 (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> 무료 버전에서 Google AdMob을 통해 배너 광고를 로드하고 Google UMP를 통해 개인정보 동의를 얻는 데만 사용됩니다.</li>
+      </ul>
+
+      <h2>4. 제3자 서비스</h2>
+      <p>핵심 터치 가드 및 화면 커튼 기능은 기기에서 100% 로컬로 실행되지만, 앱은 검증된 표준 Google Play 서비스를 활용합니다:</p>
+      <ul>
+        <li><strong>Google Play Billing:</strong> 안전한 인앱 구매 처리를 위해 사용됩니다. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>)</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK) 및 UMP (무료 버전 전용):</strong> 배너 광고를 표시하고 지역별 사용자 동의 및 개인정보 선택을 관리하는 데 사용됩니다. 유럽 경제 지역(EEA), 영국 및 스위스 사용자의 경우, 맞춤형 광고 요청 전에 Google User Messaging Platform(UMP) SDK를 통해 동의 환경설정이 수집되고 관리됩니다. 캘리포니아(CPRA/CCPA) 및 기타 해당 미국 주 사용자의 경우, Google UMP는 타겟팅 광고를 위한 개인정보 판매 또는 공유를 거부(옵트아웃)할 수 있는 옵션도 제공합니다. 광고 게재, 광고의 지리적 관련성 향상, 광고 성과 측정 및 사기 방지를 위해 AdMob SDK는 사용자의 선택에 따라 광고 식별자(Google Advertising ID / AAID), IP 주소 및 그로부터 파생된 대략적인 위치(approximate location), 기기 정보(모델, OS 버전, 통신사 등) 및 앱 상호작용/진단 데이터를 자동으로 수집 및 처리할 수 있습니다. 앱 내 <strong>"광고 개인정보 설정(Ad Privacy Settings)"</strong> 옵션이나 기기의 Google 광고 설정을 통해 언제든지 동의 또는 옵트아웃 설정을 확인, 변경하거나 철회할 수 있습니다. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>)</li>
+      </ul>
+
+      <h2>5. 아동의 개인정보 보호</h2>
+      <p>앱은 만 13세 미만 아동으로부터 어떠한 개인정보도 고의로 수집하거나 요청하지 않습니다. PIN 잠금 기능은 아동의 신원을 추적하지 않고 아동의 실수로 인한 터치를 방지하도록 설계되었습니다.</p>
+
+      <h2>6. 문의하기</h2>
+      <p>본 개인정보 처리방침에 대한 질문이나 의견이 있는 경우 다음으로 문의해 주세요:</p>
+      <p>이메일: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 6. Spanish -->
+    <section id="content-es" class="lang-content">
+      <h1>Política de Privacidad de PocketBlack</h1>
+      <p class="app-tag">Aplicación: <strong>PocketBlack - OLED Screen Lock &amp; Battery Saver</strong></p>
+      <p class="app-tag">Paquete: <code>jp.tpp.t9s.pocketblack</code> | Última actualización: 30 de diciembre de 2026</p>
+
+      <h2>1. Descripción General</h2>
+      <p>PocketBlack ("nosotros", "nuestro" o "la Aplicación") está desarrollada para ofrecer una superposición fluida de protección táctil, ahorro de batería OLED en negro puro y prevención de toques accidentales para dispositivos Android mientras se ejecutan aplicaciones de audio, vídeo o navegación. Valoramos profundamente su privacidad y estamos comprometidos con mantener los más altos estándares de privacidad. Esta política describe nuestras prácticas de manejo de datos.</p>
+
+      <h2>2. Recopilación y Almacenamiento de Información</h2>
+      <p><strong>NO recopilamos, transmitimos ni almacenamos ningún dato personal o sensible del usuario en servidores externos.</strong> La Aplicación NO solicita permisos de GPS/ubicación del dispositivo (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) y nunca recopilamos ni rastreamos su ubicación precisa.</p>
+      <ul>
+        <li><strong>Preferencias en el Dispositivo:</strong> Toda la configuración del usuario (como el modo de pantalla seleccionado, el hash del código PIN, el nivel de atenuación y las opciones de gestos de desbloqueo) se almacena estrictamente en su dispositivo local mediante el almacenamiento seguro DataStore de Android. Nunca salen de su dispositivo.</li>
+        <li><strong>Sensores y Gestos:</strong> Los sensores de proximidad, acelerómetro y gestos táctiles se procesan en tiempo real en memoria únicamente para la detección de bolsillo y el desbloqueo. Ningún dato de sensor o gesto se registra, guarda ni carga jamás.</li>
+      </ul>
+
+      <h2>3. Permisos del Dispositivo Utilizados</h2>
+      <p>La Aplicación solicita únicamente los permisos mínimos necesarios para ofrecer su funcionalidad principal:</p>
+      <ul>
+        <li><strong>Mostrar sobre otras aplicaciones (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Necesario para dibujar la cortina de pantalla negro puro a pantalla completa, el bloqueo táctil transparente y el widget activador flotante sobre otras aplicaciones activas.</li>
+        <li><strong>Servicio en Primer Plano (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>):</strong> Necesario en Android 14+ para mantener una protección táctil confiable y detectores de desbloqueo de emergencia mientras interactúa con otras aplicaciones o mantiene su dispositivo en un bolsillo.</li>
+        <li><strong>Facturación en la Aplicación (<code>com.android.vending.BILLING</code>):</strong> Permite compras seguras dentro de la aplicación del desbloqueo PRO de por vida a través del sistema de facturación oficial de Google Play. Nunca procesamos ni tenemos acceso a sus datos financieros o de pago.</li>
+        <li><strong>Vibración (<code>VIBRATE</code>):</strong> Proporciona una sutil respuesta háptica al desbloquear o activar la cortina.</li>
+        <li><strong>Red e Internet (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Se utiliza únicamente para cargar anuncios tipo banner en la versión gratuita mediante Google AdMob y obtener el consentimiento de privacidad a través de Google UMP.</li>
+      </ul>
+
+      <h2>4. Servicios de Terceros</h2>
+      <p>Si bien las funciones principales de protección táctil y cortina de pantalla se ejecutan 100 % de forma local en su dispositivo, la Aplicación utiliza servicios estándar verificados de Google Play:</p>
+      <ul>
+        <li><strong>Google Play Billing:</strong> Para la gestión segura de compras dentro de la aplicación. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a>)</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK) y UMP (solo versión gratuita):</strong> Se utiliza para mostrar anuncios tipo banner y gestionar el consentimiento regional de los usuarios y las opciones de privacidad. Para los usuarios del Espacio Económico Europeo (EEE), el Reino Unido (RU) y Suiza, las preferencias de consentimiento se recopilan y gestionan mediante el SDK Google User Messaging Platform (UMP) antes de las solicitudes de anuncios personalizados. Para los usuarios de California (CPRA/CCPA) y otros estados aplicables de EE. UU., Google UMP también ofrece opciones para excluirse de la venta o el intercambio de información personal para publicidad dirigida. Para publicar anuncios, mejorar la relevancia geográfica de los anuncios, medir el rendimiento publicitario y prevenir el fraude, el SDK de AdMob puede recopilar y procesar automáticamente identificadores de publicidad (Google Advertising ID / AAID), direcciones IP y la ubicación aproximada derivada de ellas, información del dispositivo (modelo, versión del sistema operativo, operador, etc.) y datos de interacción/diagnóstico de la aplicación de acuerdo con sus elecciones. Puede revisar, cambiar o retirar su consentimiento o preferencias de exclusión en cualquier momento mediante la opción integrada <strong>"Configuración de privacidad de anuncios (Ad Privacy Settings)"</strong> o la configuración de anuncios de Google de su dispositivo. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a>)</li>
+      </ul>
+
+      <h2>5. Privacidad de los Menores</h2>
+      <p>La Aplicación no recopila ni solicita deliberadamente ninguna información personal de niños menores de 13 años. La función de bloqueo por PIN está diseñada para evitar toques accidentales por parte de niños sin rastrear la identidad del menor.</p>
+
+      <h2>6. Contáctenos</h2>
+      <p>Si tiene alguna pregunta o comentario sobre esta Política de Privacidad, contáctenos en:</p>
+      <p>Correo electrónico: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 7. Portuguese -->
+    <section id="content-pt" class="lang-content">
+      <h1>Política de Privacidade do PocketBlack</h1>
+      <p class="app-tag">Aplicativo: <strong>PocketBlack - OLED Screen Lock &amp; Battery Saver</strong></p>
+      <p class="app-tag">Pacote: <code>jp.tpp.t9s.pocketblack</code> | Última atualização: 30 de dezembro de 2026</p>
+
+      <h2>1. Visão Geral</h2>
+      <p>O PocketBlack ("nós", "nosso" ou "o Aplicativo") foi desenvolvido para fornecer uma sobreposição contínua de proteção contra toques, economia de bateria OLED em preto puro e prevenção de toques acidentais para dispositivos Android enquanto aplicativos de áudio, vídeo ou navegação estão em execução. Valorizamos profundamente a sua privacidade e estamos comprometidos em manter os mais altos padrões de privacidade. Esta política descreve nossas práticas de tratamento de dados.</p>
+
+      <h2>2. Coleta e Armazenamento de Informações</h2>
+      <p><strong>NÃO coletamos, transmitimos ou armazenamos quaisquer dados pessoais ou sensíveis do usuário em servidores externos.</strong> O Aplicativo NÃO solicita permissões de GPS/localização do dispositivo (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) e nunca coletamos ou rastreamos sua localização precisa.</p>
+      <ul>
+        <li><strong>Preferências no Dispositivo:</strong> Todas as configurações do usuário (como modo de tela selecionado, hash do código PIN, nível de escurecimento e escolhas de gestos de desbloqueio) são armazenadas estritamente em seu dispositivo local por meio do armazenamento seguro DataStore do Android. Elas nunca saem do seu dispositivo.</li>
+        <li><strong>Sensores e Gestos:</strong> Os sensores de proximidade, acelerômetro e gestos de toque são processados em tempo real na memória exclusivamente para detecção de bolso e desbloqueio. Nenhum dado de sensor ou gesto jamais é gravado, registrado ou enviado.</li>
+      </ul>
+
+      <h2>3. Permissões de Dispositivo Utilizadas</h2>
+      <p>O Aplicativo solicita apenas as permissões mínimas necessárias para fornecer sua funcionalidade principal:</p>
+      <ul>
+        <li><strong>Exibir sobre outros aplicativos (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Necessário para desenhar a cortina de tela preta pura em tela cheia, o bloqueio de toque transparente e o widget flutuante sobre outros aplicativos ativos.</li>
+        <li><strong>Serviço em Primeiro Plano (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>):</strong> Necessário no Android 14+ para manter a proteção confiável contra toques e os detectores de desbloqueio de emergência enquanto você interage com outros aplicativos ou mantém seu dispositivo no bolso.</li>
+        <li><strong>Faturamento no Aplicativo (<code>com.android.vending.BILLING</code>):</strong> Permite compras seguras no aplicativo para o desbloqueio PRO vitalício por meio do sistema oficial de faturamento do Google Play. Nunca processamos ou temos acesso aos seus dados financeiros ou de pagamento.</li>
+        <li><strong>Vibração (<code>VIBRATE</code>):</strong> Fornece feedback tátil sutil ao desbloquear ou ativar a cortina.</li>
+        <li><strong>Rede e Internet (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Usado exclusivamente para carregar anúncios em banner na versão gratuita via Google AdMob e para obter consentimento de privacidade por meio do Google UMP.</li>
+      </ul>
+
+      <h2>4. Serviços de Terceiros</h2>
+      <p>Embora os recursos principais de proteção contra toques e cortina de tela sejam executados 100% localmente no seu dispositivo, o Aplicativo utiliza serviços padrão e verificados do Google Play:</p>
+      <ul>
+        <li><strong>Google Play Billing:</strong> Para tratamento seguro de compras no aplicativo. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google</a>)</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK) e UMP (somente versão gratuita):</strong> Usado para exibir anúncios em banner e gerenciar o consentimento regional do usuário e as escolhas de privacidade. Para usuários no Espaço Econômico Europeu (EEE), Reino Unido (UK) e Suíça, as preferências de consentimento são coletadas e gerenciadas por meio do SDK Google User Messaging Platform (UMP) antes de solicitações de anúncios personalizados. Para usuários na Califórnia (CPRA/CCPA) e em outros estados aplicáveis dos EUA, o Google UMP também fornece opções para cancelar (opt-out) a venda ou o compartilhamento de informações pessoais para publicidade direcionada. Para veicular anúncios, melhorar a relevância geográfica dos anúncios, medir o desempenho dos anúncios e evitar fraudes, o SDK da AdMob pode coletar e processar automaticamente identificadores de publicidade (Google Advertising ID / AAID), endereços IP e a localização aproximada derivada deles, informações do dispositivo (modelo, versão do SO, operadora etc.) e dados de interação/diagnóstico do aplicativo de acordo com suas escolhas. Você pode revisar, alterar ou retirar seu consentimento ou preferências de opt-out a qualquer momento por meio da opção no aplicativo <strong>"Configurações de Privacidade de Anúncios (Ad Privacy Settings)"</strong> ou das configurações do Google Ads do seu dispositivo. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google</a>)</li>
+      </ul>
+
+      <h2>5. Privacidade Infantil</h2>
+      <p>O Aplicativo não coleta nem solicita intencionalmente quaisquer informações pessoais de crianças menores de 13 anos. O recurso de bloqueio por PIN foi projetado para evitar toques acidentais por crianças sem rastrear a identidade da criança.</p>
+
+      <h2>6. Fale Conosco</h2>
+      <p>Se você tiver dúvidas ou comentários sobre esta Política de Privacidade, entre em contato conosco em:</p>
+      <p>E-mail: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 8. French -->
+    <section id="content-fr" class="lang-content">
+      <h1>Politique de Confidentialité de PocketBlack</h1>
+      <p class="app-tag">Application : <strong>PocketBlack - OLED Screen Lock &amp; Battery Saver</strong></p>
+      <p class="app-tag">Paquet : <code>jp.tpp.t9s.pocketblack</code> | Dernière mise à jour : 30 décembre 2026</p>
+
+      <h2>1. Aperçu</h2>
+      <p>PocketBlack (« nous », « notre » ou « l'Application ») est développé pour fournir une superposition fluide de protection tactile, un économiseur de batterie OLED noir pur et une prévention des touches accidentelles pour les appareils Android pendant l'exécution d'applications audio, vidéo ou de navigation. Nous accordons une grande importance à votre vie privée et nous nous engageons à maintenir les normes de confidentialité les plus élevées. Cette politique décrit nos pratiques de traitement des données.</p>
+
+      <h2>2. Collecte et Stockage des Informations</h2>
+      <p><strong>Nous ne collectons, ne transmettons ni ne stockons AUCUNE donnée personnelle ou sensible d'utilisateur sur des serveurs externes.</strong> L'Application ne demande PAS les autorisations GPS/de localisation de l'appareil (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) et nous ne collectons ni ne suivons jamais votre localisation précise.</p>
+      <ul>
+        <li><strong>Préférences sur l'Appareil :</strong> Tous les paramètres utilisateur (tels que le mode d'écran sélectionné, le hachage du code PIN, le niveau d'assombrissement et les choix de gestes de déverrouillage) sont stockés strictement sur votre appareil local via le stockage sécurisé DataStore d'Android. Ils ne quittent jamais votre appareil.</li>
+        <li><strong>Capteurs et Gestes :</strong> Les capteurs de proximité, l'accéléromètre et les gestes tactiles sont traités en temps réel en mémoire uniquement pour la détection en poche et le déverrouillage. Aucune donnée de capteur ou de geste n'est jamais enregistrée, journalisée ou téléversée.</li>
+      </ul>
+
+      <h2>3. Autorisations de l'Appareil Utilisées</h2>
+      <p>L'Application ne demande que les autorisations minimales nécessaires pour fournir ses fonctionnalités principales :</p>
+      <ul>
+        <li><strong>Afficher par-dessus d'autres applications (<code>SYSTEM_ALERT_WINDOW</code>) :</strong> Requis pour dessiner le rideau d'écran noir pur en plein écran, le verrouillage tactile transparent et le widget déclencheur flottant au-dessus des autres applications actives.</li>
+        <li><strong>Service au Premier Plan (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>) :</strong> Requis sous Android 14+ pour maintenir une protection tactile fiable et les détecteurs de déverrouillage d'urgence lorsque vous interagissez avec d'autres applications ou gardez votre appareil dans une poche.</li>
+        <li><strong>Facturation Intégrée (<code>com.android.vending.BILLING</code>) :</strong> Permet les achats intégrés sécurisés du déverrouillage PRO à vie via le système de facturation officiel de Google Play. Nous ne traitons jamais et n'avons jamais accès à vos informations financières ou de paiement.</li>
+        <li><strong>Vibration (<code>VIBRATE</code>) :</strong> Fournit un léger retour haptique lors du déverrouillage ou de l'activation du rideau.</li>
+        <li><strong>Réseau et Internet (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>) :</strong> Utilisé uniquement pour charger des bannières publicitaires dans la version gratuite via Google AdMob et pour obtenir le consentement de confidentialité via Google UMP.</li>
+      </ul>
+
+      <h2>4. Services Tiers</h2>
+      <p>Bien que les fonctionnalités principales de protection tactile et de rideau d'écran fonctionnent à 100 % localement sur votre appareil, l'Application utilise des services Google Play standard et vérifiés :</p>
+      <ul>
+        <li><strong>Google Play Billing :</strong> Pour la gestion sécurisée des achats intégrés. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Politique de Confidentialité de Google</a>)</li>
+        <li><strong>Google AdMob (SDK Google Mobile Ads) et UMP (version gratuite uniquement) :</strong> Utilisé pour afficher des bannières publicitaires et gérer le consentement régional des utilisateurs ainsi que leurs choix de confidentialité. Pour les utilisateurs de l'Espace économique européen (EEE), du Royaume-Uni (RU) et de la Suisse, les préférences de consentement sont recueillies et gérées via le SDK Google User Messaging Platform (UMP) avant toute demande de publicité personnalisée. Pour les utilisateurs de Californie (CPRA/CCPA) et d'autres États américains applicables, Google UMP propose également des options permettant de refuser la vente ou le partage d'informations personnelles à des fins de publicité ciblée. Pour diffuser des annonces, améliorer la pertinence géographique des annonces, mesurer leurs performances et prévenir la fraude, le SDK AdMob peut collecter et traiter automatiquement les identifiants publicitaires (Google Advertising ID / AAID), les adresses IP et la localisation approximative qui en découle, les informations sur l'appareil (modèle, version du système d'exploitation, opérateur, etc.) et les données d'interaction/diagnostic de l'application conformément à vos choix. Vous pouvez consulter, modifier ou retirer votre consentement ou vos préférences de refus à tout moment via l'option intégrée <strong>« Paramètres de confidentialité des annonces (Ad Privacy Settings) »</strong> ou les paramètres Google Ads de votre appareil. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Politique de Confidentialité de Google</a>)</li>
+      </ul>
+
+      <h2>5. Confidentialité des Enfants</h2>
+      <p>L'Application ne collecte ni ne sollicite sciemment aucune information personnelle auprès d'enfants de moins de 13 ans. La fonction de verrouillage par code PIN est conçue pour empêcher les touches accidentelles par les enfants sans suivre l'identité de l'enfant.</p>
+
+      <h2>6. Nous Contacter</h2>
+      <p>Si vous avez des questions ou des commentaires concernant cette Politique de Confidentialité, veuillez nous contacter à l'adresse :</p>
+      <p>E-mail : <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 9. German -->
+    <section id="content-de" class="lang-content">
+      <h1>Datenschutzerklärung für PocketBlack</h1>
+      <p class="app-tag">Anwendung: <strong>PocketBlack - OLED Screen Lock &amp; Battery Saver</strong></p>
+      <p class="app-tag">Paket: <code>jp.tpp.t9s.pocketblack</code> | Zuletzt aktualisiert: 30. Dezember 2026</p>
+
+      <h2>1. Überblick</h2>
+      <p>PocketBlack („wir“, „unser“ oder „die App“) wurde entwickelt, um ein nahtloses Touch-Schutz-Overlay, eine OLED-Reinschwarz-Batteriesparfunktion sowie Schutz vor versehentlichen Berührungen für Android-Geräte bereitzustellen, während Audio-, Video- oder Navigations-Apps laufen. Wir schätzen Ihre Privatsphäre zutiefst und verpflichten uns zur Einhaltung höchster Datenschutzstandards. Diese Richtlinie erläutert unsere Datenverarbeitungspraktiken.</p>
+
+      <h2>2. Datenerhebung und -speicherung</h2>
+      <p><strong>Wir erheben, übertragen oder speichern KEINE personenbezogenen oder sensiblen Nutzerdaten auf externen Servern.</strong> Die App fordert KEINE GPS-/Standortberechtigungen des Geräts an (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) und wir erheben oder verfolgen niemals Ihren genauen Standort.</p>
+      <ul>
+        <li><strong>Einstellungen auf dem Gerät:</strong> Alle Benutzereinstellungen (wie ausgewählter Bildschirmmodus, PIN-Code-Hash, Dimmstufe und Auswahl der Entsperrgesten) werden ausschließlich lokal auf Ihrem Gerät über den sicheren Android DataStore gespeichert. Sie verlassen niemals Ihr Gerät.</li>
+        <li><strong>Sensoren &amp; Gesten:</strong> Näherungs-, Beschleunigungssensor und Touch-Gesten werden ausschließlich für die Taschenerkennung und Entsperrung in Echtzeit im Arbeitsspeicher verarbeitet. Es werden niemals Sensor- oder Gestendaten aufgezeichnet, protokolliert oder hochgeladen.</li>
+      </ul>
+
+      <h2>3. Verwendete Geräteberechtigungen</h2>
+      <p>Die App fordert nur die minimalen Berechtigungen an, die zur Bereitstellung der Kernfunktionen erforderlich sind:</p>
+      <ul>
+        <li><strong>Über anderen Apps einblenden (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Erforderlich, um den vollflächigen reinschwarzen Bildschirmvorhang, die transparente Berührungssperre und das schwebende Auslöse-Widget über anderen aktiven Anwendungen darzustellen.</li>
+        <li><strong>Vordergrunddienst (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>):</strong> Ab Android 14 erforderlich, um zuverlässigen Berührungsschutz und Notfall-Entsperrdetektoren aufrechtzuerhalten, während Sie andere Apps nutzen oder Ihr Gerät in der Tasche tragen.</li>
+        <li><strong>In-App-Abrechnung (<code>com.android.vending.BILLING</code>):</strong> Ermöglicht sichere In-App-Käufe der lebenslangen PRO-Freischaltung über das offizielle Abrechnungssystem von Google Play. Wir verarbeiten niemals Ihre Finanz- oder Zahlungsdaten und haben keinen Zugriff darauf.</li>
+        <li><strong>Vibration (<code>VIBRATE</code>):</strong> Bietet beim Entsperren oder Aktivieren des Vorhangs ein dezentes haptisches Feedback.</li>
+        <li><strong>Netzwerk &amp; Internet (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Wird ausschließlich zum Laden von Bannerwerbung in der kostenlosen Version über Google AdMob und zum Einholen der Datenschutzeinwilligung über Google UMP verwendet.</li>
+      </ul>
+
+      <h2>4. Dienste von Drittanbietern</h2>
+      <p>Während die Kernfunktionen für Berührungsschutz und Bildschirmvorhang zu 100 % lokal auf Ihrem Gerät ausgeführt werden, nutzt die App standardisierte, verifizierte Google Play-Dienste:</p>
+      <ul>
+        <li><strong>Google Play Billing:</strong> Für die sichere Abwicklung von In-App-Käufen. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>)</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK) &amp; UMP (nur kostenlose Version):</strong> Wird verwendet, um Bannerwerbung anzuzeigen und regionale Benutzereinwilligungen sowie Datenschutzeinstellungen zu verwalten. Für Nutzer im Europäischen Wirtschaftsraum (EWR), im Vereinigten Königreich (UK) und in der Schweiz werden Einwilligungspräferenzen vor personalisierten Werbeanfragen über das Google User Messaging Platform (UMP) SDK eingeholt und verwaltet. Für Nutzer in Kalifornien (CPRA/CCPA) und anderen entsprechenden US-Bundesstaaten bietet Google UMP zudem Optionen zum Widerspruch (Opt-out) gegen den Verkauf oder die Weitergabe personenbezogener Daten für zielgerichtete Werbung. Zur Auslieferung von Anzeigen, Verbesserung der geografischen Relevanz von Anzeigen, Messung der Anzeigenleistung und Betrugsprävention kann das AdMob SDK gemäß Ihrer Auswahl automatisch Werbe-IDs (Google Advertising ID / AAID), IP-Adressen und den daraus abgeleiteten ungefähren Standort (approximate location), Geräteinformationen (Modell, OS-Version, Mobilfunkanbieter usw.) sowie App-Interaktions-/Diagnosedaten erheben und verarbeiten. Sie können Ihre Einwilligungs- oder Opt-out-Einstellungen jederzeit über die In-App-Option <strong>„Datenschutzeinstellungen für Werbung (Ad Privacy Settings)“</strong> oder die Google-Anzeigeneinstellungen Ihres Geräts überprüfen, ändern oder widerrufen. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>)</li>
+      </ul>
+
+      <h2>5. Datenschutz für Kinder</h2>
+      <p>Die App erhebt oder erfragt wissentlich keine personenbezogenen Daten von Kindern unter 13 Jahren. Die PIN-Sperrfunktion ist darauf ausgelegt, versehentliche Berührungen durch Kinder zu verhindern, ohne die Identität des Kindes zu verfolgen.</p>
+
+      <h2>6. Kontakt</h2>
+      <p>Wenn Sie Fragen oder Feedback zu dieser Datenschutzerklärung haben, kontaktieren Sie uns bitte unter:</p>
+      <p>E-Mail: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 10. Indonesian -->
+    <section id="content-id" class="lang-content">
+      <h1>Kebijakan Privasi untuk PocketBlack</h1>
+      <p class="app-tag">Aplikasi: <strong>PocketBlack - OLED Screen Lock &amp; Battery Saver</strong></p>
+      <p class="app-tag">Paket: <code>jp.tpp.t9s.pocketblack</code> | Terakhir diperbarui: 30 Desember 2026</p>
+
+      <h2>1. Ikhtisar</h2>
+      <p>PocketBlack ("kami" atau "Aplikasi") dikembangkan untuk menyediakan lapisan pelindung sentuhan yang mulus, penghemat baterai layar OLED hitam murni, dan pencegahan sentuhan tidak sengaja untuk perangkat Android saat aplikasi audio, video, atau navigasi sedang berjalan. Kami sangat menghargai privasi Anda dan berkomitmen untuk menjaga standar privasi tertinggi. Kebijakan ini menguraikan praktik penanganan data kami.</p>
+
+      <h2>2. Pengumpulan dan Penyimpanan Informasi</h2>
+      <p><strong>Kami TIDAK mengumpulkan, mengirimkan, atau menyimpan data pengguna pribadi atau sensitif apa pun di server eksternal.</strong> Aplikasi TIDAK meminta izin GPS/lokasi perangkat (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) dan kami tidak pernah mengumpulkan atau melacak lokasi persis Anda.</p>
+      <ul>
+        <li><strong>Preferensi di Perangkat:</strong> Semua pengaturan pengguna (seperti mode layar yang dipilih, hash kode PIN, tingkat peredupan, dan pilihan gestur buka kunci) disimpan secara ketat di perangkat lokal Anda melalui penyimpanan aman DataStore Android. Pengaturan tersebut tidak pernah meninggalkan perangkat Anda.</li>
+        <li><strong>Sensor &amp; Gestur:</strong> Sensor jarak, akselerometer, dan gestur sentuhan diproses secara real-time dalam memori semata-mata untuk deteksi saku dan pembukaan kunci. Tidak ada data sensor atau gestur yang pernah direkam, dicatat, atau diunggah.</li>
+      </ul>
+
+      <h2>3. Izin Perangkat yang Digunakan</h2>
+      <p>Aplikasi hanya meminta izin minimum yang diperlukan untuk menghadirkan fungsi intinya:</p>
+      <ul>
+        <li><strong>Tampilkan di atas aplikasi lain (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Diperlukan untuk menggambar tirai layar hitam murni layar penuh, kunci sentuhan transparan, dan widget pemicu mengambang di atas aplikasi aktif lainnya.</li>
+        <li><strong>Layanan Latar Depan (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>):</strong> Diperlukan pada Android 14+ untuk menjaga perlindungan penjaga sentuhan yang andal dan detektor buka kunci darurat saat Anda berinteraksi dengan aplikasi lain atau menyimpan perangkat di saku.</li>
+        <li><strong>Penagihan Dalam Aplikasi (<code>com.android.vending.BILLING</code>):</strong> Memungkinkan pembelian dalam aplikasi yang aman untuk buka kunci PRO seumur hidup melalui sistem penagihan resmi Google Play. Kami tidak pernah memproses atau memiliki akses ke detail keuangan atau pembayaran Anda.</li>
+        <li><strong>Getaran (<code>VIBRATE</code>):</strong> Memberikan umpan balik haptik halus saat membuka kunci atau mengaktifkan tirai.</li>
+        <li><strong>Jaringan &amp; Internet (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Digunakan semata-mata untuk memuat iklan spanduk pada tingkat gratis melalui Google AdMob dan untuk mendapatkan persetujuan privasi melalui Google UMP.</li>
+      </ul>
+
+      <h2>4. Layanan Pihak Ketiga</h2>
+      <p>Meskipun fitur inti pelindung sentuhan dan tirai layar berjalan 100% secara lokal di perangkat Anda, Aplikasi memanfaatkan layanan Google Play standar yang terverifikasi:</p>
+      <ul>
+        <li><strong>Google Play Billing:</strong> Untuk penanganan pembelian dalam aplikasi yang aman. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Kebijakan Privasi Google</a>)</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK) &amp; UMP (khusus Tingkat Gratis):</strong> Digunakan untuk menampilkan iklan spanduk serta mengelola persetujuan pengguna regional dan pilihan privasi. Bagi pengguna di Wilayah Ekonomi Eropa (EEA), Inggris Raya (UK), dan Swiss, preferensi persetujuan dikumpulkan dan dikelola melalui Google User Messaging Platform (UMP) SDK sebelum permintaan iklan yang dipersonalisasi. Bagi pengguna di California (CPRA/CCPA) dan negara bagian AS lainnya yang berlaku, Google UMP juga menyediakan opsi untuk memilih keluar (opt-out) dari penjualan atau pembagian informasi pribadi untuk iklan bertarget. Untuk menayangkan iklan, meningkatkan relevansi geografis iklan, mengukur kinerja iklan, dan mencegah penipuan, AdMob SDK dapat secara otomatis mengumpulkan dan memproses pengidentifikasi iklan (Google Advertising ID / AAID), alamat IP serta perkiraan lokasi yang diperoleh darinya, informasi perangkat (model, versi OS, operator, dll.), dan data interaksi/diagnostik aplikasi sesuai pilihan Anda. Anda dapat meninjau, mengubah, atau mencabut persetujuan atau preferensi opt-out kapan saja melalui opsi dalam aplikasi <strong>"Pengaturan Privasi Iklan (Ad Privacy Settings)"</strong> atau pengaturan Google Ads perangkat Anda. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Kebijakan Privasi Google</a>)</li>
+      </ul>
+
+      <h2>5. Privasi Anak-Anak</h2>
+      <p>Aplikasi tidak secara sadar mengumpulkan atau meminta informasi pribadi apa pun dari anak-anak di bawah usia 13 tahun. Fitur kunci PIN dirancang untuk mencegah sentuhan tidak sengaja oleh anak-anak tanpa melacak identitas anak.</p>
+
+      <h2>6. Hubungi Kami</h2>
+      <p>Jika Anda memiliki pertanyaan atau masukan mengenai Kebijakan Privasi ini, silakan hubungi kami di:</p>
+      <p>Email: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 11. Hindi -->
+    <section id="content-hi" class="lang-content">
+      <h1>PocketBlack के लिए गोपनीयता नीति</h1>
+      <p class="app-tag">एप्लिकेशन: <strong>PocketBlack - OLED Screen Lock &amp; Battery Saver</strong></p>
+      <p class="app-tag">पैकेज: <code>jp.tpp.t9s.pocketblack</code> | अंतिम अपडेट: 30 दिसंबर 2026</p>
+
+      <h2>1. अवलोकन</h2>
+      <p>PocketBlack ("हम", "हमारा", या "ऐप") को ऑडियो, वीडियो या नेविगेशन ऐप्स चलते समय Android उपकरणों के लिए एक सहज टच-गार्ड ओवरले, OLED शुद्ध ब्लैक बैटरी सेवर और आकस्मिक स्पर्श की रोकथाम प्रदान करने के लिए विकसित किया गया है। हम आपकी गोपनीयता को गहराई से महत्व देते हैं और उच्चतम गोपनीयता मानकों को बनाए रखने के लिए प्रतिबद्ध हैं। यह नीति हमारी डेटा प्रबंधन प्रथाओं की रूपरेखा प्रस्तुत करती है।</p>
+
+      <h2>2. जानकारी का संग्रह और भंडारण</h2>
+      <p><strong>हम बाहरी सर्वर पर किसी भी व्यक्तिगत या संवेदनशील उपयोगकर्ता डेटा को एकत्र, प्रसारित या संग्रहीत नहीं करते हैं।</strong> ऐप डिवाइस GPS/स्थान अनुमतियों (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) का अनुरोध नहीं करता है और हम कभी भी आपका सटीक स्थान एकत्र या ट्रैक नहीं करते हैं।</p>
+      <ul>
+        <li><strong>डिवाइस पर प्राथमिकताएँ:</strong> सभी उपयोगकर्ता सेटिंग्स (जैसे चयनित स्क्रीन मोड, PIN कोड हैश, डिमिंग स्तर और अनलॉक जेस्चर विकल्प) सख्ती से Android के सुरक्षित DataStore संग्रहण के माध्यम से आपके स्थानीय डिवाइस पर संग्रहीत की जाती हैं। वे कभी भी आपके डिवाइस से बाहर नहीं जाती हैं।</li>
+        <li><strong>सेंसर और जेस्चर:</strong> प्रॉक्सिमिटी, एक्सेलेरोमीटर और टच जेस्चर केवल पॉकेट का पता लगाने और अनलॉक करने के लिए मेमोरी में रीयल-टाइम में संसाधित किए जाते हैं। कोई भी सेंसर या जेस्चर डेटा कभी रिकॉर्ड, लॉग या अपलोड नहीं किया जाता है।</li>
+      </ul>
+
+      <h2>3. उपयोग की जाने वाली डिवाइस अनुमतियाँ</h2>
+      <p>ऐप अपनी मुख्य कार्यक्षमता प्रदान करने के लिए केवल न्यूनतम आवश्यक अनुमतियों का अनुरोध करता है:</p>
+      <ul>
+        <li><strong>अन्य ऐप्स के ऊपर प्रदर्शित करें (<code>SYSTEM_ALERT_WINDOW</code>):</strong> अन्य सक्रिय एप्लिकेशन के ऊपर फ़ुल-स्क्रीन शुद्ध ब्लैक स्क्रीन कर्टेन, पारदर्शी टच लॉक और फ़्लोटिंग ट्रिगर विजेट बनाने के लिए आवश्यक है।</li>
+        <li><strong>फ़ोरग्राउंड सेवा (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>):</strong> जब आप अन्य ऐप्स के साथ इंटरैक्ट करते हैं या अपने डिवाइस को जेब में रखते हैं, तब विश्वसनीय टच गार्ड सुरक्षा और आपातकालीन अनलॉक डिटेक्टर बनाए रखने के लिए Android 14+ पर आवश्यक है।</li>
+        <li><strong>इन-ऐप बिलिंग (<code>com.android.vending.BILLING</code>):</strong> Google Play के आधिकारिक बिलिंग सिस्टम के माध्यम से लाइफटाइम PRO अनलॉक की सुरक्षित इन-ऐप खरीदारी सक्षम बनाता है। हम कभी भी आपके वित्तीय या भुगतान विवरण को संसाधित नहीं करते हैं और न ही उन तक हमारी पहुँच होती है।</li>
+        <li><strong>कंपन (<code>VIBRATE</code>):</strong> अनलॉक करने या कर्टेन सक्रिय करने पर हल्का हैप्टिक फ़ीडबैक प्रदान करता है।</li>
+        <li><strong>नेटवर्क और इंटरनेट (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> इसका उपयोग केवल मुफ़्त टियर में Google AdMob के माध्यम से बैनर विज्ञापन लोड करने और Google UMP के माध्यम से गोपनीयता सहमति प्राप्त करने के लिए किया जाता है।</li>
+      </ul>
+
+      <h2>4. तृतीय-पक्ष सेवाएँ</h2>
+      <p>हालांकि मुख्य टच-गार्ड और स्क्रीन-कर्टेन सुविधाएँ आपके डिवाइस पर 100% स्थानीय रूप से चलती हैं, ऐप मानक, सत्यापित Google Play सेवाओं का उपयोग करता है:</p>
+      <ul>
+        <li><strong>Google Play Billing:</strong> सुरक्षित इन-ऐप खरीदारी प्रबंधन के लिए। (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google गोपनीयता नीति</a>)</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK) और UMP (केवल मुफ़्त टियर):</strong> बैनर विज्ञापन प्रदर्शित करने और क्षेत्रीय उपयोगकर्ता सहमति व गोपनीयता विकल्पों को प्रबंधित करने के लिए उपयोग किया जाता है। यूरोपीय आर्थिक क्षेत्र (EEA), यूनाइटेड किंगडम (UK) और स्विट्जरलैंड के उपयोगकर्ताओं के लिए, वैयक्तिकृत विज्ञापन अनुरोधों से पहले Google User Messaging Platform (UMP) SDK के माध्यम से सहमति प्राथमिकताएँ एकत्र और प्रबंधित की जाती हैं। कैलिफ़ोर्निया (CPRA/CCPA) और अन्य लागू अमेरिकी राज्यों के उपयोगकर्ताओं के लिए, Google UMP लक्षित विज्ञापन हेतु व्यक्तिगत जानकारी की बिक्री या साझाकरण से ऑप्ट-आउट करने के विकल्प भी प्रदान करता है। विज्ञापन देने, विज्ञापनों की भौगोलिक प्रासंगिकता सुधारने, विज्ञापन प्रदर्शन मापने और धोखाधड़ी रोकने के लिए, AdMob SDK आपकी पसंद के अनुसार विज्ञापन पहचानकर्ता (Google Advertising ID / AAID), IP पते और उससे प्राप्त अनुमानित स्थान, डिवाइस जानकारी (मॉडल, OS संस्करण, कैरियर आदि), और ऐप इंटरैक्शन/डायग्नोस्टिक डेटा स्वचालित रूप से एकत्र और संसाधित कर सकता है। आप ऐप के भीतर <strong>"विज्ञापन गोपनीयता सेटिंग्स (Ad Privacy Settings)"</strong> विकल्प या अपने डिवाइस की Google विज्ञापन सेटिंग्स के माध्यम से किसी भी समय अपनी सहमति या ऑप्ट-आउट प्राथमिकताओं की समीक्षा कर सकते हैं, उन्हें बदल सकते हैं या वापस ले सकते हैं। (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google गोपनीयता नीति</a>)</li>
+      </ul>
+
+      <h2>5. बच्चों की गोपनीयता</h2>
+      <p>ऐप जानबूझकर 13 वर्ष से कम उम्र के बच्चों से कोई भी व्यक्तिगत जानकारी एकत्र या अनुरोध नहीं करता है। PIN लॉक सुविधा को बच्चे की पहचान ट्रैक किए बिना बच्चों द्वारा आकस्मिक स्पर्श को रोकने के लिए डिज़ाइन किया गया है।</p>
+
+      <h2>6. हमसे संपर्क करें</h2>
+      <p>यदि इस गोपनीयता नीति के बारे में आपके कोई प्रश्न या प्रतिक्रिया है, तो कृपया हमसे संपर्क करें:</p>
+      <p>ईमेल: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 12. Filipino -->
+    <section id="content-fil" class="lang-content">
+      <h1>Patakaran sa Privacy para sa PocketBlack</h1>
+      <p class="app-tag">Application: <strong>PocketBlack - OLED Screen Lock &amp; Battery Saver</strong></p>
+      <p class="app-tag">Package: <code>jp.tpp.t9s.pocketblack</code> | Huling na-update: Disyembre 30, 2026</p>
+
+      <h2>1. Pangkalahatang-ideya</h2>
+      <p>Ang PocketBlack ("kami", "amin", o "ang App") ay binuo upang magbigay ng maayos na touch-guard overlay, OLED pure black battery saver, at pag-iwas sa aksidenteng pagpindot para sa mga Android device habang tumatakbo ang mga audio, video, o navigation app. Lubos naming pinahahalagahan ang iyong privacy at nakatuon kami sa pagpapanatili ng pinakamataas na pamantayan sa privacy. Binabalangkas ng patakarang ito ang aming mga kasanayan sa pangangasiwa ng data.</p>
+
+      <h2>2. Pangongolekta at Pag-iimbak ng Impormasyon</h2>
+      <p><strong>HINDI kami nangongolekta, nagpapadala, o nag-iimbak ng anumang personal o sensitibong data ng user sa mga panlabas na server.</strong> HINDI humihingi ang App ng mga pahintulot sa GPS/lokasyon ng device (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) at hindi namin kailanman kinokolekta o sinusubaybayan ang iyong eksaktong lokasyon.</p>
+      <ul>
+        <li><strong>Mga Kagustuhan sa Device:</strong> Ang lahat ng setting ng user (tulad ng napiling screen mode, hash ng PIN code, antas ng dimming, at mga pagpipilian sa unlock gesture) ay mahigpit na nakaimbak sa iyong lokal na device sa pamamagitan ng ligtas na DataStore storage ng Android. Hindi kailanman umaalis ang mga ito sa iyong device.</li>
+        <li><strong>Mga Sensor at Gesture:</strong> Ang proximity, accelerometer, at mga touch gesture ay pinoproseso nang real-time sa memory para lamang sa pocket detection at pag-unlock. Walang data ng sensor o gesture ang kailanman nire-record, nilo-log, o ina-upload.</li>
+      </ul>
+
+      <h2>3. Mga Pahintulot sa Device na Ginagamit</h2>
+      <p>Humihingi lamang ang App ng pinakamababang pahintulot na kinakailangan upang maihatid ang pangunahing paggana nito:</p>
+      <ul>
+        <li><strong>Ipakita sa ibabaw ng iba pang mga app (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Kinakailangan upang iguhit ang full-screen na pure black screen curtain, transparent na touch lock, at floating trigger widget sa ibabaw ng iba pang aktibong application.</li>
+        <li><strong>Serbisyo sa Foreground (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>):</strong> Kinakailangan sa Android 14+ upang mapanatili ang maaasahang proteksyon ng touch guard at mga pang-emergency na detector ng pag-unlock habang nakikipag-ugnayan ka sa iba pang mga app o nakalagay ang iyong device sa bulsa.</li>
+        <li><strong>In-app Billing (<code>com.android.vending.BILLING</code>):</strong> Nagbibigay-daan sa mga ligtas na pagbili sa loob ng app ng lifetime PRO unlock sa pamamagitan ng opisyal na sistema ng pagsingil ng Google Play. Hindi kami kailanman nagpoproseso o nagkakaroon ng access sa iyong pinansyal o detalye ng pagbabayad.</li>
+        <li><strong>Vibration (<code>VIBRATE</code>):</strong> Nagbibigay ng banayad na haptic feedback kapag nag-unlock o nag-activate ng curtain.</li>
+        <li><strong>Network at Internet (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Ginagamit lamang upang mag-load ng mga banner advertisement sa libreng tier sa pamamagitan ng Google AdMob at upang makakuha ng pahintulot sa privacy sa pamamagitan ng Google UMP.</li>
+      </ul>
+
+      <h2>4. Mga Serbisyo ng Third-Party</h2>
+      <p>Habang ang mga pangunahing tampok ng touch-guard at screen-curtain ay tumatakbo nang 100% lokal sa iyong device, gumagamit ang App ng mga pamantayan at na-verify na serbisyo ng Google Play:</p>
+      <ul>
+        <li><strong>Google Play Billing:</strong> Para sa ligtas na pangangasiwa ng pagbili sa loob ng app. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Patakaran sa Privacy ng Google</a>)</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK) at UMP (Libreng Tier lamang):</strong> Ginagamit upang magpakita ng mga banner advertisement at pamahalaan ang pahintulot ng user ayon sa rehiyon at mga pagpipilian sa privacy. Para sa mga user sa European Economic Area (EEA), United Kingdom (UK), at Switzerland, ang mga kagustuhan sa pahintulot ay kinokolekta at pinamamahalaan sa pamamagitan ng Google User Messaging Platform (UMP) SDK bago ang mga naka-personalize na kahilingan sa ad. Para sa mga user sa California (CPRA/CCPA) at iba pang naaangkop na estado sa US, nagbibigay din ang Google UMP ng mga opsyon upang mag-opt out sa pagbebenta o pagbabahagi ng personal na impormasyon para sa naka-target na advertising. Upang maghatid ng mga ad, mapabuti ang heograpikal na kaugnayan ng mga ad, sukatin ang pagganap ng ad, at maiwasan ang pandaraya, maaaring awtomatikong mangolekta at magproseso ang AdMob SDK ng mga advertising identifier (Google Advertising ID / AAID), mga IP address at tinatayang lokasyong nagmula rito, impormasyon ng device (modelo, bersyon ng OS, carrier, atbp.), at data ng interaksyon/diagnostic ng app alinsunod sa iyong mga pagpili. Maaari mong suriin, baguhin, o bawiin ang iyong pahintulot o mga kagustuhan sa pag-opt-out anumang oras sa pamamagitan ng opsyong <strong>"Mga Setting ng Privacy ng Ad (Ad Privacy Settings)"</strong> sa loob ng app o ng mga setting ng Google Ads ng iyong device. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Patakaran sa Privacy ng Google</a>)</li>
+      </ul>
+
+      <h2>5. Privacy ng mga Bata</h2>
+      <p>Hindi sinasadyang nangongolekta o humihingi ang App ng anumang personal na impormasyon mula sa mga batang wala pang 13 taong gulang. Ang tampok na PIN lock ay dinisenyo upang maiwasan ang aksidenteng pagpindot ng mga bata nang hindi sinusubaybayan ang pagkakakilanlan ng bata.</p>
+
+      <h2>6. Makipag-ugnayan sa Amin</h2>
+      <p>Kung mayroon kang anumang tanong o feedback tungkol sa Patakaran sa Privacy na ito, mangyaring makipag-ugnayan sa amin sa:</p>
+      <p>Email: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 13. Vietnamese -->
+    <section id="content-vi" class="lang-content">
+      <h1>Chính sách Quyền riêng tư cho PocketBlack</h1>
+      <p class="app-tag">Ứng dụng: <strong>PocketBlack - OLED Screen Lock &amp; Battery Saver</strong></p>
+      <p class="app-tag">Gói ứng dụng: <code>jp.tpp.t9s.pocketblack</code> | Cập nhật lần cuối: 30 tháng 12, 2026</p>
+
+      <h2>1. Tổng quan</h2>
+      <p>PocketBlack ("chúng tôi" hoặc "Ứng dụng") được phát triển để cung cấp lớp phủ chống chạm liền mạch, tiết kiệm pin OLED đen thuần túy và ngăn ngừa chạm nhầm cho thiết bị Android trong khi các ứng dụng âm thanh, video hoặc dẫn đường đang chạy. Chúng tôi vô cùng coi trọng quyền riêng tư của bạn và cam kết duy trì các tiêu chuẩn quyền riêng tư cao nhất. Chính sách này nêu rõ các phương thức xử lý dữ liệu của chúng tôi.</p>
+
+      <h2>2. Thu thập và Lưu trữ Thông tin</h2>
+      <p><strong>Chúng tôi KHÔNG thu thập, truyền tải hoặc lưu trữ bất kỳ dữ liệu cá nhân hoặc nhạy cảm nào của người dùng trên máy chủ bên ngoài.</strong> Ứng dụng KHÔNG yêu cầu quyền GPS/vị trí của thiết bị (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) và chúng tôi không bao giờ thu thập hoặc theo dõi vị trí chính xác của bạn.</p>
+      <ul>
+        <li><strong>Tùy chọn Trên thiết bị:</strong> Mọi cài đặt người dùng (như chế độ màn hình đã chọn, mã băm mã PIN, mức độ làm mờ và lựa chọn cử chỉ mở khóa) đều được lưu trữ nghiêm ngặt trên thiết bị cục bộ của bạn thông qua bộ nhớ DataStore an toàn của Android. Chúng không bao giờ rời khỏi thiết bị của bạn.</li>
+        <li><strong>Cảm biến &amp; Cử chỉ:</strong> Cảm biến tiệm cận, gia tốc kế và cử chỉ chạm được xử lý theo thời gian thực trong bộ nhớ chỉ nhằm mục đích phát hiện bỏ túi và mở khóa. Không có dữ liệu cảm biến hay cử chỉ nào được ghi lại, lưu nhật ký hoặc tải lên.</li>
+      </ul>
+
+      <h2>3. Quyền Thiết bị Được Sử dụng</h2>
+      <p>Ứng dụng chỉ yêu cầu các quyền tối thiểu cần thiết để cung cấp chức năng cốt lõi:</p>
+      <ul>
+        <li><strong>Hiển thị trên các ứng dụng khác (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Cần thiết để vẽ màn che đen thuần túy toàn màn hình, khóa cảm ứng trong suốt và tiện ích kích hoạt nổi phía trên các ứng dụng đang hoạt động khác.</li>
+        <li><strong>Dịch vụ Tiền cảnh (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>):</strong> Cần thiết trên Android 14 trở lên để duy trì bảo vệ chống chạm đáng tin cậy và trình phát hiện mở khóa khẩn cấp trong khi bạn tương tác với các ứng dụng khác hoặc để thiết bị trong túi.</li>
+        <li><strong>Thanh toán Trong ứng dụng (<code>com.android.vending.BILLING</code>):</strong> Cho phép mua hàng trong ứng dụng an toàn cho gói mở khóa PRO trọn đời thông qua hệ thống thanh toán chính thức của Google Play. Chúng tôi không bao giờ xử lý hoặc có quyền truy cập vào thông tin tài chính hoặc thanh toán của bạn.</li>
+        <li><strong>Rung (<code>VIBRATE</code>):</strong> Cung cấp phản hồi xúc giác nhẹ nhàng khi mở khóa hoặc kích hoạt màn che.</li>
+        <li><strong>Mạng &amp; Internet (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Chỉ được sử dụng để tải quảng cáo biểu ngữ ở phiên bản miễn phí qua Google AdMob và để xin sự đồng ý về quyền riêng tư thông qua Google UMP.</li>
+      </ul>
+
+      <h2>4. Dịch vụ Bên thứ ba</h2>
+      <p>Mặc dù các tính năng cốt lõi về bảo vệ chạm và màn che chạy 100% cục bộ trên thiết bị của bạn, Ứng dụng sử dụng các dịch vụ Google Play tiêu chuẩn, đã được xác minh:</p>
+      <ul>
+        <li><strong>Google Play Billing:</strong> Để xử lý giao dịch mua hàng trong ứng dụng an toàn. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách Quyền riêng tư của Google</a>)</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK) &amp; UMP (chỉ Phiên bản Miễn phí):</strong> Được sử dụng để hiển thị quảng cáo biểu ngữ và quản lý sự đồng ý của người dùng theo khu vực cũng như các lựa chọn quyền riêng tư. Đối với người dùng tại Khu vực Kinh tế Châu Âu (EEA), Vương quốc Anh (UK) và Thụy Sĩ, tùy chọn đồng ý được thu thập và quản lý thông qua SDK Google User Messaging Platform (UMP) trước khi thực hiện các yêu cầu quảng cáo được cá nhân hóa. Đối với người dùng tại California (CPRA/CCPA) và các tiểu bang Hoa Kỳ áp dụng khác, Google UMP cũng cung cấp các tùy chọn để từ chối (opt-out) việc bán hoặc chia sẻ thông tin cá nhân cho quảng cáo nhắm mục tiêu. Để phân phối quảng cáo, cải thiện mức độ phù hợp về địa lý của quảng cáo, đo lường hiệu suất quảng cáo và ngăn chặn gian lận, AdMob SDK có thể tự động thu thập và xử lý mã nhận dạng quảng cáo (Google Advertising ID / AAID), địa chỉ IP và vị trí gần đúng suy ra từ đó, thông tin thiết bị (kiểu máy, phiên bản hệ điều hành, nhà mạng, v.v.) và dữ liệu tương tác/chẩn đoán ứng dụng theo lựa chọn của bạn. Bạn có thể xem lại, thay đổi hoặc rút lại sự đồng ý hay tùy chọn từ chối của mình bất kỳ lúc nào thông qua tùy chọn <strong>"Cài đặt Quyền riêng tư Quảng cáo (Ad Privacy Settings)"</strong> trong ứng dụng hoặc cài đặt Google Ads trên thiết bị của bạn. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách Quyền riêng tư của Google</a>)</li>
+      </ul>
+
+      <h2>5. Quyền riêng tư của Trẻ em</h2>
+      <p>Ứng dụng không cố ý thu thập hoặc yêu cầu bất kỳ thông tin cá nhân nào từ trẻ em dưới 13 tuổi. Tính năng khóa bằng mã PIN được thiết kế để ngăn chặn việc chạm nhầm của trẻ em mà không theo dõi danh tính của trẻ.</p>
+
+      <h2>6. Liên hệ với Chúng tôi</h2>
+      <p>Nếu bạn có bất kỳ câu hỏi hoặc phản hồi nào về Chính sách Quyền riêng tư này, vui lòng liên hệ với chúng tôi tại:</p>
+      <p>Email: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
 
     <div class="footer">
       &copy; 2026 T9Star. All rights reserved.
     </div>
   </div>
 
-  <script>
-    function switchLang(lang) {
-      document.querySelectorAll('.lang-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
-      
-      const content = document.getElementById('content-' + lang);
-      if (content) content.classList.add('active');
-      
-      const buttons = document.querySelectorAll('.lang-btn');
-      buttons.forEach(btn => {
-        if ((lang === 'en' && btn.textContent.includes('English')) ||
-            (lang === 'ja' && btn.textContent.includes('日本語'))) {
-          btn.classList.add('active');
-        }
-      });
-    }
-  </script>
+  <script src="lang-auto.js?v=1"></script>
 </body>
 </html>

@@ -1,116 +1,886 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - LedgerPad</title>
-    <style>
-        :root {
-            --primary: #1B5E20;
-            --bg-color: #FBFDF8;
-            --card-bg: #FFFFFF;
-            --text-color: #191C19;
-            --text-muted: #5A605A;
-            --border-color: #DDE5DA;
-        }
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            margin: 0;
-            padding: 40px 20px;
-            line-height: 1.6;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            padding: 32px;
-            border-radius: 12px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-            border: 1px solid var(--border-color);
-        }
-        h1 {
-            color: var(--primary);
-            margin-top: 0;
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 12px;
-        }
-        h2 {
-            color: var(--primary);
-            margin-top: 24px;
-        }
-        p, li {
-            color: var(--text-color);
-        }
-        .badge {
-            display: inline-block;
-            background: #E8F5E9;
-            color: var(--primary);
-            padding: 4px 12px;
-            border-radius: 16px;
-            font-size: 0.9em;
-            font-weight: bold;
-            margin-bottom: 16px;
-        }
-        .footer {
-            margin-top: 40px;
-            font-size: 0.85em;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border-color);
-            padding-top: 16px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - LedgerPad</title>
+  <style>
+    :root {
+      --primary: #1B5E20;
+      --primary-light: #2E7D32;
+      --bg-color: #FBFDF8;
+      --card-bg: #FFFFFF;
+      --text-color: #191C19;
+      --text-muted: #5A605A;
+      --border-color: #DDE5DA;
+      --badge-bg: #E8F5E9;
+      --pill-bg: #F1F6EE;
+      --code-bg: #E8F5E9;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      padding: 1.5rem 1rem 3.5rem;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 2.25rem 2rem;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(27, 94, 32, 0.06);
+      border: 1px solid var(--border-color);
+    }
+    .nav {
+      margin-bottom: 1.5rem;
+    }
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      background: var(--badge-bg);
+      border: 1px solid #C8E6C9;
+      transition: background-color 0.15s ease;
+    }
+    .nav a:hover {
+      background: #C8E6C9;
+      text-decoration: none;
+    }
+    .lang-switcher-wrapper {
+      margin-bottom: 1.75rem;
+    }
+    .lang-switcher-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+      font-weight: 700;
+    }
+    .lang-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .lang-btn {
+      padding: 0.4rem 0.85rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: var(--pill-bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .lang-btn:hover {
+      background: var(--badge-bg);
+      color: var(--primary);
+      border-color: #A5D6A7;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .lang-content {
+      display: none;
+    }
+    .lang-content.active {
+      display: block;
+    }
+    h1 {
+      color: var(--primary);
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 0.6rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--primary);
+      padding: 0.25rem 0.8rem;
+      border-radius: 9999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      border: 1px solid #C8E6C9;
+    }
+    .meta-block {
+      margin-bottom: 1.5rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .meta-block p {
+      margin-bottom: 0.25rem;
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 1.8rem 0 0.65rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.6rem;
+    }
+    p {
+      color: var(--text-color);
+      margin-bottom: 0.95rem;
+      font-size: 0.95rem;
+    }
+    ul {
+      padding-left: 1.45rem;
+      margin-bottom: 1rem;
+    }
+    li {
+      color: var(--text-color);
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+    ul ul {
+      margin-top: 0.45rem;
+      margin-bottom: 0.45rem;
+    }
+    code {
+      background: var(--code-bg);
+      color: var(--primary);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      font-size: 0.85em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      border: 1px solid #C8E6C9;
+    }
+    a {
+      color: var(--primary-light);
+      text-decoration: underline;
+    }
+    .footer {
+      margin-top: 2.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      padding-top: 1.25rem;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      body {
+        padding: 1rem 0.6rem 2.5rem;
+      }
+      .container {
+        padding: 1.5rem 1.15rem;
+        border-radius: 10px;
+      }
+      h1 {
+        font-size: 1.45rem;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-<div style="margin-bottom: 1.5rem;"><a href="index.html" style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; color: #38bdf8; text-decoration: none; font-weight: 500;">← 一覧に戻る / All Policies</a></div>
+  <div class="container">
+    <div class="nav">
+      <a href="index.html">&larr; All Privacy Policies</a>
+    </div>
 
-        <h1>Privacy Policy for LedgerPad</h1>
-        <div class="badge">100% Offline-First • Local Storage Only</div>
+    <div class="lang-switcher-wrapper">
+      <div class="lang-switcher-title">Language / 表示言語</div>
+      <div class="lang-switcher" role="tablist" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang="en" role="tab" aria-selected="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ja" role="tab" aria-selected="false">日本語</button>
+        <button type="button" class="lang-btn" data-lang="zh-CN" role="tab" aria-selected="false">简体中文</button>
+        <button type="button" class="lang-btn" data-lang="zh-TW" role="tab" aria-selected="false">繁體中文</button>
+        <button type="button" class="lang-btn" data-lang="ko" role="tab" aria-selected="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="es" role="tab" aria-selected="false">Español</button>
+        <button type="button" class="lang-btn" data-lang="pt" role="tab" aria-selected="false">Português</button>
+        <button type="button" class="lang-btn" data-lang="fr" role="tab" aria-selected="false">Français</button>
+        <button type="button" class="lang-btn" data-lang="de" role="tab" aria-selected="false">Deutsch</button>
+        <button type="button" class="lang-btn" data-lang="id" role="tab" aria-selected="false">Bahasa Indonesia</button>
+        <button type="button" class="lang-btn" data-lang="hi" role="tab" aria-selected="false">हिन्दी</button>
+        <button type="button" class="lang-btn" data-lang="fil" role="tab" aria-selected="false">Filipino</button>
+        <button type="button" class="lang-btn" data-lang="vi" role="tab" aria-selected="false">Tiếng Việt</button>
+      </div>
+    </div>
+
+    <!-- 1. ENGLISH (DEFAULT) -->
+    <section id="content-en" class="lang-content active">
+      <h1>Privacy Policy for LedgerPad</h1>
+      <div class="badge">100% Offline-First &bull; Local Storage Only</div>
+      <div class="meta-block">
         <p><strong>Effective Date:</strong> October 8, 2026</p>
         <p><strong>Last Updated:</strong> December 30, 2026</p>
         <p><strong>Application:</strong> LedgerPad (Package: <code>jp.tpp.t9s.ledgerpad</code>)</p>
+      </div>
 
-        <h2>1. Overview and Core Philosophy</h2>
-        <p>LedgerPad is an offline-first mobile utility application designed for small business shop owners to manage credit ledgers and daily cashbooks. We believe that your financial business records and customer personal information should remain strictly private and under your complete control. <strong>LedgerPad operates with zero developer application servers and does not collect, track, or transmit your ledger data or precise location over the internet.</strong> The App does not request device GPS/location permissions (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>).</p>
+      <h2>1. Overview and Core Philosophy</h2>
+      <p>LedgerPad is an offline-first mobile utility application designed for small business shop owners to manage credit ledgers and daily cashbooks. We believe that your financial business records and customer personal information should remain strictly private and under your complete control. <strong>LedgerPad operates with zero developer application servers and does not collect, track, or transmit your ledger data or precise location over the internet.</strong> The App does not request device GPS/location permissions (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>).</p>
 
-        <h2>2. Data Collection and Processing</h2>
-        <ul>
-            <li><strong>Customer Data & Transactions:</strong> All customer names, phone numbers, transaction notes, credit amounts, and cashbook records entered by you are saved exclusively on your local device (SQLite database). This data is never sent to our servers or any third-party cloud.</li>
-            <li><strong>Contacts Access:</strong> If you use the "Pick from Contacts" feature, the app launches Android's system contact picker intent. We only receive the specific contact details you explicitly select to autofill the name and phone number. We do NOT request continuous read access to your entire address book.</li>
-            <li><strong>Biometric Data:</strong> If enabled, app locking uses the Android BiometricPrompt framework. Authentication is handled entirely by your device hardware and operating system. LedgerPad never accesses or stores your biometric credentials.</li>
-        </ul>
+      <h2>2. Data Collection and Processing</h2>
+      <ul>
+        <li><strong>Customer Data &amp; Transactions:</strong> All customer names, phone numbers, transaction notes, credit amounts, and cashbook records entered by you are saved exclusively on your local device (SQLite database). This data is never sent to our servers or any third-party cloud.</li>
+        <li><strong>Contacts Access:</strong> If you use the "Pick from Contacts" feature, the app launches Android's system contact picker intent. We only receive the specific contact details you explicitly select to autofill the name and phone number. We do NOT request continuous read access to your entire address book.</li>
+        <li><strong>Biometric Data:</strong> If enabled, app locking uses the Android BiometricPrompt framework. Authentication is handled entirely by your device hardware and operating system. LedgerPad never accesses or stores your biometric credentials.</li>
+      </ul>
 
-        <h2>3. Third-Party Services and Advertising</h2>
-        <p>While core ledger and cashbook operations are processed 100% locally on your device, LedgerPad utilizes Google Mobile Ads SDK (AdMob) in the free version and Google Play Billing for ad removal:</p>
-        <ul>
-            <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> Serves banner, native, and interstitial advertisements in the free version. To deliver ads, improve the geographical relevance of ads, measure ad performance, and prevent fraud, Google's AdMob SDK may automatically collect and process advertising identifiers (Google Advertising ID / AAID), IP addresses and approximate location derived therefrom, device information (model, OS version, carrier, etc.), and app interaction/diagnostic data in compliance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> and your regional consent preferences.</li>
-            <li><strong>Ad Privacy &amp; Consent Management (Google User Messaging Platform / UMP):</strong> To comply with regional privacy regulations, LedgerPad uses Google's User Messaging Platform (UMP) SDK in conjunction with Google AdMob:
-                <ul>
-                    <li><strong>Europe (EEA, UK, and Switzerland):</strong> Users in the European Economic Area (EEA), the United Kingdom, and Switzerland are presented with a consent prompt to review and manage their preferences for personalized advertising and data processing by Google and its advertising partners.</li>
-                    <li><strong>US State Privacy Regulations:</strong> Users in applicable US states (including California under CPRA/CCPA, Texas, Virginia, Colorado, and other jurisdictions with similar state privacy laws) are provided with options to opt out of the sale or sharing of personal information and targeted advertising.</li>
-                    <li><strong>Managing Preferences Anytime:</strong> Users in applicable regions can review, change, or withdraw their consent, or opt out of data sale or sharing at any time via the in-app <strong>"Ad Privacy Settings"</strong> option.</li>
-                </ul>
-            </li>
-            <li><strong>Google Play In-App Billing:</strong> Processes one-time purchases for ad removal. Financial payment transactions are handled directly and securely by Google Play. We do not receive or process your payment card numbers.</li>
-        </ul>
+      <h2>3. Third-Party Services and Advertising</h2>
+      <p>While core ledger and cashbook operations are processed 100% locally on your device, LedgerPad utilizes Google Mobile Ads SDK (AdMob) in the free version and Google Play Billing for ad removal:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> Serves banner, native, and interstitial advertisements in the free version. To deliver ads, improve the geographical relevance of ads, measure ad performance, and prevent fraud, Google's AdMob SDK may automatically collect and process advertising identifiers (Google Advertising ID / AAID), IP addresses and approximate location derived therefrom, device information (model, OS version, carrier, etc.), and app interaction/diagnostic data in compliance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a> and your regional consent preferences.</li>
+        <li><strong>Ad Privacy &amp; Consent Management (Google User Messaging Platform / UMP):</strong> To comply with regional privacy regulations, LedgerPad uses Google's User Messaging Platform (UMP) SDK in conjunction with Google AdMob:
+          <ul>
+            <li><strong>Europe (EEA, UK, and Switzerland):</strong> Users in the European Economic Area (EEA), the United Kingdom, and Switzerland are presented with a consent prompt to review and manage their preferences for personalized advertising and data processing by Google and its advertising partners.</li>
+            <li><strong>US State Privacy Regulations:</strong> Users in applicable US states (including California under CPRA/CCPA, Texas, Virginia, Colorado, and other jurisdictions with similar state privacy laws) are provided with options to opt out of the sale or sharing of personal information and targeted advertising.</li>
+            <li><strong>Managing Preferences Anytime:</strong> Users in applicable regions can review, change, or withdraw their consent, or opt out of data sale or sharing at any time via the in-app <strong>"Ad Privacy Settings"</strong> option.</li>
+          </ul>
+        </li>
+        <li><strong>Google Play In-App Billing:</strong> Processes one-time purchases for ad removal. Financial payment transactions are handled directly and securely by Google Play. We do not receive or store your payment card numbers.</li>
+      </ul>
 
-        <h2>4. Data Backup and Export</h2>
-        <p>Because LedgerPad stores data locally on your device, backup and export functionality (JSON / CSV / PDF) is executed directly on your smartphone via the Android Storage Access Framework. When exported, your backup files are stored only in the destination you select (e.g. your local storage or your personal Google Drive).</p>
+      <h2>4. Data Backup and Export</h2>
+      <p>Because LedgerPad stores data locally on your device, backup and export functionality (JSON / CSV / PDF) is executed directly on your smartphone via the Android Storage Access Framework. When exported, your backup files are stored only in the destination you select (e.g. your local storage or your personal Google Drive).</p>
 
-        <h2>5. Children's Privacy</h2>
-        <p>LedgerPad is intended for shop owners and business operators. We do not knowingly collect personal information from children under the age of 13.</p>
+      <h2>5. Children's Privacy</h2>
+      <p>LedgerPad is intended for shop owners and business operators. We do not knowingly collect personal information from children under the age of 13.</p>
 
-        <h2>6. Changes to This Privacy Policy</h2>
-        <p>We may update our Privacy Policy periodically. Any modifications will be posted directly to this web page with an updated revision date.</p>
+      <h2>6. Changes to This Privacy Policy</h2>
+      <p>We may update our Privacy Policy periodically. Any modifications will be posted directly to this web page with an updated revision date.</p>
 
-        <h2>7. Contact Us</h2>
-        <p>If you have any questions or feedback regarding this Privacy Policy, please contact the developer via GitHub Issues at: <a href="https://github.com/t9star/ledgerpad" target="_blank">https://github.com/t9star/ledgerpad</a>.</p>
+      <h2>7. Contact Us</h2>
+      <p>If you have any questions or feedback regarding this Privacy Policy, please contact the developer via GitHub Issues at: <a href="https://github.com/t9star/ledgerpad" target="_blank" rel="noopener noreferrer">https://github.com/t9star/ledgerpad</a>.</p>
 
-        <div class="footer">
-            &copy; 2026 LedgerPad. All rights reserved.
-        </div>
-    </div>
+      <div class="footer">
+        &copy; 2026 LedgerPad. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 2. JAPANESE -->
+    <section id="content-ja" class="lang-content">
+      <h1>LedgerPad プライバシーポリシー</h1>
+      <div class="badge">100% オフラインファースト &bull; ローカル保存のみ</div>
+      <div class="meta-block">
+        <p><strong>発効日:</strong> 2026年10月8日</p>
+        <p><strong>最終更新日:</strong> 2026年12月30日</p>
+        <p><strong>対象アプリ:</strong> LedgerPad（パッケージ名: <code>jp.tpp.t9s.ledgerpad</code>）</p>
+      </div>
+
+      <h2>1. 概要と基本理念</h2>
+      <p>LedgerPad は、小規模事業主や店舗オーナーが売掛帳および日々の出納帳を管理するために設計されたオフラインファーストのモバイルユーティリティアプリです。当開発者は、お客様の業務上の財務記録および顧客の個人情報が厳格に保護され、お客様自身の完全な管理下に置かれるべきであると信じています。<strong>LedgerPad は開発者のアプリサーバーを一切使用せず、帳簿データや精密な位置情報をインターネット経由で収集、追跡、送信することは一切ありません。</strong>また、本アプリは端末のGPS・位置情報権限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>）を要求しません。</p>
+
+      <h2>2. データの収集および処理</h2>
+      <ul>
+        <li><strong>顧客データおよび取引記録:</strong> お客様が入力したすべての顧客名、電話番号、取引メモ、売掛金額、および出納帳記録は、お使いの端末内のローカルストレージ（SQLite データベース）にのみ保存されます。これらのデータが当開発者のサーバーや第三者のクラウドへ送信されることは決してありません。</li>
+        <li><strong>連絡先へのアクセス:</strong> 「連絡先から選択」機能を使用する場合、本アプリは Android システムの連絡先ピッカーインテントを起動します。本アプリが受け取るのは、お客様が明示的に選択した特定の連絡先の名前および電話番号の自動入力用データのみです。アドレス帳全体に対する継続的な読み取り権限を要求することはありません。</li>
+        <li><strong>生体認証データ:</strong> アプリロックを有効にした場合、Android の BiometricPrompt フレームワークが使用されます。認証処理は端末のハードウェアおよび OS によって完全に処理され、LedgerPad が生体認証情報にアクセスしたり保存したりすることはありません。</li>
+      </ul>
+
+      <h2>3. 第三者サービスおよび広告</h2>
+      <p>帳簿および出納帳の主要機能は 100% お使いの端末上でローカル処理されますが、LedgerPad は無料版における広告配信のために Google Mobile Ads SDK（AdMob）を、広告削除のために Google Play Billing を利用しています。</p>
+      <ul>
+        <li><strong>Google AdMob（Google Mobile Ads SDK）:</strong> 無料版においてバナー広告、ネイティブ広告、およびインタースティシャル広告を配信します。広告の配信、地理的な関連性の向上、広告効果の測定、および不正防止のために、Google の AdMob SDK は、<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a>およびお住まいの地域の同意設定に従って、広告識別子（Google Advertising ID / AAID）、IPアドレスおよびそれに基づくおおよその位置情報、デバイス情報（モデル、OSバージョン、通信キャリア等）、ならびにアプリ操作・診断データを自動的に収集および処理する場合があります。</li>
+        <li><strong>広告プライバシーおよび同意管理（Google User Messaging Platform / UMP）:</strong> 各地域のプライバシー関連法規を遵守するため、LedgerPad は Google AdMob と連携して Google の User Messaging Platform（UMP）SDK を使用しています。
+          <ul>
+            <li><strong>欧州（EEA、英国、およびスイス）:</strong> 欧州経済領域（EEA）、英国、およびスイスのユーザーには、Google およびその広告パートナーによるパーソナライズド広告やデータ処理に関する設定を確認・管理するための同意プロンプトが表示されます。</li>
+            <li><strong>米国各州のプライバシー法規:</strong> 該当する米国各州（カリフォルニア州の CPRA/CCPA、テキサス州、バージニア州、コロラド州、および類似の州プライバシー法を有するその他の法域を含む）のユーザーには、個人情報の販売または共有、およびターゲティング広告をオプトアウトするためのオプションが提供されます。</li>
+            <li><strong>いつでも設定を管理可能:</strong> 対象地域のユーザーは、アプリ内の<strong>「広告プライバシー設定（Ad Privacy Settings）」</strong>オプションから、いつでも同意内容の確認、変更、撤回、またはデータ販売・共有のオプトアウトを行うことができます。</li>
+          </ul>
+        </li>
+        <li><strong>Google Play アプリ内課金（Google Play In-App Billing）:</strong> 広告削除のための買い切り購入を処理します。金銭的な決済取引は Google Play によって直接かつ安全に処理され、当開発者がクレジットカード番号等を受け取ったり保存したりすることはありません。</li>
+      </ul>
+
+      <h2>4. データのバックアップおよびエクスポート</h2>
+      <p>LedgerPad はデータを端末ローカルに保存するため、バックアップおよびエクスポート機能（JSON / CSV / PDF）は Android の Storage Access Framework を通じてスマートフォン上で直接実行されます。エクスポートされたバックアップファイルは、お客様が選択した保存先（ローカルストレージや個人の Google ドライブなど）にのみ保存されます。</p>
+
+      <h2>5. お子様のプライバシー</h2>
+      <p>LedgerPad は店舗オーナーや事業者を対象としています。当開発者が 13歳未満のお子様から意図的に個人情報を収集することはありません。</p>
+
+      <h2>6. 本プライバシーポリシーの変更</h2>
+      <p>当開発者は、本プライバシーポリシーを定期的に更新することがあります。変更がある場合は、更新された改定日とともにこのウェブページに直接掲載されます。</p>
+
+      <h2>7. お問い合わせ</h2>
+      <p>本プライバシーポリシーに関するご質問やご意見がございましたら、GitHub Issues より開発者までご連絡ください：<a href="https://github.com/t9star/ledgerpad" target="_blank" rel="noopener noreferrer">https://github.com/t9star/ledgerpad</a>。</p>
+
+      <div class="footer">
+        &copy; 2026 LedgerPad. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 3. SIMPLIFIED CHINESE -->
+    <section id="content-zh-CN" class="lang-content">
+      <h1>LedgerPad 隐私政策</h1>
+      <div class="badge">100% 离线优先 &bull; 仅本地存储</div>
+      <div class="meta-block">
+        <p><strong>生效日期：</strong> 2026年10月8日</p>
+        <p><strong>最后更新：</strong> 2026年12月30日</p>
+        <p><strong>应用名称：</strong> LedgerPad（包名：<code>jp.tpp.t9s.ledgerpad</code>）</p>
+      </div>
+
+      <h2>1. 概述与核心理念</h2>
+      <p>LedgerPad 是一款专为小微企业店主设计、以离线优先为核心的移动实用工具应用，用于管理赊账账本与每日现金流水账。我们深信您的财务经营记录和客户个人信息应当保持严格私密，并完全由您掌控。<strong>LedgerPad 不设任何开发者应用服务器，也不会通过互联网收集、追踪或传输您的账本数据或精确位置信息。</strong> 本应用不请求设备的 GPS 或位置权限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>）。</p>
+
+      <h2>2. 数据收集与处理</h2>
+      <ul>
+        <li><strong>客户数据与交易记录：</strong> 您输入的所有客户姓名、电话号码、交易备注、赊账金额和现金账簿记录均仅保存在您的本地设备（SQLite 数据库）中。此类数据绝不会发送至我们的服务器或任何第三方云端。</li>
+        <li><strong>通讯录访问：</strong> 如果您使用“从通讯录选择”功能，应用会启动 Android 系统的联系人选择器 Intent。我们仅接收您明确选择用于自动填写姓名和电话号码的特定联系人详情，绝不会请求对您整个通讯录的持续读取权限。</li>
+        <li><strong>生物识别数据：</strong> 若启用应用锁，应用将调用 Android BiometricPrompt 框架。身份验证完全由您的设备硬件和操作系统处理，LedgerPad 绝不会访问或存储您的生物识别凭据。</li>
+      </ul>
+
+      <h2>3. 第三方服务与广告</h2>
+      <p>尽管核心账本和现金账簿操作 100% 在您的设备本地处理，但 LedgerPad 在免费版中使用了 Google Mobile Ads SDK（AdMob），并使用 Google Play Billing 处理去广告内购：</p>
+      <ul>
+        <li><strong>Google AdMob（Google Mobile Ads SDK）：</strong> 用于在免费版中展示横幅广告、原生广告和插页式广告。为投放广告、提升广告的地理位置相关性、衡量广告效果及防止欺诈，Google 的 AdMob SDK 可能会依据 <a href="https://policies.google.com/privacy?hl=zh-CN" target="_blank" rel="noopener noreferrer">Google 隐私政策</a> 及您所在地区的同意偏好设置，自动收集并处理广告标识符（Google Advertising ID / AAID）、IP 地址及由此推算的大致位置、设备信息（型号、操作系统版本、运营商等）以及应用交互和诊断数据。</li>
+        <li><strong>广告隐私与同意管理（Google User Messaging Platform / UMP）：</strong> 为遵守各地区的隐私法规，LedgerPad 结合 Google AdMob 使用了 Google 的 User Messaging Platform（UMP）SDK：
+          <ul>
+            <li><strong>欧洲（EEA、英国和瑞士）：</strong> 欧洲经济区（EEA）、英国和瑞士的用户将看到同意提示，用于查看并管理 Google 及其广告合作伙伴开展个性化广告和数据处理的偏好设置。</li>
+            <li><strong>美国各州隐私法规：</strong> 适用美国各州隐私法律地区（包括加利福尼亚州 CPRA/CCPA、得克萨斯州、弗吉尼亚州、科罗拉多州及其他具有类似州隐私法的司法管辖区）的用户，将获提供选择退出出售或共享个人信息及定向广告的选项。</li>
+            <li><strong>随时管理偏好：</strong> 适用地区的用户可随时通过应用内的<strong>“广告隐私设置（Ad Privacy Settings）”</strong>选项查看、更改或撤回同意，或选择退出数据出售或共享。</li>
+          </ul>
+        </li>
+        <li><strong>Google Play 应用内结算：</strong> 用于处理去广告的一次性购买交易。金融支付交易由 Google Play 直接且安全地处理，我们不会接收或存储您的支付卡号。</li>
+      </ul>
+
+      <h2>4. 数据备份与导出</h2>
+      <p>由于 LedgerPad 将数据存储在您的设备本地，备份与导出功能（JSON / CSV / PDF）会通过 Android 存储访问框架直接在您的智能手机上执行。导出后，您的备份文件仅保存在您选择的目标位置（例如本地存储或您的个人 Google 云端硬盘）。</p>
+
+      <h2>5. 儿童隐私</h2>
+      <p>LedgerPad 面向店主与商业经营者设计。我们不会故意向 13 岁以下的儿童收集个人信息。</p>
+
+      <h2>6. 本隐私政策的变更</h2>
+      <p>我们可能会定期更新本隐私政策。任何修改都将直接发布在此网页上，并更新修订日期。</p>
+
+      <h2>7. 联系我们</h2>
+      <p>如果您对本隐私政策有任何疑问或反馈，请通过 GitHub Issues 联系开发者：<a href="https://github.com/t9star/ledgerpad" target="_blank" rel="noopener noreferrer">https://github.com/t9star/ledgerpad</a>。</p>
+
+      <div class="footer">
+        &copy; 2026 LedgerPad. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 4. TRADITIONAL CHINESE -->
+    <section id="content-zh-TW" class="lang-content">
+      <h1>LedgerPad 隱私權政策</h1>
+      <div class="badge">100% 離線優先 &bull; 僅本機儲存</div>
+      <div class="meta-block">
+        <p><strong>生效日期：</strong> 2026年10月8日</p>
+        <p><strong>最後更新：</strong> 2026年12月30日</p>
+        <p><strong>應用程式：</strong> LedgerPad（套件名稱：<code>jp.tpp.t9s.ledgerpad</code>）</p>
+      </div>
+
+      <h2>1. 概述與核心理念</h2>
+      <p>LedgerPad 是一款專為小型商家店主設計、以離線優先為原則的行動實用應用程式，用於管理賒帳帳本與每日現金出納帳。我們深信您的財務營業紀錄與客戶個人資訊應保持嚴格私密，並完全由您掌控。<strong>LedgerPad 不設任何開發者應用程式伺服器，亦不會透過網際網路收集、追蹤或傳輸您的帳本資料或精確位置資訊。</strong> 本應用程式不會要求裝置的 GPS 或位置權限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>）。</p>
+
+      <h2>2. 資料收集與處理</h2>
+      <ul>
+        <li><strong>客戶資料與交易紀錄：</strong> 您輸入的所有客戶姓名、電話號碼、交易備註、賒帳金額及現金帳簿紀錄，皆僅儲存於您的本機裝置（SQLite 資料庫）。此類資料絕不會傳送至我們的伺服器或任何第三方雲端。</li>
+        <li><strong>聯絡人存取：</strong> 當您使用「從聯絡人選取」功能時，本應用程式會啟動 Android 系統的聯絡人選擇器 Intent。我們僅接收您明確選取以自動填入姓名與電話號碼的特定聯絡人資訊，絕不要求對您整個通訊錄的持續讀取權限。</li>
+        <li><strong>生物辨識資料：</strong> 若啟用應用程式鎖定功能，將採用 Android BiometricPrompt 架構。身分驗證完全由您的裝置硬體與作業系統處理，LedgerPad 絕不存取或儲存您的生物辨識憑證。</li>
+      </ul>
+
+      <h2>3. 第三方服務與廣告</h2>
+      <p>儘管核心帳本與現金出納功能 100% 於您的裝置本機處理，LedgerPad 在免費版中使用了 Google Mobile Ads SDK（AdMob），並使用 Google Play Billing 處理移除廣告購買：</p>
+      <ul>
+        <li><strong>Google AdMob（Google Mobile Ads SDK）：</strong> 在免費版中提供橫幅廣告、原生廣告與插頁式廣告。為了投放廣告、提升廣告的地理位置相關性、衡量廣告成效及防範詐欺，Google 的 AdMob SDK 可能會依據 <a href="https://policies.google.com/privacy?hl=zh-TW" target="_blank" rel="noopener noreferrer">Google 隱私權政策</a> 及您所在地區的同意偏好設定，自動收集並處理廣告識別碼（Google Advertising ID / AAID）、IP 位址及據此推算的約略位置、裝置資訊（型號、作業系統版本、電信業者等），以及應用程式互動與診斷資料。</li>
+        <li><strong>廣告隱私權與同意管理（Google User Messaging Platform / UMP）：</strong> 為遵守各地區隱私法規，LedgerPad 搭配 Google AdMob 使用 Google 的 User Messaging Platform（UMP）SDK：
+          <ul>
+            <li><strong>歐洲（EEA、英國與瑞士）：</strong> 位於歐洲經濟區（EEA）、英國及瑞士的使用者將會看到同意提示，以檢視並管理 Google 及其廣告合作夥伴進行個人化廣告與資料處理的偏好設定。</li>
+            <li><strong>美國各州隱私法規：</strong> 位於適用美國各州隱私法律地區（包括加州 CPRA/CCPA、德州、維吉尼亞州、科羅拉多州及其他具有類似州隱私法之司法管轄區）的使用者，皆享有選擇退出個人資訊出售或分享及目標式廣告的選項。</li>
+            <li><strong>隨時管理偏好設定：</strong> 適用地區的使用者可隨時透過應用程式內的<strong>「廣告隱私設定（Ad Privacy Settings）」</strong>選項，檢視、變更或撤回同意，或選擇退出資料出售或分享。</li>
+          </ul>
+        </li>
+        <li><strong>Google Play 應用程式內結帳：</strong> 處理移除廣告的一次性購買。金融付款交易係由 Google Play 直接且安全地處理，我們不會接收或儲存您的付款卡號。</li>
+      </ul>
+
+      <h2>4. 資料備份與匯出</h2>
+      <p>由於 LedgerPad 將資料儲存在您的裝置本機，備份與匯出功能（JSON / CSV / PDF）係透過 Android 儲存空間存取架構直接在您的智慧型手機上執行。匯出後，您的備份檔案僅會儲存於您所選擇的目的地（例如本機儲存空間或您的個人 Google 雲端硬碟）。</p>
+
+      <h2>5. 兒童隱私權</h2>
+      <p>LedgerPad 專為商家店主與營運人員設計。我們不會故意向 13 歲以下的兒童收集個人資訊。</p>
+
+      <h2>6. 本隱私權政策的變更</h2>
+      <p>我們可能會定期更新本隱私權政策。任何修改都將直接發布於本網頁並更新修訂日期。</p>
+
+      <h2>7. 聯絡我們</h2>
+      <p>若您對本隱私權政策有任何疑問或意見回饋，請透過 GitHub Issues 聯絡開發者：<a href="https://github.com/t9star/ledgerpad" target="_blank" rel="noopener noreferrer">https://github.com/t9star/ledgerpad</a>。</p>
+
+      <div class="footer">
+        &copy; 2026 LedgerPad. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 5. KOREAN -->
+    <section id="content-ko" class="lang-content">
+      <h1>LedgerPad 개인정보 처리방침</h1>
+      <div class="badge">100% 오프라인 우선 &bull; 로컬 저장 전용</div>
+      <div class="meta-block">
+        <p><strong>시행일:</strong> 2026년 10월 8일</p>
+        <p><strong>최종 수정일:</strong> 2026년 12월 30일</p>
+        <p><strong>애플리케이션:</strong> LedgerPad (패키지: <code>jp.tpp.t9s.ledgerpad</code>)</p>
+      </div>
+
+      <h2>1. 개요 및 핵심 철학</h2>
+      <p>LedgerPad는 소상공인 및 매장 운영자가 외상 장부와 일일 현금출납부를 관리할 수 있도록 설계된 오프라인 우선 모바일 유틸리티 앱입니다. 당사는 귀하의 재무 영업 기록과 고객의 개인정보가 철저히 비공개로 유지되며 귀하의 완전한 통제하에 있어야 한다고 믿습니다. <strong>LedgerPad는 개발자 애플리케이션 서버 없이 작동하며, 인터넷을 통해 귀하의 장부 데이터나 정밀 위치 정보를 수집, 추적 또는 전송하지 않습니다.</strong> 또한 앱은 기기의 GPS/위치 권한(<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>)을 요청하지 않습니다.</p>
+
+      <h2>2. 데이터 수집 및 처리</h2>
+      <ul>
+        <li><strong>고객 데이터 및 거래 내역:</strong> 귀하가 입력한 모든 고객 이름, 전화번호, 거래 메모, 외상 금액 및 현금출납부 기록은 귀하의 로컬 기기(SQLite 데이터베이스)에만 저장됩니다. 이 데이터는 당사의 서버나 제3자 클라우드로 전송되지 않습니다.</li>
+        <li><strong>연락처 접근:</strong> "연락처에서 선택" 기능을 사용하면 앱은 Android 시스템 연락처 선택기 인텐트를 실행합니다. 당사는 이름과 전화번호를 자동 입력하기 위해 귀하가 명시적으로 선택한 특정 연락처 정보만 수신합니다. 전체 주소록에 대한 지속적인 읽기 권한은 요청하지 않습니다.</li>
+        <li><strong>생체 인식 데이터:</strong> 활성화 시 앱 잠금에는 Android BiometricPrompt 프레임워크가 사용됩니다. 인증은 기기의 하드웨어와 운영체제에 의해 전적으로 처리되며, LedgerPad는 귀하의 생체 인식 자격 증명에 접근하거나 이를 저장하지 않습니다.</li>
+      </ul>
+
+      <h2>3. 제3자 서비스 및 광고</h2>
+      <p>핵심 장부 및 출납부 작업은 기기 내에서 100% 로컬로 처리되지만, LedgerPad는 무료 버전에서 Google Mobile Ads SDK(AdMob)를, 광고 제거를 위해 Google Play 결제를 활용합니다.</p>
+      <ul>
+        <li><strong>Google AdMob(Google Mobile Ads SDK):</strong> 무료 버전에서 배너, 네이티브 및 전면 광고를 제공합니다. 광고 게재, 지역적 관련성 향상, 광고 성과 측정 및 사기 방지를 위해 Google의 AdMob SDK는 <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a> 및 귀하의 지역별 동의 설정에 따라 광고 식별자(Google Advertising ID / AAID), IP 주소 및 이에 기반한 대략적인 위치 정보, 기기 정보(모델, OS 버전, 통신사 등) 및 앱 상호작용/진단 데이터를 자동으로 수집하고 처리할 수 있습니다.</li>
+        <li><strong>광고 개인정보 보호 및 동의 관리(Google User Messaging Platform / UMP):</strong> 지역별 개인정보 보호 규정을 준수하기 위해 LedgerPad는 Google AdMob과 함께 Google의 User Messaging Platform(UMP) SDK를 사용합니다.
+          <ul>
+            <li><strong>유럽(EEA, 영국 및 스위스):</strong> 유럽경제지역(EEA), 영국 및 스위스 사용자에게는 Google 및 광고 파트너의 맞춤형 광고 및 데이터 처리에 대한 기본 설정을 검토하고 관리할 수 있는 동의 프롬프트가 표시됩니다.</li>
+            <li><strong>미국 주별 개인정보 보호 규정:</strong> 해당 미국 주(CPRA/CCPA에 따른 캘리포니아, 텍사스, 버지니아, 콜로라도 및 유사한 주 개인정보 보호법을 시행하는 기타 관할권 포함)의 사용자에게는 개인정보 판매 또는 공유 및 타겟 광고를 거부(opt-out)할 수 있는 옵션이 제공됩니다.</li>
+            <li><strong>언제든지 설정 관리:</strong> 해당 지역의 사용자는 앱 내 <strong>"광고 개인정보 설정(Ad Privacy Settings)"</strong> 옵션을 통해 언제든지 동의를 검토, 변경 또는 철회하거나 데이터 판매 또는 공유를 거부할 수 있습니다.</li>
+          </ul>
+        </li>
+        <li><strong>Google Play 인앱 결제:</strong> 광고 제거를 위한 일회성 구매를 처리합니다. 금융 결제 거래는 Google Play에서 직접 안전하게 처리하며, 당사는 귀하의 결제 카드 번호를 수신하거나 저장하지 않습니다.</li>
+      </ul>
+
+      <h2>4. 데이터 백업 및 내보내기</h2>
+      <p>LedgerPad는 기기 로컬에 데이터를 저장하므로 백업 및 내보내기 기능(JSON / CSV / PDF)은 Android Storage Access Framework를 통해 스마트폰에서 직접 실행됩니다. 내보낸 백업 파일은 귀하가 선택한 대상(예: 로컬 저장소 또는 개인 Google Drive)에만 저장됩니다.</p>
+
+      <h2>5. 아동의 개인정보 보호</h2>
+      <p>LedgerPad는 매장 운영자 및 사업자를 대상으로 합니다. 당사는 만 13세 미만 아동으로부터 고의로 개인정보를 수집하지 않습니다.</p>
+
+      <h2>6. 본 개인정보 처리방침의 변경</h2>
+      <p>당사는 주기적으로 개인정보 처리방침을 업데이트할 수 있습니다. 모든 수정 사항은 업데이트된 개정일과 함께 이 웹페이지에 직접 게시됩니다.</p>
+
+      <h2>7. 문의하기</h2>
+      <p>본 개인정보 처리방침에 대해 질문이나 의견이 있는 경우 GitHub Issues를 통해 개발자에게 문의해 주십시오: <a href="https://github.com/t9star/ledgerpad" target="_blank" rel="noopener noreferrer">https://github.com/t9star/ledgerpad</a>.</p>
+
+      <div class="footer">
+        &copy; 2026 LedgerPad. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 6. SPANISH -->
+    <section id="content-es" class="lang-content">
+      <h1>Política de Privacidad de LedgerPad</h1>
+      <div class="badge">100% Offline-First &bull; Solo almacenamiento local</div>
+      <div class="meta-block">
+        <p><strong>Fecha de entrada en vigor:</strong> 8 de octubre de 2026</p>
+        <p><strong>Última actualización:</strong> 30 de diciembre de 2026</p>
+        <p><strong>Aplicación:</strong> LedgerPad (Paquete: <code>jp.tpp.t9s.ledgerpad</code>)</p>
+      </div>
+
+      <h2>1. Descripción general y filosofía principal</h2>
+      <p>LedgerPad es una aplicación móvil de utilidad offline-first diseñada para que propietarios de pequeños comercios gestionen libros de crédito y libros de caja diarios. Creemos que sus registros financieros comerciales y la información personal de sus clientes deben permanecer estrictamente privados y bajo su control total. <strong>LedgerPad funciona sin servidores de aplicaciones del desarrollador y no recopila, rastrea ni transmite sus datos contables ni su ubicación precisa por Internet.</strong> La Aplicación no solicita permisos de GPS o ubicación del dispositivo (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>).</p>
+
+      <h2>2. Recopilación y tratamiento de datos</h2>
+      <ul>
+        <li><strong>Datos de clientes y transacciones:</strong> Todos los nombres de clientes, números de teléfono, notas de transacciones, importes de crédito y registros de caja introducidos por usted se guardan exclusivamente en su dispositivo local (base de datos SQLite). Estos datos nunca se envían a nuestros servidores ni a ninguna nube de terceros.</li>
+        <li><strong>Acceso a contactos:</strong> Si utiliza la función "Elegir de Contactos", la aplicación inicia el selector de contactos del sistema Android. Solo recibimos los datos de contacto específicos que usted seleccione explícitamente para autocompletar el nombre y el número de teléfono. NO solicitamos acceso de lectura continuo a toda su libreta de direcciones.</li>
+        <li><strong>Datos biométricos:</strong> Si se activa, el bloqueo de la aplicación utiliza el marco Android BiometricPrompt. La autenticación es gestionada íntegramente por el hardware y el sistema operativo de su dispositivo. LedgerPad nunca accede ni almacena sus credenciales biométricas.</li>
+      </ul>
+
+      <h2>3. Servicios de terceros y publicidad</h2>
+      <p>Aunque las operaciones principales de contabilidad y libro de caja se procesan 100% de forma local en su dispositivo, LedgerPad utiliza Google Mobile Ads SDK (AdMob) en la versión gratuita y Google Play Billing para eliminar los anuncios:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> Muestra anuncios de banner, nativos e intersticiales en la versión gratuita. Para entregar anuncios, mejorar su relevancia geográfica, medir su rendimiento y prevenir el fraude, el SDK de AdMob de Google puede recopilar y procesar automáticamente identificadores publicitarios (Google Advertising ID / AAID), direcciones IP y la ubicación aproximada derivada de ellas, información del dispositivo (modelo, versión del SO, operador, etc.) y datos de interacción/diagnóstico de la aplicación, de conformidad con la <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a> y sus preferencias regionales de consentimiento.</li>
+        <li><strong>Privacidad publicitaria y gestión del consentimiento (Google User Messaging Platform / UMP):</strong> Para cumplir con las normativas regionales de privacidad, LedgerPad utiliza el SDK de User Messaging Platform (UMP) de Google junto con Google AdMob:
+          <ul>
+            <li><strong>Europa (EEE, Reino Unido y Suiza):</strong> A los usuarios del Espacio Económico Europeo (EEE), el Reino Unido y Suiza se les presenta un aviso de consentimiento para revisar y gestionar sus preferencias sobre la publicidad personalizada y el tratamiento de datos por parte de Google y sus socios publicitarios.</li>
+            <li><strong>Normativas de privacidad estatales de EE. UU.:</strong> A los usuarios de los estados aplicables de EE. UU. (incluidos California bajo CPRA/CCPA, Texas, Virginia, Colorado y otras jurisdicciones con leyes estatales de privacidad similares) se les proporcionan opciones para oponerse a la venta o el intercambio de información personal y a la publicidad dirigida.</li>
+            <li><strong>Gestión de preferencias en cualquier momento:</strong> Los usuarios en regiones aplicables pueden revisar, cambiar o retirar su consentimiento, u oponerse a la venta o intercambio de datos en cualquier momento mediante la opción <strong>"Ad Privacy Settings"</strong> (Configuración de privacidad de anuncios) dentro de la aplicación.</li>
+          </ul>
+        </li>
+        <li><strong>Facturación integrada de Google Play:</strong> Procesa compras únicas para eliminar los anuncios. Las transacciones de pago financiero son gestionadas directa y seguramente por Google Play. No recibimos ni almacenamos los números de su tarjeta de pago.</li>
+      </ul>
+
+      <h2>4. Copia de seguridad y exportación de datos</h2>
+      <p>Dado que LedgerPad almacena los datos localmente en su dispositivo, la funcionalidad de copia de seguridad y exportación (JSON / CSV / PDF) se ejecuta directamente en su teléfono inteligente mediante el Storage Access Framework de Android. Al exportarlos, sus archivos de respaldo se almacenan únicamente en el destino que usted seleccione (por ejemplo, su almacenamiento local o su Google Drive personal).</p>
+
+      <h2>5. Privacidad de los menores</h2>
+      <p>LedgerPad está destinado a propietarios de comercios y operadores de negocios. No recopilamos deliberadamente información personal de menores de 13 años.</p>
+
+      <h2>6. Cambios en esta Política de Privacidad</h2>
+      <p>Podemos actualizar nuestra Política de Privacidad periódicamente. Cualquier modificación se publicará directamente en esta página web con una fecha de revisión actualizada.</p>
+
+      <h2>7. Contacto</h2>
+      <p>Si tiene alguna pregunta o comentario respecto a esta Política de Privacidad, póngase en contacto con el desarrollador a través de GitHub Issues en: <a href="https://github.com/t9star/ledgerpad" target="_blank" rel="noopener noreferrer">https://github.com/t9star/ledgerpad</a>.</p>
+
+      <div class="footer">
+        &copy; 2026 LedgerPad. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 7. PORTUGUESE -->
+    <section id="content-pt" class="lang-content">
+      <h1>Política de Privacidade do LedgerPad</h1>
+      <div class="badge">100% Offline-First &bull; Apenas armazenamento local</div>
+      <div class="meta-block">
+        <p><strong>Data de vigência:</strong> 8 de outubro de 2026</p>
+        <p><strong>Última atualização:</strong> 30 de dezembro de 2026</p>
+        <p><strong>Aplicativo:</strong> LedgerPad (Pacote: <code>jp.tpp.t9s.ledgerpad</code>)</p>
+      </div>
+
+      <h2>1. Visão geral e filosofia central</h2>
+      <p>O LedgerPad é um aplicativo utilitário móvel offline-first projetado para proprietários de pequenas lojas gerenciarem livros de fiado/crédito e livros-caixa diários. Acreditamos que seus registros financeiros comerciais e as informações pessoais dos clientes devem permanecer estritamente privados e sob seu controle total. <strong>O LedgerPad opera com zero servidores de aplicativos do desenvolvedor e não coleta, rastreia ou transmite seus dados contábeis ou localização precisa pela internet.</strong> O Aplicativo não solicita permissões de GPS/localização do dispositivo (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>).</p>
+
+      <h2>2. Coleta e processamento de dados</h2>
+      <ul>
+        <li><strong>Dados de clientes e transações:</strong> Todos os nomes de clientes, números de telefone, notas de transação, valores de crédito e registros de livro-caixa inseridos por você são salvos exclusivamente no seu dispositivo local (banco de dados SQLite). Esses dados nunca são enviados para nossos servidores ou para qualquer nuvem de terceiros.</li>
+        <li><strong>Acesso aos contatos:</strong> Se você usar o recurso "Escolher dos Contatos", o aplicativo iniciará a intent do seletor de contatos do sistema Android. Recebemos apenas os detalhes específicos do contato que você selecionar explicitamente para preencher automaticamente o nome e o número de telefone. NÃO solicitamos acesso contínuo de leitura a toda a sua agenda de endereços.</li>
+        <li><strong>Dados biométricos:</strong> Se ativado, o bloqueio do aplicativo usa a estrutura Android BiometricPrompt. A autenticação é tratada inteiramente pelo hardware e pelo sistema operacional do seu dispositivo. O LedgerPad nunca acessa ou armazena suas credenciais biométricas.</li>
+      </ul>
+
+      <h2>3. Serviços de terceiros e publicidade</h2>
+      <p>Embora as operações principais de livro-razão e livro-caixa sejam processadas 100% localmente no seu dispositivo, o LedgerPad utiliza o Google Mobile Ads SDK (AdMob) na versão gratuita e o Google Play Billing para remoção de anúncios:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> Exibe anúncios em banner, nativos e intersticiais na versão gratuita. Para exibir anúncios, melhorar sua relevância geográfica, medir seu desempenho e prevenir fraudes, o SDK da AdMob do Google pode coletar e processar automaticamente identificadores de publicidade (Google Advertising ID / AAID), endereços IP e localização aproximada derivada deles, informações do dispositivo (modelo, versão do SO, operadora etc.) e dados de interação/diagnóstico do aplicativo, em conformidade com a <a href="https://policies.google.com/privacy?hl=pt" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a> e suas preferências regionais de consentimento.</li>
+        <li><strong>Privacidade de anúncios e gerenciamento de consentimento (Google User Messaging Platform / UMP):</strong> Para cumprir os regulamentos regionais de privacidade, o LedgerPad usa o SDK User Messaging Platform (UMP) do Google em conjunto com o Google AdMob:
+          <ul>
+            <li><strong>Europa (EEE, Reino Unido e Suíça):</strong> Usuários no Espaço Econômico Europeu (EEE), Reino Unido e Suíça recebem um aviso de consentimento para revisar e gerenciar suas preferências de publicidade personalizada e processamento de dados pelo Google e seus parceiros de publicidade.</li>
+            <li><strong>Regulamentações estaduais de privacidade dos EUA:</strong> Usuários em estados aplicáveis dos EUA (incluindo Califórnia sob CPRA/CCPA, Texas, Virgínia, Colorado e outras jurisdições com leis estaduais de privacidade semelhantes) recebem opções para optar por sair da venda ou compartilhamento de informações pessoais e de publicidade direcionada.</li>
+            <li><strong>Gerenciamento de preferências a qualquer momento:</strong> Usuários em regiões aplicáveis podem revisar, alterar ou retirar seu consentimento, ou optar por não participar da venda ou compartilhamento de dados a qualquer momento por meio da opção <strong>"Ad Privacy Settings"</strong> (Configurações de privacidade de anúncios) no aplicativo.</li>
+          </ul>
+        </li>
+        <li><strong>Faturamento no aplicativo do Google Play:</strong> Processa compras únicas para remoção de anúncios. As transações de pagamento financeiro são tratadas direta e seguramente pelo Google Play. Não recebemos nem armazenamos os números do seu cartão de pagamento.</li>
+      </ul>
+
+      <h2>4. Backup e exportação de dados</h2>
+      <p>Como o LedgerPad armazena dados localmente no seu dispositivo, a funcionalidade de backup e exportação (JSON / CSV / PDF) é executada diretamente no seu smartphone por meio do Android Storage Access Framework. Quando exportados, seus arquivos de backup são armazenados apenas no destino selecionado por você (por exemplo, seu armazenamento local ou seu Google Drive pessoal).</p>
+
+      <h2>5. Privacidade infantil</h2>
+      <p>O LedgerPad destina-se a proprietários de lojas e operadores de negócios. Não coletamos intencionalmente informações pessoais de crianças menores de 13 anos.</p>
+
+      <h2>6. Alterações nesta Política de Privacidade</h2>
+      <p>Podemos atualizar nossa Política de Privacidade periodicamente. Quaisquer modificações serão publicadas diretamente nesta página da web com uma data de revisão atualizada.</p>
+
+      <h2>7. Contato</h2>
+      <p>Se você tiver dúvidas ou comentários sobre esta Política de Privacidade, entre em contato com o desenvolvedor via GitHub Issues em: <a href="https://github.com/t9star/ledgerpad" target="_blank" rel="noopener noreferrer">https://github.com/t9star/ledgerpad</a>.</p>
+
+      <div class="footer">
+        &copy; 2026 LedgerPad. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 8. FRENCH -->
+    <section id="content-fr" class="lang-content">
+      <h1>Politique de Confidentialité de LedgerPad</h1>
+      <div class="badge">100% Hors ligne d'abord &bull; Stockage local uniquement</div>
+      <div class="meta-block">
+        <p><strong>Date d'entrée en vigueur :</strong> 8 octobre 2026</p>
+        <p><strong>Dernière mise à jour :</strong> 30 décembre 2026</p>
+        <p><strong>Application :</strong> LedgerPad (Paquet : <code>jp.tpp.t9s.ledgerpad</code>)</p>
+      </div>
+
+      <h2>1. Aperçu et philosophie fondamentale</h2>
+      <p>LedgerPad est une application utilitaire mobile conçue en priorité pour fonctionner hors ligne, destinée aux propriétaires de petits commerces pour gérer leurs livres de crédit et leurs livres de caisse quotidiens. Nous pensons que vos registres financiers professionnels et les informations personnelles de vos clients doivent rester strictement privés et sous votre contrôle total. <strong>LedgerPad fonctionne sans aucun serveur applicatif du développeur et ne collecte, ne suit ni ne transmet vos données comptables ou votre position précise sur Internet.</strong> L'application ne demande pas les autorisations GPS/de localisation de l'appareil (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>).</p>
+
+      <h2>2. Collecte et traitement des données</h2>
+      <ul>
+        <li><strong>Données clients et transactions :</strong> Tous les noms de clients, numéros de téléphone, notes de transaction, montants de crédit et écritures de caisse saisis par vous sont enregistrés exclusivement sur votre appareil local (base de données SQLite). Ces données ne sont jamais envoyées à nos serveurs ni à aucun cloud tiers.</li>
+        <li><strong>Accès aux contacts :</strong> Si vous utilisez la fonction « Choisir dans les contacts », l'application lance l'intent du sélecteur de contacts système d'Android. Nous recevons uniquement les coordonnées spécifiques que vous sélectionnez explicitement pour remplir automatiquement le nom et le numéro de téléphone. Nous ne demandons PAS d'accès en lecture continu à l'ensemble de votre carnet d'adresses.</li>
+        <li><strong>Données biométriques :</strong> S'il est activé, le verrouillage de l'application utilise le framework Android BiometricPrompt. L'authentification est entièrement gérée par le matériel et le système d'exploitation de votre appareil. LedgerPad n'accède jamais à vos identifiants biométriques ni ne les stocke.</li>
+      </ul>
+
+      <h2>3. Services tiers et publicité</h2>
+      <p>Bien que les opérations principales de grand livre et de livre de caisse soient traitées à 100 % localement sur votre appareil, LedgerPad utilise le SDK Google Mobile Ads (AdMob) dans la version gratuite et Google Play Billing pour la suppression des publicités :</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK) :</strong> Diffuse des bannières, des annonces natives et des annonces interstitielles dans la version gratuite. Pour diffuser des annonces, améliorer leur pertinence géographique, mesurer leurs performances et prévenir la fraude, le SDK AdMob de Google peut collecter et traiter automatiquement les identifiants publicitaires (Google Advertising ID / AAID), les adresses IP et la localisation approximative qui en découle, les informations sur l'appareil (modèle, version du système d'exploitation, opérateur, etc.) ainsi que les données d'interaction et de diagnostic de l'application, conformément aux <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener noreferrer">Règles de confidentialité de Google</a> et à vos préférences régionales de consentement.</li>
+        <li><strong>Confidentialité publicitaire et gestion du consentement (Google User Messaging Platform / UMP) :</strong> Afin de se conformer aux réglementations régionales en matière de confidentialité, LedgerPad utilise le SDK User Messaging Platform (UMP) de Google conjointement avec Google AdMob :
+          <ul>
+            <li><strong>Europe (EEE, Royaume-Uni et Suisse) :</strong> Les utilisateurs de l'Espace économique européen (EEE), du Royaume-Uni et de la Suisse reçoivent une invite de consentement pour examiner et gérer leurs préférences en matière de publicité personnalisée et de traitement des données par Google et ses partenaires publicitaires.</li>
+            <li><strong>Réglementations de confidentialité des États américains :</strong> Les utilisateurs des États américains concernés (notamment la Californie au titre de la CPRA/CCPA, le Texas, la Virginie, le Colorado et d'autres juridictions dotées de lois étatiques similaires) disposent d'options pour refuser la vente ou le partage d'informations personnelles et la publicité ciblée.</li>
+            <li><strong>Gestion des préférences à tout moment :</strong> Les utilisateurs des régions concernées peuvent consulter, modifier ou retirer leur consentement, ou s'opposer à la vente ou au partage des données à tout moment via l'option <strong>« Ad Privacy Settings »</strong> (Paramètres de confidentialité des annonces) dans l'application.</li>
+          </ul>
+        </li>
+        <li><strong>Facturation intégrée Google Play :</strong> Traite les achats uniques pour la suppression des publicités. Les transactions de paiement financier sont gérées directement et en toute sécurité par Google Play. Nous ne recevons ni ne stockons vos numéros de carte bancaire.</li>
+      </ul>
+
+      <h2>4. Sauvegarde et exportation des données</h2>
+      <p>Étant donné que LedgerPad stocke les données localement sur votre appareil, les fonctionnalités de sauvegarde et d'exportation (JSON / CSV / PDF) sont exécutées directement sur votre smartphone via l'Android Storage Access Framework. Lorsqu'ils sont exportés, vos fichiers de sauvegarde sont stockés uniquement à l'emplacement que vous sélectionnez (par exemple, votre stockage local ou votre Google Drive personnel).</p>
+
+      <h2>5. Confidentialité des enfants</h2>
+      <p>LedgerPad est destiné aux commerçants et exploitants d'entreprises. Nous ne collectons pas sciemment d'informations personnelles auprès d'enfants de moins de 13 ans.</p>
+
+      <h2>6. Modifications de cette Politique de Confidentialité</h2>
+      <p>Nous pouvons mettre à jour notre Politique de Confidentialité périodiquement. Toute modification sera publiée directement sur cette page Web avec une date de révision mise à jour.</p>
+
+      <h2>7. Nous contacter</h2>
+      <p>Si vous avez des questions ou des commentaires concernant la présente Politique de Confidentialité, veuillez contacter le développeur via GitHub Issues à l'adresse : <a href="https://github.com/t9star/ledgerpad" target="_blank" rel="noopener noreferrer">https://github.com/t9star/ledgerpad</a>.</p>
+
+      <div class="footer">
+        &copy; 2026 LedgerPad. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 9. GERMAN -->
+    <section id="content-de" class="lang-content">
+      <h1>Datenschutzerklärung für LedgerPad</h1>
+      <div class="badge">100 % Offline-First &bull; Nur lokale Speicherung</div>
+      <div class="meta-block">
+        <p><strong>Datum des Inkrafttretens:</strong> 8. Oktober 2026</p>
+        <p><strong>Zuletzt aktualisiert:</strong> 30. Dezember 2026</p>
+        <p><strong>Anwendung:</strong> LedgerPad (Paket: <code>jp.tpp.t9s.ledgerpad</code>)</p>
+      </div>
+
+      <h2>1. Überblick und Grundprinzipien</h2>
+      <p>LedgerPad ist eine Offline-First-Mobilanwendung für Inhaber kleiner Geschäfte zur Verwaltung von Kreditbüchern und täglichen Kassenbüchern. Wir sind überzeugt, dass Ihre geschäftlichen Finanzaufzeichnungen und die personenbezogenen Daten Ihrer Kunden streng vertraulich bleiben und Ihrer vollständigen Kontrolle unterliegen sollten. <strong>LedgerPad arbeitet komplett ohne Anwendungsserver des Entwicklers und erhebt, verfolgt oder übermittelt Ihre Buchungsdaten oder Ihren genauen Standort nicht über das Internet.</strong> Die App fordert keine GPS- oder Standortberechtigungen des Geräts an (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>).</p>
+
+      <h2>2. Datenerhebung und -verarbeitung</h2>
+      <ul>
+        <li><strong>Kundendaten &amp; Transaktionen:</strong> Alle von Ihnen eingegebenen Kundennamen, Telefonnummern, Transaktionsnotizen, Kreditbeträge und Kassenbuchaufzeichnungen werden ausschließlich lokal auf Ihrem Gerät (SQLite-Datenbank) gespeichert. Diese Daten werden niemals an unsere Server oder an Clouds von Drittanbietern gesendet.</li>
+        <li><strong>Zugriff auf Kontakte:</strong> Wenn Sie die Funktion „Aus Kontakten wählen“ nutzen, startet die App den System-Kontaktauswahl-Intent von Android. Wir erhalten lediglich die konkreten Kontaktdaten, die Sie ausdrücklich auswählen, um Namen und Telefonnummer automatisch auszufüllen. Wir fordern KEINEN dauerhaften Lesezugriff auf Ihr gesamtes Adressbuch an.</li>
+        <li><strong>Biometrische Daten:</strong> Falls aktiviert, nutzt die App-Sperre das Android-BiometricPrompt-Framework. Die Authentifizierung erfolgt vollständig durch die Hardware und das Betriebssystem Ihres Geräts. LedgerPad greift niemals auf Ihre biometrischen Zugangsdaten zu und speichert diese nicht.</li>
+      </ul>
+
+      <h2>3. Dienste von Drittanbietern und Werbung</h2>
+      <p>Während die zentralen Hauptbuch- und Kassenbuchfunktionen zu 100 % lokal auf Ihrem Gerät verarbeitet werden, nutzt LedgerPad in der kostenlosen Version das Google Mobile Ads SDK (AdMob) und für die Entfernung von Werbung Google Play Billing:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> Dient der Anzeige von Banner-, Native- und Interstitial-Werbung in der kostenlosen Version. Um Anzeigen auszuliefern, deren geografische Relevanz zu verbessern, die Anzeigenleistung zu messen und Betrug zu verhindern, kann das AdMob-SDK von Google automatisch Werbekennungen (Google Advertising ID / AAID), IP-Adressen und daraus abgeleiteten ungefähren Standort, Geräteinformationen (Modell, Betriebssystemversion, Mobilfunkanbieter usw.) sowie App-Interaktions-/Diagnosedaten gemäß der <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a> und Ihren regionalen Einwilligungseinstellungen erheben und verarbeiten.</li>
+        <li><strong>Anzeigen-Datenschutz &amp; Einwilligungsverwaltung (Google User Messaging Platform / UMP):</strong> Zur Einhaltung regionaler Datenschutzbestimmungen verwendet LedgerPad in Verbindung mit Google AdMob das User Messaging Platform (UMP) SDK von Google:
+          <ul>
+            <li><strong>Europa (EWR, Vereinigtes Königreich und Schweiz):</strong> Nutzern im Europäischen Wirtschaftsraum (EWR), im Vereinigten Königreich und in der Schweiz wird eine Einwilligungsabfrage angezeigt, um ihre Einstellungen für personalisierte Werbung und die Datenverarbeitung durch Google und seine Werbepartner zu überprüfen und zu verwalten.</li>
+            <li><strong>Datenschutzgesetze der US-Bundesstaaten:</strong> Nutzern in den jeweiligen US-Bundesstaaten (einschließlich Kalifornien gemäß CPRA/CCPA, Texas, Virginia, Colorado und anderer Rechtsordnungen mit ähnlichen einzelstaatlichen Datenschutzgesetzen) werden Optionen bereitgestellt, um dem Verkauf oder der Weitergabe personenbezogener Daten sowie zielgerichteter Werbung zu widersprechen.</li>
+            <li><strong>Einstellungen jederzeit verwalten:</strong> Nutzer in den betreffenden Regionen können ihre Einwilligung jederzeit über die In-App-Option <strong>„Ad Privacy Settings“</strong> (Anzeigen-Datenschutzeinstellungen) überprüfen, ändern oder widerrufen oder dem Verkauf bzw. der Weitergabe von Daten widersprechen.</li>
+          </ul>
+        </li>
+        <li><strong>Google Play In-App-Abrechnung:</strong> Verarbeitet einmalige Käufe zur Entfernung von Werbung. Finanzielle Zahlungstransaktionen werden direkt und sicher über Google Play abgewickelt. Wir erhalten oder speichern Ihre Zahlungskartennummern nicht.</li>
+      </ul>
+
+      <h2>4. Datensicherung und -export</h2>
+      <p>Da LedgerPad Daten lokal auf Ihrem Gerät speichert, wird die Sicherungs- und Exportfunktion (JSON / CSV / PDF) direkt auf Ihrem Smartphone über das Android Storage Access Framework ausgeführt. Beim Export werden Ihre Sicherungsdateien ausschließlich an dem von Ihnen gewählten Zielort (z. B. Ihrem lokalen Speicher oder Ihrem persönlichen Google Drive) gespeichert.</p>
+
+      <h2>5. Datenschutz für Kinder</h2>
+      <p>LedgerPad richtet sich an Ladenbesitzer und Gewerbetreibende. Wir erheben wissentlich keine personenbezogenen Daten von Kindern unter 13 Jahren.</p>
+
+      <h2>6. Änderungen dieser Datenschutzerklärung</h2>
+      <p>Wir können unsere Datenschutzerklärung regelmäßig aktualisieren. Alle Änderungen werden direkt auf dieser Webseite mit einem aktualisierten Überarbeitungsdatum veröffentlicht.</p>
+
+      <h2>7. Kontakt</h2>
+      <p>Wenn Sie Fragen oder Feedback zu dieser Datenschutzerklärung haben, kontaktieren Sie den Entwickler bitte über GitHub Issues unter: <a href="https://github.com/t9star/ledgerpad" target="_blank" rel="noopener noreferrer">https://github.com/t9star/ledgerpad</a>.</p>
+
+      <div class="footer">
+        &copy; 2026 LedgerPad. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 10. INDONESIAN -->
+    <section id="content-id" class="lang-content">
+      <h1>Kebijakan Privasi untuk LedgerPad</h1>
+      <div class="badge">100% Offline-First &bull; Hanya Penyimpanan Lokal</div>
+      <div class="meta-block">
+        <p><strong>Tanggal Berlaku:</strong> 8 Oktober 2026</p>
+        <p><strong>Terakhir Diperbarui:</strong> 30 Desember 2026</p>
+        <p><strong>Aplikasi:</strong> LedgerPad (Paket: <code>jp.tpp.t9s.ledgerpad</code>)</p>
+      </div>
+
+      <h2>1. Gambaran Umum dan Filosofi Utama</h2>
+      <p>LedgerPad adalah aplikasi utilitas seluler offline-first yang dirancang bagi pemilik toko usaha kecil untuk mengelola buku catatan kredit/piutang dan buku kas harian. Kami percaya bahwa catatan keuangan bisnis Anda dan informasi pribadi pelanggan harus tetap sangat rahasia dan berada sepenuhnya di bawah kendali Anda. <strong>LedgerPad beroperasi tanpa server aplikasi pengembang sama sekali dan tidak mengumpulkan, melacak, atau mengirimkan data buku besar Anda maupun lokasi persis Anda melalui internet.</strong> Aplikasi tidak meminta izin GPS/lokasi perangkat (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>).</p>
+
+      <h2>2. Pengumpulan dan Pemrosesan Data</h2>
+      <ul>
+        <li><strong>Data Pelanggan &amp; Transaksi:</strong> Semua nama pelanggan, nomor telepon, catatan transaksi, jumlah kredit, dan catatan buku kas yang Anda masukkan disimpan secara eksklusif di perangkat lokal Anda (basis data SQLite). Data ini tidak pernah dikirim ke server kami atau cloud pihak ketiga mana pun.</li>
+        <li><strong>Akses Kontak:</strong> Jika Anda menggunakan fitur "Pilih dari Kontak", aplikasi akan meluncurkan intent pemilih kontak sistem Android. Kami hanya menerima detail kontak tertentu yang secara eksplisit Anda pilih untuk mengisi otomatis nama dan nomor telepon. Kami TIDAK meminta akses baca berkelanjutan ke seluruh buku alamat Anda.</li>
+        <li><strong>Data Biometrik:</strong> Jika diaktifkan, penguncian aplikasi menggunakan kerangka kerja Android BiometricPrompt. Autentikasi ditangani sepenuhnya oleh perangkat keras dan sistem operasi perangkat Anda. LedgerPad tidak pernah mengakses atau menyimpan kredensial biometrik Anda.</li>
+      </ul>
+
+      <h2>3. Layanan Pihak Ketiga dan Periklanan</h2>
+      <p>Meskipun pengoperasian utama buku besar dan buku kas diproses 100% secara lokal di perangkat Anda, LedgerPad menggunakan Google Mobile Ads SDK (AdMob) pada versi gratis dan Google Play Billing untuk penghapusan iklan:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> Menyajikan iklan banner, native, dan interstisial pada versi gratis. Untuk menayangkan iklan, meningkatkan relevansi geografis iklan, mengukur kinerja iklan, dan mencegah penipuan, SDK AdMob Google dapat secara otomatis mengumpulkan dan memproses pengidentifikasi iklan (Google Advertising ID / AAID), alamat IP beserta perkiraan lokasi yang diturunkan darinya, informasi perangkat (model, versi OS, operator, dll.), serta data interaksi/diagnostik aplikasi sesuai dengan <a href="https://policies.google.com/privacy?hl=id" target="_blank" rel="noopener noreferrer">Kebijakan Privasi Google</a> dan preferensi persetujuan regional Anda.</li>
+        <li><strong>Privasi Iklan &amp; Manajemen Persetujuan (Google User Messaging Platform / UMP):</strong> Untuk mematuhi peraturan privasi regional, LedgerPad menggunakan SDK User Messaging Platform (UMP) Google bersama dengan Google AdMob:
+          <ul>
+            <li><strong>Eropa (EEA, Inggris Raya, dan Swiss):</strong> Pengguna di Wilayah Ekonomi Eropa (EEA), Inggris Raya, dan Swiss ditampilkan perintah persetujuan untuk meninjau dan mengelola preferensi mereka terkait iklan yang dipersonalisasi serta pemrosesan data oleh Google dan mitra iklannya.</li>
+            <li><strong>Peraturan Privasi Negara Bagian AS:</strong> Pengguna di negara bagian AS yang berlaku (termasuk California di bawah CPRA/CCPA, Texas, Virginia, Colorado, dan yurisdiksi lain dengan undang-undang privasi negara bagian serupa) diberikan opsi untuk memilih keluar dari penjualan atau pembagian informasi pribadi dan iklan bertarget.</li>
+            <li><strong>Mengelola Preferensi Kapan Saja:</strong> Pengguna di wilayah yang berlaku dapat meninjau, mengubah, atau menarik persetujuan mereka, atau memilih keluar dari penjualan atau pembagian data kapan saja melalui opsi <strong>"Ad Privacy Settings"</strong> (Pengaturan Privasi Iklan) di dalam aplikasi.</li>
+          </ul>
+        </li>
+        <li><strong>Penagihan Dalam Aplikasi Google Play:</strong> Memproses pembelian satu kali untuk penghapusan iklan. Transaksi pembayaran keuangan ditangani secara langsung dan aman oleh Google Play. Kami tidak menerima atau menyimpan nomor kartu pembayaran Anda.</li>
+      </ul>
+
+      <h2>4. Pencadangan dan Ekspor Data</h2>
+      <p>Karena LedgerPad menyimpan data secara lokal di perangkat Anda, fungsionalitas pencadangan dan ekspor (JSON / CSV / PDF) dijalankan langsung di smartphone Anda melalui Android Storage Access Framework. Saat diekspor, file cadangan Anda hanya disimpan di tujuan yang Anda pilih (misalnya penyimpanan lokal Anda atau Google Drive pribadi Anda).</p>
+
+      <h2>5. Privasi Anak</h2>
+      <p>LedgerPad ditujukan untuk pemilik toko dan pelaku usaha. Kami tidak secara sadar mengumpulkan informasi pribadi dari anak-anak di bawah usia 13 tahun.</p>
+
+      <h2>6. Perubahan pada Kebijakan Privasi Ini</h2>
+      <p>Kami dapat memperbarui Kebijakan Privasi kami secara berkala. Setiap modifikasi akan dipublikasikan langsung ke halaman web ini dengan tanggal revisi yang diperbarui.</p>
+
+      <h2>7. Hubungi Kami</h2>
+      <p>Jika Anda memiliki pertanyaan atau masukan mengenai Kebijakan Privasi ini, silakan hubungi pengembang melalui GitHub Issues di: <a href="https://github.com/t9star/ledgerpad" target="_blank" rel="noopener noreferrer">https://github.com/t9star/ledgerpad</a>.</p>
+
+      <div class="footer">
+        &copy; 2026 LedgerPad. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 11. HINDI -->
+    <section id="content-hi" class="lang-content">
+      <h1>LedgerPad के लिए गोपनीयता नीति</h1>
+      <div class="badge">100% ऑफ़लाइन-प्रथम &bull; केवल स्थानीय भंडारण</div>
+      <div class="meta-block">
+        <p><strong>प्रभावी तिथि:</strong> 8 अक्टूबर 2026</p>
+        <p><strong>अंतिम अपडेट:</strong> 30 दिसंबर 2026</p>
+        <p><strong>एप्लिकेशन:</strong> LedgerPad (पैकेज: <code>jp.tpp.t9s.ledgerpad</code>)</p>
+      </div>
+
+      <h2>1. अवलोकन और मुख्य दर्शन</h2>
+      <p>LedgerPad छोटे व्यवसाय के दुकान मालिकों के लिए क्रेडिट बहीखाता और दैनिक रोकड़ बही प्रबंधित करने हेतु डिज़ाइन किया गया एक ऑफ़लाइन-प्रथम मोबाइल उपयोगिता एप्लिकेशन है। हमारा मानना है कि आपके व्यावसायिक वित्तीय रिकॉर्ड और ग्राहकों की व्यक्तिगत जानकारी पूरी तरह से निजी और आपके पूर्ण नियंत्रण में रहनी चाहिए। <strong>LedgerPad शून्य डेवलपर एप्लिकेशन सर्वर के साथ संचालित होता है और इंटरनेट पर आपके बहीखाता डेटा या सटीक स्थान को एकत्र, ट्रैक या प्रेषित नहीं करता है।</strong> ऐप डिवाइस के GPS/स्थान अनुमतियों (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) का अनुरोध नहीं करता है।</p>
+
+      <h2>2. डेटा संग्रह और प्रसंस्करण</h2>
+      <ul>
+        <li><strong>ग्राहक डेटा और लेनदेन:</strong> आपके द्वारा दर्ज किए गए सभी ग्राहक नाम, फ़ोन नंबर, लेनदेन नोट्स, क्रेडिट राशियाँ और रोकड़ बही रिकॉर्ड विशेष रूप से आपके स्थानीय डिवाइस (SQLite डेटाबेस) पर सहेजे जाते हैं। यह डेटा कभी भी हमारे सर्वर या किसी तृतीय-पक्ष क्लाउड पर नहीं भेजा जाता है।</li>
+        <li><strong>संपर्क पहुंच:</strong> यदि आप "संपर्कों से चुनें" सुविधा का उपयोग करते हैं, तो ऐप Android का सिस्टम संपर्क पिकर इंटेंट लॉन्च करता है। हम केवल वही विशिष्ट संपर्क विवरण प्राप्त करते हैं जिन्हें आप नाम और फ़ोन नंबर स्वतः भरने के लिए स्पष्ट रूप से चुनते हैं। हम आपकी संपूर्ण पता पुस्तिका तक निरंतर पढ़ने की पहुंच का अनुरोध नहीं करते हैं।</li>
+        <li><strong>बायोमेट्रिक डेटा:</strong> यदि सक्षम किया जाता है, तो ऐप लॉकिंग Android BiometricPrompt फ्रेमवर्क का उपयोग करती है। प्रमाणीकरण पूरी तरह से आपके डिवाइस हार्डवेयर और ऑपरेटिंग सिस्टम द्वारा नियंत्रित किया जाता है। LedgerPad कभी भी आपके बायोमेट्रिक क्रेडेंशियल्स तक पहुंच नहीं बनाता या उन्हें संग्रहीत नहीं करता।</li>
+      </ul>
+
+      <h2>3. तृतीय-पक्ष सेवाएं और विज्ञापन</h2>
+      <p>जबकि मुख्य बहीखाता और रोकड़ बही संचालन आपके डिवाइस पर 100% स्थानीय रूप से संसाधित किए जाते हैं, LedgerPad मुफ़्त संस्करण में Google Mobile Ads SDK (AdMob) और विज्ञापन हटाने के लिए Google Play Billing का उपयोग करता है:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> मुफ़्त संस्करण में बैनर, नेटिव और इंटरस्टीशियल विज्ञापन दिखाता है। विज्ञापन वितरित करने, विज्ञापनों की भौगोलिक प्रासंगिकता में सुधार करने, विज्ञापन प्रदर्शन मापने और धोखाधड़ी रोकने के लिए, Google का AdMob SDK <a href="https://policies.google.com/privacy?hl=hi" target="_blank" rel="noopener noreferrer">Google की गोपनीयता नीति</a> और आपकी क्षेत्रीय सहमति प्राथमिकताओं के अनुपालन में विज्ञापन पहचानकर्ता (Google Advertising ID / AAID), IP पते और उससे प्राप्त अनुमानित स्थान, डिवाइस जानकारी (मॉडल, OS संस्करण, कैरियर आदि) तथा ऐप इंटरैक्शन/डायग्नोस्टिक डेटा को स्वचालित रूप से एकत्र और संसाधित कर सकता है।</li>
+        <li><strong>विज्ञापन गोपनीयता और सहमति प्रबंधन (Google User Messaging Platform / UMP):</strong> क्षेत्रीय गोपनीयता विनियमों का पालन करने के लिए, LedgerPad Google AdMob के साथ Google के User Messaging Platform (UMP) SDK का उपयोग करता है:
+          <ul>
+            <li><strong>यूरोप (EEA, यूके और स्विट्जरलैंड):</strong> यूरोपीय आर्थिक क्षेत्र (EEA), यूनाइटेड किंगडम और स्विट्जरलैंड के उपयोगकर्ताओं को Google और उसके विज्ञापन भागीदारों द्वारा वैयक्तिकृत विज्ञापन और डेटा प्रसंस्करण के लिए अपनी प्राथमिकताओं की समीक्षा करने और उन्हें प्रबंधित करने हेतु सहमति संकेत दिखाया जाता है।</li>
+            <li><strong>अमेरिकी राज्य गोपनीयता विनियम:</strong> लागू अमेरिकी राज्यों (जिनमें CPRA/CCPA के तहत कैलिफ़ोर्निया, टेक्सास, वर्जीनिया, कोलोराडो और समान राज्य गोपनीयता कानूनों वाले अन्य क्षेत्राधिकार शामिल हैं) के उपयोगकर्ताओं को व्यक्तिगत जानकारी की बिक्री या साझाकरण तथा लक्षित विज्ञापन से बाहर निकलने (opt-out) के विकल्प प्रदान किए जाते हैं।</li>
+            <li><strong>किसी भी समय प्राथमिकताओं का प्रबंधन:</strong> लागू क्षेत्रों के उपयोगकर्ता किसी भी समय इन-ऐप <strong>"Ad Privacy Settings"</strong> (विज्ञापन गोपनीयता सेटिंग्स) विकल्प के माध्यम से अपनी सहमति की समीक्षा कर सकते हैं, उसे बदल सकते हैं या वापस ले सकते हैं, या डेटा बिक्री या साझाकरण से बाहर निकल सकते हैं।</li>
+          </ul>
+        </li>
+        <li><strong>Google Play इन-ऐप बिलिंग:</strong> विज्ञापन हटाने के लिए एकमुश्त खरीदारी की प्रक्रिया करता है। वित्तीय भुगतान लेनदेन सीधे और सुरक्षित रूप से Google Play द्वारा संभाले जाते हैं। हम आपके भुगतान कार्ड नंबर प्राप्त या संग्रहीत नहीं करते हैं।</li>
+      </ul>
+
+      <h2>4. डेटा बैकअप और निर्यात</h2>
+      <p>चूंकि LedgerPad आपके डिवाइस पर स्थानीय रूप से डेटा संग्रहीत करता है, इसलिए बैकअप और निर्यात कार्यक्षमता (JSON / CSV / PDF) Android Storage Access Framework के माध्यम से सीधे आपके स्मार्टफोन पर निष्पादित होती है। निर्यात किए जाने पर, आपकी बैकअप फ़ाइलें केवल आपके द्वारा चुने गए गंतव्य (जैसे आपका स्थानीय भंडारण या आपका व्यक्तिगत Google Drive) में संग्रहीत की जाती हैं।</p>
+
+      <h2>5. बच्चों की गोपनीयता</h2>
+      <p>LedgerPad दुकान मालिकों और व्यवसाय संचालकों के लिए है। हम जानबूझकर 13 वर्ष से कम आयु के बच्चों से व्यक्तिगत जानकारी एकत्र नहीं करते हैं।</p>
+
+      <h2>6. इस गोपनीयता नीति में परिवर्तन</h2>
+      <p>हम समय-समय पर अपनी गोपनीयता नीति अपडेट कर सकते हैं। कोई भी संशोधन अद्यतन संशोधन तिथि के साथ सीधे इस वेब पृष्ठ पर पोस्ट किया जाएगा।</p>
+
+      <h2>7. हमसे संपर्क करें</h2>
+      <p>यदि इस गोपनीयता नीति के संबंध में आपके कोई प्रश्न या प्रतिक्रिया है, तो कृपया GitHub Issues के माध्यम से डेवलपर से संपर्क करें: <a href="https://github.com/t9star/ledgerpad" target="_blank" rel="noopener noreferrer">https://github.com/t9star/ledgerpad</a>।</p>
+
+      <div class="footer">
+        &copy; 2026 LedgerPad. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 12. FILIPINO -->
+    <section id="content-fil" class="lang-content">
+      <h1>Patakaran sa Privacy para sa LedgerPad</h1>
+      <div class="badge">100% Offline-First &bull; Lokal na Imbakan Lamang</div>
+      <div class="meta-block">
+        <p><strong>Petsa ng Pagkakabisa:</strong> Oktubre 8, 2026</p>
+        <p><strong>Huling Na-update:</strong> Disyembre 30, 2026</p>
+        <p><strong>Application:</strong> LedgerPad (Package: <code>jp.tpp.t9s.ledgerpad</code>)</p>
+      </div>
+
+      <h2>1. Pangkalahatang-ideya at Pangunahing Pilosopiya</h2>
+      <p>Ang LedgerPad ay isang offline-first na mobile utility application na idinisenyo para sa mga may-ari ng maliliit na tindahan upang pamahalaan ang mga credit ledger (listahan ng utang) at pang-araw-araw na cashbook. Naniniwala kami na ang iyong mga pinansyal na talaan ng negosyo at personal na impormasyon ng customer ay dapat manatiling mahigpit na pribado at nasa ilalim ng iyong ganap na kontrol. <strong>Gumagana ang LedgerPad nang walang anumang application server ng developer at hindi nangongolekta, sumusubaybay, o nagpapadala ng iyong data ng ledger o eksaktong lokasyon sa internet.</strong> Hindi humihingi ang App ng mga pahintulot sa GPS/lokasyon ng device (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>).</p>
+
+      <h2>2. Pangongolekta at Pagproseso ng Data</h2>
+      <ul>
+        <li><strong>Data ng Customer at Mga Transaksyon:</strong> Lahat ng pangalan ng customer, numero ng telepono, tala sa transaksyon, halaga ng utang, at tala sa cashbook na inilagay mo ay nakaimbak lamang sa iyong lokal na device (SQLite database). Ang data na ito ay hindi kailanman ipinapadala sa aming mga server o sa anumang third-party cloud.</li>
+        <li><strong>Access sa Mga Contact:</strong> Kung gagamitin mo ang feature na "Pumili mula sa Mga Contact", ilulunsad ng app ang system contact picker intent ng Android. Tinatanggap lamang namin ang mga partikular na detalye ng contact na malinaw mong pinili upang awtomatikong punan ang pangalan at numero ng telepono. HINDI kami humihingi ng tuloy-tuloy na read access sa iyong buong address book.</li>
+        <li><strong>Biometric Data:</strong> Kung naka-enable, ginagamit ng pag-lock ng app ang framework ng Android BiometricPrompt. Ang pagpapatotoo ay ganap na pinangangasiwaan ng hardware at operating system ng iyong device. Hindi kailanman ina-access o iniimbak ng LedgerPad ang iyong mga biometric credential.</li>
+      </ul>
+
+      <h2>3. Mga Serbisyo ng Third-Party at Pag-advertise</h2>
+      <p>Bagama't ang mga pangunahing operasyon ng ledger at cashbook ay pinoproseso nang 100% nang lokal sa iyong device, ginagamit ng LedgerPad ang Google Mobile Ads SDK (AdMob) sa libreng bersyon at Google Play Billing para sa pagtanggal ng ad:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> Naghahatid ng mga banner, native, at interstitial na advertisement sa libreng bersyon. Upang makapaghatid ng mga ad, mapabuti ang heograpikal na kaugnayan ng mga ad, masukat ang performance ng ad, at maiwasan ang panloloko, maaaring awtomatikong mangolekta at magproseso ang AdMob SDK ng Google ng mga advertising identifier (Google Advertising ID / AAID), mga IP address at tinatayang lokasyon na nagmula rito, impormasyon ng device (modelo, bersyon ng OS, carrier, atbp.), at data ng interaksyon/diagnostic ng app bilang pagsunod sa <a href="https://policies.google.com/privacy?hl=fil" target="_blank" rel="noopener noreferrer">Patakaran sa Privacy ng Google</a> at sa iyong mga panrehiyong kagustuhan sa pahintulot.</li>
+        <li><strong>Privacy sa Ad at Pamamahala ng Pahintulot (Google User Messaging Platform / UMP):</strong> Upang sumunod sa mga panrehiyong regulasyon sa privacy, ginagamit ng LedgerPad ang User Messaging Platform (UMP) SDK ng Google kasama ng Google AdMob:
+          <ul>
+            <li><strong>Europe (EEA, UK, at Switzerland):</strong> Ang mga user sa European Economic Area (EEA), United Kingdom, at Switzerland ay pinapapakitaan ng prompt ng pahintulot upang suriin at pamahalaan ang kanilang mga kagustuhan para sa naka-personalize na pag-advertise at pagproseso ng data ng Google at ng mga partner nito sa pag-advertise.</li>
+            <li><strong>Mga Regulasyon sa Privacy ng Estado sa US:</strong> Ang mga user sa mga naaangkop na estado sa US (kabilang ang California sa ilalim ng CPRA/CCPA, Texas, Virginia, Colorado, at iba pang hurisdiksyon na may katulad na mga batas sa privacy ng estado) ay binibigyan ng mga opsyon upang mag-opt out sa pagbebenta o pagbabahagi ng personal na impormasyon at naka-target na pag-advertise.</li>
+            <li><strong>Pamamahala ng Mga Kagustuhan Anumang Oras:</strong> Ang mga user sa mga naaangkop na rehiyon ay maaaring suriin, baguhin, o bawiin ang kanilang pahintulot, o mag-opt out sa pagbebenta o pagbabahagi ng data anumang oras sa pamamagitan ng opsyong <strong>"Ad Privacy Settings"</strong> sa loob ng app.</li>
+          </ul>
+        </li>
+        <li><strong>Google Play In-App Billing:</strong> Nagpoproseso ng mga minsanang pagbili para sa pagtanggal ng ad. Ang mga transaksyon sa pinansyal na pagbabayad ay direkta at ligtas na pinangangasiwaan ng Google Play. Hindi namin natatanggap o iniimbak ang mga numero ng iyong card sa pagbabayad.</li>
+      </ul>
+
+      <h2>4. Pag-backup at Pag-export ng Data</h2>
+      <p>Dahil lokal na iniimbak ng LedgerPad ang data sa iyong device, ang paggana ng pag-backup at pag-export (JSON / CSV / PDF) ay direktang isinasagawa sa iyong smartphone sa pamamagitan ng Android Storage Access Framework. Kapag na-export, ang iyong mga backup file ay iniimbak lamang sa destinasyong pipiliin mo (hal. ang iyong lokal na imbakan o ang iyong personal na Google Drive).</p>
+
+      <h2>5. Privacy ng Mga Bata</h2>
+      <p>Ang LedgerPad ay nakalaan para sa mga may-ari ng tindahan at operator ng negosyo. Hindi kami sinasadyang nangongolekta ng personal na impormasyon mula sa mga batang wala pang 13 taong gulang.</p>
+
+      <h2>6. Mga Pagbabago sa Patakaran sa Privacy na Ito</h2>
+      <p>Maaari naming i-update ang aming Patakaran sa Privacy paminsan-minsan. Anumang mga pagbabago ay direktang ipo-post sa web page na ito nang may na-update na petsa ng rebisyon.</p>
+
+      <h2>7. Makipag-ugnayan sa Amin</h2>
+      <p>Kung mayroon kang anumang tanong o feedback hinggil sa Patakaran sa Privacy na ito, mangyaring makipag-ugnayan sa developer sa pamamagitan ng GitHub Issues sa: <a href="https://github.com/t9star/ledgerpad" target="_blank" rel="noopener noreferrer">https://github.com/t9star/ledgerpad</a>.</p>
+
+      <div class="footer">
+        &copy; 2026 LedgerPad. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 13. VIETNAMESE -->
+    <section id="content-vi" class="lang-content">
+      <h1>Chính sách quyền riêng tư cho LedgerPad</h1>
+      <div class="badge">100% Ưu tiên ngoại tuyến &bull; Chỉ lưu trữ cục bộ</div>
+      <div class="meta-block">
+        <p><strong>Ngày có hiệu lực:</strong> 8 tháng 10, 2026</p>
+        <p><strong>Cập nhật lần cuối:</strong> 30 tháng 12, 2026</p>
+        <p><strong>Ứng dụng:</strong> LedgerPad (Gói: <code>jp.tpp.t9s.ledgerpad</code>)</p>
+      </div>
+
+      <h2>1. Tổng quan và triết lý cốt lõi</h2>
+      <p>LedgerPad là một ứng dụng tiện ích di động ưu tiên ngoại tuyến được thiết kế cho các chủ cửa hàng kinh doanh nhỏ quản lý sổ ghi nợ tín dụng và sổ quỹ tiền mặt hàng ngày. Chúng tôi tin rằng hồ sơ tài chính kinh doanh và thông tin cá nhân của khách hàng phải được giữ hoàn toàn riêng tư và nằm dưới sự kiểm soát tuyệt đối của bạn. <strong>LedgerPad hoạt động mà không có bất kỳ máy chủ ứng dụng nào của nhà phát triển và không thu thập, theo dõi hay truyền tải dữ liệu sổ sách hoặc vị trí chính xác của bạn qua internet.</strong> Ứng dụng không yêu cầu quyền GPS/vị trí của thiết bị (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>).</p>
+
+      <h2>2. Thu thập và xử lý dữ liệu</h2>
+      <ul>
+        <li><strong>Dữ liệu khách hàng &amp; Giao dịch:</strong> Toàn bộ tên khách hàng, số điện thoại, ghi chú giao dịch, số tiền tín dụng và hồ sơ sổ quỹ tiền mặt do bạn nhập đều được lưu độc quyền trên thiết bị cục bộ của bạn (cơ sở dữ liệu SQLite). Dữ liệu này không bao giờ được gửi đến máy chủ của chúng tôi hay bất kỳ đám mây của bên thứ ba nào.</li>
+        <li><strong>Quyền truy cập danh bạ:</strong> Nếu bạn sử dụng tính năng "Chọn từ Danh bạ", ứng dụng sẽ mở trình chọn danh bạ hệ thống của Android. Chúng tôi chỉ nhận thông tin liên hệ cụ thể mà bạn chủ động chọn để tự động điền tên và số điện thoại. Chúng tôi KHÔNG yêu cầu quyền đọc liên tục toàn bộ sổ địa chỉ của bạn.</li>
+        <li><strong>Dữ liệu sinh trắc học:</strong> Nếu được bật, tính năng khóa ứng dụng sử dụng khung Android BiometricPrompt. Việc xác thực được xử lý hoàn toàn bởi phần cứng và hệ điều hành thiết bị của bạn. LedgerPad không bao giờ truy cập hoặc lưu trữ thông tin xác thực sinh trắc học của bạn.</li>
+      </ul>
+
+      <h2>3. Dịch vụ của bên thứ ba và Quảng cáo</h2>
+      <p>Mặc dù các hoạt động sổ cái và sổ quỹ cốt lõi được xử lý 100% cục bộ trên thiết bị của bạn, LedgerPad sử dụng Google Mobile Ads SDK (AdMob) trong phiên bản miễn phí và Google Play Billing để xóa quảng cáo:</p>
+      <ul>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> Hiển thị quảng cáo biểu ngữ, quảng cáo gốc và quảng cáo xen kẽ trong phiên bản miễn phí. Để phân phối quảng cáo, cải thiện mức độ phù hợp theo vị trí địa lý của quảng cáo, đo lường hiệu quả quảng cáo và ngăn chặn gian lận, SDK AdMob của Google có thể tự động thu thập và xử lý mã nhận dạng quảng cáo (Google Advertising ID / AAID), địa chỉ IP và vị trí gần đúng suy ra từ đó, thông tin thiết bị (mẫu máy, phiên bản hệ điều hành, nhà mạng, v.v.) cùng dữ liệu tương tác/chẩn đoán ứng dụng theo <a href="https://policies.google.com/privacy?hl=vi" target="_blank" rel="noopener noreferrer">Chính sách quyền riêng tư của Google</a> và tùy chọn đồng ý theo khu vực của bạn.</li>
+        <li><strong>Quyền riêng tư quảng cáo &amp; Quản lý sự đồng ý (Google User Messaging Platform / UMP):</strong> Để tuân thủ các quy định về quyền riêng tư theo khu vực, LedgerPad sử dụng SDK User Messaging Platform (UMP) của Google kết hợp với Google AdMob:
+          <ul>
+            <li><strong>Châu Âu (EEA, Vương quốc Anh và Thụy Sĩ):</strong> Người dùng tại Khu vực Kinh tế Châu Âu (EEA), Vương quốc Anh và Thụy Sĩ được hiển thị thông báo xin phép để xem xét và quản lý tùy chọn của họ đối với quảng cáo được cá nhân hóa và việc xử lý dữ liệu bởi Google cùng các đối tác quảng cáo của Google.</li>
+            <li><strong>Quy định quyền riêng tư cấp bang của Hoa Kỳ:</strong> Người dùng tại các bang áp dụng của Hoa Kỳ (bao gồm California theo CPRA/CCPA, Texas, Virginia, Colorado và các khu vực pháp lý khác có luật quyền riêng tư cấp bang tương tự) được cung cấp tùy chọn từ chối việc bán hoặc chia sẻ thông tin cá nhân và quảng cáo nhắm mục tiêu.</li>
+            <li><strong>Quản lý tùy chọn bất cứ lúc nào:</strong> Người dùng tại các khu vực áp dụng có thể xem xét, thay đổi hoặc rút lại sự đồng ý, hoặc từ chối việc bán hay chia sẻ dữ liệu bất cứ lúc nào thông qua tùy chọn <strong>"Ad Privacy Settings"</strong> (Cài đặt quyền riêng tư quảng cáo) trong ứng dụng.</li>
+          </ul>
+        </li>
+        <li><strong>Thanh toán trong ứng dụng Google Play:</strong> Xử lý các giao dịch mua một lần để xóa quảng cáo. Các giao dịch thanh toán tài chính được Google Play xử lý trực tiếp và an toàn. Chúng tôi không nhận hoặc lưu trữ số thẻ thanh toán của bạn.</li>
+      </ul>
+
+      <h2>4. Sao lưu và xuất dữ liệu</h2>
+      <p>Vì LedgerPad lưu trữ dữ liệu cục bộ trên thiết bị của bạn, chức năng sao lưu và xuất dữ liệu (JSON / CSV / PDF) được thực hiện trực tiếp trên điện thoại thông minh của bạn thông qua Android Storage Access Framework. Khi xuất, các tệp sao lưu của bạn chỉ được lưu trữ tại đích đến mà bạn chọn (ví dụ: bộ nhớ cục bộ hoặc Google Drive cá nhân của bạn).</p>
+
+      <h2>5. Quyền riêng tư của trẻ em</h2>
+      <p>LedgerPad dành cho các chủ cửa hàng và người điều hành kinh doanh. Chúng tôi không cố ý thu thập thông tin cá nhân từ trẻ em dưới 13 tuổi.</p>
+
+      <h2>6. Thay đổi đối với Chính sách quyền riêng tư này</h2>
+      <p>Chúng tôi có thể cập nhật Chính sách quyền riêng tư định kỳ. Mọi sửa đổi sẽ được đăng trực tiếp trên trang web này kèm theo ngày sửa đổi được cập nhật.</p>
+
+      <h2>7. Liên hệ với chúng tôi</h2>
+      <p>Nếu bạn có bất kỳ câu hỏi hoặc phản hồi nào về Chính sách quyền riêng tư này, vui lòng liên hệ với nhà phát triển qua GitHub Issues tại: <a href="https://github.com/t9star/ledgerpad" target="_blank" rel="noopener noreferrer">https://github.com/t9star/ledgerpad</a>.</p>
+
+      <div class="footer">
+        &copy; 2026 LedgerPad. All rights reserved.
+      </div>
+    </section>
+  </div>
+
+  <script src="lang-auto.js?v=1"></script>
 </body>
 </html>

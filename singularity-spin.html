@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -46,21 +46,24 @@
         }
         .lang-switcher {
             display: flex;
+            flex-wrap: wrap;
             justify-content: center;
-            gap: 15px;
+            gap: 0.45rem;
             margin-top: 20px;
         }
-        .btn-lang {
+        .lang-btn {
             background: transparent;
             border: 1px solid var(--neon-blue);
             color: var(--neon-blue);
-            padding: 8px 16px;
+            padding: 0.42rem 0.9rem;
             border-radius: 20px;
             cursor: pointer;
+            font-size: 0.82rem;
             font-weight: bold;
             transition: all 0.3s ease;
+            white-space: nowrap;
         }
-        .btn-lang.active, .btn-lang:hover {
+        .lang-btn.active, .lang-btn:hover {
             background: var(--neon-blue);
             color: #000;
             box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
@@ -107,98 +110,41 @@
             font-size: 0.8rem;
             color: var(--text-muted);
         }
-        .lang-section {
+        .lang-content {
             display: none;
         }
-        .lang-section.active {
+        .lang-content.active {
             display: block;
         }
     </style>
 </head>
 <body>
     <div class="container">
-<div style="margin-bottom: 1.5rem;"><a href="index.html" style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; color: #38bdf8; text-decoration: none; font-weight: 500;">← 一覧に戻る / All Policies</a></div>
+        <div style="margin-bottom: 1.5rem;"><a href="index.html" style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; color: #38bdf8; text-decoration: none; font-weight: 500;">&larr; All Policies</a></div>
 
         <header>
             <h1>SINGULARITY SPIN</h1>
             <div class="subtitle">PRIVACY POLICY</div>
-            <div class="lang-switcher">
-                <button class="btn-lang active" onclick="switchLang('ja')">日本語</button>
-                <button class="btn-lang" onclick="switchLang('en')">English</button>
+            <div class="lang-switcher" role="tablist">
+                <button type="button" class="lang-btn active" data-lang="en" role="tab" aria-selected="true">English</button>
+                <button type="button" class="lang-btn" data-lang="ja" role="tab" aria-selected="false">日本語</button>
+                <button type="button" class="lang-btn" data-lang="zh-CN" role="tab" aria-selected="false">简体中文</button>
+                <button type="button" class="lang-btn" data-lang="zh-TW" role="tab" aria-selected="false">繁體中文</button>
+                <button type="button" class="lang-btn" data-lang="ko" role="tab" aria-selected="false">한국어</button>
+                <button type="button" class="lang-btn" data-lang="es" role="tab" aria-selected="false">Español</button>
+                <button type="button" class="lang-btn" data-lang="pt" role="tab" aria-selected="false">Português</button>
+                <button type="button" class="lang-btn" data-lang="fr" role="tab" aria-selected="false">Français</button>
+                <button type="button" class="lang-btn" data-lang="de" role="tab" aria-selected="false">Deutsch</button>
+                <button type="button" class="lang-btn" data-lang="id" role="tab" aria-selected="false">Bahasa Indonesia</button>
+                <button type="button" class="lang-btn" data-lang="hi" role="tab" aria-selected="false">हिन्दी</button>
+                <button type="button" class="lang-btn" data-lang="fil" role="tab" aria-selected="false">Filipino</button>
+                <button type="button" class="lang-btn" data-lang="vi" role="tab" aria-selected="false">Tiếng Việt</button>
             </div>
         </header>
 
         <div class="card">
-            <!-- 日本語セクション -->
-            <div id="lang-ja" class="lang-section active">
-                <h2>プライバシーポリシー</h2>
-                <p>jp.tpp.t9s（以下、「当開発者」といいます）は、モバイルアプリケーション「Singularity Spin」（以下、「本アプリ」といいます）におけるユーザーの情報の取り扱いについて、以下のとおりプライバシーポリシーを定めます。</p>
-
-                <h3>1. 収集する情報および収集方法</h3>
-                <p>本アプリは端末のGPS・位置情報権限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>）を要求せず、当開発者が精密な位置情報を収集・追跡することはありません。本アプリでは、以下のサードパーティ製SDKを利用しており、それぞれの提供元が自動的にユーザーの情報を収集する場合があります。</p>
-                <ul>
-                    <li>
-                        <strong>Google Play Games Services</strong><br>
-                        収集目的: ワールドランキング（リーダーボード）への登録、実績の解除、およびゲーム進捗の保存<br>
-                        収集データ: 匿名ユーザーID、ゲームの進行状況、スコア、実績データ
-                    </li>
-                    <li>
-                        <strong>Google AdMob（Google Mobile Ads SDK）</strong><br>
-                        収集目的: アプリ内広告の配信、広告の地理的な関連性の向上、広告効果測定および不正防止<br>
-                        収集データ: 広告識別子（Google Advertising ID / AAID）、IPアドレスおよびそれに基づくおおよその位置情報（approximate location）、デバイス情報（端末モデル、OSバージョン、通信キャリア等）、アプリ操作・診断データ
-                    </li>
-                    <li>
-                        <strong>広告プライバシー・同意管理（Google User Messaging Platform / UMP）</strong><br>
-                        各地域のプライバシー関連法規を遵守するため、Google AdMob と連携して Google の User Messaging Platform（UMP）SDK を使用しています。<br>
-                        ・欧州（EEA・英国・スイス）: 欧州経済領域（EEA）、英国、およびスイスのユーザーには、Google およびその広告パートナーによるパーソナライズド広告配信やデータ処理に関する同意ダイアログが表示され、同意の有無を選択できます。<br>
-                        ・米国各州のプライバシー法規: カリフォルニア州（CPRA/CCPA）、テキサス州、バージニア州、コロラド州など、該当する米国各州のプライバシー法規が適用される地域のユーザーには、個人情報の「販売」または「共有」、およびターゲティング広告からのオプトアウト（拒否）オプションが提供されます。<br>
-                        ・アプリ内からの設定変更: 対象地域のユーザーは、アプリ内の「広告プライバシー設定（Ad Privacy Settings）」オプションから、いつでも同意内容の確認・変更・撤回、およびデータ販売・共有のオプトアウトを行えます。
-                    </li>
-                </ul>
-
-                <h3>2. 収集情報の利用目的</h3>
-                <p>収集された情報は、ゲーム体験の向上（ランキング表示やゲームの進行状況の保存）および広告の提供にのみ利用され、それ以外の目的には使用されません。</p>
-
-                <h3>3. 個人情報の第三者提供</h3>
-                <p>当開発者は、法令に基づく場合を除き、ユーザーの同意を得ることなく、収集した情報を第三者に提供することはありません。</p>
-
-                <h3>4. サードパーティポリシー</h3>
-                <p>本アプリで使用しているサードパーティのプライバシーポリシーについては、以下のリンクからご確認ください。</p>
-                <ul>
-                    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Play 開発者サービス (Google Play Services)</a></li>
-                    <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google AdMob</a></li>
-                </ul>
-
-                <h3>5. データの削除およびオプトアウト</h3>
-                <p>当開発者はユーザーの個人データを独自に保有・管理していませんが、本アプリが利用するサードパーティサービスにおいて、以下の手順でデータの削除や収集のオプトアウトを行うことができます。</p>
-                <ul>
-                    <li>
-                        <strong>Google Play Games データの削除</strong><br>
-                        ユーザーは、モバイル端末の「Playゲーム」アプリの設定メニュー、またはGoogleアカウントのダッシュボードから、本アプリに関連付けられたゲームデータ（進捗、スコア、実績など）をいつでも完全に削除することができます。
-                    </li>
-                    <li>
-                        <strong>広告識別子（AdID）のオプトアウト</strong><br>
-                        ユーザーは、お使いの端末の設定（Android: 「設定」 > 「Google」 > 「広告」）から、広告IDのリセットやパーソナライズ広告の配信のオプトアウトをいつでも行うことができます。
-                    </li>
-                    <li>
-                        <strong>広告プライバシー設定（Ad Privacy Settings）による同意管理・オプトアウト</strong><br>
-                        対象地域（EEA・英国・スイスおよび該当する米国各州）のユーザーは、アプリ内の「広告プライバシー設定（Ad Privacy Settings）」オプションから、いつでも同意の確認・変更・撤回、および個人情報の販売・共有のオプトアウトを行うことができます。
-                    </li>
-                </ul>
-
-                <h3>6. 免責事項</h3>
-                <p>本アプリの利用によって生じた損害や不利益について、当開発者は一切の責任を負いません。</p>
-
-                <h3>7. プライバシーポリシーの変更</h3>
-                <p>当開発者は、本プライバシーポリシーを必要に応じて変更することがあります。変更されたポリシーは、本ページに掲載された時点で有効になります。</p>
-
-                <h3>8. お問い合わせ</h3>
-                <p>本ポリシーに関するお問い合わせは、アプリストアの開発者連絡先までお願いいたします。</p>
-                <p style="margin-top: 24px; font-size: 0.85rem;">最終更新日: 2026年12月30日</p>
-            </div>
-
-            <!-- 英語セクション -->
-            <div id="lang-en" class="lang-section">
+            <!-- 1. English Section (Default) -->
+            <section id="content-en" class="lang-content active">
                 <h2>Privacy Policy</h2>
                 <p>jp.tpp.t9s (hereinafter referred to as "the Developer") establishes this Privacy Policy regarding the handling of users' information in the mobile application "Singularity Spin" (hereinafter referred to as "the App").</p>
 
@@ -246,7 +192,7 @@
                     </li>
                     <li>
                         <strong>Opting out of Advertising Identifier (AdID)</strong><br>
-                        Users can reset their advertising ID or opt-out of personalized ads at any time via their device settings (Android: "Settings" > "Google" > "Ads").
+                        Users can reset their advertising ID or opt-out of personalized ads at any time via their device settings (Android: "Settings" &gt; "Google" &gt; "Ads").
                     </li>
                     <li>
                         <strong>Ad Privacy Settings (UMP Consent &amp; Opt-Out)</strong><br>
@@ -263,7 +209,823 @@
                 <h3>8. Contact Information</h3>
                 <p>For any inquiries regarding this policy, please contact us via the developer contact information listed on the app store.</p>
                 <p style="margin-top: 24px; font-size: 0.85rem;">Last Updated: December 30, 2026</p>
-            </div>
+            </section>
+
+            <!-- 2. Japanese Section -->
+            <section id="content-ja" class="lang-content">
+                <h2>プライバシーポリシー</h2>
+                <p>jp.tpp.t9s（以下、「当開発者」といいます）は、モバイルアプリケーション「Singularity Spin」（以下、「本アプリ」といいます）におけるユーザーの情報の取り扱いについて、以下のとおりプライバシーポリシーを定めます。</p>
+
+                <h3>1. 収集する情報および収集方法</h3>
+                <p>本アプリは端末のGPS・位置情報権限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>）を要求せず、当開発者が精密な位置情報を収集・追跡することはありません。本アプリでは、以下のサードパーティ製SDKを利用しており、それぞれの提供元が自動的にユーザーの情報を収集する場合があります。</p>
+                <ul>
+                    <li>
+                        <strong>Google Play Games Services</strong><br>
+                        収集目的: ワールドランキング（リーダーボード）への登録、実績の解除、およびゲーム進捗の保存<br>
+                        収集データ: 匿名ユーザーID、ゲームの進行状況、スコア、実績データ
+                    </li>
+                    <li>
+                        <strong>Google AdMob（Google Mobile Ads SDK）</strong><br>
+                        収集目的: アプリ内広告の配信、広告の地理的な関連性の向上、広告効果測定および不正防止<br>
+                        収集データ: 広告識別子（Google Advertising ID / AAID）、IPアドレスおよびそれに基づくおおよその位置情報（approximate location）、デバイス情報（端末モデル、OSバージョン、通信キャリア等）、アプリ操作・診断データ
+                    </li>
+                    <li>
+                        <strong>広告プライバシー・同意管理（Google User Messaging Platform / UMP）</strong><br>
+                        各地域のプライバシー関連法規を遵守するため、Google AdMob と連携して Google の User Messaging Platform（UMP）SDK を使用しています。<br>
+                        ・欧州（EEA・英国・スイス）: 欧州経済領域（EEA）、英国、およびスイスのユーザーには、Google およびその広告パートナーによるパーソナライズド広告配信やデータ処理に関する同意ダイアログが表示され、同意の有無を選択できます。<br>
+                        ・米国各州のプライバシー法規: カリフォルニア州（CPRA/CCPA）、テキサス州、バージニア州、コロラド州など、該当する米国各州のプライバシー法規が適用される地域のユーザーには、個人情報の「販売」または「共有」、およびターゲティング広告からのオプトアウト（拒否）オプションが提供されます。<br>
+                        ・アプリ内からの設定変更: 対象地域のユーザーは、アプリ内の「広告プライバシー設定（Ad Privacy Settings）」オプションから、いつでも同意内容の確認・変更・撤回、およびデータ販売・共有のオプトアウトを行えます。
+                    </li>
+                </ul>
+
+                <h3>2. 収集情報の利用目的</h3>
+                <p>収集された情報は、ゲーム体験の向上（ランキング表示やゲームの進行状況の保存）および広告の提供にのみ利用され、それ以外の目的には使用されません。</p>
+
+                <h3>3. 個人情報の第三者提供</h3>
+                <p>当開発者は、法令に基づく場合を除き、ユーザーの同意を得ることなく、収集した情報を第三者に提供することはありません。</p>
+
+                <h3>4. サードパーティポリシー</h3>
+                <p>本アプリで使用しているサードパーティのプライバシーポリシーについては、以下のリンクからご確認ください。</p>
+                <ul>
+                    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Play 開発者サービス (Google Play Services)</a></li>
+                    <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google AdMob</a></li>
+                </ul>
+
+                <h3>5. データの削除およびオプトアウト</h3>
+                <p>当開発者はユーザーの個人データを独自に保有・管理していませんが、本アプリが利用するサードパーティサービスにおいて、以下の手順でデータの削除や収集のオプトアウトを行うことができます。</p>
+                <ul>
+                    <li>
+                        <strong>Google Play Games データの削除</strong><br>
+                        ユーザーは、モバイル端末の「Playゲーム」アプリの設定メニュー、またはGoogleアカウントのダッシュボードから、本アプリに関連付けられたゲームデータ（進捗、スコア、実績など）をいつでも完全に削除することができます。
+                    </li>
+                    <li>
+                        <strong>広告識別子（AdID）のオプトアウト</strong><br>
+                        ユーザーは、お使いの端末の設定（Android: 「設定」 &gt; 「Google」 &gt; 「広告」）から、広告IDのリセットやパーソナライズ広告の配信のオプトアウトをいつでも行うことができます。
+                    </li>
+                    <li>
+                        <strong>広告プライバシー設定（Ad Privacy Settings）による同意管理・オプトアウト</strong><br>
+                        対象地域（EEA・英国・スイスおよび該当する米国各州）のユーザーは、アプリ内の「広告プライバシー設定（Ad Privacy Settings）」オプションから、いつでも同意の確認・変更・撤回、および個人情報の販売・共有のオプトアウトを行うことができます。
+                    </li>
+                </ul>
+
+                <h3>6. 免責事項</h3>
+                <p>本アプリの利用によって生じた損害や不利益について、当開発者は一切の責任を負いません。</p>
+
+                <h3>7. プライバシーポリシーの変更</h3>
+                <p>当開発者は、本プライバシーポリシーを必要に応じて変更することがあります。変更されたポリシーは、本ページに掲載された時点で有効になります。</p>
+
+                <h3>8. お問い合わせ</h3>
+                <p>本ポリシーに関するお問い合わせは、アプリストアの開発者連絡先までお願いいたします。</p>
+                <p style="margin-top: 24px; font-size: 0.85rem;">最終更新日: 2026年12月30日</p>
+            </section>
+
+            <!-- 3. Simplified Chinese Section -->
+            <section id="content-zh-CN" class="lang-content">
+                <h2>隐私政策</h2>
+                <p>jp.tpp.t9s（以下简称“开发者”）就移动应用程序“Singularity Spin”（以下简称“本应用”）中用户信息的处理制定本隐私政策。</p>
+
+                <h3>1. 收集的信息及收集方式</h3>
+                <p>本应用不会请求设备 GPS/位置权限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>），开发者也不会收集或追踪精确位置数据。本应用使用第三方 SDK，各服务提供商可能会自动收集用户的技术性和非个人信息：</p>
+                <ul>
+                    <li>
+                        <strong>Google Play Games Services</strong><br>
+                        用途：登记世界排行榜（Leaderboards）、解锁成就以及保存游戏进度。<br>
+                        收集的数据：匿名用户 ID、游戏进度、得分以及成就数据。
+                    </li>
+                    <li>
+                        <strong>Google AdMob (Google Mobile Ads SDK)</strong><br>
+                        用途：投放应用内广告、提高广告的地理相关性、衡量广告效果以及防止欺诈。<br>
+                        收集的数据：广告标识符（Google Advertising ID / AAID）、IP 地址及由此推算的大致位置（approximate location）、设备信息（设备型号、操作系统版本、运营商等）以及应用交互/诊断数据。
+                    </li>
+                    <li>
+                        <strong>广告隐私与同意管理 (Google User Messaging Platform / UMP)</strong><br>
+                        为遵守各地区的隐私法规，本应用将 Google 的 User Messaging Platform (UMP) SDK 与 Google AdMob 结合使用：<br>
+                        &bull; 欧洲（EEA、英国和瑞士）：对于欧洲经济区（EEA）、英国和瑞士的用户，系统会显示同意提示，以便用户查看并管理 Google 及其广告合作伙伴在个性化广告投放和数据处理方面的偏好设置。<br>
+                        &bull; 美国各州隐私法规：对于适用美国各州隐私法规地区（包括依据 CPRA/CCPA 的加利福尼亚州、得克萨斯州、弗吉尼亚州、科罗拉多州及具有类似州隐私法律的其他司法管辖区）的用户，系统会提供选择退出“出售”或“共享”个人信息及定向广告的选项。<br>
+                        &bull; 随时管理偏好：适用地区的用户随时可以通过应用内的“广告隐私设置 (Ad Privacy Settings)”选项查看、更改或撤回同意，以及选择退出数据出售或共享。
+                    </li>
+                </ul>
+
+                <h3>2. 使用目的</h3>
+                <p>收集的信息仅用于提升游戏体验（显示排行榜、保存游戏进度）和提供恰当的广告，不会用于任何其他目的。</p>
+
+                <h3>3. 向第三方披露</h3>
+                <p>除法律要求外，未经用户同意，开发者不会向第三方披露所收集的信息。</p>
+
+                <h3>4. 第三方隐私政策</h3>
+                <p>有关本应用中使用的第三方服务的隐私政策详情，请访问以下链接：</p>
+                <ul>
+                    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Play 服务 (Google Play Services)</a></li>
+                    <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google AdMob</a></li>
+                </ul>
+
+                <h3>5. 数据删除与选择退出</h3>
+                <p>开发者不会在自有服务器上存储或管理用户的个人数据。但您可以通过以下流程，通过本应用使用的第三方服务删除数据或选择退出数据收集：</p>
+                <ul>
+                    <li>
+                        <strong>删除 Google Play Games 数据</strong><br>
+                        用户可随时通过移动设备上“Play 游戏”应用的设置菜单或通过其 Google 账号信息中心，永久删除与本应用关联的游戏数据（进度、得分、成就等）。
+                    </li>
+                    <li>
+                        <strong>选择退出广告标识符 (AdID)</strong><br>
+                        用户可随时通过设备设置（Android：“设置” &gt; “Google” &gt; “广告”）重置广告 ID 或选择退出个性化广告。
+                    </li>
+                    <li>
+                        <strong>广告隐私设置 (UMP 同意与选择退出)</strong><br>
+                        适用地区（EEA、英国、瑞士及适用美国各州）的用户随时可以通过应用内的“广告隐私设置 (Ad Privacy Settings)”选项查看、更改或撤回同意，以及选择退出数据出售或共享。
+                    </li>
+                </ul>
+
+                <h3>6. 免责声明</h3>
+                <p>对于因使用本应用而产生的任何损害或不利影响，开发者不承担任何责任。</p>
+
+                <h3>7. 本隐私政策的变更</h3>
+                <p>开发者可能会不时更新本隐私政策。更新后的政策一经在本页面发布即刻生效。</p>
+
+                <h3>8. 联系信息</h3>
+                <p>如对本政策有任何疑问，请通过应用商店上列出的开发者联系方式与我们联系。</p>
+                <p style="margin-top: 24px; font-size: 0.85rem;">最后更新：2026年12月30日</p>
+            </section>
+
+            <!-- 4. Traditional Chinese Section -->
+            <section id="content-zh-TW" class="lang-content">
+                <h2>隱私權政策</h2>
+                <p>jp.tpp.t9s（以下簡稱「開發者」）針對行動應用程式「Singularity Spin」（以下簡稱「本應用程式」）中使用者資訊的處理，特此制定本隱私權政策。</p>
+
+                <h3>1. 收集的資訊與收集方式</h3>
+                <p>本應用程式不會請求裝置 GPS/位置權限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>），開發者亦不會收集或追蹤精確位置資料。本應用程式使用第三方 SDK，各服務供應商可能會自動收集使用者的技術性與非個人資訊：</p>
+                <ul>
+                    <li>
+                        <strong>Google Play Games Services</strong><br>
+                        目的：登錄世界排行榜（Leaderboards）、解鎖成就以及儲存遊戲進度。<br>
+                        收集的資料：匿名使用者 ID、遊戲進度、分數以及成就資料。
+                    </li>
+                    <li>
+                        <strong>Google AdMob (Google Mobile Ads SDK)</strong><br>
+                        目的：放送應用程式內廣告、提升廣告的地理相關性、衡量廣告成效以及防止詐欺。<br>
+                        收集的資料：廣告識別碼（Google Advertising ID / AAID）、IP 位址及由此推估的約略位置（approximate location）、裝置資訊（裝置型號、作業系統版本、電信業者等）以及應用程式互動/診斷資料。
+                    </li>
+                    <li>
+                        <strong>廣告隱私與同意管理 (Google User Messaging Platform / UMP)</strong><br>
+                        為遵守各地區的隱私法規，本應用程式搭配 Google AdMob 使用 Google 的 User Messaging Platform (UMP) SDK：<br>
+                        &bull; 歐洲（EEA、英國與瑞士）：歐洲經濟區（EEA）、英國與瑞士的使用者將會看到同意提示視窗，可檢視並管理 Google 及其廣告合作夥伴在個人化廣告與資料處理方面的偏好設定。<br>
+                        &bull; 美國各州隱私法規：適用美國各州隱私法規地區（包含依據 CPRA/CCPA 的加州、德州、維吉尼亞州、科羅拉多州及具有類似州隱私法律的其他司法管轄區）的使用者，將獲得選擇退出個人資訊「出售」或「分享」以及目標式廣告的選項。<br>
+                        &bull; 隨時管理偏好設定：適用地區的使用者隨時可透過應用程式內的「廣告隱私設定 (Ad Privacy Settings)」選項檢視、變更或撤回同意，或選擇退出資料出售或分享。
+                    </li>
+                </ul>
+
+                <h3>2. 使用目的</h3>
+                <p>所收集的資訊僅用於提升遊戲體驗（顯示排行榜、儲存遊戲進度）及提供適當的廣告，絕不用於其他目的。</p>
+
+                <h3>3. 向第三方揭露</h3>
+                <p>除法律要求外，未經使用者同意，開發者不會向第三方揭露所收集的資訊。</p>
+
+                <h3>4. 第三方隱私權政策</h3>
+                <p>有關本應用程式所使用第三方服務的隱私權政策詳情，請造訪以下連結：</p>
+                <ul>
+                    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Play 服務 (Google Play Services)</a></li>
+                    <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google AdMob</a></li>
+                </ul>
+
+                <h3>5. 資料刪除與選擇退出</h3>
+                <p>開發者不會在自有伺服器上儲存或管理使用者的個人資料。不過，您可以依照以下程序，透過本應用程式使用的第三方服務刪除您的資料或選擇退出資料收集：</p>
+                <ul>
+                    <li>
+                        <strong>刪除 Google Play Games 資料</strong><br>
+                        使用者可隨時透過行動裝置上「Play 遊戲」應用程式的設定選單，或透過 Google 帳戶資訊主頁，永久刪除與本應用程式關聯的遊戲資料（進度、分數、成就等）。
+                    </li>
+                    <li>
+                        <strong>選擇退出廣告識別碼 (AdID)</strong><br>
+                        使用者可隨時透過裝置設定（Android：「設定」 &gt; 「Google」 &gt; 「廣告」）重設廣告 ID 或選擇退出個人化廣告。
+                    </li>
+                    <li>
+                        <strong>廣告隱私設定 (UMP 同意與選擇退出)</strong><br>
+                        適用地區（EEA、英國、瑞士及適用美國各州）的使用者隨時可透過應用程式內的「廣告隱私設定 (Ad Privacy Settings)」選項檢視、變更或撤回同意，或選擇退出資料出售或分享。
+                    </li>
+                </ul>
+
+                <h3>6. 免責聲明</h3>
+                <p>對於因使用本應用程式而產生的任何損害或不利情事，開發者概不承擔任何責任。</p>
+
+                <h3>7. 本隱私權政策的變更</h3>
+                <p>開發者可能會不時更新本隱私權政策。更新後的政策一經發布於本頁面即立即生效。</p>
+
+                <h3>8. 聯絡資訊</h3>
+                <p>如對本政策有任何疑問，請透過應用程式商店上列出的開發者聯絡資訊與我們聯絡。</p>
+                <p style="margin-top: 24px; font-size: 0.85rem;">最後更新：2026年12月30日</p>
+            </section>
+
+            <!-- 5. Korean Section -->
+            <section id="content-ko" class="lang-content">
+                <h2>개인정보 처리방침</h2>
+                <p>jp.tpp.t9s(이하 "개발자")는 모바일 애플리케이션 "Singularity Spin"(이하 "앱")에서의 사용자 정보 처리와 관련하여 다음과 같이 개인정보 처리방침을 수립합니다.</p>
+
+                <h3>1. 수집하는 정보 및 수집 방법</h3>
+                <p>앱은 기기의 GPS/위치 권한(<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>)을 요청하지 않으며, 개발자는 정확한 위치 데이터를 수집하거나 추적하지 않습니다. 앱은 제3자 SDK를 활용하며, 각 제공업체는 사용자로부터 기술적 및 비개인 정보를 자동으로 수집할 수 있습니다:</p>
+                <ul>
+                    <li>
+                        <strong>Google Play Games Services</strong><br>
+                        목적: 월드 랭킹(리더보드) 등록, 업적 잠금 해제 및 게임 진행 상황 저장.<br>
+                        수집 데이터: 익명 사용자 ID, 게임 진행 상황, 점수 및 업적 데이터.
+                    </li>
+                    <li>
+                        <strong>Google AdMob (Google Mobile Ads SDK)</strong><br>
+                        목적: 인앱 광고 게재, 광고의 지리적 관련성 향상, 광고 성과 측정 및 사기 방지.<br>
+                        수집 데이터: 광고 식별자(Google Advertising ID / AAID), IP 주소 및 그로부터 파생된 대략적인 위치(approximate location), 기기 정보(기기 모델, OS 버전, 통신사 등) 및 앱 상호작용/진단 데이터.
+                    </li>
+                    <li>
+                        <strong>광고 개인정보 및 동의 관리 (Google User Messaging Platform / UMP)</strong><br>
+                        지역별 개인정보 보호 규정을 준수하기 위해 앱은 Google AdMob과 함께 Google의 User Messaging Platform(UMP) SDK를 사용합니다:<br>
+                        &bull; 유럽(EEA, 영국 및 스위스): 유럽 경제 지역(EEA), 영국 및 스위스의 사용자에게는 Google 및 광고 파트너의 맞춤형 광고 및 데이터 처리에 대한 환경설정을 검토하고 관리할 수 있는 동의 안내창이 표시됩니다.<br>
+                        &bull; 미국 주 개인정보 보호 규정: 해당되는 미국 주(CPRA/CCPA에 따른 캘리포니아, 텍사스, 버지니아, 콜로라도 및 유사한 주 개인정보 보호법이 있는 기타 관할권 포함)의 사용자에게는 개인정보의 판매 또는 공유와 타겟팅 광고를 거부(옵트아웃)할 수 있는 옵션이 제공됩니다.<br>
+                        &bull; 언제든지 환경설정 관리: 해당 지역의 사용자는 앱 내 "광고 개인정보 설정(Ad Privacy Settings)" 옵션을 통해 언제든지 동의를 검토, 변경 또는 철회하거나 데이터 판매 또는 공유를 거부할 수 있습니다.
+                    </li>
+                </ul>
+
+                <h3>2. 이용 목적</h3>
+                <p>수집된 정보는 오직 게임 경험 향상(랭킹 표시, 게임 진행 상황 저장)과 적절한 광고 제공을 위해서만 사용됩니다.</p>
+
+                <h3>3. 제3자에 대한 공개</h3>
+                <p>개발자는 법률에 의해 요구되는 경우를 제외하고, 사용자의 동의 없이 수집된 정보를 제3자에게 공개하지 않습니다.</p>
+
+                <h3>4. 제3자 개인정보 처리방침</h3>
+                <p>앱에서 사용되는 제3자 서비스의 개인정보 처리방침에 대한 자세한 내용은 아래 링크를 방문하세요:</p>
+                <ul>
+                    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Play 서비스 (Google Play Services)</a></li>
+                    <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google AdMob</a></li>
+                </ul>
+
+                <h3>5. 데이터 삭제 및 옵트아웃</h3>
+                <p>개발자는 자체 서버에 사용자의 개인 데이터를 저장하거나 관리하지 않습니다. 그러나 아래 절차에 따라 앱에서 사용하는 제3자 서비스를 통해 데이터를 삭제하거나 데이터 수집을 거부할 수 있습니다:</p>
+                <ul>
+                    <li>
+                        <strong>Google Play Games 데이터 삭제</strong><br>
+                        사용자는 모바일 기기의 "Play 게임" 앱 설정 메뉴 또는 Google 계정 대시보드를 통해 앱과 연결된 게임 데이터(진행 상황, 점수, 업적 등)를 언제든지 영구적으로 삭제할 수 있습니다.
+                    </li>
+                    <li>
+                        <strong>광고 식별자(AdID) 옵트아웃</strong><br>
+                        사용자는 기기 설정(Android: "설정" &gt; "Google" &gt; "광고")을 통해 언제든지 광고 ID를 재설정하거나 맞춤형 광고를 거부할 수 있습니다.
+                    </li>
+                    <li>
+                        <strong>광고 개인정보 설정 (UMP 동의 및 옵트아웃)</strong><br>
+                        해당 지역(EEA, 영국, 스위스 및 해당 미국 주)의 사용자는 앱 내 "광고 개인정보 설정(Ad Privacy Settings)" 옵션을 통해 언제든지 동의를 검토, 변경 또는 철회하거나 데이터 판매 또는 공유를 거부할 수 있습니다.
+                    </li>
+                </ul>
+
+                <h3>6. 면책 조항</h3>
+                <p>개발자는 본 앱의 사용으로 인해 발생하는 어떠한 손해나 불이익에 대해서도 책임을 지지 않습니다.</p>
+
+                <h3>7. 개인정보 처리방침의 변경</h3>
+                <p>개발자는 본 개인정보 처리방침을 수시로 업데이트할 수 있습니다. 업데이트된 방침은 이 페이지에 게시되는 즉시 효력이 발생합니다.</p>
+
+                <h3>8. 연락처</h3>
+                <p>본 방침에 관한 문의 사항은 앱 스토어에 기재된 개발자 연락처 정보를 통해 문의해 주시기 바랍니다.</p>
+                <p style="margin-top: 24px; font-size: 0.85rem;">최종 업데이트: 2026년 12월 30일</p>
+            </section>
+
+            <!-- 6. Spanish Section -->
+            <section id="content-es" class="lang-content">
+                <h2>Política de Privacidad</h2>
+                <p>jp.tpp.t9s (en adelante denominado "el Desarrollador") establece esta Política de Privacidad con respecto al tratamiento de la información de los usuarios en la aplicación móvil "Singularity Spin" (en adelante denominada "la Aplicación").</p>
+
+                <h3>1. Información Recopilada y Método de Recopilación</h3>
+                <p>La Aplicación NO solicita permisos de GPS/ubicación del dispositivo (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), y el Desarrollador no recopila ni rastrea datos de ubicación precisa. La Aplicación utiliza SDK de terceros, los cuales pueden recopilar automáticamente información técnica y no personal de los usuarios:</p>
+                <ul>
+                    <li>
+                        <strong>Google Play Games Services</strong><br>
+                        Propósito: Registro en clasificaciones mundiales (tablas de clasificación), desbloqueo de logros y guardado del progreso del juego.<br>
+                        Datos Recopilados: ID de usuario anónimo, progreso del juego, puntuación y datos de logros.
+                    </li>
+                    <li>
+                        <strong>Google AdMob (Google Mobile Ads SDK)</strong><br>
+                        Propósito: Entrega de anuncios en la aplicación, mejora de la relevancia geográfica de los anuncios, medición del rendimiento publicitario y prevención de fraudes.<br>
+                        Datos Recopilados: Identificador de publicidad (Google Advertising ID / AAID), dirección IP y ubicación aproximada derivada de ella, información del dispositivo (modelo del dispositivo, versión del sistema operativo, operador, etc.) y datos de interacción/diagnóstico de la aplicación.
+                    </li>
+                    <li>
+                        <strong>Privacidad de Anuncios y Gestión del Consentimiento (Google User Messaging Platform / UMP)</strong><br>
+                        Para cumplir con las normativas regionales de privacidad, la Aplicación utiliza el SDK Google User Messaging Platform (UMP) junto con Google AdMob:<br>
+                        &bull; Europa (EEE, Reino Unido y Suiza): A los usuarios del Espacio Económico Europeo (EEE), el Reino Unido y Suiza se les presenta un aviso de consentimiento para revisar y gestionar sus preferencias sobre publicidad personalizada y tratamiento de datos por parte de Google y sus socios publicitarios.<br>
+                        &bull; Normativas de Privacidad de los Estados de EE. UU.: A los usuarios de los estados aplicables de EE. UU. (incluida California bajo CPRA/CCPA, Texas, Virginia, Colorado y otras jurisdicciones con leyes estatales de privacidad similares) se les proporcionan opciones para excluirse de la venta o el intercambio de información personal y la publicidad dirigida.<br>
+                        &bull; Gestión de Preferencias en Cualquier Momento: Los usuarios de las regiones aplicables pueden revisar, cambiar o retirar su consentimiento, o excluirse de la venta o el intercambio de datos en cualquier momento a través de la opción integrada "Configuración de privacidad de anuncios (Ad Privacy Settings)".
+                    </li>
+                </ul>
+
+                <h3>2. Propósito de Uso</h3>
+                <p>La información recopilada se utiliza únicamente para mejorar la experiencia de juego (mostrar clasificaciones, guardar el progreso del juego) y mostrar anuncios adecuados.</p>
+
+                <h3>3. Divulgación a Terceros</h3>
+                <p>El Desarrollador no divulgará la información recopilada a terceros sin el consentimiento del usuario, salvo que lo exija la ley.</p>
+
+                <h3>4. Políticas de Privacidad de Terceros</h3>
+                <p>Para obtener más información sobre las políticas de privacidad de los servicios de terceros utilizados en la Aplicación, visite los siguientes enlaces:</p>
+                <ul>
+                    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Servicios de Google Play (Google Play Services)</a></li>
+                    <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google AdMob</a></li>
+                </ul>
+
+                <h3>5. Eliminación de Datos y Exclusión Voluntaria (Opt-Out)</h3>
+                <p>El Desarrollador no almacena ni gestiona los datos personales de los usuarios en servidores propios. Sin embargo, puede eliminar sus datos o excluirse de la recopilación de datos a través de los servicios de terceros utilizados en la Aplicación siguiendo los procedimientos a continuación:</p>
+                <ul>
+                    <li>
+                        <strong>Eliminación de Datos de Google Play Games</strong><br>
+                        Los usuarios pueden eliminar permanentemente sus datos de juego (progreso, puntuación, logros, etc.) asociados con la Aplicación en cualquier momento mediante el menú de ajustes en la aplicación "Play Juegos" en su dispositivo móvil o a través de su panel de control de Cuenta de Google.
+                    </li>
+                    <li>
+                        <strong>Exclusión del Identificador de Publicidad (AdID)</strong><br>
+                        Los usuarios pueden restablecer su ID de publicidad o excluirse de los anuncios personalizados en cualquier momento mediante los ajustes de su dispositivo (Android: "Ajustes" &gt; "Google" &gt; "Anuncios").
+                    </li>
+                    <li>
+                        <strong>Configuración de Privacidad de Anuncios (Consentimiento y Opt-Out de UMP)</strong><br>
+                        Los usuarios de las regiones aplicables (EEE, Reino Unido, Suiza y estados aplicables de EE. UU.) pueden revisar, cambiar o retirar su consentimiento, o excluirse de la venta o el intercambio de datos en cualquier momento a través de la opción integrada "Configuración de privacidad de anuncios (Ad Privacy Settings)".
+                    </li>
+                </ul>
+
+                <h3>6. Exención de Responsabilidad</h3>
+                <p>El Desarrollador no será responsable de ningún daño o perjuicio derivado del uso de esta Aplicación.</p>
+
+                <h3>7. Cambios en esta Política de Privacidad</h3>
+                <p>El Desarrollador puede actualizar esta Política de Privacidad periódicamente. La política actualizada entrará en vigor inmediatamente tras su publicación en esta página.</p>
+
+                <h3>8. Información de Contacto</h3>
+                <p>Para cualquier consulta relacionada con esta política, póngase en contacto con nosotros mediante la información de contacto del desarrollador indicada en la tienda de aplicaciones.</p>
+                <p style="margin-top: 24px; font-size: 0.85rem;">Última actualización: 30 de diciembre de 2026</p>
+            </section>
+
+            <!-- 7. Portuguese Section -->
+            <section id="content-pt" class="lang-content">
+                <h2>Política de Privacidade</h2>
+                <p>jp.tpp.t9s (doravante referido como "o Desenvolvedor") estabelece esta Política de Privacidade referente ao tratamento das informações dos usuários no aplicativo móvel "Singularity Spin" (doravante referido como "o Aplicativo").</p>
+
+                <h3>1. Informações Coletadas e Método de Coleta</h3>
+                <p>O Aplicativo NÃO solicita permissões de GPS/localização do dispositivo (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), e o Desenvolvedor não coleta nem rastreia dados de localização precisa. O Aplicativo utiliza SDKs de terceiros, que podem coletar automaticamente informações técnicas e não pessoais dos usuários:</p>
+                <ul>
+                    <li>
+                        <strong>Google Play Games Services</strong><br>
+                        Finalidade: Registro em classificações mundiais (placares de líderes), desbloqueio de conquistas e salvamento do progresso do jogo.<br>
+                        Dados Coletados: ID de usuário anônimo, progresso no jogo, pontuação e dados de conquistas.
+                    </li>
+                    <li>
+                        <strong>Google AdMob (Google Mobile Ads SDK)</strong><br>
+                        Finalidade: Veiculação de anúncios no aplicativo, melhoria da relevância geográfica dos anúncios, medição de desempenho publicitário e prevenção contra fraudes.<br>
+                        Dados Coletados: Identificador de Publicidade (Google Advertising ID / AAID), endereço IP e localização aproximada derivada dele, informações do dispositivo (modelo do dispositivo, versão do SO, operadora, etc.) e dados de interação/diagnóstico do aplicativo.
+                    </li>
+                    <li>
+                        <strong>Privacidade de Anúncios e Gerenciamento de Consentimento (Google User Messaging Platform / UMP)</strong><br>
+                        Para cumprir as regulamentações regionais de privacidade, o Aplicativo usa o SDK Google User Messaging Platform (UMP) em conjunto com o Google AdMob:<br>
+                        &bull; Europa (EEE, Reino Unido e Suíça): Usuários no Espaço Econômico Europeu (EEE), Reino Unido e Suíça recebem um aviso de consentimento para revisar e gerenciar suas preferências de publicidade personalizada e tratamento de dados pelo Google e seus parceiros de publicidade.<br>
+                        &bull; Regulamentações de Privacidade dos Estados dos EUA: Usuários nos estados aplicáveis dos EUA (incluindo a Califórnia sob CPRA/CCPA, Texas, Virgínia, Colorado e outras jurisdições com leis estaduais de privacidade semelhantes) recebem opções para cancelar (opt-out) a venda ou o compartilhamento de informações pessoais e publicidade direcionada.<br>
+                        &bull; Gerenciamento de Preferências a Qualquer Momento: Usuários nas regiões aplicáveis podem revisar, alterar ou retirar seu consentimento, ou cancelar a venda ou o compartilhamento de dados a qualquer momento pela opção no aplicativo "Configurações de Privacidade de Anúncios (Ad Privacy Settings)".
+                    </li>
+                </ul>
+
+                <h3>2. Finalidade de Uso</h3>
+                <p>As informações coletadas são usadas exclusivamente para aprimorar a experiência de jogo (exibição de classificações, salvamento do progresso do jogo) e veicular anúncios adequados.</p>
+
+                <h3>3. Divulgação a Terceiros</h3>
+                <p>O Desenvolvedor não divulgará as informações coletadas a terceiros sem o consentimento do usuário, exceto conforme exigido por lei.</p>
+
+                <h3>4. Políticas de Privacidade de Terceiros</h3>
+                <p>Para obter mais informações sobre as políticas de privacidade dos serviços de terceiros utilizados no Aplicativo, visite os seguintes links:</p>
+                <ul>
+                    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Play Services</a></li>
+                    <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google AdMob</a></li>
+                </ul>
+
+                <h3>5. Exclusão de Dados e Opt-Out</h3>
+                <p>O Desenvolvedor não armazena nem gerencia os dados pessoais dos usuários em servidores próprios. No entanto, você pode excluir seus dados ou cancelar (opt-out) a coleta de dados por meio dos serviços de terceiros usados no Aplicativo seguindo os procedimentos abaixo:</p>
+                <ul>
+                    <li>
+                        <strong>Exclusão de Dados do Google Play Games</strong><br>
+                        Os usuários podem excluir permanentemente seus dados de jogo (progresso, pontuação, conquistas, etc.) associados ao Aplicativo a qualquer momento por meio do menu de configurações no aplicativo "Play Games" em seu dispositivo móvel ou pelo painel da sua Conta do Google.
+                    </li>
+                    <li>
+                        <strong>Opt-Out do Identificador de Publicidade (AdID)</strong><br>
+                        Os usuários podem redefinir seu ID de publicidade ou cancelar anúncios personalizados a qualquer momento pelas configurações do dispositivo (Android: "Configurações" &gt; "Google" &gt; "Anúncios").
+                    </li>
+                    <li>
+                        <strong>Configurações de Privacidade de Anúncios (Consentimento e Opt-Out do UMP)</strong><br>
+                        Usuários em regiões aplicáveis (EEE, Reino Unido, Suíça e estados aplicáveis dos EUA) podem revisar, alterar ou retirar seu consentimento, ou cancelar a venda ou o compartilhamento de dados a qualquer momento por meio da opção no aplicativo "Configurações de Privacidade de Anúncios (Ad Privacy Settings)".
+                    </li>
+                </ul>
+
+                <h3>6. Isenção de Responsabilidade</h3>
+                <p>O Desenvolvedor não será responsabilizado por quaisquer danos ou prejuízos decorrentes do uso deste Aplicativo.</p>
+
+                <h3>7. Alterações nesta Política de Privacidade</h3>
+                <p>O Desenvolvedor pode atualizar esta Política de Privacidade periodicamente. A política atualizada entra em vigor imediatamente após a publicação nesta página.</p>
+
+                <h3>8. Informações de Contato</h3>
+                <p>Para quaisquer dúvidas sobre esta política, entre em contato conosco através das informações de contato do desenvolvedor listadas na loja de aplicativos.</p>
+                <p style="margin-top: 24px; font-size: 0.85rem;">Última atualização: 30 de dezembro de 2026</p>
+            </section>
+
+            <!-- 8. French Section -->
+            <section id="content-fr" class="lang-content">
+                <h2>Politique de Confidentialité</h2>
+                <p>jp.tpp.t9s (ci-après dénommé « le Développeur ») établit la présente Politique de Confidentialité concernant le traitement des informations des utilisateurs dans l'application mobile « Singularity Spin » (ci-après dénommée « l'Application »).</p>
+
+                <h3>1. Informations Collectées et Méthode de Collecte</h3>
+                <p>L'Application ne demande PAS les autorisations GPS/de localisation de l'appareil (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), et le Développeur ne collecte ni ne suit aucune donnée de localisation précise. L'Application utilise des SDK tiers, qui peuvent collecter automatiquement des informations techniques et non personnelles auprès des utilisateurs :</p>
+                <ul>
+                    <li>
+                        <strong>Google Play Games Services</strong><br>
+                        Finalité : Inscription aux classements mondiaux, déblocage des succès et sauvegarde de la progression du jeu.<br>
+                        Données collectées : Identifiant utilisateur anonyme, progression dans le jeu, score et données de succès.
+                    </li>
+                    <li>
+                        <strong>Google AdMob (SDK Google Mobile Ads)</strong><br>
+                        Finalité : Diffusion de publicités intégrées, amélioration de la pertinence géographique des annonces, mesure des performances publicitaires et prévention de la fraude.<br>
+                        Données collectées : Identifiant publicitaire (Google Advertising ID / AAID), adresse IP et localisation approximative qui en découle, informations sur l'appareil (modèle d'appareil, version du système d'exploitation, opérateur, etc.) et données d'interaction/diagnostic de l'application.
+                    </li>
+                    <li>
+                        <strong>Confidentialité des Annonces et Gestion du Consentement (Google User Messaging Platform / UMP)</strong><br>
+                        Afin de se conformer aux réglementations régionales sur la vie privée, l'Application utilise le SDK Google User Messaging Platform (UMP) conjointement avec Google AdMob :<br>
+                        &bull; Europe (EEE, Royaume-Uni et Suisse) : Les utilisateurs de l'Espace économique européen (EEE), du Royaume-Uni et de la Suisse se voient présenter une invite de consentement pour examiner et gérer leurs préférences concernant la publicité personnalisée et le traitement des données par Google et ses partenaires publicitaires.<br>
+                        &bull; Réglementations des États américains sur la vie privée : Les utilisateurs des États américains applicables (y compris la Californie en vertu du CPRA/CCPA, le Texas, la Virginie, le Colorado et d'autres juridictions dotées de lois étatiques similaires sur la confidentialité) disposent d'options pour refuser la vente ou le partage d'informations personnelles et la publicité ciblée.<br>
+                        &bull; Gérer ses préférences à tout moment : Les utilisateurs des régions concernées peuvent consulter, modifier ou retirer leur consentement, ou refuser la vente ou le partage de données à tout moment via l'option intégrée « Paramètres de confidentialité des annonces (Ad Privacy Settings) ».
+                    </li>
+                </ul>
+
+                <h3>2. Finalité d'Utilisation</h3>
+                <p>Les informations collectées sont utilisées uniquement pour améliorer l'expérience de jeu (affichage des classements, sauvegarde de la progression) et diffuser des publicités appropriées.</p>
+
+                <h3>3. Divulgation à des Tiers</h3>
+                <p>Le Développeur ne divulguera pas les informations collectées à des tiers sans le consentement de l'utilisateur, sauf si la loi l'exige.</p>
+
+                <h3>4. Politiques de Confidentialité des Tiers</h3>
+                <p>Pour plus d'informations sur les politiques de confidentialité des services tiers utilisés dans l'Application, veuillez consulter les liens suivants :</p>
+                <ul>
+                    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Services Google Play (Google Play Services)</a></li>
+                    <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google AdMob</a></li>
+                </ul>
+
+                <h3>5. Suppression des Données et Désinscription (Opt-Out)</h3>
+                <p>Le Développeur ne stocke ni ne gère les données personnelles des utilisateurs sur ses propres serveurs. Toutefois, vous pouvez supprimer vos données ou refuser la collecte de données via les services tiers utilisés dans l'Application en suivant les procédures ci-dessous :</p>
+                <ul>
+                    <li>
+                        <strong>Suppression des données Google Play Games</strong><br>
+                        Les utilisateurs peuvent supprimer définitivement leurs données de jeu (progression, score, succès, etc.) associées à l'Application à tout moment via le menu des paramètres de l'application « Play Jeux » sur leur appareil mobile ou via le tableau de bord de leur compte Google.
+                    </li>
+                    <li>
+                        <strong>Désinscription de l'identifiant publicitaire (AdID)</strong><br>
+                        Les utilisateurs peuvent réinitialiser leur identifiant publicitaire ou refuser les annonces personnalisées à tout moment via les paramètres de leur appareil (Android : « Paramètres » &gt; « Google » &gt; « Annonces »).
+                    </li>
+                    <li>
+                        <strong>Paramètres de confidentialité des annonces (Consentement et refus UMP)</strong><br>
+                        Les utilisateurs des régions concernées (EEE, Royaume-Uni, Suisse et États américains applicables) peuvent consulter, modifier ou retirer leur consentement, ou refuser la vente ou le partage de données à tout moment via l'option intégrée « Paramètres de confidentialité des annonces (Ad Privacy Settings) ».
+                    </li>
+                </ul>
+
+                <h3>6. Clause de Non-Responsabilité</h3>
+                <p>Le Développeur ne pourra être tenu responsable de tout dommage ou préjudice résultant de l'utilisation de cette Application.</p>
+
+                <h3>7. Modifications de cette Politique de Confidentialité</h3>
+                <p>Le Développeur peut mettre à jour cette Politique de Confidentialité de temps à autre. La politique mise à jour entre en vigueur immédiatement dès sa publication sur cette page.</p>
+
+                <h3>8. Coordonnées</h3>
+                <p>Pour toute question concernant cette politique, veuillez nous contacter via les coordonnées du développeur indiquées sur la boutique d'applications.</p>
+                <p style="margin-top: 24px; font-size: 0.85rem;">Dernière mise à jour : 30 décembre 2026</p>
+            </section>
+
+            <!-- 9. German Section -->
+            <section id="content-de" class="lang-content">
+                <h2>Datenschutzerklärung</h2>
+                <p>jp.tpp.t9s (nachfolgend „der Entwickler“ genannt) legt diese Datenschutzerklärung für den Umgang mit Benutzerinformationen in der mobilen Anwendung „Singularity Spin“ (nachfolgend „die App“ genannt) fest.</p>
+
+                <h3>1. Erhobene Informationen und Erhebungsmethode</h3>
+                <p>Die App fordert KEINE GPS-/Standortberechtigungen des Geräts an (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), und der Entwickler erhebt oder verfolgt keine genauen Standortdaten. Die App verwendet SDKs von Drittanbietern, die automatisch technische und nicht-personenbezogene Informationen von Benutzern erfassen können:</p>
+                <ul>
+                    <li>
+                        <strong>Google Play Games Services</strong><br>
+                        Zweck: Registrierung für Weltranglisten (Bestenlisten), Freischalten von Erfolgen und Speichern des Spielfortschritts.<br>
+                        Erhobene Daten: Anonyme Benutzer-ID, Spielfortschritt, Punktestand und Erfolgsdaten.
+                    </li>
+                    <li>
+                        <strong>Google AdMob (Google Mobile Ads SDK)</strong><br>
+                        Zweck: Auslieferung von In-App-Werbung, Verbesserung der geografischen Relevanz von Anzeigen, Messung der Anzeigenleistung und Betrugsprävention.<br>
+                        Erhobene Daten: Werbe-ID (Google Advertising ID / AAID), IP-Adresse und der daraus abgeleitete ungefähre Standort (approximate location), Geräteinformationen (Gerätemodell, OS-Version, Mobilfunkanbieter usw.) sowie App-Interaktions-/Diagnosedaten.
+                    </li>
+                    <li>
+                        <strong>Anzeigendatenschutz &amp; Einwilligungsverwaltung (Google User Messaging Platform / UMP)</strong><br>
+                        Um regionale Datenschutzbestimmungen einzuhalten, verwendet die App das Google User Messaging Platform (UMP) SDK zusammen mit Google AdMob:<br>
+                        &bull; Europa (EWR, Vereinigtes Königreich und Schweiz): Nutzern im Europäischen Wirtschaftsraum (EWR), im Vereinigten Königreich und in der Schweiz wird eine Einwilligungsabfrage angezeigt, um ihre Präferenzen für personalisierte Werbung und Datenverarbeitung durch Google und seine Werbepartner zu überprüfen und zu verwalten.<br>
+                        &bull; Datenschutzgesetze der US-Bundesstaaten: Nutzern in entsprechenden US-Bundesstaaten (einschließlich Kalifornien gemäß CPRA/CCPA, Texas, Virginia, Colorado und anderen Rechtsordnungen mit ähnlichen einzelstaatlichen Datenschutzgesetzen) stehen Optionen zum Widerspruch (Opt-out) gegen den Verkauf oder die Weitergabe personenbezogener Daten sowie gegen zielgerichtete Werbung zur Verfügung.<br>
+                        &bull; Präferenzen jederzeit verwalten: Nutzer in den entsprechenden Regionen können ihre Einwilligung jederzeit über die In-App-Option „Datenschutzeinstellungen für Werbung (Ad Privacy Settings)“ überprüfen, ändern oder widerrufen sowie dem Verkauf oder der Weitergabe von Daten widersprechen.
+                    </li>
+                </ul>
+
+                <h3>2. Verwendungszweck</h3>
+                <p>Die erhobenen Informationen werden ausschließlich zur Verbesserung des Spielerlebnisses (Anzeige von Ranglisten, Speichern des Spielfortschritts) und zur Bereitstellung geeigneter Werbung verwendet.</p>
+
+                <h3>3. Weitergabe an Dritte</h3>
+                <p>Der Entwickler gibt die erhobenen Informationen nicht ohne Einwilligung des Nutzers an Dritte weiter, außer wenn dies gesetzlich vorgeschrieben ist.</p>
+
+                <h3>4. Datenschutzerklärungen von Drittanbietern</h3>
+                <p>Weitere Informationen zu den Datenschutzerklärungen der in der App verwendeten Drittanbieterdienste finden Sie unter den folgenden Links:</p>
+                <ul>
+                    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Play-Dienste (Google Play Services)</a></li>
+                    <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google AdMob</a></li>
+                </ul>
+
+                <h3>5. Datenlöschung und Opt-Out</h3>
+                <p>Der Entwickler speichert oder verwaltet keine personenbezogenen Nutzerdaten auf eigenen Servern. Sie können jedoch Ihre Daten löschen oder der Datenerhebung über die in der App genutzten Drittanbieterdienste widersprechen, indem Sie den nachstehenden Verfahren folgen:</p>
+                <ul>
+                    <li>
+                        <strong>Löschung von Google Play Games-Daten</strong><br>
+                        Nutzer können ihre mit der App verknüpften Spieldaten (Fortschritt, Punktestand, Erfolge usw.) jederzeit dauerhaft über das Einstellungsmenü der „Play Spiele“-App auf ihrem Mobilgerät oder über ihr Google-Konto-Dashboard löschen.
+                    </li>
+                    <li>
+                        <strong>Widerspruch gegen die Werbe-ID (AdID)</strong><br>
+                        Nutzer können ihre Werbe-ID jederzeit über ihre Geräteeinstellungen zurücksetzen oder personalisierte Werbung deaktivieren (Android: „Einstellungen“ &gt; „Google“ &gt; „Anzeigen“).
+                    </li>
+                    <li>
+                        <strong>Datenschutzeinstellungen für Werbung (UMP-Einwilligung &amp; Opt-Out)</strong><br>
+                        Nutzer in den entsprechenden Regionen (EWR, Vereinigtes Königreich, Schweiz und entsprechende US-Bundesstaaten) können ihre Einwilligung jederzeit über die In-App-Option „Datenschutzeinstellungen für Werbung (Ad Privacy Settings)“ überprüfen, ändern oder widerrufen sowie dem Verkauf oder der Weitergabe von Daten widersprechen.
+                    </li>
+                </ul>
+
+                <h3>6. Haftungsausschluss</h3>
+                <p>Der Entwickler haftet nicht für Schäden oder Nachteile, die sich aus der Nutzung dieser App ergeben.</p>
+
+                <h3>7. Änderungen dieser Datenschutzerklärung</h3>
+                <p>Der Entwickler kann diese Datenschutzerklärung von Zeit zu Zeit aktualisieren. Die aktualisierte Erklärung tritt unmittelbar nach der Veröffentlichung auf dieser Seite in Kraft.</p>
+
+                <h3>8. Kontaktinformationen</h3>
+                <p>Bei Fragen zu dieser Erklärung wenden Sie sich bitte über die im App Store aufgeführten Entwickler-Kontaktinformationen an uns.</p>
+                <p style="margin-top: 24px; font-size: 0.85rem;">Zuletzt aktualisiert: 30. Dezember 2026</p>
+            </section>
+
+            <!-- 10. Indonesian Section -->
+            <section id="content-id" class="lang-content">
+                <h2>Kebijakan Privasi</h2>
+                <p>jp.tpp.t9s (selanjutnya disebut sebagai "Pengembang") menetapkan Kebijakan Privasi ini mengenai penanganan informasi pengguna dalam aplikasi seluler "Singularity Spin" (selanjutnya disebut sebagai "Aplikasi").</p>
+
+                <h3>1. Informasi yang Dikumpulkan dan Metode Pengumpulan</h3>
+                <p>Aplikasi TIDAK meminta izin GPS/lokasi perangkat (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), dan Pengembang tidak mengumpulkan atau melacak data lokasi yang tepat. Aplikasi memanfaatkan SDK pihak ketiga, yang dapat secara otomatis mengumpulkan informasi teknis dan non-pribadi dari pengguna:</p>
+                <ul>
+                    <li>
+                        <strong>Google Play Games Services</strong><br>
+                        Tujuan: Pendaftaran untuk peringkat dunia (papan peringkat), membuka pencapaian, dan menyimpan kemajuan permainan.<br>
+                        Data yang Dikumpulkan: ID Pengguna Anonim, kemajuan permainan, skor, dan data pencapaian.
+                    </li>
+                    <li>
+                        <strong>Google AdMob (Google Mobile Ads SDK)</strong><br>
+                        Tujuan: Penayangan iklan dalam aplikasi, peningkatan relevansi geografis iklan, pengukuran kinerja iklan, dan pencegahan penipuan.<br>
+                        Data yang Dikumpulkan: Pengidentifikasi Iklan (Google Advertising ID / AAID), alamat IP dan perkiraan lokasi yang diperoleh darinya, informasi perangkat (model perangkat, versi OS, operator, dll.), serta data interaksi/diagnostik aplikasi.
+                    </li>
+                    <li>
+                        <strong>Privasi Iklan &amp; Manajemen Persetujuan (Google User Messaging Platform / UMP)</strong><br>
+                        Untuk mematuhi peraturan privasi regional, Aplikasi menggunakan SDK Google User Messaging Platform (UMP) bersama Google AdMob:<br>
+                        &bull; Eropa (EEA, Inggris Raya, dan Swiss): Pengguna di Wilayah Ekonomi Eropa (EEA), Inggris Raya, dan Swiss akan diberikan permintaan persetujuan untuk meninjau dan mengelola preferensi mereka terkait iklan yang dipersonalisasi dan pemrosesan data oleh Google beserta mitra iklannya.<br>
+                        &bull; Peraturan Privasi Negara Bagian AS: Pengguna di negara bagian AS yang berlaku (termasuk California berdasarkan CPRA/CCPA, Texas, Virginia, Colorado, dan yurisdiksi lain dengan undang-undang privasi negara bagian serupa) diberikan opsi untuk memilih keluar (opt-out) dari penjualan atau pembagian informasi pribadi dan iklan bertarget.<br>
+                        &bull; Mengelola Preferensi Kapan Saja: Pengguna di wilayah yang berlaku dapat meninjau, mengubah, atau mencabut persetujuan mereka, atau memilih keluar dari penjualan atau pembagian data kapan saja melalui opsi dalam aplikasi "Pengaturan Privasi Iklan (Ad Privacy Settings)".
+                    </li>
+                </ul>
+
+                <h3>2. Tujuan Penggunaan</h3>
+                <p>Informasi yang dikumpulkan digunakan semata-mata untuk meningkatkan pengalaman bermain game (menampilkan peringkat, menyimpan kemajuan permainan) dan menyajikan iklan yang sesuai.</p>
+
+                <h3>3. Pengungkapan kepada Pihak Ketiga</h3>
+                <p>Pengembang tidak akan mengungkapkan informasi yang dikumpulkan kepada pihak ketiga tanpa persetujuan pengguna, kecuali diwajibkan oleh hukum.</p>
+
+                <h3>4. Kebijakan Privasi Pihak Ketiga</h3>
+                <p>Untuk informasi selengkapnya mengenai kebijakan privasi layanan pihak ketiga yang digunakan dalam Aplikasi, silakan kunjungi tautan berikut:</p>
+                <ul>
+                    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Layanan Google Play (Google Play Services)</a></li>
+                    <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google AdMob</a></li>
+                </ul>
+
+                <h3>5. Penghapusan Data dan Opt-Out</h3>
+                <p>Pengembang tidak menyimpan atau mengelola data pribadi pengguna di server sendiri. Namun, Anda dapat menghapus data Anda atau memilih keluar dari pengumpulan data melalui layanan pihak ketiga yang digunakan dalam Aplikasi dengan mengikuti prosedur di bawah ini:</p>
+                <ul>
+                    <li>
+                        <strong>Penghapusan Data Google Play Games</strong><br>
+                        Pengguna dapat menghapus secara permanen data permainan mereka (kemajuan, skor, pencapaian, dll.) yang terkait dengan Aplikasi kapan saja melalui menu pengaturan di aplikasi "Play Game" pada perangkat seluler mereka atau melalui dasbor Akun Google mereka.
+                    </li>
+                    <li>
+                        <strong>Memilih Keluar dari Pengidentifikasi Iklan (AdID)</strong><br>
+                        Pengguna dapat mengatur ulang ID iklan mereka atau memilih keluar dari iklan yang dipersonalisasi kapan saja melalui pengaturan perangkat mereka (Android: "Pengaturan" &gt; "Google" &gt; "Iklan").
+                    </li>
+                    <li>
+                        <strong>Pengaturan Privasi Iklan (Persetujuan &amp; Opt-Out UMP)</strong><br>
+                        Pengguna di wilayah yang berlaku (EEA, Inggris Raya, Swiss, dan negara bagian AS yang berlaku) dapat meninjau, mengubah, atau mencabut persetujuan mereka, atau memilih keluar dari penjualan atau pembagian data kapan saja melalui opsi dalam aplikasi "Pengaturan Privasi Iklan (Ad Privacy Settings)".
+                    </li>
+                </ul>
+
+                <h3>6. Penafian</h3>
+                <p>Pengembang tidak bertanggung jawab atas kerugian atau kerusakan apa pun yang timbul dari penggunaan Aplikasi ini.</p>
+
+                <h3>7. Perubahan pada Kebijakan Privasi ini</h3>
+                <p>Pengembang dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Kebijakan yang diperbarui berlaku segera setelah dipublikasikan di halaman ini.</p>
+
+                <h3>8. Informasi Kontak</h3>
+                <p>Untuk pertanyaan apa pun terkait kebijakan ini, silakan hubungi kami melalui informasi kontak pengembang yang tercantum di toko aplikasi.</p>
+                <p style="margin-top: 24px; font-size: 0.85rem;">Terakhir Diperbarui: 30 Desember 2026</p>
+            </section>
+
+            <!-- 11. Hindi Section -->
+            <section id="content-hi" class="lang-content">
+                <h2>गोपनीयता नीति</h2>
+                <p>jp.tpp.t9s (इसके बाद "डेवलपर" के रूप में संदर्भित) मोबाइल एप्लिकेशन "Singularity Spin" (इसके बाद "ऐप" के रूप में संदर्भित) में उपयोगकर्ताओं की जानकारी के प्रबंधन के संबंध में यह गोपनीयता नीति स्थापित करता है।</p>
+
+                <h3>1. एकत्रित जानकारी और संग्रह विधि</h3>
+                <p>ऐप डिवाइस GPS/स्थान अनुमतियों (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) का अनुरोध नहीं करता है, और डेवलपर सटीक स्थान डेटा एकत्र या ट्रैक नहीं करता है। ऐप तृतीय-पक्ष SDK का उपयोग करता है, जो उपयोगकर्ताओं से तकनीकी और गैर-व्यक्तिगत जानकारी स्वचालित रूप से एकत्र कर सकते हैं:</p>
+                <ul>
+                    <li>
+                        <strong>Google Play Games Services</strong><br>
+                        उद्देश्य: विश्व रैंकिंग (लीडरबोर्ड) के लिए पंजीकरण, उपलब्धियाँ अनलॉक करना और गेम प्रगति सहेजना।<br>
+                        एकत्रित डेटा: अनाम उपयोगकर्ता ID, गेम प्रगति, स्कोर और उपलब्धि डेटा।
+                    </li>
+                    <li>
+                        <strong>Google AdMob (Google Mobile Ads SDK)</strong><br>
+                        उद्देश्य: इन-ऐप विज्ञापन प्रदान करना, विज्ञापनों की भौगोलिक प्रासंगिकता सुधारना, विज्ञापन प्रदर्शन मापना और धोखाधड़ी रोकना।<br>
+                        एकत्रित डेटा: विज्ञापन पहचानकर्ता (Google Advertising ID / AAID), IP पता और उससे प्राप्त अनुमानित स्थान, डिवाइस जानकारी (डिवाइस मॉडल, OS संस्करण, कैरियर आदि), और ऐप इंटरैक्शन/डायग्नोस्टिक डेटा।
+                    </li>
+                    <li>
+                        <strong>विज्ञापन गोपनीयता और सहमति प्रबंधन (Google User Messaging Platform / UMP)</strong><br>
+                        क्षेत्रीय गोपनीयता नियमों का पालन करने के लिए, ऐप Google AdMob के साथ Google के User Messaging Platform (UMP) SDK का उपयोग करता है:<br>
+                        &bull; यूरोप (EEA, UK और स्विट्जरलैंड): यूरोपीय आर्थिक क्षेत्र (EEA), यूनाइटेड किंगडम और स्विट्जरलैंड के उपयोगकर्ताओं को Google और उसके विज्ञापन भागीदारों द्वारा वैयक्तिकृत विज्ञापन और डेटा प्रसंस्करण के लिए अपनी प्राथमिकताओं की समीक्षा और प्रबंधन करने हेतु एक सहमति संकेत दिखाया जाता है।<br>
+                        &bull; अमेरिकी राज्य गोपनीयता नियम: लागू अमेरिकी राज्यों (CPRA/CCPA के तहत कैलिफ़ोर्निया, टेक्सास, वर्जीनिया, कोलोराडो और समान राज्य गोपनीयता कानूनों वाले अन्य क्षेत्राधिकारों सहित) के उपयोगकर्ताओं को व्यक्तिगत जानकारी की बिक्री या साझाकरण और लक्षित विज्ञापन से ऑप्ट-आउट करने के विकल्प प्रदान किए जाते हैं।<br>
+                        &bull; किसी भी समय प्राथमिकताएँ प्रबंधित करना: लागू क्षेत्रों के उपयोगकर्ता ऐप के भीतर "विज्ञापन गोपनीयता सेटिंग्स (Ad Privacy Settings)" विकल्प के माध्यम से किसी भी समय अपनी सहमति की समीक्षा कर सकते हैं, बदल सकते हैं या वापस ले सकते हैं, अथवा डेटा बिक्री या साझाकरण से ऑप्ट-आउट कर सकते हैं।
+                    </li>
+                </ul>
+
+                <h3>2. उपयोग का उद्देश्य</h3>
+                <p>एकत्रित जानकारी का उपयोग केवल गेमिंग अनुभव को बेहतर बनाने (रैंकिंग प्रदर्शित करना, गेम प्रगति सहेजना) और उपयुक्त विज्ञापन प्रदान करने के लिए किया जाता है।</p>
+
+                <h3>3. तृतीय पक्षों को प्रकटीकरण</h3>
+                <p>कानून द्वारा आवश्यक होने के अलावा, डेवलपर उपयोगकर्ता की सहमति के बिना एकत्रित जानकारी को तृतीय पक्षों के सामने प्रकट नहीं करेगा।</p>
+
+                <h3>4. तृतीय-पक्ष गोपनीयता नीतियाँ</h3>
+                <p>ऐप में उपयोग की जाने वाली तृतीय-पक्ष सेवाओं की गोपनीयता नीतियों के बारे में अधिक जानकारी के लिए, कृपया निम्नलिखित लिंक देखें:</p>
+                <ul>
+                    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Play सेवाएँ (Google Play Services)</a></li>
+                    <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google AdMob</a></li>
+                </ul>
+
+                <h3>5. डेटा विलोपन और ऑप्ट-आउट</h3>
+                <p>डेवलपर अपने स्वयं के सर्वर पर उपयोगकर्ताओं के व्यक्तिगत डेटा को संग्रहीत या प्रबंधित नहीं करता है। हालाँकि, आप नीचे दी गई प्रक्रियाओं का पालन करके ऐप में उपयोग की जाने वाली तृतीय-पक्ष सेवाओं के माध्यम से अपना डेटा हटा सकते हैं या डेटा संग्रह से ऑप्ट-आउट कर सकते हैं:</p>
+                <ul>
+                    <li>
+                        <strong>Google Play Games डेटा का विलोपन</strong><br>
+                        उपयोगकर्ता अपने मोबाइल डिवाइस पर "Play Games" ऐप के सेटिंग्स मेनू या अपने Google खाता डैशबोर्ड के माध्यम से किसी भी समय ऐप से जुड़े अपने गेम डेटा (प्रगति, स्कोर, उपलब्धियाँ आदि) को स्थायी रूप से हटा सकते हैं।
+                    </li>
+                    <li>
+                        <strong>विज्ञापन पहचानकर्ता (AdID) से ऑप्ट-आउट करना</strong><br>
+                        उपयोगकर्ता अपनी डिवाइस सेटिंग्स (Android: "सेटिंग्स" &gt; "Google" &gt; "विज्ञापन") के माध्यम से किसी भी समय अपनी विज्ञापन ID रीसेट कर सकते हैं या वैयक्तिकृत विज्ञापनों से ऑप्ट-आउट कर सकते हैं।
+                    </li>
+                    <li>
+                        <strong>विज्ञापन गोपनीयता सेटिंग्स (UMP सहमति और ऑप्ट-आउट)</strong><br>
+                        लागू क्षेत्रों (EEA, UK, स्विट्जरलैंड और लागू अमेरिकी राज्यों) के उपयोगकर्ता ऐप के भीतर "विज्ञापन गोपनीयता सेटिंग्स (Ad Privacy Settings)" विकल्प के माध्यम से किसी भी समय अपनी सहमति की समीक्षा कर सकते हैं, बदल सकते हैं या वापस ले सकते हैं, अथवा डेटा बिक्री या साझाकरण से ऑप्ट-आउट कर सकते हैं।
+                    </li>
+                </ul>
+
+                <h3>6. अस्वीकरण</h3>
+                <p>इस ऐप के उपयोग से उत्पन्न होने वाली किसी भी क्षति या हानि के लिए डेवलपर उत्तरदायी नहीं होगा।</p>
+
+                <h3>7. इस गोपनीयता नीति में परिवर्तन</h3>
+                <p>डेवलपर समय-समय पर इस गोपनीयता नीति को अपडेट कर सकता है। अपडेट की गई नीति इस पृष्ठ पर प्रकाशित होते ही तुरंत प्रभावी हो जाती है।</p>
+
+                <h3>8. संपर्क जानकारी</h3>
+                <p>इस नीति के संबंध में किसी भी पूछताछ के लिए, कृपया ऐप स्टोर पर सूचीबद्ध डेवलपर संपर्क जानकारी के माध्यम से हमसे संपर्क करें।</p>
+                <p style="margin-top: 24px; font-size: 0.85rem;">अंतिम अपडेट: 30 दिसंबर 2026</p>
+            </section>
+
+            <!-- 12. Filipino Section -->
+            <section id="content-fil" class="lang-content">
+                <h2>Patakaran sa Privacy</h2>
+                <p>Ang jp.tpp.t9s (mula rito ay tinutukoy bilang "ang Developer") ay nagtatatag ng Patakaran sa Privacy na ito hinggil sa pangangasiwa ng impormasyon ng mga user sa mobile application na "Singularity Spin" (mula rito ay tinutukoy bilang "ang App").</p>
+
+                <h3>1. Impormasyong Kinokolekta at Paraan ng Pangongolekta</h3>
+                <p>HINDI humihingi ang App ng mga pahintulot sa GPS/lokasyon ng device (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), at hindi nangongolekta o sumusubaybay ang Developer ng eksaktong data ng lokasyon. Gumagamit ang App ng mga third-party SDK, na maaaring awtomatikong mangolekta ng teknikal at hindi personal na impormasyon mula sa mga user:</p>
+                <ul>
+                    <li>
+                        <strong>Google Play Games Services</strong><br>
+                        Layunin: Pagpaparehistro para sa mga pandaigdigang ranggo (leaderboard), pag-unlock ng mga achievement, at pag-save ng progreso sa laro.<br>
+                        Data na Kinokolekta: Anonymous na User ID, progreso sa laro, iskor, at data ng achievement.
+                    </li>
+                    <li>
+                        <strong>Google AdMob (Google Mobile Ads SDK)</strong><br>
+                        Layunin: Paghahatid ng mga in-app na advertisement, pagpapabuti ng heograpikal na kaugnayan ng mga ad, pagsukat ng pagganap ng ad, at pag-iwas sa pandaraya.<br>
+                        Data na Kinokolekta: Advertising Identifier (Google Advertising ID / AAID), IP address at tinatayang lokasyong nagmula rito, impormasyon ng device (modelo ng device, bersyon ng OS, carrier, atbp.), at data ng interaksyon/diagnostic ng app.
+                    </li>
+                    <li>
+                        <strong>Privacy ng Ad at Pamamahala ng Pahintulot (Google User Messaging Platform / UMP)</strong><br>
+                        Upang makasunod sa mga panrehiyong regulasyon sa privacy, ginagamit ng App ang Google User Messaging Platform (UMP) SDK kasama ng Google AdMob:<br>
+                        &bull; Europa (EEA, UK, at Switzerland): Ang mga user sa European Economic Area (EEA), United Kingdom, at Switzerland ay bibigyan ng prompt ng pahintulot upang suriin at pamahalaan ang kanilang mga kagustuhan para sa naka-personalize na advertising at pagproseso ng data ng Google at mga kasosyo nito sa advertising.<br>
+                        &bull; Mga Regulasyon sa Privacy ng Estado sa US: Ang mga user sa mga naaangkop na estado sa US (kabilang ang California sa ilalim ng CPRA/CCPA, Texas, Virginia, Colorado, at iba pang hurisdiksyon na may katulad na batas sa privacy ng estado) ay binibigyan ng mga opsyon upang mag-opt out sa pagbebenta o pagbabahagi ng personal na impormasyon at naka-target na advertising.<br>
+                        &bull; Pamamahala ng mga Kagustuhan Anumang Oras: Maaaring suriin, baguhin, o bawiin ng mga user sa mga naaangkop na rehiyon ang kanilang pahintulot, o mag-opt out sa pagbebenta o pagbabahagi ng data anumang oras sa pamamagitan ng opsyong "Mga Setting ng Privacy ng Ad (Ad Privacy Settings)" sa loob ng app.
+                    </li>
+                </ul>
+
+                <h3>2. Layunin ng Paggamit</h3>
+                <p>Ang nakolektang impormasyon ay ginagamit lamang upang mapahusay ang karanasan sa paglalaro (pagpapakita ng mga ranggo, pag-save ng progreso sa laro) at paghahatid ng naaangkop na mga advertisement.</p>
+
+                <h3>3. Pagbubunyag sa mga Third Party</h3>
+                <p>Hindi ibubunyag ng Developer ang nakolektang impormasyon sa mga third party nang walang pahintulot ng user, maliban kung kinakailangan ng batas.</p>
+
+                <h3>4. Mga Patakaran sa Privacy ng Third-Party</h3>
+                <p>Para sa higit pang impormasyon tungkol sa mga patakaran sa privacy ng mga serbisyo ng third-party na ginagamit sa App, mangyaring bisitahin ang sumusunod na mga link:</p>
+                <ul>
+                    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Mga Serbisyo ng Google Play (Google Play Services)</a></li>
+                    <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google AdMob</a></li>
+                </ul>
+
+                <h3>5. Pagbura ng Data at Pag-opt-Out</h3>
+                <p>Hindi nag-iimbak o namamahala ang Developer ng personal na data ng mga user sa sariling mga server. Gayunpaman, maaari mong burahin ang iyong data o mag-opt out sa pangongolekta ng data sa pamamagitan ng mga serbisyo ng third-party na ginagamit sa App sa pamamagitan ng pagsunod sa mga pamamaraan sa ibaba:</p>
+                <ul>
+                    <li>
+                        <strong>Pagbura ng Data ng Google Play Games</strong><br>
+                        Maaaring permanenteng burahin ng mga user ang kanilang data ng laro (progreso, iskor, mga achievement, atbp.) na nauugnay sa App anumang oras sa pamamagitan ng menu ng mga setting sa "Play Games" app sa kanilang mobile device o sa pamamagitan ng kanilang Google Account dashboard.
+                    </li>
+                    <li>
+                        <strong>Pag-opt out sa Advertising Identifier (AdID)</strong><br>
+                        Maaaring i-reset ng mga user ang kanilang advertising ID o mag-opt out sa mga naka-personalize na ad anumang oras sa pamamagitan ng mga setting ng kanilang device (Android: "Mga Setting" &gt; "Google" &gt; "Mga Ad").
+                    </li>
+                    <li>
+                        <strong>Mga Setting ng Privacy ng Ad (Pahintulot at Pag-opt-Out ng UMP)</strong><br>
+                        Ang mga user sa mga naaangkop na rehiyon (EEA, UK, Switzerland, at mga naaangkop na estado sa US) ay maaaring suriin, baguhin, o bawiin ang kanilang pahintulot, o mag-opt out sa pagbebenta o pagbabahagi ng data anumang oras sa pamamagitan ng opsyong "Mga Setting ng Privacy ng Ad (Ad Privacy Settings)" sa loob ng app.
+                    </li>
+                </ul>
+
+                <h3>6. Pagtatatuwa (Disclaimer)</h3>
+                <p>Hindi mananagot ang Developer para sa anumang pinsala o kawalan na magmumula sa paggamit ng App na ito.</p>
+
+                <h3>7. Mga Pagbabago sa Patakaran sa Privacy na ito</h3>
+                <p>Maaaring i-update ng Developer ang Patakaran sa Privacy na ito paminsan-minsan. Ang na-update na patakaran ay agad na magkakabisa sa paglalathala nito sa pahinang ito.</p>
+
+                <h3>8. Impormasyon sa Pakikipag-ugnayan</h3>
+                <p>Para sa anumang katanungan tungkol sa patakarang ito, mangyaring makipag-ugnayan sa amin sa pamamagitan ng impormasyon sa pakikipag-ugnayan ng developer na nakalista sa app store.</p>
+                <p style="margin-top: 24px; font-size: 0.85rem;">Huling Na-update: Disyembre 30, 2026</p>
+            </section>
+
+            <!-- 13. Vietnamese Section -->
+            <section id="content-vi" class="lang-content">
+                <h2>Chính sách Quyền riêng tư</h2>
+                <p>jp.tpp.t9s (sau đây gọi là "Nhà phát triển") thiết lập Chính sách Quyền riêng tư này liên quan đến việc xử lý thông tin của người dùng trong ứng dụng di động "Singularity Spin" (sau đây gọi là "Ứng dụng").</p>
+
+                <h3>1. Thông tin Được Thu thập và Phương thức Thu thập</h3>
+                <p>Ứng dụng KHÔNG yêu cầu quyền GPS/vị trí của thiết bị (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), và Nhà phát triển không thu thập hoặc theo dõi dữ liệu vị trí chính xác. Ứng dụng sử dụng các SDK của bên thứ ba, có thể tự động thu thập thông tin kỹ thuật và phi cá nhân từ người dùng:</p>
+                <ul>
+                    <li>
+                        <strong>Google Play Games Services</strong><br>
+                        Mục đích: Đăng ký bảng xếp hạng thế giới (leaderboards), mở khóa thành tích và lưu tiến trình trò chơi.<br>
+                        Dữ liệu Thu thập: ID người dùng ẩn danh, tiến trình trò chơi, điểm số và dữ liệu thành tích.
+                    </li>
+                    <li>
+                        <strong>Google AdMob (Google Mobile Ads SDK)</strong><br>
+                        Mục đích: Phân phối quảng cáo trong ứng dụng, cải thiện mức độ phù hợp về địa lý của quảng cáo, đo lường hiệu suất quảng cáo và ngăn chặn gian lận.<br>
+                        Dữ liệu Thu thập: Mã nhận dạng Quảng cáo (Google Advertising ID / AAID), địa chỉ IP và vị trí gần đúng suy ra từ đó, thông tin thiết bị (kiểu thiết bị, phiên bản hệ điều hành, nhà mạng, v.v.) và dữ liệu tương tác/chẩn đoán ứng dụng.
+                    </li>
+                    <li>
+                        <strong>Quyền riêng tư Quảng cáo &amp; Quản lý Sự đồng ý (Google User Messaging Platform / UMP)</strong><br>
+                        Để tuân thủ các quy định về quyền riêng tư theo khu vực, Ứng dụng sử dụng SDK Google User Messaging Platform (UMP) cùng với Google AdMob:<br>
+                        &bull; Châu Âu (EEA, Vương quốc Anh và Thụy Sĩ): Người dùng tại Khu vực Kinh tế Châu Âu (EEA), Vương quốc Anh và Thụy Sĩ sẽ được hiển thị thông báo đồng ý để xem lại và quản lý tùy chọn đối với quảng cáo được cá nhân hóa và xử lý dữ liệu bởi Google cùng các đối tác quảng cáo của Google.<br>
+                        &bull; Quy định Quyền riêng tư của các Tiểu bang Hoa Kỳ: Người dùng tại các tiểu bang Hoa Kỳ áp dụng (bao gồm California theo CPRA/CCPA, Texas, Virginia, Colorado và các khu vực pháp lý khác có luật quyền riêng tư cấp tiểu bang tương tự) được cung cấp các tùy chọn để từ chối (opt-out) việc bán hoặc chia sẻ thông tin cá nhân và quảng cáo nhắm mục tiêu.<br>
+                        &bull; Quản lý Tùy chọn Bất kỳ Lúc nào: Người dùng tại các khu vực áp dụng có thể xem lại, thay đổi hoặc rút lại sự đồng ý, hoặc từ chối việc bán hoặc chia sẻ dữ liệu bất kỳ lúc nào thông qua tùy chọn "Cài đặt Quyền riêng tư Quảng cáo (Ad Privacy Settings)" trong ứng dụng.
+                    </li>
+                </ul>
+
+                <h3>2. Mục đích Sử dụng</h3>
+                <p>Thông tin thu thập được chỉ được sử dụng để nâng cao trải nghiệm chơi game (hiển thị bảng xếp hạng, lưu tiến trình trò chơi) và phân phối các quảng cáo phù hợp.</p>
+
+                <h3>3. Tiết lộ cho Bên thứ ba</h3>
+                <p>Nhà phát triển sẽ không tiết lộ thông tin đã thu thập cho bên thứ ba nếu không có sự đồng ý của người dùng, trừ trường hợp pháp luật yêu cầu.</p>
+
+                <h3>4. Chính sách Quyền riêng tư của Bên thứ ba</h3>
+                <p>Để biết thêm thông tin về chính sách quyền riêng tư của các dịch vụ bên thứ ba được sử dụng trong Ứng dụng, vui lòng truy cập các liên kết sau:</p>
+                <ul>
+                    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Dịch vụ Google Play (Google Play Services)</a></li>
+                    <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google AdMob</a></li>
+                </ul>
+
+                <h3>5. Xóa Dữ liệu và Từ chối (Opt-Out)</h3>
+                <p>Nhà phát triển không lưu trữ hoặc quản lý dữ liệu cá nhân của người dùng trên máy chủ riêng. Tuy nhiên, bạn có thể xóa dữ liệu của mình hoặc từ chối việc thu thập dữ liệu thông qua các dịch vụ bên thứ ba được sử dụng trong Ứng dụng bằng cách làm theo các quy trình dưới đây:</p>
+                <ul>
+                    <li>
+                        <strong>Xóa Dữ liệu Google Play Games</strong><br>
+                        Người dùng có thể xóa vĩnh viễn dữ liệu trò chơi (tiến trình, điểm số, thành tích, v.v.) được liên kết với Ứng dụng bất kỳ lúc nào thông qua menu cài đặt trong ứng dụng "Play Trò chơi" trên thiết bị di động hoặc thông qua trang tổng quan Tài khoản Google của họ.
+                    </li>
+                    <li>
+                        <strong>Từ chối Mã nhận dạng Quảng cáo (AdID)</strong><br>
+                        Người dùng có thể đặt lại ID quảng cáo của mình hoặc từ chối quảng cáo được cá nhân hóa bất kỳ lúc nào thông qua cài đặt thiết bị (Android: "Cài đặt" &gt; "Google" &gt; "Quảng cáo").
+                    </li>
+                    <li>
+                        <strong>Cài đặt Quyền riêng tư Quảng cáo (Đồng ý &amp; Opt-Out UMP)</strong><br>
+                        Người dùng tại các khu vực áp dụng (EEA, Vương quốc Anh, Thụy Sĩ và các tiểu bang Hoa Kỳ áp dụng) có thể xem lại, thay đổi hoặc rút lại sự đồng ý, hoặc từ chối việc bán hoặc chia sẻ dữ liệu bất kỳ lúc nào thông qua tùy chọn "Cài đặt Quyền riêng tư Quảng cáo (Ad Privacy Settings)" trong ứng dụng.
+                    </li>
+                </ul>
+
+                <h3>6. Tuyên bố Miễn trừ Trách nhiệm</h3>
+                <p>Nhà phát triển sẽ không chịu trách nhiệm pháp lý đối với bất kỳ thiệt hại hoặc bất lợi nào phát sinh từ việc sử dụng Ứng dụng này.</p>
+
+                <h3>7. Thay đổi đối với Chính sách Quyền riêng tư này</h3>
+                <p>Nhà phát triển có thể cập nhật Chính sách Quyền riêng tư này theo thời gian. Chính sách cập nhật có hiệu lực ngay sau khi được đăng tải trên trang này.</p>
+
+                <h3>8. Thông tin Liên hệ</h3>
+                <p>Đối với bất kỳ thắc mắc nào liên quan đến chính sách này, vui lòng liên hệ với chúng tôi qua thông tin liên hệ nhà phát triển được liệt kê trên cửa hàng ứng dụng.</p>
+                <p style="margin-top: 24px; font-size: 0.85rem;">Cập nhật lần cuối: 30 tháng 12, 2026</p>
+            </section>
         </div>
 
         <footer>
@@ -271,16 +1033,6 @@
         </footer>
     </div>
 
-    <script>
-        function switchLang(lang) {
-            document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.btn-lang').forEach(el => el.classList.remove('active'));
-            
-            document.getElementById('lang-' + lang).classList.add('active');
-            // Use event.currentTarget or event.target, but let's make it robust
-            const btn = document.querySelector('.btn-lang[onclick*="' + lang + '"]');
-            if (btn) btn.classList.add('active');
-        }
-    </script>
+    <script src="lang-auto.js?v=1"></script>
 </body>
 </html>

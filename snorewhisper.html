@@ -46,19 +46,25 @@
     .nav a:hover { text-decoration: underline; }
     .lang-switcher {
       display: flex;
-      gap: 0.5rem;
+      flex-wrap: wrap;
+      gap: 0.45rem;
       margin-bottom: 1.5rem;
     }
     .lang-btn {
-      padding: 0.4rem 1.1rem;
+      padding: 0.42rem 0.85rem;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #1f2430;
       color: var(--content-muted);
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .lang-btn:hover {
+      border-color: var(--primary);
+      color: var(--content-text);
     }
     .lang-btn.active {
       background: var(--primary);
@@ -66,6 +72,8 @@
       border-color: var(--primary);
       font-weight: 700;
     }
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
     h1 {
       font-size: 1.75rem;
       font-weight: 800;
@@ -131,16 +139,27 @@
 <body>
   <div class="container">
     <div class="nav">
-      <a href="./">&#8592; Back to Portal</a>
+      <a href="index.html">&#8592; Back to Portal</a>
     </div>
 
-    <div class="lang-switcher">
-      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
-      <button class="lang-btn" id="btn-ja" onclick="setLang('ja')">日本語</button>
+    <div class="lang-switcher" role="tablist">
+      <button type="button" class="lang-btn active" data-lang="en" role="tab" aria-selected="true">English</button>
+      <button type="button" class="lang-btn" data-lang="ja" role="tab" aria-selected="false">日本語</button>
+      <button type="button" class="lang-btn" data-lang="zh-CN" role="tab" aria-selected="false">简体中文</button>
+      <button type="button" class="lang-btn" data-lang="zh-TW" role="tab" aria-selected="false">繁體中文</button>
+      <button type="button" class="lang-btn" data-lang="ko" role="tab" aria-selected="false">한국어</button>
+      <button type="button" class="lang-btn" data-lang="es" role="tab" aria-selected="false">Español</button>
+      <button type="button" class="lang-btn" data-lang="pt" role="tab" aria-selected="false">Português</button>
+      <button type="button" class="lang-btn" data-lang="fr" role="tab" aria-selected="false">Français</button>
+      <button type="button" class="lang-btn" data-lang="de" role="tab" aria-selected="false">Deutsch</button>
+      <button type="button" class="lang-btn" data-lang="id" role="tab" aria-selected="false">Bahasa Indonesia</button>
+      <button type="button" class="lang-btn" data-lang="hi" role="tab" aria-selected="false">हिन्दी</button>
+      <button type="button" class="lang-btn" data-lang="fil" role="tab" aria-selected="false">Filipino</button>
+      <button type="button" class="lang-btn" data-lang="vi" role="tab" aria-selected="false">Tiếng Việt</button>
     </div>
 
-    <!-- ENGLISH -->
-    <div id="content-en">
+    <!-- 1. ENGLISH (DEFAULT) -->
+    <section id="content-en" class="lang-content active">
       <div class="app-tag">Android App: jp.tpp.t9s.snorewhisper</div>
       <h1>Privacy Policy <span class="badge-local">100% On-Device</span></h1>
       <p class="effective-date">Effective Date: October 29, 2026</p>
@@ -163,7 +182,7 @@
         <li>No third-party tracking, profiling, or behavioral advertising SDKs.</li>
       </ul>
 
-      <h2>3. Device Permissions & Purpose</h2>
+      <h2>3. Device Permissions &amp; Purpose</h2>
       <ul>
         <li><strong>Microphone (RECORD_AUDIO):</strong> Required to analyze nighttime sound levels, snoring, and sleep talking. Audio is processed locally.</li>
         <li><strong>Foreground Service (FOREGROUND_SERVICE_MICROPHONE):</strong> Required to maintain uninterrupted sleep sound analysis overnight while the screen is turned off.</li>
@@ -174,7 +193,7 @@
       <h2>4. Medical Disclaimer</h2>
       <p>SnoreWhisper is designed solely for general wellness, sleep habit reflection, and self-awareness. It is <strong>NOT a medical device</strong> and is not intended to diagnose, treat, cure, or prevent any medical disease or sleep disorder, including Obstructive Sleep Apnea (OSA). Always consult a licensed physician or medical professional for health concerns.</p>
 
-      <h2>5. Data Retention & Deletion</h2>
+      <h2>5. Data Retention &amp; Deletion</h2>
       <p>You have total control over your data. Deleting an audio clip or session in the app permanently erases the files from your device. Uninstalling the app completely wipes all stored recordings and database entries.</p>
 
       <h2>6. Contact Us</h2>
@@ -185,10 +204,10 @@
       <div class="footer">
         &copy; 2026 SnoreWhisper. All rights reserved.
       </div>
-    </div>
+    </section>
 
-    <!-- JAPANESE -->
-    <div id="content-ja" style="display: none;">
+    <!-- 2. JAPANESE -->
+    <section id="content-ja" class="lang-content">
       <div class="app-tag">Androidアプリ: jp.tpp.t9s.snorewhisper</div>
       <h1>プライバシーポリシー <span class="badge-local">100% 完全ローカル</span></h1>
       <p class="effective-date">制定日: 2026年10月29日</p>
@@ -233,32 +252,537 @@
       <div class="footer">
         &copy; 2026 SnoreWhisper. All rights reserved.
       </div>
-    </div>
+    </section>
+
+    <!-- 3. SIMPLIFIED CHINESE -->
+    <section id="content-zh-CN" class="lang-content">
+      <div class="app-tag">Android 应用：jp.tpp.t9s.snorewhisper</div>
+      <h1>隐私政策 <span class="badge-local">100% 本地设备处理</span></h1>
+      <p class="effective-date">生效日期：2026年10月29日</p>
+
+      <div class="callout">
+        <p><strong>核心承诺：</strong> SnoreWhisper 秉持严格的<strong>“隐私优先、设备端本地处理”</strong>理念打造。我们绝不会将您的麦克风音频或睡眠记录传输、上传或存储至任何外部云服务器。所有数据仅保存在您的个人设备上。</p>
+      </div>
+
+      <h2>1. 我们处理的信息</h2>
+      <p>SnoreWhisper 会监测夜间声音以检测打鼾、说梦话和咳嗽。所有声音识别、分贝分析和片段生成均完全在您设备的本地内存和处理器中完成：</p>
+      <ul>
+        <li><strong>麦克风音频：</strong> 仅在录制开启期间用于实时声学分析。检测到的音频片段仅保存在设备上您应用的私有沙盒存储空间中。</li>
+        <li><strong>睡眠会话记录：</strong> 时间戳、睡眠标签、检测事件次数以及平静评分仅存储在您设备上的本地 SQLite 数据库中。</li>
+      </ul>
+
+      <h2>2. 我们不会收集的内容</h2>
+      <ul>
+        <li>无需用户账户、电子邮件地址或个人身份信息。</li>
+        <li>绝不向远程服务器或云端数据库上传音频。</li>
+        <li>不包含任何第三方追踪、用户画像或行为广告 SDK。</li>
+      </ul>
+
+      <h2>3. 设备权限与用途</h2>
+      <ul>
+        <li><strong>麦克风 (RECORD_AUDIO)：</strong> 用于在本地分析夜间音量水平、打鼾和说梦话。音频仅在本地处理。</li>
+        <li><strong>前台服务 (FOREGROUND_SERVICE_MICROPHONE)：</strong> 用于在夜间屏幕关闭时保持不间断的睡眠声音分析。</li>
+        <li><strong>通知 (POST_NOTIFICATIONS)：</strong> 仅用于显示常驻睡眠追踪状态并提供快速停止操作。</li>
+        <li><strong>计费 (BILLING)：</strong> 通过 Google Play Billing 安全管理一次性 Pro 版购买。</li>
+      </ul>
+
+      <h2>4. 医疗免责声明</h2>
+      <p>SnoreWhisper 仅用于一般健康管理、睡眠习惯回顾与自我了解。它<strong>不是医疗设备</strong>，无意用于诊断、治疗、治愈或预防任何疾病或睡眠障碍，包括阻塞性睡眠呼吸暂停（OSA）。如有健康方面的顾虑，请务必咨询持证医师或医疗专业人士。</p>
+
+      <h2>5. 数据保留与删除</h2>
+      <p>您对自己的数据拥有完全控制权。在应用内删除音频片段或会话记录将永久从您的设备中抹除相关文件。卸载应用将彻底清除所有已存储的录音和数据库条目。</p>
+
+      <h2>6. 联系我们</h2>
+      <p>如果您对本隐私政策有任何疑问或反馈，请联系我们：</p>
+      <p><strong>开发者：</strong> t9star<br>
+      <strong>电子邮箱：</strong> frog9@users.noreply.github.com</p>
+
+      <div class="footer">
+        &copy; 2026 SnoreWhisper. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 4. TRADITIONAL CHINESE -->
+    <section id="content-zh-TW" class="lang-content">
+      <div class="app-tag">Android 應用程式：jp.tpp.t9s.snorewhisper</div>
+      <h1>隱私權政策 <span class="badge-local">100% 裝置本機處理</span></h1>
+      <p class="effective-date">生效日期：2026年10月29日</p>
+
+      <div class="callout">
+        <p><strong>核心承諾：</strong> SnoreWhisper 秉持嚴格的<strong>「隱私優先、裝置端本機處理」</strong>理念建構。我們絕不會將您的麥克風音訊或睡眠紀錄傳輸、上傳或儲存至任何外部雲端伺服器。所有內容僅保留在您的個人裝置上。</p>
+      </div>
+
+      <h2>1. 我們處理的資訊</h2>
+      <p>SnoreWhisper 會監測夜間聲音以偵測打鼾、說夢話與咳嗽。所有聲音辨識、分貝分析與片段產生皆完全在您裝置的本機記憶體與處理器中進行：</p>
+      <ul>
+        <li><strong>麥克風音訊：</strong> 僅在錄音啟用期間用於即時聲學分析。偵測到的音訊片段僅儲存於裝置上應用程式的私人沙盒儲存空間中。</li>
+        <li><strong>睡眠工作階段紀錄：</strong> 時間戳記、睡眠標籤、偵測事件次數與平靜分數僅儲存於您裝置上的本機 SQLite 資料庫中。</li>
+      </ul>
+
+      <h2>2. 我們不會收集的項目</h2>
+      <ul>
+        <li>無須使用者帳戶、電子郵件地址或個人身分資訊。</li>
+        <li>絕不將音訊上傳至遠端伺服器或雲端資料庫。</li>
+        <li>不包含第三方追蹤、使用者剖析或行為廣告 SDK。</li>
+      </ul>
+
+      <h2>3. 裝置權限與用途</h2>
+      <ul>
+        <li><strong>麥克風 (RECORD_AUDIO)：</strong> 用於在本機分析夜間音量大小、打鼾與說夢話。音訊僅在本機處理。</li>
+        <li><strong>前景服務 (FOREGROUND_SERVICE_MICROPHONE)：</strong> 用於在夜間螢幕關閉時維持不間斷的睡眠聲音分析。</li>
+        <li><strong>通知 (POST_NOTIFICATIONS)：</strong> 僅用於顯示常駐睡眠追蹤狀態並提供快速停止操作。</li>
+        <li><strong>計費 (BILLING)：</strong> 透過 Google Play Billing 安全管理一次性 Pro 版購買。</li>
+      </ul>
+
+      <h2>4. 醫療免責聲明</h2>
+      <p>SnoreWhisper 僅供一般健康保健、睡眠習慣反思與自我了解使用。本應用程式<strong>並非醫療器材</strong>，亦非用於診斷、治療、治癒或預防任何醫療疾病或睡眠障礙，包括阻塞性睡眠呼吸中止症（OSA）。如有健康方面的疑慮，請務必諮詢合格醫師或醫療專業人員。</p>
+
+      <h2>5. 資料保留與刪除</h2>
+      <p>您對自己的資料擁有完全控制權。在應用程式內刪除音訊片段或工作階段將永久從您的裝置中抹除檔案。解除安裝應用程式將徹底清除所有儲存的錄音與資料庫項目。</p>
+
+      <h2>6. 聯絡我們</h2>
+      <p>如果您對本隱私權政策有任何疑問或意見回饋，請聯絡我們：</p>
+      <p><strong>開發者：</strong> t9star<br>
+      <strong>電子郵件：</strong> frog9@users.noreply.github.com</p>
+
+      <div class="footer">
+        &copy; 2026 SnoreWhisper. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 5. KOREAN -->
+    <section id="content-ko" class="lang-content">
+      <div class="app-tag">Android 앱: jp.tpp.t9s.snorewhisper</div>
+      <h1>개인정보 처리방침 <span class="badge-local">100% 기기 내 처리</span></h1>
+      <p class="effective-date">시행일: 2026년 10월 29일</p>
+
+      <div class="callout">
+        <p><strong>핵심 약속:</strong> SnoreWhisper는 엄격한 <strong>개인정보 우선, 기기 내 로컬 처리(On-Device Local Processing)</strong> 철학으로 제작되었습니다. 당사는 사용자의 마이크 오디오나 수면 기록을 외부 클라우드 서버로 절대 전송, 업로드 또는 저장하지 않습니다. 모든 데이터는 오직 사용자의 개인 기기에만 보관됩니다.</p>
+      </div>
+
+      <h2>1. 처리하는 정보</h2>
+      <p>SnoreWhisper는 코골이, 잠꼬대 및 기침을 감지하기 위해 야간 소리를 모니터링합니다. 모든 소리 인식, 데시벨 분석 및 클립 생성은 전적으로 기기의 로컬 메모리와 프로세서 내에서 이루어집니다:</p>
+      <ul>
+        <li><strong>마이크 오디오:</strong> 녹음이 활성화된 동안 실시간 음향 분석을 위해서만 사용됩니다. 감지된 오디오 클립은 기기 내 앱의 비공개 샌드박스 저장소에만 저장됩니다.</li>
+        <li><strong>수면 세션 기록:</strong> 타임스탬프, 수면 태그, 감지된 이벤트 횟수 및 평온 점수는 기기의 로컬 SQLite 데이터베이스에만 저장됩니다.</li>
+      </ul>
+
+      <h2>2. 수집하지 않는 항목</h2>
+      <ul>
+        <li>사용자 계정, 이메일 주소 또는 개인 신원 정보가 필요하지 않습니다.</li>
+        <li>원격 서버 또는 클라우드 데이터베이스로 오디오를 업로드하지 않습니다.</li>
+        <li>제3자 추적, 프로파일링 또는 행동 맞춤형 광고 SDK가 없습니다.</li>
+      </ul>
+
+      <h2>3. 기기 권한 및 목적</h2>
+      <ul>
+        <li><strong>마이크 (RECORD_AUDIO):</strong> 야간 소음 수준, 코골이 및 잠꼬대를 분석하는 데 필요합니다. 오디오는 로컬에서 처리됩니다.</li>
+        <li><strong>포그라운드 서비스 (FOREGROUND_SERVICE_MICROPHONE):</strong> 화면이 꺼진 상태에서 밤새 중단 없는 수면 소리 분석을 유지하는 데 필요합니다.</li>
+        <li><strong>알림 (POST_NOTIFICATIONS):</strong> 지속적인 수면 추적 상태를 표시하고 빠른 중지 작업을 제공하는 데만 사용됩니다.</li>
+        <li><strong>결제 (BILLING):</strong> 일회성 Pro 구매를 위해 Google Play Billing을 통해 안전하게 관리됩니다.</li>
+      </ul>
+
+      <h2>4. 의학적 면책 조항</h2>
+      <p>SnoreWhisper는 오직 일반적인 웰니스, 수면 습관 성찰 및 자기 인식을 위해 설계되었습니다. 본 앱은 <strong>의료 기기가 아니며</strong>, 폐쇄성 수면 무호흡증(OSA)을 포함한 어떠한 의학적 질병이나 수면 장애를 진단, 치료, 완치 또는 예방하기 위한 목적이 아닙니다. 건강상의 우려가 있는 경우 항상 면허를 소지한 의사 또는 의료 전문가와 상담하세요.</p>
+
+      <h2>5. 데이터 보관 및 삭제</h2>
+      <p>사용자는 자신의 데이터에 대한 완전한 제어권을 가집니다. 앱에서 오디오 클립이나 세션을 삭제하면 기기에서 해당 파일이 영구적으로 지워집니다. 앱을 제거하면 저장된 모든 녹음과 데이터베이스 항목이 완전히 삭제됩니다.</p>
+
+      <h2>6. 문의하기</h2>
+      <p>본 개인정보 처리방침에 관한 질문이나 의견이 있는 경우 다음으로 문의해 주세요:</p>
+      <p><strong>개발자:</strong> t9star<br>
+      <strong>이메일:</strong> frog9@users.noreply.github.com</p>
+
+      <div class="footer">
+        &copy; 2026 SnoreWhisper. All rights reserved.
+      </div>
+    </section>
+
+    <!-- 6. SPANISH -->
+    <section id="content-es" class="lang-content">
+      <div class="app-tag">Aplicación Android: jp.tpp.t9s.snorewhisper</div>
+      <h1>Política de Privacidad <span class="badge-local">100 % en el Dispositivo</span></h1>
+      <p class="effective-date">Fecha de entrada en vigor: 29 de octubre de 2026</p>
+
+      <div class="callout">
+        <p><strong>Promesa Fundamental:</strong> SnoreWhisper está desarrollada con una estricta filosofía de <strong>Privacidad Primero y Procesamiento Local en el Dispositivo</strong>. Nunca transmitimos, cargamos ni almacenamos el audio de su micrófono ni sus registros de sueño en ningún servidor externo en la nube. Todo permanece exclusivamente en su dispositivo personal.</p>
+      </div>
+
+      <h2>1. Información que Procesamos</h2>
+      <p>SnoreWhisper supervisa los sonidos nocturnos para detectar ronquidos, somniloquia (hablar dormido) y tos. Todo el reconocimiento de sonido, análisis de decibelios y generación de clips ocurre íntegramente dentro de la memoria y el procesador locales de su dispositivo:</p>
+      <ul>
+        <li><strong>Audio del Micrófono:</strong> Se utiliza exclusivamente para el análisis acústico en tiempo real mientras la grabación está activa. Los clips de audio detectados se guardan exclusivamente en el almacenamiento privado aislado (sandbox) de su aplicación en el dispositivo.</li>
+        <li><strong>Registros de Sesiones de Sueño:</strong> Las marcas de tiempo, etiquetas de sueño, recuentos de eventos detectados y puntuaciones de calma se almacenan únicamente en su base de datos SQLite local en el dispositivo.</li>
+      </ul>
+
+      <h2>2. Lo que NO Recopilamos</h2>
+      <ul>
+        <li>No se requieren cuentas de usuario, direcciones de correo electrónico ni identidad personal.</li>
+        <li>Sin cargas de audio a servidores remotos ni bases de datos en la nube.</li>
+        <li>Sin rastreo de terceros, elaboración de perfiles ni SDK de publicidad conductual.</li>
+      </ul>
+
+      <h2>3. Permisos del Dispositivo y Propósito</h2>
+      <ul>
+        <li><strong>Micrófono (RECORD_AUDIO):</strong> Necesario para analizar los niveles de sonido nocturno, los ronquidos y el habla durante el sueño. El audio se procesa localmente.</li>
+        <li><strong>Servicio en Primer Plano (FOREGROUND_SERVICE_MICROPHONE):</strong> Necesario para mantener un análisis ininterrumpido de los sonidos del sueño durante toda la noche mientras la pantalla está apagada.</li>
+        <li><strong>Notificaciones (POST_NOTIFICATIONS):</strong> Se utiliza únicamente para mostrar el estado persistente del seguimiento del sueño y proporcionar una acción de detención rápida.</li>
+        <li><strong>Facturación (BILLING):</strong> Gestionado de forma segura mediante Google Play Billing para compras únicas de la versión Pro.</li>
+      </ul>
+
+      <h2>4. Exención de Responsabilidad Médica</h2>
+      <p>SnoreWhisper está diseñada únicamente para el bienestar general, la reflexión sobre los hábitos de sueño y el autoconocimiento. <strong>NO es un dispositivo médico</strong> y no está destinada a diagnosticar, tratar, curar ni prevenir ninguna enfermedad médica o trastorno del sueño, incluida la Apnea Obstructiva del Sueño (AOS). Consulte siempre a un médico autorizado o profesional de la salud ante cualquier inquietud médica.</p>
+
+      <h2>5. Retención y Eliminación de Datos</h2>
+      <p>Usted tiene el control total sobre sus datos. Eliminar un clip de audio o una sesión en la aplicación borra permanentemente los archivos de su dispositivo. Desinstalar la aplicación elimina por completo todas las grabaciones almacenadas y entradas de la base de datos.</p>
+
+      <h2>6. Contáctenos</h2>
+      <p>Si tiene alguna pregunta o comentario sobre esta Política de Privacidad, contáctenos en:</p>
+      <p><strong>Desarrollador:</strong> t9star<br>
+      <strong>Correo electrónico:</strong> frog9@users.noreply.github.com</p>
+
+      <div class="footer">
+        &copy; 2026 SnoreWhisper. Todos los derechos reservados.
+      </div>
+    </section>
+
+    <!-- 7. PORTUGUESE -->
+    <section id="content-pt" class="lang-content">
+      <div class="app-tag">Aplicativo Android: jp.tpp.t9s.snorewhisper</div>
+      <h1>Política de Privacidade <span class="badge-local">100% no Dispositivo</span></h1>
+      <p class="effective-date">Data de vigência: 29 de outubro de 2026</p>
+
+      <div class="callout">
+        <p><strong>Compromisso Principal:</strong> O SnoreWhisper foi desenvolvido com uma filosofia rigorosa de <strong>Privacidade em Primeiro Lugar e Processamento Local no Dispositivo</strong>. Nunca transmitimos, enviamos ou armazenamos o áudio do seu microfone ou registros de sono em qualquer servidor externo na nuvem. Tudo permanece exclusivamente no seu dispositivo pessoal.</p>
+      </div>
+
+      <h2>1. Informações que Processamos</h2>
+      <p>O SnoreWhisper monitora sons noturnos para detectar ronco, falas durante o sono e tosse. Todo o reconhecimento de som, análise de decibéis e geração de clipes ocorre inteiramente na memória e no processador locais do seu dispositivo:</p>
+      <ul>
+        <li><strong>Áudio do Microfone:</strong> Usado exclusivamente para análise acústica em tempo real enquanto a gravação está ativa. Os clipes de áudio detectados são salvos exclusivamente no armazenamento privado em sandbox do aplicativo no dispositivo.</li>
+        <li><strong>Registros de Sessões de Sono:</strong> Carimbos de data/hora, marcações de sono, contagens de eventos detectados e pontuações de tranquilidade são armazenados apenas no banco de dados SQLite local do seu dispositivo.</li>
+      </ul>
+
+      <h2>2. O que NÃO Coletamos</h2>
+      <ul>
+        <li>Nenhuma conta de usuário, endereço de e-mail ou identidade pessoal é exigida.</li>
+        <li>Nenhum envio de áudio para servidores remotos ou bancos de dados na nuvem.</li>
+        <li>Nenhum rastreamento de terceiros, criação de perfil ou SDKs de publicidade comportamental.</li>
+      </ul>
+
+      <h2>3. Permissões do Dispositivo e Finalidade</h2>
+      <ul>
+        <li><strong>Microfone (RECORD_AUDIO):</strong> Necessário para analisar os níveis de som noturno, ronco e falas durante o sono. O áudio é processado localmente.</li>
+        <li><strong>Serviço em Primeiro Plano (FOREGROUND_SERVICE_MICROPHONE):</strong> Necessário para manter a análise ininterrupta do som do sono durante a noite enquanto a tela está desligada.</li>
+        <li><strong>Notificações (POST_NOTIFICATIONS):</strong> Usado exclusivamente para exibir o status persistente do monitoramento do sono e fornecer uma ação de parada rápida.</li>
+        <li><strong>Faturamento (BILLING):</strong> Gerenciado com segurança por meio do Google Play Billing para compras únicas do Pro.</li>
+      </ul>
+
+      <h2>4. Aviso Médico</h2>
+      <p>O SnoreWhisper foi projetado exclusivamente para bem-estar geral, reflexão sobre hábitos de sono e autoconhecimento. Ele <strong>NÃO é um dispositivo médico</strong> e não se destina a diagnosticar, tratar, curar ou prevenir qualquer doença médica ou distúrbio do sono, incluindo a Apneia Obstrutiva do Sono (AOS). Consulte sempre um médico licenciado ou profissional de saúde para preocupações médicas.</p>
+
+      <h2>5. Retenção e Exclusão de Dados</h2>
+      <p>Você tem controle total sobre seus dados. Excluir um clipe de áudio ou sessão no aplicativo apaga permanentemente os arquivos do seu dispositivo. Desinstalar o aplicativo remove completamente todas as gravações armazenadas e entradas do banco de dados.</p>
+
+      <h2>6. Fale Conosco</h2>
+      <p>Se você tiver dúvidas ou comentários sobre esta Política de Privacidade, entre em contato conosco em:</p>
+      <p><strong>Desenvolvedor:</strong> t9star<br>
+      <strong>E-mail:</strong> frog9@users.noreply.github.com</p>
+
+      <div class="footer">
+        &copy; 2026 SnoreWhisper. Todos os direitos reservados.
+      </div>
+    </section>
+
+    <!-- 8. FRENCH -->
+    <section id="content-fr" class="lang-content">
+      <div class="app-tag">Application Android : jp.tpp.t9s.snorewhisper</div>
+      <h1>Politique de Confidentialité <span class="badge-local">100 % sur l'Appareil</span></h1>
+      <p class="effective-date">Date d'entrée en vigueur : 29 octobre 2026</p>
+
+      <div class="callout">
+        <p><strong>Promesse Fondamentale :</strong> SnoreWhisper est conçu selon une philosophie stricte axée sur la <strong>Confidentialité d'Abord et le Traitement Local sur l'Appareil</strong>. Nous ne transmettons, ne téléversons ni ne stockons jamais l'audio de votre microphone ou vos enregistrements de sommeil sur un serveur cloud externe. Tout reste exclusivement sur votre appareil personnel.</p>
+      </div>
+
+      <h2>1. Informations que Nous Traitons</h2>
+      <p>SnoreWhisper surveille les sons nocturnes pour détecter les ronflements, la somniloquie et la toux. Toute la reconnaissance sonore, l'analyse des décibels et la génération de clips se déroulent entièrement dans la mémoire et le processeur locaux de votre appareil :</p>
+      <ul>
+        <li><strong>Audio du Microphone :</strong> Utilisé exclusivement pour l'analyse acoustique en temps réel pendant que l'enregistrement est actif. Les clips audio détectés sont enregistrés exclusivement dans le stockage privé isolé (sandbox) de votre application sur l'appareil.</li>
+        <li><strong>Journaux de Sessions de Sommeil :</strong> Les horodatages, étiquettes de sommeil, nombres d'événements détectés et scores de calme sont stockés uniquement dans votre base de données SQLite locale sur l'appareil.</li>
+      </ul>
+
+      <h2>2. Ce que Nous ne Collectons PAS</h2>
+      <ul>
+        <li>Aucun compte utilisateur, adresse e-mail ou identité personnelle requis.</li>
+        <li>Aucun téléversement audio vers des serveurs distants ou des bases de données cloud.</li>
+        <li>Aucun SDK de suivi tiers, de profilage ou de publicité comportementale.</li>
+      </ul>
+
+      <h2>3. Autorisations de l'Appareil et Finalités</h2>
+      <ul>
+        <li><strong>Microphone (RECORD_AUDIO) :</strong> Nécessaire pour analyser les niveaux sonores nocturnes, les ronflements et les paroles pendant le sommeil. L'audio est traité localement.</li>
+        <li><strong>Service au Premier Plan (FOREGROUND_SERVICE_MICROPHONE) :</strong> Nécessaire pour maintenir une analyse ininterrompue des sons du sommeil toute la nuit lorsque l'écran est éteint.</li>
+        <li><strong>Notifications (POST_NOTIFICATIONS) :</strong> Utilisé uniquement pour afficher l'état persistant du suivi du sommeil et fournir une action d'arrêt rapide.</li>
+        <li><strong>Facturation (BILLING) :</strong> Gérée en toute sécurité via Google Play Billing pour les achats uniques de la version Pro.</li>
+      </ul>
+
+      <h2>4. Clause de Non-Responsabilité Médicale</h2>
+      <p>SnoreWhisper est conçu uniquement pour le bien-être général, la réflexion sur les habitudes de sommeil et la connaissance de soi. Ce n'est <strong>PAS un dispositif médical</strong> et il n'est pas destiné à diagnostiquer, traiter, guérir ou prévenir une quelconque maladie médicale ou trouble du sommeil, y compris le syndrome d'apnées obstructives du sommeil (SAOS). Consultez toujours un médecin agréé ou un professionnel de santé en cas de préoccupation de santé.</p>
+
+      <h2>5. Conservation et Suppression des Données</h2>
+      <p>Vous disposez d'un contrôle total sur vos données. La suppression d'un clip audio ou d'une session dans l'application efface définitivement les fichiers de votre appareil. La désinstallation de l'application supprime intégralement tous les enregistrements stockés et les entrées de la base de données.</p>
+
+      <h2>6. Nous Contacter</h2>
+      <p>Si vous avez des questions ou des commentaires concernant cette Politique de Confidentialité, veuillez nous contacter à :</p>
+      <p><strong>Développeur :</strong> t9star<br>
+      <strong>E-mail :</strong> frog9@users.noreply.github.com</p>
+
+      <div class="footer">
+        &copy; 2026 SnoreWhisper. Tous droits réservés.
+      </div>
+    </section>
+
+    <!-- 9. GERMAN -->
+    <section id="content-de" class="lang-content">
+      <div class="app-tag">Android-App: jp.tpp.t9s.snorewhisper</div>
+      <h1>Datenschutzerklärung <span class="badge-local">100 % auf dem Gerät</span></h1>
+      <p class="effective-date">Datum des Inkrafttretens: 29. Oktober 2026</p>
+
+      <div class="callout">
+        <p><strong>Kernversprechen:</strong> SnoreWhisper basiert auf einer strikten Philosophie aus <strong>Privacy-First und lokaler Verarbeitung auf dem Gerät</strong>. Wir übertragen, laden hoch oder speichern niemals Ihre Mikrofon-Audiodaten oder Schlafaufzeichnungen auf externen Cloud-Servern. Alles verbleibt ausschließlich auf Ihrem persönlichen Gerät.</p>
+      </div>
+
+      <h2>1. Informationen, die wir verarbeiten</h2>
+      <p>SnoreWhisper überwacht nächtliche Geräusche, um Schnarchen, Sprechen im Schlaf und Husten zu erkennen. Die gesamte Geräuscherkennung, Dezibelanalyse und Cliperstellung erfolgt vollständig im lokalen Arbeitsspeicher und Prozessor Ihres Geräts:</p>
+      <ul>
+        <li><strong>Mikrofon-Audio:</strong> Wird ausschließlich für die Echtzeit-Akustikanalyse verwendet, während die Aufnahme aktiv ist. Erkannte Audioclips werden ausschließlich im privaten Sandbox-Speicher Ihrer App auf dem Gerät gespeichert.</li>
+        <li><strong>Schlafsitzungs-Aufzeichnungen:</strong> Zeitstempel, Schlaf-Tags, Anzahl erkannter Ereignisse und Ruhe-Scores werden ausschließlich in Ihrer lokalen SQLite-Datenbank auf dem Gerät gespeichert.</li>
+      </ul>
+
+      <h2>2. Was wir NICHT erheben</h2>
+      <ul>
+        <li>Keine Benutzerkonten, E-Mail-Adressen oder persönliche Identität erforderlich.</li>
+        <li>Keine Audio-Uploads auf entfernte Server oder in Cloud-Datenbanken.</li>
+        <li>Keine Drittanbieter-Tracking-, Profiling- oder verhaltensbezogenen Werbe-SDKs.</li>
+      </ul>
+
+      <h2>3. Geräteberechtigungen &amp; Verwendungszweck</h2>
+      <ul>
+        <li><strong>Mikrofon (RECORD_AUDIO):</strong> Erforderlich, um nächtliche Geräuschpegel, Schnarchen und Sprechen im Schlaf zu analysieren. Audio wird lokal verarbeitet.</li>
+        <li><strong>Vordergrunddienst (FOREGROUND_SERVICE_MICROPHONE):</strong> Erforderlich, um eine ununterbrochene Schlafgeräuschanalyse über Nacht bei ausgeschaltetem Bildschirm aufrechtzuerhalten.</li>
+        <li><strong>Benachrichtigungen (POST_NOTIFICATIONS):</strong> Wird ausschließlich verwendet, um den dauerhaften Schlaftracking-Status anzuzeigen und eine Schnellstopp-Aktion bereitzustellen.</li>
+        <li><strong>Abrechnung (BILLING):</strong> Sicher verwaltet über Google Play Billing für einmalige Pro-Käufe.</li>
+      </ul>
+
+      <h2>4. Medizinischer Haftungsausschluss</h2>
+      <p>SnoreWhisper ist ausschließlich für das allgemeine Wohlbefinden, die Reflexion von Schlafgewohnheiten und die Selbstwahrnehmung konzipiert. Es ist <strong>KEIN Medizinprodukt</strong> und nicht dazu bestimmt, medizinische Krankheiten oder Schlafstörungen, einschließlich obstruktiver Schlafapnoe (OSA), zu diagnostizieren, zu behandeln, zu heilen oder zu verhindern. Konsultieren Sie bei gesundheitlichen Bedenken stets einen approbierten Arzt oder medizinisches Fachpersonal.</p>
+
+      <h2>5. Datenspeicherung &amp; Löschung</h2>
+      <p>Sie haben die volle Kontrolle über Ihre Daten. Das Löschen eines Audioclips oder einer Sitzung in der App entfernt die Dateien dauerhaft von Ihrem Gerät. Durch Deinstallieren der App werden alle gespeicherten Aufnahmen und Datenbankeinträge vollständig gelöscht.</p>
+
+      <h2>6. Kontakt</h2>
+      <p>Wenn Sie Fragen oder Feedback zu dieser Datenschutzerklärung haben, kontaktieren Sie uns bitte unter:</p>
+      <p><strong>Entwickler:</strong> t9star<br>
+      <strong>E-Mail:</strong> frog9@users.noreply.github.com</p>
+
+      <div class="footer">
+        &copy; 2026 SnoreWhisper. Alle Rechte vorbehalten.
+      </div>
+    </section>
+
+    <!-- 10. INDONESIAN -->
+    <section id="content-id" class="lang-content">
+      <div class="app-tag">Aplikasi Android: jp.tpp.t9s.snorewhisper</div>
+      <h1>Kebijakan Privasi <span class="badge-local">100% di Perangkat</span></h1>
+      <p class="effective-date">Tanggal Berlaku: 29 Oktober 2026</p>
+
+      <div class="callout">
+        <p><strong>Janji Utama:</strong> SnoreWhisper dibangun dengan filosofi ketat <strong>Privasi-Utama dan Pemrosesan Lokal di Perangkat</strong>. Kami tidak pernah mengirimkan, mengunggah, atau menyimpan audio mikrofon atau catatan tidur Anda di server cloud eksternal mana pun. Semuanya tetap tersimpan hanya di perangkat pribadi Anda.</p>
+      </div>
+
+      <h2>1. Informasi yang Kami Proses</h2>
+      <p>SnoreWhisper memantau suara malam hari untuk mendeteksi dengkuran, mengigau, dan batuk. Semua pengenalan suara, analisis desibel, dan pembuatan klip berlangsung sepenuhnya di dalam memori dan prosesor lokal perangkat Anda:</p>
+      <ul>
+        <li><strong>Audio Mikrofon:</strong> Digunakan secara eksklusif untuk analisis akustik real-time saat perekaman aktif. Klip audio yang terdeteksi disimpan secara eksklusif di penyimpanan sandbox pribadi aplikasi Anda pada perangkat.</li>
+        <li><strong>Catatan Sesi Tidur:</strong> Stempel waktu, tag tidur, jumlah kejadian yang terdeteksi, dan skor ketenangan disimpan semata-mata di database SQLite lokal Anda pada perangkat.</li>
+      </ul>
+
+      <h2>2. Apa yang TIDAK Kami Kumpulkan</h2>
+      <ul>
+        <li>Tidak memerlukan akun pengguna, alamat email, atau identitas pribadi.</li>
+        <li>Tidak ada pengunggahan audio ke server jarak jauh atau database cloud.</li>
+        <li>Tidak ada pelacakan pihak ketiga, pembuatan profil, atau SDK iklan perilaku.</li>
+      </ul>
+
+      <h2>3. Izin Perangkat &amp; Tujuan</h2>
+      <ul>
+        <li><strong>Mikrofon (RECORD_AUDIO):</strong> Diperlukan untuk menganalisis tingkat suara malam hari, dengkuran, dan mengigau. Audio diproses secara lokal.</li>
+        <li><strong>Layanan Latar Depan (FOREGROUND_SERVICE_MICROPHONE):</strong> Diperlukan untuk mempertahankan analisis suara tidur tanpa gangguan sepanjang malam saat layar dimatikan.</li>
+        <li><strong>Notifikasi (POST_NOTIFICATIONS):</strong> Digunakan semata-mata untuk menampilkan status pelacakan tidur persisten dan menyediakan tindakan henti cepat.</li>
+        <li><strong>Penagihan (BILLING):</strong> Dikelola secara aman melalui Google Play Billing untuk pembelian Pro sekali bayar.</li>
+      </ul>
+
+      <h2>4. Penafian Medis</h2>
+      <p>SnoreWhisper dirancang semata-mata untuk kebugaran umum, refleksi kebiasaan tidur, dan kesadaran diri. Aplikasi ini <strong>BUKAN perangkat medis</strong> dan tidak dimaksudkan untuk mendiagnosis, mengobati, menyembuhkan, atau mencegah penyakit medis atau gangguan tidur apa pun, termasuk Apnea Tidur Obstruktif (OSA). Selalu konsultasikan dengan dokter berlisensi atau profesional medis untuk masalah kesehatan.</p>
+
+      <h2>5. Retensi &amp; Penghapusan Data</h2>
+      <p>Anda memiliki kendali penuh atas data Anda. Menghapus klip audio atau sesi di dalam aplikasi akan menghapus file tersebut secara permanen dari perangkat Anda. Mencopot pemasangan aplikasi akan menghapus sepenuhnya semua rekaman yang tersimpan dan entri database.</p>
+
+      <h2>6. Hubungi Kami</h2>
+      <p>Jika Anda memiliki pertanyaan atau masukan mengenai Kebijakan Privasi ini, silakan hubungi kami di:</p>
+      <p><strong>Pengembang:</strong> t9star<br>
+      <strong>Email:</strong> frog9@users.noreply.github.com</p>
+
+      <div class="footer">
+        &copy; 2026 SnoreWhisper. Hak cipta dilindungi undang-undang.
+      </div>
+    </section>
+
+    <!-- 11. HINDI -->
+    <section id="content-hi" class="lang-content">
+      <div class="app-tag">Android ऐप: jp.tpp.t9s.snorewhisper</div>
+      <h1>गोपनीयता नीति <span class="badge-local">100% डिवाइस पर</span></h1>
+      <p class="effective-date">प्रभावी तिथि: 29 अक्टूबर 2026</p>
+
+      <div class="callout">
+        <p><strong>मुख्य वादा:</strong> SnoreWhisper को सख्त <strong>प्राइवेसी-फर्स्ट, ऑन-डिवाइस स्थानीय प्रसंस्करण</strong> दर्शन के साथ बनाया गया है। हम कभी भी आपका माइक्रोफ़ोन ऑडियो या नींद का रिकॉर्ड किसी बाहरी क्लाउड सर्वर पर प्रसारित, अपलोड या संग्रहीत नहीं करते हैं। सब कुछ केवल आपके व्यक्तिगत डिवाइस पर रहता है।</p>
+      </div>
+
+      <h2>1. जानकारी जो हम संसाधित करते हैं</h2>
+      <p>SnoreWhisper खर्राटों, नींद में बोलने और खांसी का पता लगाने के लिए रात की आवाज़ों की निगरानी करता है। सभी ध्वनि पहचान, डेसिबल विश्लेषण और क्लिप निर्माण पूरी तरह से आपके डिवाइस की स्थानीय मेमोरी और प्रोसेसर के भीतर होता है:</p>
+      <ul>
+        <li><strong>माइक्रोफ़ोन ऑडियो:</strong> रिकॉर्डिंग सक्रिय होने पर केवल रीयल-टाइम ध्वनिक विश्लेषण के लिए उपयोग किया जाता है। पता लगाए गए ऑडियो क्लिप विशेष रूप से डिवाइस पर आपके ऐप के निजी सैंडबॉक्स स्टोरेज में सहेजे जाते हैं।</li>
+        <li><strong>नींद सत्र रिकॉर्ड:</strong> टाइमस्टैम्प, स्लीप टैग, पता लगाई गई घटनाओं की गिनती और शांत स्कोर केवल डिवाइस पर आपके स्थानीय SQLite डेटाबेस में संग्रहीत किए जाते हैं।</li>
+      </ul>
+
+      <h2>2. हम क्या एकत्र नहीं करते</h2>
+      <ul>
+        <li>किसी उपयोगकर्ता खाते, ईमेल पते या व्यक्तिगत पहचान की आवश्यकता नहीं है।</li>
+        <li>दूरस्थ सर्वर या क्लाउड डेटाबेस पर कोई ऑडियो अपलोड नहीं।</li>
+        <li>कोई तृतीय-पक्ष ट्रैकिंग, प्रोफ़ाइलिंग या व्यवहारिक विज्ञापन SDK नहीं।</li>
+      </ul>
+
+      <h2>3. डिवाइस अनुमतियाँ और उद्देश्य</h2>
+      <ul>
+        <li><strong>माइक्रोफ़ोन (RECORD_AUDIO):</strong> रात के ध्वनि स्तर, खर्राटों और नींद में बोलने का विश्लेषण करने के लिए आवश्यक है। ऑडियो स्थानीय रूप से संसाधित किया जाता है।</li>
+        <li><strong>फ़ोरग्राउंड सेवा (FOREGROUND_SERVICE_MICROPHONE):</strong> स्क्रीन बंद होने पर रात भर निर्बाध नींद ध्वनि विश्लेषण बनाए रखने के लिए आवश्यक है।</li>
+        <li><strong>सूचनाएँ (POST_NOTIFICATIONS):</strong> इसका उपयोग केवल लगातार नींद ट्रैकिंग स्थिति प्रदर्शित करने और त्वरित-रोकने की क्रिया प्रदान करने के लिए किया जाता है।</li>
+        <li><strong>बिलिंग (BILLING):</strong> एकमुश्त Pro खरीदारी के लिए Google Play Billing के माध्यम से सुरक्षित रूप से प्रबंधित।</li>
+      </ul>
+
+      <h2>4. चिकित्सा अस्वीकरण</h2>
+      <p>SnoreWhisper को केवल सामान्य स्वास्थ्य, नींद की आदतों के आकलन और आत्म-जागरूकता के लिए डिज़ाइन किया गया है। यह <strong>कोई चिकित्सा उपकरण नहीं है</strong> और इसका उद्देश्य किसी भी चिकित्सा रोग या नींद विकार, जिसमें ऑब्सट्रक्टिव स्लीप एपनिया (OSA) भी शामिल है, का निदान, उपचार, इलाज या रोकथाम करना नहीं है। स्वास्थ्य संबंधी चिंताओं के लिए हमेशा लाइसेंस प्राप्त चिकित्सक या चिकित्सा पेशेवर से परामर्श लें।</p>
+
+      <h2>5. डेटा प्रतिधारण और विलोपन</h2>
+      <p>आपका अपने डेटा पर पूरा नियंत्रण है। ऐप में किसी ऑडियो क्लिप या सत्र को हटाने से आपके डिवाइस से फ़ाइलें स्थायी रूप से मिट जाती हैं। ऐप को अनइंस्टॉल करने से सभी संग्रहीत रिकॉर्डिंग और डेटाबेस प्रविष्टियाँ पूरी तरह से मिट जाती हैं।</p>
+
+      <h2>6. हमसे संपर्क करें</h2>
+      <p>यदि इस गोपनीयता नीति के बारे में आपके कोई प्रश्न या प्रतिक्रिया है, तो कृपया हमसे संपर्क करें:</p>
+      <p><strong>डेवलपर:</strong> t9star<br>
+      <strong>ईमेल:</strong> frog9@users.noreply.github.com</p>
+
+      <div class="footer">
+        &copy; 2026 SnoreWhisper. सर्वाधिकार सुरक्षित।
+      </div>
+    </section>
+
+    <!-- 12. FILIPINO -->
+    <section id="content-fil" class="lang-content">
+      <div class="app-tag">Android App: jp.tpp.t9s.snorewhisper</div>
+      <h1>Patakaran sa Privacy <span class="badge-local">100% sa Device</span></h1>
+      <p class="effective-date">Petsa ng Pagkabisa: Oktubre 29, 2026</p>
+
+      <div class="callout">
+        <p><strong>Pangunahing Pangako:</strong> Ang SnoreWhisper ay binuo nang may mahigpit na pilosopiyang <strong>Privacy-First at Lokal na Pagproseso sa Device</strong>. Hindi namin kailanman ipinapadala, ina-upload, o iniimbak ang audio ng iyong mikropono o mga tala ng pagtulog sa anumang panlabas na cloud server. Lahat ay nananatili lamang sa iyong personal na device.</p>
+      </div>
+
+      <h2>1. Impormasyong Pinoproseso Namin</h2>
+      <p>Sinusubaybayan ng SnoreWhisper ang mga tunog sa gabi upang matukoy ang paghilik, pagsasalita habang natutulog, at pag-ubo. Ang lahat ng pagkilala sa tunog, pagsusuri ng decibel, at paggawa ng clip ay ganap na nagaganap sa lokal na memory at processor ng iyong device:</p>
+      <ul>
+        <li><strong>Audio ng Mikropono:</strong> Ginagamit lamang para sa real-time na pagsusuri ng tunog habang aktibo ang pagre-record. Ang mga natukoy na audio clip ay naka-save lamang sa pribadong sandbox storage ng iyong app sa device.</li>
+        <li><strong>Mga Tala ng Sesyon ng Pagtulog:</strong> Ang mga timestamp, tag ng pagtulog, bilang ng natukoy na kaganapan, at mga marka ng katahimikan ay nakaimbak lamang sa iyong lokal na SQLite database sa device.</li>
+      </ul>
+
+      <h2>2. Ang HINDI Namin Kinokolekta</h2>
+      <ul>
+        <li>Walang kinakailangang account ng user, email address, o personal na pagkakakilanlan.</li>
+        <li>Walang pag-upload ng audio sa mga malayuang server o cloud database.</li>
+        <li>Walang third-party tracking, profiling, o mga behavioral advertising SDK.</li>
+      </ul>
+
+      <h2>3. Mga Pahintulot sa Device at Layunin</h2>
+      <ul>
+        <li><strong>Mikropono (RECORD_AUDIO):</strong> Kinakailangan upang suriin ang antas ng tunog sa gabi, paghilik, at pagsasalita habang natutulog. Pinoproseso ang audio nang lokal.</li>
+        <li><strong>Serbisyo sa Foreground (FOREGROUND_SERVICE_MICROPHONE):</strong> Kinakailangan upang mapanatili ang tuloy-tuloy na pagsusuri ng tunog ng pagtulog magdamag habang nakapatay ang screen.</li>
+        <li><strong>Mga Notification (POST_NOTIFICATIONS):</strong> Ginagamit lamang upang ipakita ang patuloy na katayuan ng pagsubaybay sa pagtulog at magbigay ng mabilisang paghinto.</li>
+        <li><strong>Pagsingil (BILLING):</strong> Ligtas na pinamamahalaan sa pamamagitan ng Google Play Billing para sa isang beses na pagbili ng Pro.</li>
+      </ul>
+
+      <h2>4. Medikal na Pagtatatuwa (Disclaimer)</h2>
+      <p>Ang SnoreWhisper ay dinisenyo lamang para sa pangkalahatang kalusugan, pagmumuni-muni sa mga gawi sa pagtulog, at kamalayan sa sarili. Ito ay <strong>HINDI isang medikal na kagamitan</strong> at hindi nilayon upang mag-diagnose, gumamot, magpagaling, o pumigil ng anumang sakit na medikal o karamdaman sa pagtulog, kabilang ang Obstructive Sleep Apnea (OSA). Palaging kumonsulta sa isang lisensyadong doktor o propesyonal sa medikal para sa mga alalahanin sa kalusugan.</p>
+
+      <h2>5. Pagpapanatili at Pagbura ng Data</h2>
+      <p>Ikaw ay may ganap na kontrol sa iyong data. Ang pagbura ng isang audio clip o sesyon sa app ay permanenteng nagbubura ng mga file mula sa iyong device. Ang pag-uninstall ng app ay ganap na nagbubura ng lahat ng nakaimbak na recording at entry sa database.</p>
+
+      <h2>6. Makipag-ugnayan sa Amin</h2>
+      <p>Kung mayroon kang anumang tanong o feedback tungkol sa Patakaran sa Privacy na ito, mangyaring makipag-ugnayan sa amin sa:</p>
+      <p><strong>Developer:</strong> t9star<br>
+      <strong>Email:</strong> frog9@users.noreply.github.com</p>
+
+      <div class="footer">
+        &copy; 2026 SnoreWhisper. Nakalaan ang lahat ng karapatan.
+      </div>
+    </section>
+
+    <!-- 13. VIETNAMESE -->
+    <section id="content-vi" class="lang-content">
+      <div class="app-tag">Ứng dụng Android: jp.tpp.t9s.snorewhisper</div>
+      <h1>Chính sách Quyền riêng tư <span class="badge-local">100% Trên thiết bị</span></h1>
+      <p class="effective-date">Ngày có hiệu lực: 29 tháng 10, 2026</p>
+
+      <div class="callout">
+        <p><strong>Cam kết Cốt lõi:</strong> SnoreWhisper được xây dựng với triết lý nghiêm ngặt <strong>Ưu tiên Quyền riêng tư, Xử lý Cục bộ Trên thiết bị</strong>. Chúng tôi không bao giờ truyền tải, tải lên hoặc lưu trữ âm thanh micrô hay hồ sơ giấc ngủ của bạn trên bất kỳ máy chủ đám mây bên ngoài nào. Mọi thứ chỉ nằm duy nhất trên thiết bị cá nhân của bạn.</p>
+      </div>
+
+      <h2>1. Thông tin Chúng tôi Xử lý</h2>
+      <p>SnoreWhisper theo dõi âm thanh ban đêm để phát hiện tiếng ngáy, nói mớ và ho. Tất cả quá trình nhận dạng âm thanh, phân tích decibel và tạo đoạn âm thanh đều diễn ra hoàn toàn trong bộ nhớ và bộ xử lý cục bộ của thiết bị:</p>
+      <ul>
+        <li><strong>Âm thanh Micrô:</strong> Chỉ được sử dụng để phân tích âm thanh theo thời gian thực khi quá trình ghi âm đang hoạt động. Các đoạn âm thanh được phát hiện chỉ được lưu trong bộ nhớ sandbox riêng tư của ứng dụng trên thiết bị.</li>
+        <li><strong>Hồ sơ Phiên Giấc ngủ:</strong> Dấu thời gian, thẻ giấc ngủ, số lần sự kiện được phát hiện và điểm số yên tĩnh chỉ được lưu trữ trong cơ sở dữ liệu SQLite cục bộ trên thiết bị của bạn.</li>
+      </ul>
+
+      <h2>2. Những gì Chúng tôi KHÔNG Thu thập</h2>
+      <ul>
+        <li>Không yêu cầu tài khoản người dùng, địa chỉ email hoặc danh tính cá nhân.</li>
+        <li>Không tải âm thanh lên máy chủ từ xa hoặc cơ sở dữ liệu đám mây.</li>
+        <li>Không có SDK theo dõi của bên thứ ba, lập hồ sơ hoặc quảng cáo theo hành vi.</li>
+      </ul>
+
+      <h2>3. Quyền Thiết bị &amp; Mục đích</h2>
+      <ul>
+        <li><strong>Micrô (RECORD_AUDIO):</strong> Cần thiết để phân tích mức âm thanh ban đêm, tiếng ngáy và nói mớ. Âm thanh được xử lý cục bộ.</li>
+        <li><strong>Dịch vụ Tiền cảnh (FOREGROUND_SERVICE_MICROPHONE):</strong> Cần thiết để duy trì việc phân tích âm thanh giấc ngủ không bị gián đoạn suốt đêm khi màn hình tắt.</li>
+        <li><strong>Thông báo (POST_NOTIFICATIONS):</strong> Chỉ được sử dụng để hiển thị trạng thái theo dõi giấc ngủ liên tục và cung cấp thao tác dừng nhanh.</li>
+        <li><strong>Thanh toán (BILLING):</strong> Được quản lý an toàn thông qua Google Play Billing cho các giao dịch mua Pro một lần.</li>
+      </ul>
+
+      <h2>4. Tuyên bố Miễn trừ Trách nhiệm Y tế</h2>
+      <p>SnoreWhisper chỉ được thiết kế cho mục đích chăm sóc sức khỏe tổng quát, theo dõi thói quen ngủ và tự nhận thức. Ứng dụng <strong>KHÔNG phải là thiết bị y tế</strong> và không nhằm mục đích chẩn đoán, điều trị, chữa khỏi hoặc ngăn ngừa bất kỳ bệnh lý hay rối loạn giấc ngủ nào, bao gồm cả Chứng ngưng thở khi ngủ do tắc nghẽn (OSA). Luôn tham khảo ý kiến bác sĩ được cấp phép hoặc chuyên gia y tế nếu có lo ngại về sức khỏe.</p>
+
+      <h2>5. Lưu giữ &amp; Xóa Dữ liệu</h2>
+      <p>Bạn có toàn quyền kiểm soát dữ liệu của mình. Xóa một đoạn âm thanh hoặc phiên trong ứng dụng sẽ xóa vĩnh viễn các tệp khỏi thiết bị của bạn. Gỡ cài đặt ứng dụng sẽ xóa hoàn toàn tất cả bản ghi âm và mục cơ sở dữ liệu đã lưu trữ.</p>
+
+      <h2>6. Liên hệ với Chúng tôi</h2>
+      <p>Nếu bạn có bất kỳ câu hỏi hoặc phản hồi nào về Chính sách Quyền riêng tư này, vui lòng liên hệ với chúng tôi tại:</p>
+      <p><strong>Nhà phát triển:</strong> t9star<br>
+      <strong>Email:</strong> frog9@users.noreply.github.com</p>
+
+      <div class="footer">
+        &copy; 2026 SnoreWhisper. Bảo lưu mọi quyền.
+      </div>
+    </section>
   </div>
 
-  <script>
-    function setLang(lang) {
-      document.getElementById('content-en').style.display = lang === 'en' ? 'block' : 'none';
-      document.getElementById('content-ja').style.display = lang === 'ja' ? 'block' : 'none';
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-      document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
-      try {
-        localStorage.setItem('privacy_policy_lang', lang);
-      } catch (e) {}
-    }
-
-    // Initialize with stored lang or default en
-    (function() {
-      var saved = null;
-      try {
-        saved = localStorage.getItem('privacy_policy_lang');
-      } catch (e) {}
-      if (saved === 'ja' || saved === 'en') {
-        setLang(saved);
-      } else {
-        setLang('en');
-      }
-    })();
-  </script>
+  <script src="lang-auto.js?v=1"></script>
 </body>
 </html>

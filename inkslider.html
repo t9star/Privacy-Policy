@@ -46,19 +46,25 @@
     .nav a:hover { text-decoration: underline; }
     .lang-switcher {
       display: flex;
-      gap: 0.5rem;
+      flex-wrap: wrap;
+      gap: 0.45rem;
       margin-bottom: 1.5rem;
     }
     .lang-btn {
-      padding: 0.4rem 1.1rem;
+      padding: 0.4rem 0.85rem;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #1a233d;
       color: var(--text-muted);
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .lang-btn:hover {
+      border-color: var(--primary);
+      color: #f8fafc;
     }
     .lang-btn.active {
       background: var(--primary);
@@ -66,6 +72,8 @@
       border-color: var(--primary);
       font-weight: 700;
     }
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
     h1 {
       font-size: 1.75rem;
       font-weight: 800;
@@ -96,6 +104,8 @@
     }
     ul { padding-left: 1.5rem; }
     li { margin-bottom: 0.4rem; }
+    a { color: var(--badge-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     .footer {
       margin-top: 2.5rem;
       padding-top: 1.5rem;
@@ -112,13 +122,24 @@
       <a href="index.html">← All Privacy Policies</a>
     </div>
 
-    <div class="lang-switcher">
-      <button class="lang-btn active" onclick="switchLang('en')">English</button>
-      <button class="lang-btn" onclick="switchLang('ja')">日本語</button>
+    <div class="lang-switcher" role="tablist" aria-label="Language">
+      <button type="button" class="lang-btn active" data-lang="en" role="tab" aria-selected="true">English</button>
+      <button type="button" class="lang-btn" data-lang="ja" role="tab" aria-selected="false">日本語</button>
+      <button type="button" class="lang-btn" data-lang="zh-CN" role="tab" aria-selected="false">简体中文</button>
+      <button type="button" class="lang-btn" data-lang="zh-TW" role="tab" aria-selected="false">繁體中文</button>
+      <button type="button" class="lang-btn" data-lang="ko" role="tab" aria-selected="false">한국어</button>
+      <button type="button" class="lang-btn" data-lang="es" role="tab" aria-selected="false">Español</button>
+      <button type="button" class="lang-btn" data-lang="pt" role="tab" aria-selected="false">Português</button>
+      <button type="button" class="lang-btn" data-lang="fr" role="tab" aria-selected="false">Français</button>
+      <button type="button" class="lang-btn" data-lang="de" role="tab" aria-selected="false">Deutsch</button>
+      <button type="button" class="lang-btn" data-lang="id" role="tab" aria-selected="false">Bahasa Indonesia</button>
+      <button type="button" class="lang-btn" data-lang="hi" role="tab" aria-selected="false">हिन्दी</button>
+      <button type="button" class="lang-btn" data-lang="fil" role="tab" aria-selected="false">Filipino</button>
+      <button type="button" class="lang-btn" data-lang="vi" role="tab" aria-selected="false">Tiếng Việt</button>
     </div>
 
-    <!-- English Content -->
-    <div id="content-en">
+    <!-- 1. English Content (Default) -->
+    <section id="content-en" class="lang-content active">
       <h1>Privacy Policy for Ink Slider</h1>
       <span class="badge-local">Privacy-First • Secure Community Sharing</span>
       <p><strong>Effective Date:</strong> November 5, 2026<br>
@@ -158,7 +179,7 @@
 
       <h2>5. Device Permissions</h2>
       <ul>
-        <li><strong>INTERNET & ACCESS_NETWORK_STATE:</strong> Required to fetch and share community stages and load advertisements.</li>
+        <li><strong>INTERNET &amp; ACCESS_NETWORK_STATE:</strong> Required to fetch and share community stages and load advertisements.</li>
         <li><strong>VIBRATE:</strong> Used to provide subtle haptic feedback during interactive physics gameplay.</li>
       </ul>
 
@@ -171,14 +192,10 @@
       <h2>8. Contact Us</h2>
       <p>If you have any questions about this Privacy Policy, please contact us at:<br>
       <strong>Email:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--badge-text);">poopoofrog9@gmail.com</a></p>
+    </section>
 
-      <div class="footer">
-        &copy; 2026 Ink Slider / T9Star. All rights reserved.
-      </div>
-    </div>
-
-    <!-- Japanese Content -->
-    <div id="content-ja" style="display: none;">
+    <!-- 2. Japanese Content -->
+    <section id="content-ja" class="lang-content">
       <h1>プライバシーポリシー - Ink Slider</h1>
       <span class="badge-local">プライバシー保護重視 • 安心のステージ共有</span>
       <p><strong>制定日:</strong> 2026年11月5日<br>
@@ -226,30 +243,629 @@
       <p>本プライバシーポリシーに関するご質問やお問い合わせは、下記窓口までご連絡ください：<br>
       <strong>開発者:</strong> T9Star<br>
       <strong>メールアドレス:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--badge-text);">poopoofrog9@gmail.com</a></p>
+    </section>
 
-      <div class="footer">
-        &copy; 2026 Ink Slider / T9Star. All rights reserved.
-      </div>
+    <!-- 3. Simplified Chinese (zh-CN) -->
+    <section id="content-zh-CN" class="lang-content">
+      <h1>Ink Slider 隐私政策</h1>
+      <span class="badge-local">隐私优先 • 安全的社区分享</span>
+      <p><strong>生效日期：</strong> 2026年11月5日<br>
+      <strong>最后更新日期：</strong> 2026年12月30日<br>
+      <strong>应用名称：</strong> Ink Slider: Physics Puzzle<br>
+      <strong>包名：</strong> <code>jp.tpp.t9s.inkslider</code><br>
+      <strong>开发者：</strong> T9Star</p>
+
+      <h2>1. 概述</h2>
+      <p>Ink Slider: Physics Puzzle（以下简称“本应用”、“我们”）致力于尊重和保护用户隐私。本隐私政策说明您在使用本应用时数据的处理方式。</p>
+
+      <h2>2. 设备本地存储与游戏数据</h2>
+      <p>您的单人游戏进度、已解锁关卡、游戏内成就、设置以及本地草稿关卡均严格保存在您的本地设备上。这些数据不会上传至我们的服务器，并完全私密地保留在您的设备中。</p>
+
+      <h2>3. 社区关卡分享 (Firebase)</h2>
+      <p>本应用包含一项可选功能，允许玩家创建自定义关卡并将其发布到社区（“社区关卡”）。</p>
+      <ul>
+        <li><strong>上传的数据：</strong> 当您自愿向公共社区提交关卡时，本应用会将关卡配置（线条坐标、起点/终点位置、物理属性）、您提供的关卡标题、您选择的作者昵称以及时间戳上传至 Google Firebase Realtime Database。</li>
+        <li><strong>零敏感个人数据且无位置权限：</strong> 本应用不会请求设备的 GPS/位置权限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>），且我们不会收集、传输或跟踪真实姓名、电子邮件地址、电话号码、通讯录、设备硬件标识符或精确 GPS 位置。</li>
+        <li><strong>公开可见性：</strong> 发布到社区关卡的任何关卡都将对本应用的其他用户可见且可供游玩。</li>
+      </ul>
+
+      <h2>4. 第三方服务</h2>
+      <p>本应用使用受信任的第三方服务来提供后端功能和商业化支持：</p>
+      <ul>
+        <li><strong>Google Firebase Realtime Database：</strong> 用于存储和分发社区创建的关卡以及点赞数量。详情请参阅 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Google 隐私政策</a>。</li>
+        <li><strong>Google AdMob（Google Mobile Ads SDK）：</strong> 用于在免费版本中展示广告。为投放广告、提升广告的地理相关性、衡量广告效果及防止欺诈，AdMob SDK 可能会自动收集并处理广告标识符（Google Advertising ID / AAID）、IP 地址及由此推算的大致位置信息（approximate location）、设备信息（设备型号、操作系统版本、运营商等）以及应用交互/诊断数据。详情请参阅 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Google 隐私政策</a>。</li>
+        <li><strong>广告隐私与同意管理（Google User Messaging Platform / UMP）：</strong> 为遵守地区隐私法规，本应用结合 Google AdMob 使用了 Google 的 User Messaging Platform（UMP）SDK：
+          <ul>
+            <li><strong>欧洲地区（EEA、英国和瑞士）：</strong> 欧洲经济区（EEA）、英国和瑞士的用户将看到同意提示，以便查看和管理有关 Google 及其广告合作伙伴进行个性化广告投放和数据处理的偏好设置。</li>
+            <li><strong>美国各州隐私法规：</strong> 在适用美国各州隐私法的地区（包括加利福尼亚州 CPRA/CCPA、德克萨斯州、弗吉尼亚州、科罗拉多州及其他具有类似州隐私法的司法管辖区），用户可选择退出个人信息的“出售”或“共享”以及定向广告。</li>
+            <li><strong>随时管理偏好：</strong> 适用地区的用户可随时通过应用内的<strong>“广告隐私设置（Ad Privacy Settings）”</strong>选项查看、更改或撤回同意，或选择退出数据出售或共享。</li>
+          </ul>
+        </li>
+        <li><strong>Google Play Billing：</strong> 处理应用内购买的安全交易。所有付款信息均由 Google Play 直接安全处理。</li>
+      </ul>
+
+      <h2>5. 设备权限</h2>
+      <ul>
+        <li><strong>INTERNET 与 ACCESS_NETWORK_STATE：</strong> 用于获取和分享社区关卡以及加载广告。</li>
+        <li><strong>VIBRATE：</strong> 用于在交互式物理游戏过程中提供细微的触觉反馈。</li>
+      </ul>
+
+      <h2>6. 数据删除与保留</h2>
+      <p>卸载本应用将永久清除存储在您设备上的所有本地游戏进度和设置。如需处理以您的昵称提交的社区关卡相关请求，请联系开发者。</p>
+
+      <h2>7. 儿童隐私</h2>
+      <p>本应用不会有意收集 13 岁以下儿童的个人身份信息。</p>
+
+      <h2>8. 联系我们</h2>
+      <p>如果您对本隐私政策有任何疑问，请通过以下方式联系我们：<br>
+      <strong>电子邮箱：</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--badge-text);">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 4. Traditional Chinese (zh-TW) -->
+    <section id="content-zh-TW" class="lang-content">
+      <h1>Ink Slider 隱私權政策</h1>
+      <span class="badge-local">隱私優先 • 安全的社群分享</span>
+      <p><strong>生效日期：</strong> 2026年11月5日<br>
+      <strong>最後更新日期：</strong> 2026年12月30日<br>
+      <strong>應用程式名稱：</strong> Ink Slider: Physics Puzzle<br>
+      <strong>套件名稱：</strong> <code>jp.tpp.t9s.inkslider</code><br>
+      <strong>開發者：</strong> T9Star</p>
+
+      <h2>1. 概述</h2>
+      <p>Ink Slider: Physics Puzzle（以下簡稱「本應用程式」、「我們」）致力於尊重並保護使用者隱私權。本隱私權政策說明您使用本應用程式時資料的處理方式。</p>
+
+      <h2>2. 裝置本機儲存與遊戲資料</h2>
+      <p>您的單人遊戲進度、已解鎖關卡、遊戲內成就、設定以及本機草稿關卡均嚴格儲存在您的本機裝置上。這些資料不會上傳至我們的伺服器，並完全私密地保留在您的裝置中。</p>
+
+      <h2>3. 社群關卡分享 (Firebase)</h2>
+      <p>本應用程式包含一項選用功能，讓玩家能建立並發佈自訂關卡至社群（「社群關卡」）。</p>
+      <ul>
+        <li><strong>上傳的資料：</strong> 當您自願向公開社群提交關卡時，本應用程式會將關卡設定（線條座標、起點／終點位置、物理屬性）、您提供的關卡標題、您選擇的作者暱稱以及時間戳記上傳至 Google Firebase Realtime Database。</li>
+        <li><strong>零敏感個人資料且無位置權限：</strong> 本應用程式不會要求裝置的 GPS／位置權限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>），我們也不會收集、傳輸或追蹤真實姓名、電子郵件地址、電話號碼、聯絡人、裝置硬體識別碼或精確 GPS 位置。</li>
+        <li><strong>公開可見性：</strong> 發佈至社群關卡的任何關卡皆會對本應用程式的其他使用者公開顯示並可供遊玩。</li>
+      </ul>
+
+      <h2>4. 第三方服務</h2>
+      <p>本應用程式使用受信任的第三方服務來提供後端功能與營利服務：</p>
+      <ul>
+        <li><strong>Google Firebase Realtime Database：</strong> 用於儲存及分發社群建立的關卡與按讚次數。詳情請參閱 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Google 隱私權政策</a>。</li>
+        <li><strong>Google AdMob（Google Mobile Ads SDK）：</strong> 用於在免費版中顯示廣告。為了放送廣告、提升廣告的地理相關性、衡量廣告成效並防止詐欺，AdMob SDK 可能會自動收集並處理廣告識別碼（Google Advertising ID / AAID）、IP 位址及據此推估的大約位置資訊（approximate location）、裝置資訊（裝置型號、作業系統版本、電信業者等），以及應用程式互動與診斷資料。詳情請參閱 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Google 隱私權政策</a>。</li>
+        <li><strong>廣告隱私與同意管理（Google User Messaging Platform / UMP）：</strong> 為遵守地區隱私法規，本應用程式結合 Google AdMob 使用了 Google 的 User Messaging Platform（UMP）SDK：
+          <ul>
+            <li><strong>歐洲地區（EEA、英國與瑞士）：</strong> 歐洲經濟區（EEA）、英國及瑞士的使用者將會看到同意提示，以檢視並管理 Google 及其廣告合作夥伴進行個人化廣告放送與資料處理的偏好設定。</li>
+            <li><strong>美國各州隱私法規：</strong> 在適用美國各州隱私法規的地區（包含加州 CPRA/CCPA、德州、維吉尼亞州、科羅拉多州及其他具有類似州隱私法的司法管轄區），使用者將獲得選擇退出個人資訊「販售」或「分享」以及目標式廣告的選項。</li>
+            <li><strong>隨時管理偏好設定：</strong> 適用地區的使用者可隨時透過應用程式內的<strong>「廣告隱私設定（Ad Privacy Settings）」</strong>選項，檢視、變更或撤回同意，或選擇退出資料販售或分享。</li>
+          </ul>
+        </li>
+        <li><strong>Google Play Billing：</strong> 處理應用程式內購買的安全交易。所有付款資訊均由 Google Play 直接安全地處理。</li>
+      </ul>
+
+      <h2>5. 裝置權限</h2>
+      <ul>
+        <li><strong>INTERNET 與 ACCESS_NETWORK_STATE：</strong> 擷取與分享社群關卡以及載入廣告所需。</li>
+        <li><strong>VIBRATE：</strong> 用於在互動式物理遊戲期間提供細微的觸覺回饋。</li>
+      </ul>
+
+      <h2>6. 資料刪除與保留</h2>
+      <p>解除安裝本應用程式將會永久清除儲存在您裝置上的所有本機遊戲進度與設定。若有關於以您暱稱提交之社群關卡的請求，請聯絡開發者。</p>
+
+      <h2>7. 兒童隱私權</h2>
+      <p>本應用程式不會故意收集 13 歲以下兒童的個人識別資訊。</p>
+
+      <h2>8. 聯絡我們</h2>
+      <p>如果您對本隱私權政策有任何疑問，請聯絡我們：<br>
+      <strong>電子郵件：</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--badge-text);">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 5. Korean (ko) -->
+    <section id="content-ko" class="lang-content">
+      <h1>Ink Slider 개인정보 처리방침</h1>
+      <span class="badge-local">프라이버시 우선 • 안전한 커뮤니티 공유</span>
+      <p><strong>시행일:</strong> 2026년 11월 5일<br>
+      <strong>최종 업데이트:</strong> 2026년 12월 30일<br>
+      <strong>애플리케이션 이름:</strong> Ink Slider: Physics Puzzle<br>
+      <strong>패키지 이름:</strong> <code>jp.tpp.t9s.inkslider</code><br>
+      <strong>개발자:</strong> T9Star</p>
+
+      <h2>1. 개요</h2>
+      <p>Ink Slider: Physics Puzzle(이하 "본 애플리케이션", "당사")은 사용자의 개인정보를 존중하고 보호하기 위해 최선을 다하고 있습니다. 본 개인정보 처리방침은 귀하가 본 애플리케이션을 사용할 때 데이터가 어떻게 처리되는지 설명합니다.</p>
+
+      <h2>2. 기기 내 저장 및 게임플레이 데이터</h2>
+      <p>싱글 플레이어 게임 진행 상황, 잠금 해제된 레벨, 게임 내 업적, 설정 및 로컬 초안 스테이지는 귀하의 로컬 기기에만 엄격히 저장됩니다. 이 데이터는 당사 서버에 업로드되지 않으며 기기 내에서 완전히 비공개로 유지됩니다.</p>
+
+      <h2>3. 커뮤니티 스테이지 공유 (Firebase)</h2>
+      <p>본 애플리케이션에는 플레이어가 사용자 지정 스테이지를 만들고 커뮤니티에 게시할 수 있는 선택적 기능("커뮤니티 스테이지")이 포함되어 있습니다.</p>
+      <ul>
+        <li><strong>업로드되는 데이터:</strong> 귀하가 자발적으로 공개 커뮤니티에 스테이지를 제출할 때, 본 애플리케이션은 스테이지 구성(선 좌표, 시작/목표 위치, 물리 속성), 귀하가 입력한 스테이지 제목, 선택한 작성자 닉네임 및 타임스탬프를 Google Firebase Realtime Database에 업로드합니다.</li>
+        <li><strong>민감한 개인정보 미수집 및 위치 권한 없음:</strong> 본 애플리케이션은 기기의 GPS/위치 권한(<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>)을 요청하지 않으며, 실명, 이메일 주소, 전화번호, 연락처, 기기 하드웨어 식별자 또는 정밀 GPS 위치 정보를 수집, 전송 또는 추적하지 않습니다.</li>
+        <li><strong>공개 여부:</strong> 커뮤니티 스테이지에 게시된 모든 스테이지는 본 애플리케이션의 다른 사용자에게 공개되어 플레이할 수 있게 됩니다.</li>
+      </ul>
+
+      <h2>4. 제3자 서비스</h2>
+      <p>본 애플리케이션은 백엔드 기능과 수익화를 제공하기 위해 신뢰할 수 있는 제3자 서비스를 활용합니다:</p>
+      <ul>
+        <li><strong>Google Firebase Realtime Database:</strong> 커뮤니티에서 제작한 스테이지와 좋아요 수를 저장하고 배포하는 데 사용됩니다. 자세한 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Google 개인정보 처리방침</a>을 참조하세요.</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> 무료 버전에서 광고를 표시하는 데 사용됩니다. 광고 게재, 광고의 지역적 관련성 개선, 광고 성과 측정 및 부정 행위 방지를 위해 AdMob SDK가 광고 식별자(Google Advertising ID / AAID), IP 주소 및 이를 통해 파생된 대략적인 위치 정보(approximate location), 기기 정보(기기 모델, OS 버전, 통신사 등), 앱 상호작용 및 진단 데이터를 자동으로 수집 및 처리할 수 있습니다. 자세한 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Google 개인정보 처리방침</a>을 참조하세요.</li>
+        <li><strong>광고 개인정보 보호 및 동의 관리 (Google User Messaging Platform / UMP):</strong> 지역 개인정보 보호 규정을 준수하기 위해 본 애플리케이션은 Google AdMob과 함께 Google의 User Messaging Platform(UMP) SDK를 사용합니다:
+          <ul>
+            <li><strong>유럽(EEA, 영국 및 스위스):</strong> 유럽경제지역(EEA), 영국 및 스위스의 사용자에게는 Google 및 광고 파트너의 맞춤형 광고 게재와 데이터 처리에 대한 기본 설정을 검토하고 관리할 수 있는 동의 프롬프트가 표시됩니다.</li>
+            <li><strong>미국 주별 개인정보 보호 규정:</strong> 해당 미국 주 개인정보 보호법(CPRA/CCPA에 따른 캘리포니아, 텍사스, 버지니아, 콜로라도 및 유사한 주 개인정보 보호법이 있는 기타 관할권 포함)이 적용되는 지역의 사용자에게는 개인정보의 '판매' 또는 '공유' 및 맞춤형 광고를 거부(옵트아웃)할 수 있는 옵션이 제공됩니다.</li>
+            <li><strong>언제든지 기본 설정 관리:</strong> 해당 지역의 사용자는 앱 내 <strong>"광고 개인정보 설정(Ad Privacy Settings)"</strong> 옵션을 통해 언제든지 동의를 검토, 변경 또는 철회하거나 데이터 판매 또는 공유를 거부할 수 있습니다.</li>
+          </ul>
+        </li>
+        <li><strong>Google Play Billing:</strong> 인앱 구매를 위한 안전한 거래를 처리합니다. 모든 결제 정보는 Google Play에서 직접 안전하게 처리됩니다.</li>
+      </ul>
+
+      <h2>5. 기기 권한</h2>
+      <ul>
+        <li><strong>INTERNET 및 ACCESS_NETWORK_STATE:</strong> 커뮤니티 스테이지를 가져오고 공유하며 광고를 로드하는 데 필요합니다.</li>
+        <li><strong>VIBRATE:</strong> 대화형 물리 게임플레이 중에 미세한 햅틱 피드백을 제공하는 데 사용됩니다.</li>
+      </ul>
+
+      <h2>6. 데이터 삭제 및 보유</h2>
+      <p>본 애플리케이션을 제거하면 기기에 저장된 모든 로컬 게임 진행 상황과 설정이 영구적으로 삭제됩니다. 귀하의 닉네임으로 제출된 커뮤니티 스테이지에 관한 요청은 개발자에게 문의해 주세요.</p>
+
+      <h2>7. 아동의 개인정보 보호</h2>
+      <p>본 애플리케이션은 만 13세 미만 아동으로부터 개인을 식별할 수 있는 정보를 고의로 수집하지 않습니다.</p>
+
+      <h2>8. 문의하기</h2>
+      <p>본 개인정보 처리방침에 대해 질문이 있으시면 아래로 문의해 주세요:<br>
+      <strong>이메일:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--badge-text);">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 6. Spanish (es) -->
+    <section id="content-es" class="lang-content">
+      <h1>Política de Privacidad de Ink Slider</h1>
+      <span class="badge-local">Privacidad primero • Compartición comunitaria segura</span>
+      <p><strong>Fecha de entrada en vigor:</strong> 5 de noviembre de 2026<br>
+      <strong>Última actualización:</strong> 30 de diciembre de 2026<br>
+      <strong>Nombre de la aplicación:</strong> Ink Slider: Physics Puzzle<br>
+      <strong>Nombre del paquete:</strong> <code>jp.tpp.t9s.inkslider</code><br>
+      <strong>Desarrollador:</strong> T9Star</p>
+
+      <h2>1. Resumen</h2>
+      <p>Ink Slider: Physics Puzzle ("la Aplicación", "nosotros", "nuestro") se compromete a respetar y proteger la privacidad del usuario. Esta Política de Privacidad explica cómo se tratan los datos cuando usted utiliza la Aplicación.</p>
+
+      <h2>2. Almacenamiento en el dispositivo y datos de juego</h2>
+      <p>Su progreso en el modo para un jugador, niveles desbloqueados, logros en el juego, ajustes y borradores locales de niveles se guardan estrictamente en su dispositivo local. Estos datos no se suben a nuestros servidores y permanecen completamente privados en su dispositivo.</p>
+
+      <h2>3. Compartición de niveles comunitarios (Firebase)</h2>
+      <p>La Aplicación incluye una función opcional que permite a los jugadores crear y publicar niveles personalizados en la comunidad ("Niveles de la comunidad").</p>
+      <ul>
+        <li><strong>Datos subidos:</strong> Cuando usted envía voluntariamente un nivel a la comunidad pública, la Aplicación sube la configuración del nivel (coordenadas de líneas, posiciones de inicio/meta, propiedades físicas), un título del nivel proporcionado por usted, su apodo de autor elegido y la marca de tiempo a Google Firebase Realtime Database.</li>
+        <li><strong>Cero datos personales sensibles y sin permiso de ubicación:</strong> La Aplicación NO solicita permisos de GPS/ubicación del dispositivo (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), y NO recopilamos, transmitimos ni rastreamos nombres reales, direcciones de correo electrónico, números de teléfono, contactos, identificadores de hardware del dispositivo ni ubicaciones GPS precisas.</li>
+        <li><strong>Disponibilidad pública:</strong> Cualquier nivel publicado en Niveles de la comunidad pasa a ser visible y jugable por otros usuarios de la Aplicación.</li>
+      </ul>
+
+      <h2>4. Servicios de terceros</h2>
+      <p>La Aplicación utiliza servicios de terceros de confianza para proporcionar funcionalidad de backend y monetización:</p>
+      <ul>
+        <li><strong>Google Firebase Realtime Database:</strong> Se utiliza para almacenar y distribuir los niveles creados por la comunidad y el recuento de "me gusta". Para más detalles, consulte la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Política de Privacidad de Google</a>.</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> Se utiliza para mostrar anuncios en la versión gratuita. Para mostrar anuncios, mejorar su relevancia geográfica, medir el rendimiento publicitario y prevenir fraudes, el SDK de AdMob puede recopilar y procesar automáticamente identificadores publicitarios (Google Advertising ID / AAID), direcciones IP y ubicación aproximada derivada de ellas, información del dispositivo (modelo, versión del sistema operativo, operador, etc.) y datos de interacción y diagnóstico de la aplicación. Para más detalles, consulte la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Política de Privacidad de Google</a>.</li>
+        <li><strong>Privacidad de anuncios y gestión del consentimiento (Google User Messaging Platform / UMP):</strong> Para cumplir con las normativas regionales de privacidad, la Aplicación utiliza el SDK User Messaging Platform (UMP) de Google junto con Google AdMob:
+          <ul>
+            <li><strong>Europa (EEE, Reino Unido y Suiza):</strong> A los usuarios del Espacio Económico Europeo (EEE), el Reino Unido y Suiza se les presenta un aviso de consentimiento para revisar y gestionar sus preferencias sobre publicidad personalizada y tratamiento de datos por parte de Google y sus socios publicitarios.</li>
+            <li><strong>Normativas de privacidad estatales de EE. UU.:</strong> A los usuarios de los estados aplicables de EE. UU. (incluidos California bajo CPRA/CCPA, Texas, Virginia, Colorado y otras jurisdicciones con leyes estatales de privacidad similares) se les ofrecen opciones para excluirse (opt-out) de la venta o el intercambio de información personal y de la publicidad dirigida.</li>
+            <li><strong>Gestión de preferencias en cualquier momento:</strong> Los usuarios de las regiones aplicables pueden revisar, cambiar o retirar su consentimiento, u optar por excluirse de la venta o el intercambio de datos en cualquier momento mediante la opción integrada <strong>"Configuración de privacidad de anuncios (Ad Privacy Settings)"</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Google Play Billing:</strong> Gestiona las transacciones seguras de las compras dentro de la aplicación. Todos los datos de pago son procesados directa y seguramente por Google Play.</li>
+      </ul>
+
+      <h2>5. Permisos del dispositivo</h2>
+      <ul>
+        <li><strong>INTERNET y ACCESS_NETWORK_STATE:</strong> Necesarios para obtener y compartir niveles comunitarios y cargar anuncios.</li>
+        <li><strong>VIBRATE:</strong> Se utiliza para proporcionar una sutil respuesta háptica durante el juego interactivo de física.</li>
+      </ul>
+
+      <h2>6. Eliminación y conservación de datos</h2>
+      <p>Desinstalar la Aplicación borrará permanentemente todo el progreso local del juego y los ajustes almacenados en su dispositivo. Para solicitudes relativas a niveles comunitarios enviados bajo su apodo, póngase en contacto con el desarrollador.</p>
+
+      <h2>7. Privacidad infantil</h2>
+      <p>La Aplicación no recopila conscientemente información de identificación personal de niños menores de 13 años.</p>
+
+      <h2>8. Contáctenos</h2>
+      <p>Si tiene alguna pregunta sobre esta Política de Privacidad, contáctenos en:<br>
+      <strong>Correo electrónico:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--badge-text);">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 7. Portuguese (pt) -->
+    <section id="content-pt" class="lang-content">
+      <h1>Política de Privacidade do Ink Slider</h1>
+      <span class="badge-local">Privacidade em primeiro lugar • Compartilhamento seguro na comunidade</span>
+      <p><strong>Data de vigência:</strong> 5 de novembro de 2026<br>
+      <strong>Última atualização:</strong> 30 de dezembro de 2026<br>
+      <strong>Nome do aplicativo:</strong> Ink Slider: Physics Puzzle<br>
+      <strong>Nome do pacote:</strong> <code>jp.tpp.t9s.inkslider</code><br>
+      <strong>Desenvolvedor:</strong> T9Star</p>
+
+      <h2>1. Visão geral</h2>
+      <p>Ink Slider: Physics Puzzle ("o Aplicativo", "nós", "nosso") tem o compromisso de respeitar e proteger a privacidade dos usuários. Esta Política de Privacidade explica como os dados são tratados quando você utiliza o Aplicativo.</p>
+
+      <h2>2. Armazenamento no dispositivo e dados de jogabilidade</h2>
+      <p>Seu progresso no jogo para um jogador, níveis desbloqueados, conquistas no jogo, configurações e rascunhos locais de fases são salvos estritamente no seu dispositivo local. Esses dados não são enviados aos nossos servidores e permanecem totalmente privados no seu dispositivo.</p>
+
+      <h2>3. Compartilhamento de fases da comunidade (Firebase)</h2>
+      <p>O Aplicativo inclui um recurso opcional que permite aos jogadores criar e publicar fases personalizadas na comunidade ("Fases da Comunidade").</p>
+      <ul>
+        <li><strong>Dados enviados:</strong> Quando você envia voluntariamente uma fase para a comunidade pública, o Aplicativo envia a configuração da fase (coordenadas de linhas, posições de início/objetivo, propriedades físicas), um título de fase fornecido por você, seu apelido de autor escolhido e o carimbo de data/hora para o Google Firebase Realtime Database.</li>
+        <li><strong>Zero dados pessoais sensíveis e sem permissão de localização:</strong> O Aplicativo NÃO solicita permissões de GPS/localização do dispositivo (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), e NÃO coletamos, transmitimos ou rastreamos nomes reais, endereços de e-mail, números de telefone, contatos, identificadores de hardware do dispositivo ou localizações GPS precisas.</li>
+        <li><strong>Disponibilidade pública:</strong> Qualquer fase publicada em Fases da Comunidade torna-se visível e jogável por outros usuários do Aplicativo.</li>
+      </ul>
+
+      <h2>4. Serviços de terceiros</h2>
+      <p>O Aplicativo utiliza serviços de terceiros confiáveis para fornecer funcionalidades de backend e monetização:</p>
+      <ul>
+        <li><strong>Google Firebase Realtime Database:</strong> Usado para armazenar e distribuir fases criadas pela comunidade e contagem de curtidas. Para mais detalhes, consulte a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Política de Privacidade do Google</a>.</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> Usado para exibir anúncios na versão gratuita. Para exibir anúncios, melhorar a relevância geográfica dos anúncios, medir o desempenho publicitário e prevenir fraudes, o SDK do AdMob pode coletar e processar automaticamente identificadores de publicidade (Google Advertising ID / AAID), endereços IP e localização aproximada derivada deles, informações do dispositivo (modelo, versão do sistema operacional, operadora etc.) e dados de interação e diagnóstico do aplicativo. Para mais detalhes, consulte a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Política de Privacidade do Google</a>.</li>
+        <li><strong>Privacidade de anúncios e gerenciamento de consentimento (Google User Messaging Platform / UMP):</strong> Para cumprir as regulamentações regionais de privacidade, o Aplicativo utiliza o SDK User Messaging Platform (UMP) do Google em conjunto com o Google AdMob:
+          <ul>
+            <li><strong>Europa (EEE, Reino Unido e Suíça):</strong> Usuários no Espaço Econômico Europeu (EEE), no Reino Unido e na Suíça recebem uma solicitação de consentimento para revisar e gerenciar suas preferências quanto à publicidade personalizada e ao processamento de dados pelo Google e seus parceiros de publicidade.</li>
+            <li><strong>Regulamentações estaduais de privacidade dos EUA:</strong> Usuários em estados aplicáveis dos EUA (incluindo Califórnia sob CPRA/CCPA, Texas, Virgínia, Colorado e outras jurisdições com leis estaduais de privacidade semelhantes) têm opções para desativar (opt-out) a venda ou o compartilhamento de informações pessoais e a publicidade direcionada.</li>
+            <li><strong>Gerenciamento de preferências a qualquer momento:</strong> Usuários nas regiões aplicáveis podem revisar, alterar ou retirar seu consentimento, ou optar por sair da venda ou compartilhamento de dados a qualquer momento pela opção no aplicativo <strong>"Configurações de privacidade de anúncios (Ad Privacy Settings)"</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Google Play Billing:</strong> Gerencia transações seguras para compras no aplicativo. Todos os detalhes de pagamento são processados direta e seguramente pelo Google Play.</li>
+      </ul>
+
+      <h2>5. Permissões do dispositivo</h2>
+      <ul>
+        <li><strong>INTERNET e ACCESS_NETWORK_STATE:</strong> Necessárias para buscar e compartilhar fases da comunidade e carregar anúncios.</li>
+        <li><strong>VIBRATE:</strong> Usada para fornecer feedback tátil sutil durante a jogabilidade interativa de física.</li>
+      </ul>
+
+      <h2>6. Exclusão e retenção de dados</h2>
+      <p>Desinstalar o Aplicativo apagará permanentemente todo o progresso local do jogo e as configurações armazenadas no seu dispositivo. Para solicitações relacionadas a fases da comunidade enviadas sob o seu apelido, entre em contato com o desenvolvedor.</p>
+
+      <h2>7. Privacidade infantil</h2>
+      <p>O Aplicativo não coleta intencionalmente informações de identificação pessoal de crianças menores de 13 anos.</p>
+
+      <h2>8. Fale conosco</h2>
+      <p>Se você tiver alguma dúvida sobre esta Política de Privacidade, entre em contato conosco pelo:<br>
+      <strong>E-mail:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--badge-text);">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 8. French (fr) -->
+    <section id="content-fr" class="lang-content">
+      <h1>Politique de confidentialité pour Ink Slider</h1>
+      <span class="badge-local">Confidentialité d'abord • Partage communautaire sécurisé</span>
+      <p><strong>Date d'entrée en vigueur :</strong> 5 novembre 2026<br>
+      <strong>Dernière mise à jour :</strong> 30 décembre 2026<br>
+      <strong>Nom de l'application :</strong> Ink Slider: Physics Puzzle<br>
+      <strong>Nom du paquet :</strong> <code>jp.tpp.t9s.inkslider</code><br>
+      <strong>Développeur :</strong> T9Star</p>
+
+      <h2>1. Aperçu</h2>
+      <p>Ink Slider: Physics Puzzle (« l'Application », « nous », « notre ») s'engage à respecter et à protéger la vie privée des utilisateurs. Cette Politique de confidentialité explique comment les données sont traitées lorsque vous utilisez l'Application.</p>
+
+      <h2>2. Stockage sur l'appareil et données de jeu</h2>
+      <p>Votre progression en mode solo, les niveaux débloqués, les succès en jeu, les paramètres et les brouillons locaux de niveaux sont enregistrés strictement sur votre appareil local. Ces données ne sont pas envoyées à nos serveurs et restent entièrement privées sur votre appareil.</p>
+
+      <h2>3. Partage de niveaux communautaires (Firebase)</h2>
+      <p>L'Application inclut une fonctionnalité facultative permettant aux joueurs de créer et de publier des niveaux personnalisés auprès de la communauté (« Niveaux communautaires »).</p>
+      <ul>
+        <li><strong>Données envoyées :</strong> Lorsque vous soumettez volontairement un niveau à la communauté publique, l'Application envoie la configuration du niveau (coordonnées des tracés, positions de départ/d'arrivée, propriétés physiques), le titre du niveau que vous avez saisi, le pseudonyme d'auteur de votre choix ainsi que l'horodatage vers Google Firebase Realtime Database.</li>
+        <li><strong>Aucune donnée personnelle sensible et aucune autorisation de localisation :</strong> L'Application ne demande AUCUNE autorisation GPS/de localisation de l'appareil (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), et nous ne collectons, ne transmettons ni ne suivons les vrais noms, adresses e-mail, numéros de téléphone, contacts, identifiants matériels de l'appareil ou positions GPS précises.</li>
+        <li><strong>Disponibilité publique :</strong> Tout niveau publié dans les Niveaux communautaires devient visible et jouable par les autres utilisateurs de l'Application.</li>
+      </ul>
+
+      <h2>4. Services tiers</h2>
+      <p>L'Application fait appel à des services tiers de confiance pour assurer ses fonctionnalités backend et sa monétisation :</p>
+      <ul>
+        <li><strong>Google Firebase Realtime Database :</strong> Utilisé pour stocker et distribuer les niveaux créés par la communauté et le nombre de « J'aime ». Pour plus de détails, consultez la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Politique de confidentialité de Google</a>.</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK) :</strong> Utilisé pour afficher des publicités dans la version gratuite. Pour diffuser des annonces, améliorer leur pertinence géographique, mesurer leurs performances et prévenir la fraude, le SDK AdMob peut collecter et traiter automatiquement des identifiants publicitaires (Google Advertising ID / AAID), des adresses IP et la localisation approximative qui en découle, des informations sur l'appareil (modèle, version du système d'exploitation, opérateur, etc.) et des données d'interaction et de diagnostic de l'application. Pour plus de détails, consultez la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Politique de confidentialité de Google</a>.</li>
+        <li><strong>Confidentialité des annonces et gestion du consentement (Google User Messaging Platform / UMP) :</strong> Afin de se conformer aux réglementations régionales sur la vie privée, l'Application utilise le SDK User Messaging Platform (UMP) de Google conjointement avec Google AdMob :
+          <ul>
+            <li><strong>Europe (EEE, Royaume-Uni et Suisse) :</strong> Les utilisateurs situés dans l'Espace économique européen (EEE), au Royaume-Uni et en Suisse reçoivent une demande de consentement leur permettant d'examiner et de gérer leurs préférences concernant la publicité personnalisée et le traitement des données par Google et ses partenaires publicitaires.</li>
+            <li><strong>Réglementations des États américains sur la vie privée :</strong> Les utilisateurs des États américains concernés (notamment la Californie en vertu du CPRA/CCPA, le Texas, la Virginie, le Colorado et d'autres juridictions dotées de lois similaires) disposent d'options pour refuser la vente ou le partage de leurs informations personnelles ainsi que la publicité ciblée.</li>
+            <li><strong>Gestion des préférences à tout moment :</strong> Les utilisateurs des régions concernées peuvent examiner, modifier ou retirer leur consentement, ou refuser la vente ou le partage de données à tout moment via l'option intégrée <strong>« Paramètres de confidentialité des annonces (Ad Privacy Settings) »</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Google Play Billing :</strong> Gère les transactions sécurisées pour les achats intégrés. Toutes les informations de paiement sont traitées directement et en toute sécurité par Google Play.</li>
+      </ul>
+
+      <h2>5. Autorisations de l'appareil</h2>
+      <ul>
+        <li><strong>INTERNET et ACCESS_NETWORK_STATE :</strong> Nécessaires pour récupérer et partager des niveaux communautaires et charger des publicités.</li>
+        <li><strong>VIBRATE :</strong> Utilisée pour fournir un subtil retour haptique pendant le jeu physique interactif.</li>
+      </ul>
+
+      <h2>6. Suppression et conservation des données</h2>
+      <p>La désinstallation de l'Application effacera définitivement toute votre progression locale et tous les paramètres stockés sur votre appareil. Pour toute demande concernant les niveaux communautaires soumis sous votre pseudonyme, veuillez contacter le développeur.</p>
+
+      <h2>7. Protection de la vie privée des enfants</h2>
+      <p>L'Application ne collecte pas sciemment d'informations personnellement identifiables auprès d'enfants de moins de 13 ans.</p>
+
+      <h2>8. Nous contacter</h2>
+      <p>Si vous avez des questions concernant cette Politique de confidentialité, veuillez nous contacter à :<br>
+      <strong>E-mail :</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--badge-text);">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 9. German (de) -->
+    <section id="content-de" class="lang-content">
+      <h1>Datenschutzerklärung für Ink Slider</h1>
+      <span class="badge-local">Datenschutz zuerst • Sicheres Teilen in der Community</span>
+      <p><strong>Datum des Inkrafttretens:</strong> 5. November 2026<br>
+      <strong>Zuletzt aktualisiert:</strong> 30. Dezember 2026<br>
+      <strong>Anwendungsname:</strong> Ink Slider: Physics Puzzle<br>
+      <strong>Paketname:</strong> <code>jp.tpp.t9s.inkslider</code><br>
+      <strong>Entwickler:</strong> T9Star</p>
+
+      <h2>1. Überblick</h2>
+      <p>Ink Slider: Physics Puzzle („die Anwendung“, „wir“, „unser“) verpflichtet sich, die Privatsphäre der Nutzer zu respektieren und zu schützen. Diese Datenschutzerklärung erläutert, wie Daten verarbeitet werden, wenn Sie die Anwendung nutzen.</p>
+
+      <h2>2. Speicherung auf dem Gerät und Spieldaten</h2>
+      <p>Ihr Einzelspieler-Spielfortschritt, freigeschaltete Level, Erfolge im Spiel, Einstellungen und lokale Level-Entwürfe werden ausschließlich auf Ihrem lokalen Gerät gespeichert. Diese Daten werden nicht auf unsere Server hochgeladen und bleiben vollständig privat auf Ihrem Gerät.</p>
+
+      <h2>3. Teilen von Community-Leveln (Firebase)</h2>
+      <p>Die Anwendung enthält eine optionale Funktion, mit der Spieler benutzerdefinierte Level erstellen und in der Community veröffentlichen können („Community-Level“).</p>
+      <ul>
+        <li><strong>Hochgeladene Daten:</strong> Wenn Sie freiwillig ein Level in der öffentlichen Community einreichen, lädt die Anwendung die Level-Konfiguration (Linienkoordinaten, Start-/Zielpositionen, physikalische Eigenschaften), einen von Ihnen angegebenen Level-Titel, Ihren gewählten Autoren-Spitznamen sowie den Zeitstempel in die Google Firebase Realtime Database hoch.</li>
+        <li><strong>Keine sensiblen personenbezogenen Daten &amp; keine Standortberechtigung:</strong> Die Anwendung fordert KEINE GPS- oder Standortberechtigungen des Geräts (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) an, und wir erheben, übertragen oder verfolgen KEINE Klarnamen, E-Mail-Adressen, Telefonnummern, Kontakte, Geräte-Hardwarekennungen oder präzisen GPS-Standorte.</li>
+        <li><strong>Öffentliche Verfügbarkeit:</strong> Jedes in den Community-Leveln veröffentlichte Level wird für andere Nutzer der Anwendung sichtbar und spielbar.</li>
+      </ul>
+
+      <h2>4. Dienste von Drittanbietern</h2>
+      <p>Die Anwendung nutzt vertrauenswürdige Drittanbieterdienste, um Backend-Funktionen und Monetarisierung bereitzustellen:</p>
+      <ul>
+        <li><strong>Google Firebase Realtime Database:</strong> Wird verwendet, um von der Community erstellte Level und Like-Zähler zu speichern und bereitzustellen. Weitere Informationen finden Sie in der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Google-Datenschutzerklärung</a>.</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> Wird verwendet, um in der kostenlosen Version Werbung anzuzeigen. Um Anzeigen auszuliefern, deren geografische Relevanz zu verbessern, die Anzeigenleistung zu messen und Betrug zu verhindern, kann das AdMob SDK automatisch Werbe-IDs (Google Advertising ID / AAID), IP-Adressen sowie daraus abgeleitete ungefähre Standortdaten (approximate location), Geräteinformationen (Gerätemodell, Betriebssystemversion, Mobilfunkanbieter usw.) und App-Interaktions-/Diagnosedaten erfassen und verarbeiten. Einzelheiten finden Sie in der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Google-Datenschutzerklärung</a>.</li>
+        <li><strong>Anzeigendatenschutz und Einwilligungsverwaltung (Google User Messaging Platform / UMP):</strong> Um regionalen Datenschutzbestimmungen zu entsprechen, verwendet die Anwendung zusammen mit Google AdMob das User Messaging Platform (UMP) SDK von Google:
+          <ul>
+            <li><strong>Europa (EWR, Vereinigtes Königreich und Schweiz):</strong> Nutzern im Europäischen Wirtschaftsraum (EWR), im Vereinigten Königreich und in der Schweiz wird eine Einwilligungsabfrage angezeigt, um ihre Präferenzen für personalisierte Werbung und die Datenverarbeitung durch Google und seine Werbepartner zu überprüfen und zu verwalten.</li>
+            <li><strong>Datenschutzgesetze von US-Bundesstaaten:</strong> Nutzern in entsprechenden US-Bundesstaaten (einschließlich Kalifornien gemäß CPRA/CCPA, Texas, Virginia, Colorado und anderen Rechtsordnungen mit ähnlichen bundesstaatlichen Datenschutzgesetzen) stehen Optionen zur Verfügung, dem Verkauf oder der Weitergabe personenbezogener Daten sowie zielgerichteter Werbung zu widersprechen (Opt-out).</li>
+            <li><strong>Präferenzen jederzeit verwalten:</strong> Nutzer in den jeweiligen Regionen können ihre Einwilligung jederzeit über die In-App-Option <strong>„Anzeigendatenschutz-Einstellungen (Ad Privacy Settings)“</strong> überprüfen, ändern oder widerrufen sowie dem Verkauf oder der Weitergabe von Daten widersprechen.</li>
+          </ul>
+        </li>
+        <li><strong>Google Play Billing:</strong> Wickelt sichere Transaktionen für In-App-Käufe ab. Alle Zahlungsdaten werden direkt und sicher von Google Play verarbeitet.</li>
+      </ul>
+
+      <h2>5. Geräteberechtigungen</h2>
+      <ul>
+        <li><strong>INTERNET &amp; ACCESS_NETWORK_STATE:</strong> Erforderlich zum Abrufen und Teilen von Community-Leveln sowie zum Laden von Werbung.</li>
+        <li><strong>VIBRATE:</strong> Wird verwendet, um beim interaktiven Physik-Gameplay dezentes haptisches Feedback zu geben.</li>
+      </ul>
+
+      <h2>6. Datenlöschung und -aufbewahrung</h2>
+      <p>Durch die Deinstallation der Anwendung werden alle auf Ihrem Gerät gespeicherten lokalen Spielfortschritte und Einstellungen dauerhaft gelöscht. Für Anfragen zu Community-Leveln, die unter Ihrem Spitznamen eingereicht wurden, wenden Sie sich bitte an den Entwickler.</p>
+
+      <h2>7. Datenschutz für Kinder</h2>
+      <p>Die Anwendung erhebt wissentlich keine personenbezogenen Daten von Kindern unter 13 Jahren.</p>
+
+      <h2>8. Kontakt</h2>
+      <p>Wenn Sie Fragen zu dieser Datenschutzerklärung haben, kontaktieren Sie uns bitte unter:<br>
+      <strong>E-Mail:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--badge-text);">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 10. Indonesian (id) -->
+    <section id="content-id" class="lang-content">
+      <h1>Kebijakan Privasi untuk Ink Slider</h1>
+      <span class="badge-local">Privasi Utama • Berbagi Komunitas yang Aman</span>
+      <p><strong>Tanggal Berlaku:</strong> 5 November 2026<br>
+      <strong>Terakhir Diperbarui:</strong> 30 Desember 2026<br>
+      <strong>Nama Aplikasi:</strong> Ink Slider: Physics Puzzle<br>
+      <strong>Nama Paket:</strong> <code>jp.tpp.t9s.inkslider</code><br>
+      <strong>Pengembang:</strong> T9Star</p>
+
+      <h2>1. Ringkasan</h2>
+      <p>Ink Slider: Physics Puzzle ("Aplikasi", "kami") berkomitmen untuk menghormati dan melindungi privasi pengguna. Kebijakan Privasi ini menjelaskan bagaimana data ditangani saat Anda menggunakan Aplikasi.</p>
+
+      <h2>2. Penyimpanan di Perangkat dan Data Permainan</h2>
+      <p>Progres permainan pemain tunggal, level yang terbuka, pencapaian dalam game, pengaturan, dan draf level lokal Anda disimpan secara ketat di perangkat lokal Anda. Data ini tidak diunggah ke server kami dan tetap sepenuhnya bersifat pribadi di perangkat Anda.</p>
+
+      <h2>3. Berbagi Level Komunitas (Firebase)</h2>
+      <p>Aplikasi menyertakan fitur opsional yang memungkinkan pemain membuat dan menerbitkan level kustom ke komunitas ("Level Komunitas").</p>
+      <ul>
+        <li><strong>Data yang Diunggah:</strong> Saat Anda secara sukarela mengirimkan level ke komunitas publik, Aplikasi mengunggah konfigurasi level (koordinat garis, posisi awal/tujuan, properti fisika), judul level yang Anda berikan, nama panggilan pembuat pilihan Anda, dan stempel waktu ke Google Firebase Realtime Database.</li>
+        <li><strong>Tanpa Data Pribadi Sensitif &amp; Tanpa Izin Lokasi:</strong> Aplikasi TIDAK meminta izin GPS/lokasi perangkat (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), dan kami TIDAK mengumpulkan, mengirimkan, atau melacak nama asli, alamat email, nomor telepon, kontak, pengenal perangkat keras, atau lokasi GPS yang tepat.</li>
+        <li><strong>Ketersediaan Publik:</strong> Setiap level yang diterbitkan ke Level Komunitas akan terlihat dan dapat dimainkan oleh pengguna Aplikasi lainnya.</li>
+      </ul>
+
+      <h2>4. Layanan Pihak Ketiga</h2>
+      <p>Aplikasi menggunakan layanan pihak ketiga tepercaya untuk menyediakan fungsionalitas backend dan monetisasi:</p>
+      <ul>
+        <li><strong>Google Firebase Realtime Database:</strong> Digunakan untuk menyimpan dan mendistribusikan level buatan komunitas serta jumlah suka. Untuk detail lebih lanjut, lihat <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Kebijakan Privasi Google</a>.</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> Digunakan untuk menampilkan iklan pada versi gratis. Untuk menayangkan iklan, meningkatkan relevansi geografis iklan, mengukur kinerja iklan, dan mencegah penipuan, AdMob SDK dapat secara otomatis mengumpulkan dan memproses pengenal iklan (Google Advertising ID / AAID), alamat IP dan perkiraan lokasi (approximate location) yang diturunkan darinya, informasi perangkat (model perangkat, versi OS, operator, dll.), serta data interaksi dan diagnostik aplikasi. Untuk detailnya, lihat <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Kebijakan Privasi Google</a>.</li>
+        <li><strong>Privasi Iklan &amp; Manajemen Persetujuan (Google User Messaging Platform / UMP):</strong> Untuk mematuhi peraturan privasi regional, Aplikasi menggunakan User Messaging Platform (UMP) SDK dari Google bersama Google AdMob:
+          <ul>
+            <li><strong>Eropa (EEA, Inggris, dan Swiss):</strong> Pengguna di Wilayah Ekonomi Eropa (EEA), Inggris Raya, dan Swiss akan melihat dialog persetujuan untuk meninjau dan mengelola preferensi mereka terkait iklan yang dipersonalisasi dan pemrosesan data oleh Google beserta mitra periklanannya.</li>
+            <li><strong>Peraturan Privasi Negara Bagian AS:</strong> Pengguna di negara bagian AS yang berlaku (termasuk California di bawah CPRA/CCPA, Texas, Virginia, Colorado, dan yurisdiksi lain dengan undang-undang privasi negara bagian serupa) diberikan opsi untuk menolak (opt-out) penjualan atau pembagian informasi pribadi serta iklan bertarget.</li>
+            <li><strong>Mengelola Preferensi Kapan Saja:</strong> Pengguna di wilayah yang berlaku dapat meninjau, mengubah, atau mencabut persetujuan mereka, atau menolak penjualan atau pembagian data kapan saja melalui opsi dalam aplikasi <strong>"Pengaturan Privasi Iklan (Ad Privacy Settings)"</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Google Play Billing:</strong> Menangani transaksi aman untuk pembelian dalam aplikasi. Semua detail pembayaran diproses secara langsung dan aman oleh Google Play.</li>
+      </ul>
+
+      <h2>5. Izin Perangkat</h2>
+      <ul>
+        <li><strong>INTERNET &amp; ACCESS_NETWORK_STATE:</strong> Diperlukan untuk mengambil dan berbagi level komunitas serta memuat iklan.</li>
+        <li><strong>VIBRATE:</strong> Digunakan untuk memberikan umpan balik sentuhan halus selama gameplay fisika interaktif.</li>
+      </ul>
+
+      <h2>6. Penghapusan dan Penyimpanan Data</h2>
+      <p>Menghapus instalasi Aplikasi akan menghapus secara permanen semua progres permainan lokal dan pengaturan yang tersimpan di perangkat Anda. Untuk permintaan terkait level komunitas yang dikirimkan dengan nama panggilan Anda, silakan hubungi pengembang.</p>
+
+      <h2>7. Privasi Anak-Anak</h2>
+      <p>Aplikasi ini tidak secara sengaja mengumpulkan informasi identitas pribadi dari anak-anak di bawah usia 13 tahun.</p>
+
+      <h2>8. Hubungi Kami</h2>
+      <p>Jika Anda memiliki pertanyaan tentang Kebijakan Privasi ini, silakan hubungi kami di:<br>
+      <strong>Email:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--badge-text);">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 11. Hindi (hi) -->
+    <section id="content-hi" class="lang-content">
+      <h1>Ink Slider के लिए गोपनीयता नीति</h1>
+      <span class="badge-local">गोपनीयता-प्रथम • सुरक्षित समुदाय साझाकरण</span>
+      <p><strong>प्रभावी तिथि:</strong> 5 नवंबर 2026<br>
+      <strong>अंतिम अद्यतन:</strong> 30 दिसंबर 2026<br>
+      <strong>एप्लिकेशन नाम:</strong> Ink Slider: Physics Puzzle<br>
+      <strong>पैकेज नाम:</strong> <code>jp.tpp.t9s.inkslider</code><br>
+      <strong>डेवलपर:</strong> T9Star</p>
+
+      <h2>1. अवलोकन</h2>
+      <p>Ink Slider: Physics Puzzle ("एप्लिकेशन", "हम", "हमारा") उपयोगकर्ता की गोपनीयता का सम्मान करने और उसकी रक्षा करने के लिए प्रतिबद्ध है। यह गोपनीयता नीति बताती है कि जब आप एप्लिकेशन का उपयोग करते हैं तो डेटा को कैसे संभाला जाता है।</p>
+
+      <h2>2. ऑन-डिवाइस संग्रहण और गेमप्ले डेटा</h2>
+      <p>आपकी सिंगल-प्लेयर गेम प्रगति, अनलॉक किए गए स्तर, इन-गेम उपलब्धियां, सेटिंग्स और स्थानीय ड्राफ्ट चरण पूरी तरह से आपके स्थानीय डिवाइस पर सहेजे जाते हैं। यह डेटा हमारे सर्वर पर अपलोड नहीं किया जाता है और आपके डिवाइस पर पूरी तरह निजी रहता है।</p>
+
+      <h2>3. सामुदायिक चरण साझाकरण (Firebase)</h2>
+      <p>एप्लिकेशन में एक वैकल्पिक सुविधा शामिल है जो खिलाड़ियों को कस्टम चरण बनाने और समुदाय में प्रकाशित करने ("सामुदायिक चरण") की अनुमति देती है।</p>
+      <ul>
+        <li><strong>अपलोड किया गया डेटा:</strong> जब आप स्वेच्छा से सार्वजनिक समुदाय में कोई चरण सबमिट करते हैं, तो एप्लिकेशन चरण कॉन्फ़िगरेशन (लाइन निर्देशांक, प्रारंभ/लक्ष्य स्थिति, भौतिकी गुण), आपके द्वारा प्रदान किया गया चरण शीर्षक, आपका चुना हुआ लेखक उपनाम और टाइमस्टैम्प Google Firebase Realtime Database पर अपलोड करता है।</li>
+        <li><strong>शून्य संवेदनशील व्यक्तिगत डेटा और कोई स्थान अनुमति नहीं:</strong> एप्लिकेशन डिवाइस की GPS/स्थान अनुमतियों (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) का अनुरोध नहीं करता है, और हम वास्तविक नाम, ईमेल पते, फोन नंबर, संपर्क, डिवाइस हार्डवेयर पहचानकर्ता या सटीक GPS स्थान एकत्र, प्रसारित या ट्रैक नहीं करते हैं।</li>
+        <li><strong>सार्वजनिक उपलब्धता:</strong> सामुदायिक चरणों में प्रकाशित कोई भी चरण एप्लिकेशन के अन्य उपयोगकर्ताओं के लिए दृश्यमान और खेलने योग्य हो जाता है।</li>
+      </ul>
+
+      <h2>4. तृतीय-पक्ष सेवाएं</h2>
+      <p>एप्लिकेशन बैकएंड कार्यक्षमता और मुद्रीकरण प्रदान करने के लिए विश्वसनीय तृतीय-पक्ष सेवाओं का उपयोग करता है:</p>
+      <ul>
+        <li><strong>Google Firebase Realtime Database:</strong> समुदाय द्वारा बनाए गए चरणों और लाइक की संख्या को संग्रहीत और वितरित करने के लिए उपयोग किया जाता है। अधिक जानकारी के लिए, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Google गोपनीयता नीति</a> देखें।</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> मुफ्त संस्करण में विज्ञापन प्रदर्शित करने के लिए उपयोग किया जाता है। विज्ञापन दिखाने, विज्ञापनों की भौगोलिक प्रासंगिकता में सुधार करने, विज्ञापन प्रदर्शन मापने और धोखाधड़ी रोकने के लिए, AdMob SDK स्वचालित रूप से विज्ञापन पहचानकर्ता (Google Advertising ID / AAID), IP पते और उनसे प्राप्त अनुमानित स्थान (approximate location), डिवाइस जानकारी (डिवाइस मॉडल, OS संस्करण, कैरियर आदि), और ऐप इंटरैक्शन/डायग्नोस्टिक डेटा एकत्र और संसाधित कर सकता है। विवरण के लिए, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Google गोपनीयता नीति</a> देखें।</li>
+        <li><strong>विज्ञापन गोपनीयता और सहमति प्रबंधन (Google User Messaging Platform / UMP):</strong> क्षेत्रीय गोपनीयता नियमों का पालन करने के लिए, एप्लिकेशन Google AdMob के साथ Google के User Messaging Platform (UMP) SDK का उपयोग करता है:
+          <ul>
+            <li><strong>यूरोप (EEA, यूके और स्विट्जरलैंड):</strong> यूरोपीय आर्थिक क्षेत्र (EEA), यूनाइटेड किंगडम और स्विट्जरलैंड के उपयोगकर्ताओं को Google और उसके विज्ञापन भागीदारों द्वारा वैयक्तिकृत विज्ञापन और डेटा प्रोसेसिंग के लिए अपनी प्राथमिकताओं की समीक्षा और प्रबंधन करने हेतु सहमति प्रॉम्प्ट दिखाया जाता है।</li>
+            <li><strong>अमेरिकी राज्य गोपनीयता नियम:</strong> लागू अमेरिकी राज्यों (CPRA/CCPA के तहत कैलिफ़ोर्निया, टेक्सास, वर्जीनिया, कोलोराडो और समान राज्य गोपनीयता कानूनों वाले अन्य क्षेत्राधिकारों सहित) के उपयोगकर्ताओं को व्यक्तिगत जानकारी की बिक्री या साझाकरण और लक्षित विज्ञापन से ऑप्ट-आउट करने के विकल्प प्रदान किए जाते हैं।</li>
+            <li><strong>किसी भी समय प्राथमिकताओं का प्रबंधन:</strong> लागू क्षेत्रों के उपयोगकर्ता इन-ऐप <strong>"विज्ञापन गोपनीयता सेटिंग्स (Ad Privacy Settings)"</strong> विकल्प के माध्यम से किसी भी समय अपनी सहमति की समीक्षा कर सकते हैं, उसे बदल या वापस ले सकते हैं, या डेटा बिक्री/साझाकरण से ऑप्ट-आउट कर सकते हैं।</li>
+          </ul>
+        </li>
+        <li><strong>Google Play Billing:</strong> इन-ऐप खरीदारी के लिए सुरक्षित लेनदेन संभालता है। सभी भुगतान विवरण सीधे और सुरक्षित रूप से Google Play द्वारा संसाधित किए जाते हैं।</li>
+      </ul>
+
+      <h2>5. डिवाइस अनुमतियां</h2>
+      <ul>
+        <li><strong>INTERNET और ACCESS_NETWORK_STATE:</strong> सामुदायिक चरण प्राप्त करने और साझा करने तथा विज्ञापन लोड करने के लिए आवश्यक है।</li>
+        <li><strong>VIBRATE:</strong> इंटरैक्टिव भौतिकी गेमप्ले के दौरान सूक्ष्म स्पर्शनीय प्रतिक्रिया प्रदान करने के लिए उपयोग किया जाता है।</li>
+      </ul>
+
+      <h2>6. डेटा विलोपन और प्रतिधारण</h2>
+      <p>एप्लिकेशन को अनइंस्टॉल करने से आपके डिवाइस पर संग्रहीत सभी स्थानीय गेम प्रगति और सेटिंग्स स्थायी रूप से मिट जाएंगी। आपके उपनाम के तहत सबमिट किए गए सामुदायिक चरणों से संबंधित अनुरोधों के लिए, कृपया डेवलपर से संपर्क करें।</p>
+
+      <h2>7. बच्चों की गोपनीयता</h2>
+      <p>एप्लिकेशन जानबूझकर 13 वर्ष से कम उम्र के बच्चों से व्यक्तिगत रूप से पहचान योग्य जानकारी एकत्र नहीं करता है।</p>
+
+      <h2>8. हमसे संपर्क करें</h2>
+      <p>यदि इस गोपनीयता नीति के बारे में आपके कोई प्रश्न हैं, तो कृपया हमसे यहां संपर्क करें:<br>
+      <strong>ईमेल:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--badge-text);">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 12. Filipino (fil) -->
+    <section id="content-fil" class="lang-content">
+      <h1>Patakaran sa Privacy para sa Ink Slider</h1>
+      <span class="badge-local">Privacy-First • Ligtas na Pagbabahagi sa Komunidad</span>
+      <p><strong>Petsa ng Bisa:</strong> Nobyembre 5, 2026<br>
+      <strong>Huling Na-update:</strong> Disyembre 30, 2026<br>
+      <strong>Pangalan ng Aplikasyon:</strong> Ink Slider: Physics Puzzle<br>
+      <strong>Pangalan ng Package:</strong> <code>jp.tpp.t9s.inkslider</code><br>
+      <strong>Developer:</strong> T9Star</p>
+
+      <h2>1. Pangkalahatang-ideya</h2>
+      <p>Ang Ink Slider: Physics Puzzle ("ang Aplikasyon", "kami", "namin") ay nakatuon sa paggalang at pagprotekta sa privacy ng user. Ipinapaliwanag ng Patakaran sa Privacy na ito kung paano pinangangasiwaan ang data kapag ginamit mo ang Aplikasyon.</p>
+
+      <h2>2. On-Device Storage at Data ng Gameplay</h2>
+      <p>Ang iyong progreso sa single-player na laro, mga na-unlock na level, mga achievement sa laro, mga setting, at mga lokal na draft na stage ay mahigpit na naka-save sa iyong lokal na device. Ang data na ito ay hindi ina-upload sa aming mga server at nananatiling ganap na pribado sa iyong device.</p>
+
+      <h2>3. Pagbabahagi ng Community Stages (Firebase)</h2>
+      <p>May opsyonal na feature ang Aplikasyon na nagbibigay-daan sa mga manlalaro na gumawa at mag-publish ng mga custom na stage sa komunidad ("Community Stages").</p>
+      <ul>
+        <li><strong>Ina-upload na Data:</strong> Kapag kusang-loob kang nagsumite ng stage sa pampublikong komunidad, ina-upload ng Aplikasyon ang configuration ng stage (mga coordinate ng linya, posisyon ng simula/goal, mga physics property), pamagat ng stage na ibinigay mo, napili mong palayaw ng may-akda, at timestamp sa Google Firebase Realtime Database.</li>
+        <li><strong>Walang Sensitibong Personal na Data at Walang Pahintulot sa Lokasyon:</strong> Ang Aplikasyon ay HINDI humihingi ng mga pahintulot sa GPS/lokasyon ng device (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), at HINDI kami nangongolekta, nagpapadala, o sumusubaybay ng mga tunay na pangalan, email address, numero ng telepono, contact, hardware identifier ng device, o eksaktong lokasyon ng GPS.</li>
+        <li><strong>Pampublikong Pagkakaroon:</strong> Ang anumang stage na na-publish sa Community Stages ay nagiging nakikita at nalalaro ng ibang mga user ng Aplikasyon.</li>
+      </ul>
+
+      <h2>4. Mga Serbisyo ng Third-Party</h2>
+      <p>Gumagamit ang Aplikasyon ng mga pinagkakatiwalaang serbisyo ng third-party upang magbigay ng backend functionality at monetization:</p>
+      <ul>
+        <li><strong>Google Firebase Realtime Database:</strong> Ginagamit upang mag-imbak at magbahagi ng mga stage na ginawa ng komunidad at bilang ng mga like. Para sa karagdagang detalye, tingnan ang <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Patakaran sa Privacy ng Google</a>.</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> Ginagamit upang magpakita ng mga ad sa libreng bersyon. Upang makapaghatid ng mga ad, mapabuti ang heograpikal na kaugnayan ng mga ad, masukat ang performance ng ad, at maiwasan ang panloloko, maaaring awtomatikong mangolekta at magproseso ang AdMob SDK ng mga advertising identifier (Google Advertising ID / AAID), mga IP address at tinatayang lokasyon na nagmula rito, impormasyon ng device (modelo ng device, bersyon ng OS, carrier, atbp.), at data ng interaksyon/diagnostic ng app. Para sa mga detalye, tingnan ang <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Patakaran sa Privacy ng Google</a>.</li>
+        <li><strong>Ad Privacy at Pamamahala ng Pahintulot (Google User Messaging Platform / UMP):</strong> Upang makasunod sa mga panrehiyong regulasyon sa privacy, ginagamit ng Aplikasyon ang User Messaging Platform (UMP) SDK ng Google kasama ang Google AdMob:
+          <ul>
+            <li><strong>Europa (EEA, UK, at Switzerland):</strong> Ang mga user sa European Economic Area (EEA), United Kingdom, at Switzerland ay pinapapakitaan ng prompt ng pahintulot upang suriin at pamahalaan ang kanilang mga kagustuhan para sa naka-personalize na pag-aadvertise at pagproseso ng data ng Google at ng mga partner nito sa pag-aadvertise.</li>
+            <li><strong>Mga Regulasyon sa Privacy ng Estado ng US:</strong> Ang mga user sa mga naaangkop na estado ng US (kabilang ang California sa ilalim ng CPRA/CCPA, Texas, Virginia, Colorado, at iba pang hurisdiksyon na may katulad na batas sa privacy ng estado) ay binibigyan ng mga opsyon upang mag-opt out sa pagbebenta o pagbabahagi ng personal na impormasyon at naka-target na pag-aadvertise.</li>
+            <li><strong>Pamamahala ng Kagustuhan Anumang Oras:</strong> Ang mga user sa mga naaangkop na rehiyon ay maaaring mag-review, magbago, o magbawi ng kanilang pahintulot, o mag-opt out sa pagbebenta o pagbabahagi ng data anumang oras sa pamamagitan ng in-app na opsyong <strong>"Ad Privacy Settings"</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Google Play Billing:</strong> Nangangasiwa sa mga ligtas na transaksyon para sa mga in-app purchase. Lahat ng detalye ng pagbabayad ay direkta at ligtas na pinoproseso ng Google Play.</li>
+      </ul>
+
+      <h2>5. Mga Pahintulot sa Device</h2>
+      <ul>
+        <li><strong>INTERNET at ACCESS_NETWORK_STATE:</strong> Kinakailangan upang kumuha at magbahagi ng mga community stage at mag-load ng mga ad.</li>
+        <li><strong>VIBRATE:</strong> Ginagamit upang magbigay ng banayad na haptic feedback habang naglalaro ng interactive physics gameplay.</li>
+      </ul>
+
+      <h2>6. Pagtanggal at Pagpapanatili ng Data</h2>
+      <p>Ang pag-uninstall sa Aplikasyon ay permanenteng bubura sa lahat ng lokal na progreso sa laro at mga setting na nakaimbak sa iyong device. Para sa mga kahilingan tungkol sa mga community stage na isinumite gamit ang iyong palayaw, mangyaring makipag-ugnayan sa developer.</p>
+
+      <h2>7. Privacy ng mga Bata</h2>
+      <p>Hindi sadyang nangongolekta ang Aplikasyon ng impormasyong nagbibigay ng personal na pagkakakilanlan mula sa mga batang wala pang 13 taong gulang.</p>
+
+      <h2>8. Makipag-ugnayan sa Amin</h2>
+      <p>Kung mayroon kang anumang katanungan tungkol sa Patakaran sa Privacy na ito, mangyaring makipag-ugnayan sa amin sa:<br>
+      <strong>Email:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--badge-text);">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 13. Vietnamese (vi) -->
+    <section id="content-vi" class="lang-content">
+      <h1>Chính sách Quyền riêng tư cho Ink Slider</h1>
+      <span class="badge-local">Ưu tiên quyền riêng tư • Chia sẻ cộng đồng an toàn</span>
+      <p><strong>Ngày có hiệu lực:</strong> 5 tháng 11, 2026<br>
+      <strong>Cập nhật lần cuối:</strong> 30 tháng 12, 2026<br>
+      <strong>Tên ứng dụng:</strong> Ink Slider: Physics Puzzle<br>
+      <strong>Tên gói:</strong> <code>jp.tpp.t9s.inkslider</code><br>
+      <strong>Nhà phát triển:</strong> T9Star</p>
+
+      <h2>1. Tổng quan</h2>
+      <p>Ink Slider: Physics Puzzle ("Ứng dụng", "chúng tôi") cam kết tôn trọng và bảo vệ quyền riêng tư của người dùng. Chính sách Quyền riêng tư này giải thích cách dữ liệu được xử lý khi bạn sử dụng Ứng dụng.</p>
+
+      <h2>2. Lưu trữ trên thiết bị và Dữ liệu trò chơi</h2>
+      <p>Tiến trình trò chơi một người chơi, các màn chơi đã mở khóa, thành tích trong trò chơi, cài đặt và bản nháp màn chơi cục bộ của bạn được lưu nghiêm ngặt trên thiết bị cục bộ của bạn. Dữ liệu này không được tải lên máy chủ của chúng tôi và hoàn toàn riêng tư trên thiết bị của bạn.</p>
+
+      <h2>3. Chia sẻ Màn chơi Cộng đồng (Firebase)</h2>
+      <p>Ứng dụng bao gồm một tính năng tùy chọn cho phép người chơi tạo và xuất bản các màn chơi tùy chỉnh lên cộng đồng ("Màn chơi Cộng đồng").</p>
+      <ul>
+        <li><strong>Dữ liệu được tải lên:</strong> Khi bạn tự nguyện gửi một màn chơi lên cộng đồng công khai, Ứng dụng sẽ tải lên cấu hình màn chơi (tọa độ đường vẽ, vị trí bắt đầu/đích, thuộc tính vật lý), tiêu đề màn chơi do bạn cung cấp, biệt danh tác giả bạn chọn và dấu thời gian lên Google Firebase Realtime Database.</li>
+        <li><strong>Không có dữ liệu cá nhân nhạy cảm &amp; Không có quyền vị trí:</strong> Ứng dụng KHÔNG yêu cầu quyền GPS/vị trí của thiết bị (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), và chúng tôi KHÔNG thu thập, truyền tải hoặc theo dõi tên thật, địa chỉ email, số điện thoại, danh bạ, mã nhận dạng phần cứng thiết bị hoặc vị trí GPS chính xác.</li>
+        <li><strong>Tính khả dụng công khai:</strong> Bất kỳ màn chơi nào được xuất bản lên Màn chơi Cộng đồng sẽ hiển thị và có thể được chơi bởi những người dùng khác của Ứng dụng.</li>
+      </ul>
+
+      <h2>4. Dịch vụ bên thứ ba</h2>
+      <p>Ứng dụng sử dụng các dịch vụ bên thứ ba đáng tin cậy để cung cấp chức năng máy chủ phụ trợ và kiếm tiền:</p>
+      <ul>
+        <li><strong>Google Firebase Realtime Database:</strong> Được sử dụng để lưu trữ và phân phối các màn chơi do cộng đồng tạo và số lượt thích. Để biết thêm chi tiết, hãy xem <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Chính sách Quyền riêng tư của Google</a>.</li>
+        <li><strong>Google AdMob (Google Mobile Ads SDK):</strong> Được sử dụng để hiển thị quảng cáo trong phiên bản miễn phí. Để phân phối quảng cáo, cải thiện mức độ liên quan về mặt địa lý của quảng cáo, đo lường hiệu suất quảng cáo và ngăn chặn gian lận, AdMob SDK có thể tự động thu thập và xử lý mã nhận dạng quảng cáo (Google Advertising ID / AAID), địa chỉ IP và vị trí gần đúng (approximate location) suy ra từ đó, thông tin thiết bị (kiểu máy, phiên bản hệ điều hành, nhà mạng, v.v.) và dữ liệu tương tác/chẩn đoán ứng dụng. Để biết chi tiết, hãy xem <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--badge-text);">Chính sách Quyền riêng tư của Google</a>.</li>
+        <li><strong>Quyền riêng tư quảng cáo &amp; Quản lý sự đồng ý (Google User Messaging Platform / UMP):</strong> Để tuân thủ các quy định về quyền riêng tư theo khu vực, Ứng dụng sử dụng SDK User Messaging Platform (UMP) của Google cùng với Google AdMob:
+          <ul>
+            <li><strong>Châu Âu (EEA, Vương quốc Anh và Thụy Sĩ):</strong> Người dùng tại Khu vực Kinh tế Châu Âu (EEA), Vương quốc Anh và Thụy Sĩ sẽ được hiển thị hộp thoại xin phép để xem xét và quản lý tùy chọn của mình đối với quảng cáo được cá nhân hóa và việc xử lý dữ liệu của Google cùng các đối tác quảng cáo.</li>
+            <li><strong>Quy định về quyền riêng tư cấp bang của Hoa Kỳ:</strong> Người dùng tại các tiểu bang Hoa Kỳ áp dụng quy định (bao gồm California theo CPRA/CCPA, Texas, Virginia, Colorado và các khu vực pháp lý khác có luật quyền riêng tư cấp bang tương tự) được cung cấp tùy chọn từ chối (opt-out) việc bán hoặc chia sẻ thông tin cá nhân và quảng cáo nhắm mục tiêu.</li>
+            <li><strong>Quản lý tùy chọn bất cứ lúc nào:</strong> Người dùng tại các khu vực áp dụng có thể xem xét, thay đổi hoặc rút lại sự đồng ý, hoặc từ chối việc bán hay chia sẻ dữ liệu bất kỳ lúc nào thông qua tùy chọn <strong>"Cài đặt quyền riêng tư quảng cáo (Ad Privacy Settings)"</strong> trong ứng dụng.</li>
+          </ul>
+        </li>
+        <li><strong>Google Play Billing:</strong> Xử lý các giao dịch an toàn cho các giao dịch mua trong ứng dụng. Mọi thông tin thanh toán được Google Play xử lý trực tiếp và an toàn.</li>
+      </ul>
+
+      <h2>5. Quyền của thiết bị</h2>
+      <ul>
+        <li><strong>INTERNET &amp; ACCESS_NETWORK_STATE:</strong> Cần thiết để tải xuống và chia sẻ các màn chơi cộng đồng cũng như tải quảng cáo.</li>
+        <li><strong>VIBRATE:</strong> Được sử dụng để cung cấp phản hồi xúc giác tinh tế trong quá trình chơi vật lý tương tác.</li>
+      </ul>
+
+      <h2>6. Xóa và Lưu giữ dữ liệu</h2>
+      <p>Việc gỡ cài đặt Ứng dụng sẽ xóa vĩnh viễn toàn bộ tiến trình trò chơi cục bộ và cài đặt được lưu trữ trên thiết bị của bạn. Đối với các yêu cầu liên quan đến màn chơi cộng đồng đã gửi dưới biệt danh của bạn, vui lòng liên hệ với nhà phát triển.</p>
+
+      <h2>7. Quyền riêng tư của trẻ em</h2>
+      <p>Ứng dụng không cố ý thu thập thông tin nhận dạng cá nhân từ trẻ em dưới 13 tuổi.</p>
+
+      <h2>8. Liên hệ với chúng tôi</h2>
+      <p>Nếu bạn có bất kỳ câu hỏi nào về Chính sách Quyền riêng tư này, vui lòng liên hệ với chúng tôi tại:<br>
+      <strong>Email:</strong> <a href="mailto:poopoofrog9@gmail.com" style="color: var(--badge-text);">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <div class="footer">
+      &copy; 2026 Ink Slider / T9Star. All rights reserved.
     </div>
   </div>
 
-  <script>
-    function switchLang(lang) {
-      const en = document.getElementById('content-en');
-      const ja = document.getElementById('content-ja');
-      const btns = document.querySelectorAll('.lang-btn');
-      if (lang === 'ja') {
-        en.style.display = 'none';
-        ja.style.display = 'block';
-        btns[0].classList.remove('active');
-        btns[1].classList.add('active');
-      } else {
-        ja.style.display = 'none';
-        en.style.display = 'block';
-        btns[1].classList.remove('active');
-        btns[0].classList.add('active');
-      }
-    }
-  </script>
+  <script src="lang-auto.js?v=1"></script>
 </body>
 </html>

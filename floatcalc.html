@@ -43,19 +43,25 @@
     }
     .lang-switcher {
       display: flex;
-      gap: 0.5rem;
+      flex-wrap: wrap;
+      gap: 0.45rem;
       margin-bottom: 1.5rem;
     }
     .lang-btn {
-      padding: 0.4rem 1rem;
+      padding: 0.4rem 0.85rem;
       border: 1px solid var(--border);
       border-radius: 6px;
       background: #f1f5f9;
       color: var(--text-muted);
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .lang-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
     .lang-btn.active {
       background: var(--primary);
@@ -88,6 +94,8 @@
     }
     ul { padding-left: 1.5rem; }
     li { margin-bottom: 0.3rem; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     .footer {
       margin-top: 2.5rem;
       padding-top: 1.5rem;
@@ -106,13 +114,24 @@
       <a href="index.html">← All Privacy Policies</a>
     </div>
 
-    <div class="lang-switcher">
-      <button class="lang-btn active" onclick="switchLang('en')">English</button>
-      <button class="lang-btn" onclick="switchLang('ja')">日本語</button>
+    <div class="lang-switcher" role="tablist" aria-label="Language">
+      <button type="button" class="lang-btn active" data-lang="en" role="tab" aria-selected="true">English</button>
+      <button type="button" class="lang-btn" data-lang="ja" role="tab" aria-selected="false">日本語</button>
+      <button type="button" class="lang-btn" data-lang="zh-CN" role="tab" aria-selected="false">简体中文</button>
+      <button type="button" class="lang-btn" data-lang="zh-TW" role="tab" aria-selected="false">繁體中文</button>
+      <button type="button" class="lang-btn" data-lang="ko" role="tab" aria-selected="false">한국어</button>
+      <button type="button" class="lang-btn" data-lang="es" role="tab" aria-selected="false">Español</button>
+      <button type="button" class="lang-btn" data-lang="pt" role="tab" aria-selected="false">Português</button>
+      <button type="button" class="lang-btn" data-lang="fr" role="tab" aria-selected="false">Français</button>
+      <button type="button" class="lang-btn" data-lang="de" role="tab" aria-selected="false">Deutsch</button>
+      <button type="button" class="lang-btn" data-lang="id" role="tab" aria-selected="false">Bahasa Indonesia</button>
+      <button type="button" class="lang-btn" data-lang="hi" role="tab" aria-selected="false">हिन्दी</button>
+      <button type="button" class="lang-btn" data-lang="fil" role="tab" aria-selected="false">Filipino</button>
+      <button type="button" class="lang-btn" data-lang="vi" role="tab" aria-selected="false">Tiếng Việt</button>
     </div>
 
-    <!-- English Version (Default) -->
-    <div id="content-en" class="lang-content active">
+    <!-- 1. English Version (Default) -->
+    <section id="content-en" class="lang-content active">
       <h1>Privacy Policy for FloatCalc</h1>
       <p class="app-tag">Application: <strong>FloatCalc - Floating Calculator &amp; Smart Snippets</strong></p>
       <p class="app-tag">Package: <code>jp.tpp.t9s.floatcalc</code> | Last updated: October 22, 2026</p>
@@ -141,10 +160,10 @@
       <h2>5. Contact Us</h2>
       <p>If you have any questions or feedback regarding this Privacy Policy, please contact us at:</p>
       <p>Email: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
-    </div>
+    </section>
 
-    <!-- Japanese Version -->
-    <div id="content-ja" class="lang-content">
+    <!-- 2. Japanese Version -->
+    <section id="content-ja" class="lang-content">
       <h1>プライバシーポリシー - FloatCalc</h1>
       <p class="app-tag">対象アプリ: <strong>FloatCalc - 浮かぶ電卓 &amp; スマート定型文</strong></p>
       <p class="app-tag">パッケージ名: <code>jp.tpp.t9s.floatcalc</code> | 最終更新日: 2026年10月22日</p>
@@ -170,24 +189,365 @@
       <h2>4. お問い合わせ</h2>
       <p>本ポリシーに関するご質問やお問い合わせは、以下までお願いいたします：</p>
       <p>メール: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
-    </div>
+    </section>
+
+    <!-- 3. Simplified Chinese (zh-CN) -->
+    <section id="content-zh-CN" class="lang-content">
+      <h1>FloatCalc 隐私政策</h1>
+      <p class="app-tag">应用名称：<strong>FloatCalc - Floating Calculator &amp; Smart Snippets</strong></p>
+      <p class="app-tag">包名：<code>jp.tpp.t9s.floatcalc</code> | 最后更新日期：2026年10月22日</p>
+
+      <h2>1. 概述</h2>
+      <p>FloatCalc（以下简称“我们”或“本应用”）旨在为其他应用之上提供流畅的悬浮计算器和剪贴板常用短语工具。我们尊重并致力于保护您的隐私。本隐私政策阐述了我们在数据收集与使用方面的做法。</p>
+
+      <h2>2. 信息收集与存储</h2>
+      <p><strong>我们不会收集、传输或共享您的个人数据。</strong></p>
+      <ul>
+        <li><strong>计算数据与常用短语：</strong> 所有计算结果、历史记录和自定义文本短语均严格存储在您设备的本地私有内部存储中，绝不会传输至外部服务器。</li>
+        <li><strong>剪贴板访问：</strong> 剪贴板读取和复制功能仅在您明确点击计算结果或短语卡片时按需运行。</li>
+      </ul>
+
+      <h2>3. 使用的设备权限</h2>
+      <ul>
+        <li><strong>显示在其他应用上层 (SYSTEM_ALERT_WINDOW)：</strong> 用于在进行多任务操作时，在其他应用上方显示悬浮计算器和短语悬浮球。</li>
+        <li><strong>前台服务 (FOREGROUND_SERVICE_SPECIAL_USE)：</strong> 用于在多任务处理期间稳定维持悬浮窗口的持续显示。</li>
+        <li><strong>应用内计费 (BILLING)：</strong> 通过 Google Play Billing 安全处理一次性购买 Pro 功能的交易。我们不处理或存储信用卡详情。</li>
+        <li><strong>振动 (VIBRATE)：</strong> 仅用于在点击计算器按键时提供触觉反馈。</li>
+      </ul>
+
+      <h2>4. 第三方服务</h2>
+      <p>本应用可能会使用标准的 Google Play 服务进行应用内购买（Google Play Billing）。有关其数据处理的详细信息，请参阅 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私政策</a>。</p>
+
+      <h2>5. 联系我们</h2>
+      <p>如果您对本隐私政策有任何疑问或反馈，请通过以下方式联系我们：</p>
+      <p>电子邮箱：<a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 4. Traditional Chinese (zh-TW) -->
+    <section id="content-zh-TW" class="lang-content">
+      <h1>FloatCalc 隱私權政策</h1>
+      <p class="app-tag">應用程式：<strong>FloatCalc - Floating Calculator &amp; Smart Snippets</strong></p>
+      <p class="app-tag">套件名稱：<code>jp.tpp.t9s.floatcalc</code> | 最後更新日期：2026年10月22日</p>
+
+      <h2>1. 概述</h2>
+      <p>FloatCalc（以下簡稱「我們」或「本應用程式」）旨在提供可於其他應用程式上方順暢使用的懸浮計算機與剪貼簿常用片語工具。我們尊重並致力於保護您的隱私權。本隱私權政策說明我們在資料收集與使用方面的作法。</p>
+
+      <h2>2. 資訊收集與儲存</h2>
+      <p><strong>我們不會收集、傳輸或分享您的個人資料。</strong></p>
+      <ul>
+        <li><strong>計算資料與常用片語：</strong> 所有計算內容、歷史記錄與自訂文字片語均嚴格且僅儲存在您裝置的 Android 私人內部儲存空間中，絕不會傳輸至外部伺服器。</li>
+        <li><strong>剪貼簿存取：</strong> 剪貼簿讀取與複製功能僅在您明確點擊計算結果或片語卡片時依需求運作。</li>
+      </ul>
+
+      <h2>3. 使用的裝置權限</h2>
+      <ul>
+        <li><strong>顯示於其他應用程式上層 (SYSTEM_ALERT_WINDOW)：</strong> 需此權限方可在多工處理時於其他應用程式上方顯示懸浮計算機與片語氣泡。</li>
+        <li><strong>前景服務 (FOREGROUND_SERVICE_SPECIAL_USE)：</strong> 用於在多工處理期間穩定維持常駐懸浮視窗。</li>
+        <li><strong>應用程式內購 (BILLING)：</strong> 透過 Google Play Billing 安全處理單次購買 Pro 功能的交易。我們不會處理或儲存信用卡資訊。</li>
+        <li><strong>震動 (VIBRATE)：</strong> 僅用於點擊計算機按鍵時提供觸覺回饋。</li>
+      </ul>
+
+      <h2>4. 第三方服務</h2>
+      <p>本應用程式可能使用標準 Google Play 服務進行應用程式內購買（Google Play Billing）。有關其資料處理詳情，請參閱 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私權政策</a>。</p>
+
+      <h2>5. 聯絡我們</h2>
+      <p>如果您對本隱私權政策有任何疑問或意見回饋，請聯絡我們：</p>
+      <p>電子郵件：<a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 5. Korean (ko) -->
+    <section id="content-ko" class="lang-content">
+      <h1>FloatCalc 개인정보 처리방침</h1>
+      <p class="app-tag">애플리케이션: <strong>FloatCalc - Floating Calculator &amp; Smart Snippets</strong></p>
+      <p class="app-tag">패키지: <code>jp.tpp.t9s.floatcalc</code> | 최종 업데이트: 2026년 10월 22일</p>
+
+      <h2>1. 개요</h2>
+      <p>FloatCalc(이하 "당사" 또는 "본 앱")는 다른 애플리케이션 위에 띄워 사용할 수 있는 원활한 플로팅 계산기 및 클립보드 스니펫 도구를 제공하기 위해 개발되었습니다. 당사는 귀하의 개인정보를 존중하며 이를 보호하기 위해 최선을 다하고 있습니다. 본 개인정보 처리방침은 데이터 수집 및 사용에 관한 당사의 관행을 설명합니다.</p>
+
+      <h2>2. 정보 수집 및 저장</h2>
+      <p><strong>당사는 귀하의 개인 데이터를 수집, 전송 또는 공유하지 않습니다.</strong></p>
+      <ul>
+        <li><strong>계산 데이터 및 스니펫:</strong> 모든 계산 내역, 기록 및 사용자 지정 텍스트 스니펫은 Android의 비공개 내부 저장소를 사용하여 기기 내 로컬에만 엄격히 저장됩니다. 외부 서버로 전송되는 일은 절대 없습니다.</li>
+        <li><strong>클립보드 액세스:</strong> 클립보드 읽기 및 복사 기능은 귀하가 계산 결과 또는 스니펫 카드를 명시적으로 탭할 때만 요청에 따라 작동합니다.</li>
+      </ul>
+
+      <h2>3. 사용되는 기기 권한</h2>
+      <ul>
+        <li><strong>다른 앱 위에 표시 (SYSTEM_ALERT_WINDOW):</strong> 멀티태스킹 시 다른 애플리케이션 위에 플로팅 계산기와 스니펫 버블을 표시하는 데 필요합니다.</li>
+        <li><strong>포그라운드 서비스 (FOREGROUND_SERVICE_SPECIAL_USE):</strong> 멀티태스킹 중 지속적인 오버레이 창을 안정적으로 유지하기 위해 사용됩니다.</li>
+        <li><strong>인앱 결제 (BILLING):</strong> 일회성 Pro 기능 구매를 위해 Google Play 결제를 통해 안전하게 처리됩니다. 당사는 신용카드 정보를 처리하거나 저장하지 않습니다.</li>
+        <li><strong>진동 (VIBRATE):</strong> 계산기 키를 탭할 때 촉각 피드백을 제공하는 용도로만 사용됩니다.</li>
+      </ul>
+
+      <h2>4. 제3자 서비스</h2>
+      <p>본 앱은 인앱 구매(Google Play 결제)를 위해 표준 Google Play 서비스를 사용할 수 있습니다. 데이터 처리에 대한 자세한 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보 처리방침</a>을 참조하시기 바랍니다.</p>
+
+      <h2>5. 문의하기</h2>
+      <p>본 개인정보 처리방침과 관련하여 질문이나 피드백이 있으시면 아래로 문의해 주십시오:</p>
+      <p>이메일: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 6. Spanish (es) -->
+    <section id="content-es" class="lang-content">
+      <h1>Política de Privacidad de FloatCalc</h1>
+      <p class="app-tag">Aplicación: <strong>FloatCalc - Floating Calculator &amp; Smart Snippets</strong></p>
+      <p class="app-tag">Paquete: <code>jp.tpp.t9s.floatcalc</code> | Última actualización: 22 de octubre de 2026</p>
+
+      <h2>1. Resumen</h2>
+      <p>FloatCalc ("nosotros", "nuestro" o "la Aplicación") está desarrollada para ofrecer una calculadora flotante fluida y una herramienta de fragmentos del portapapeles sobre otras aplicaciones. Respetamos su privacidad y estamos comprometidos con su protección. Esta Política de Privacidad describe nuestras prácticas respecto a la recopilación y el uso de datos.</p>
+
+      <h2>2. Recopilación y almacenamiento de información</h2>
+      <p><strong>NO recopilamos, transmitimos ni compartimos sus datos personales.</strong></p>
+      <ul>
+        <li><strong>Datos de cálculo y fragmentos:</strong> Todos los cálculos, el historial y los fragmentos de texto personalizados se almacenan estrictamente de forma local en su dispositivo mediante el almacenamiento interno privado de Android. Nunca se transmiten a servidores externos.</li>
+        <li><strong>Acceso al portapapeles:</strong> Las funciones de lectura y copia del portapapeles operan exclusivamente bajo demanda cuando usted toca explícitamente un resultado de cálculo o una tarjeta de fragmento.</li>
+      </ul>
+
+      <h2>3. Permisos del dispositivo utilizados</h2>
+      <ul>
+        <li><strong>Mostrar sobre otras aplicaciones (SYSTEM_ALERT_WINDOW):</strong> Necesario para mostrar la calculadora flotante y la burbuja de fragmentos sobre otras aplicaciones para realizar varias tareas a la vez.</li>
+        <li><strong>Servicio en primer plano (FOREGROUND_SERVICE_SPECIAL_USE):</strong> Se utiliza para mantener de forma fiable la ventana superpuesta persistente durante la multitarea.</li>
+        <li><strong>Facturación en la aplicación (BILLING):</strong> Gestionada de forma segura mediante Google Play Billing para compras únicas de funciones Pro. No procesamos ni almacenamos datos de tarjetas de crédito.</li>
+        <li><strong>Vibración (VIBRATE):</strong> Se utiliza únicamente para proporcionar respuesta háptica al pulsar las teclas de la calculadora.</li>
+      </ul>
+
+      <h2>4. Servicios de terceros</h2>
+      <p>La Aplicación puede utilizar los servicios estándar de Google Play para las compras dentro de la aplicación (Google Play Billing). Consulte la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a> para conocer los detalles sobre el tratamiento de datos.</p>
+
+      <h2>5. Contáctenos</h2>
+      <p>Si tiene alguna pregunta o comentario sobre esta Política de Privacidad, comuníquese con nosotros en:</p>
+      <p>Correo electrónico: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 7. Portuguese (pt) -->
+    <section id="content-pt" class="lang-content">
+      <h1>Política de Privacidade do FloatCalc</h1>
+      <p class="app-tag">Aplicativo: <strong>FloatCalc - Floating Calculator &amp; Smart Snippets</strong></p>
+      <p class="app-tag">Pacote: <code>jp.tpp.t9s.floatcalc</code> | Última atualização: 22 de outubro de 2026</p>
+
+      <h2>1. Visão geral</h2>
+      <p>FloatCalc ("nós", "nosso" ou "o Aplicativo") foi desenvolvido para fornecer uma calculadora flutuante fluida e uma ferramenta de trechos da área de transferência sobre outros aplicativos. Respeitamos sua privacidade e estamos comprometidos em protegê-la. Esta Política de Privacidade descreve nossas práticas em relação à coleta e ao uso de dados.</p>
+
+      <h2>2. Coleta e armazenamento de informações</h2>
+      <p><strong>NÓS NÃO coletamos, transmitimos nem compartilhamos seus dados pessoais.</strong></p>
+      <ul>
+        <li><strong>Dados de cálculo e trechos:</strong> Todos os cálculos, histórico e trechos de texto personalizados são armazenados estritamente de forma local no seu dispositivo usando o armazenamento interno privado do Android. Eles nunca são transmitidos para servidores externos.</li>
+        <li><strong>Acesso à área de transferência:</strong> Os recursos de leitura e cópia da área de transferência operam exclusivamente sob demanda quando você toca explicitamente em um resultado de cálculo ou cartão de trecho.</li>
+      </ul>
+
+      <h2>3. Permissões do dispositivo utilizadas</h2>
+      <ul>
+        <li><strong>Exibir sobre outros aplicativos (SYSTEM_ALERT_WINDOW):</strong> Necessário para exibir a calculadora flutuante e a bolha de trechos sobre outros aplicativos para multitarefa.</li>
+        <li><strong>Serviço em primeiro plano (FOREGROUND_SERVICE_SPECIAL_USE):</strong> Usado para manter a janela de sobreposição persistente de forma confiável durante a multitarefa.</li>
+        <li><strong>Faturamento no aplicativo (BILLING):</strong> Processado com segurança por meio do Google Play Billing para compras únicas de recursos Pro. Não processamos nem armazenamos detalhes de cartão de crédito.</li>
+        <li><strong>Vibração (VIBRATE):</strong> Usada exclusivamente para fornecer feedback tátil ao tocar nas teclas da calculadora.</li>
+      </ul>
+
+      <h2>4. Serviços de terceiros</h2>
+      <p>O Aplicativo pode utilizar os serviços padrão do Google Play para compras no aplicativo (Google Play Billing). Consulte a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google</a> para obter detalhes sobre o processamento de dados.</p>
+
+      <h2>5. Fale conosco</h2>
+      <p>Se você tiver alguma dúvida ou comentário sobre esta Política de Privacidade, entre em contato conosco pelo:</p>
+      <p>E-mail: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 8. French (fr) -->
+    <section id="content-fr" class="lang-content">
+      <h1>Politique de confidentialité pour FloatCalc</h1>
+      <p class="app-tag">Application : <strong>FloatCalc - Floating Calculator &amp; Smart Snippets</strong></p>
+      <p class="app-tag">Paquet : <code>jp.tpp.t9s.floatcalc</code> | Dernière mise à jour : 22 octobre 2026</p>
+
+      <h2>1. Aperçu</h2>
+      <p>FloatCalc (« nous », « notre » ou « l'Application ») est développé pour fournir une calculatrice flottante fluide et un outil d'extraits du presse-papiers par-dessus d'autres applications. Nous respectons votre vie privée et nous engageons à la protéger. Cette Politique de confidentialité décrit nos pratiques concernant la collecte et l'utilisation des données.</p>
+
+      <h2>2. Collecte et stockage des informations</h2>
+      <p><strong>Nous ne collectons, ne transmettons ni ne partageons AUCUNE donnée personnelle.</strong></p>
+      <ul>
+        <li><strong>Données de calcul et extraits :</strong> Tous les calculs, l'historique et les extraits de texte personnalisés sont stockés strictement localement sur votre appareil à l'aide du stockage interne privé d'Android. Ils ne sont jamais transmis à des serveurs externes.</li>
+        <li><strong>Accès au presse-papiers :</strong> Les fonctionnalités de lecture et de copie du presse-papiers fonctionnent exclusivement à la demande lorsque vous appuyez explicitement sur un résultat de calcul ou une carte d'extrait.</li>
+      </ul>
+
+      <h2>3. Autorisations de l'appareil utilisées</h2>
+      <ul>
+        <li><strong>Afficher par-dessus d'autres applications (SYSTEM_ALERT_WINDOW) :</strong> Nécessaire pour afficher la calculatrice flottante et la bulle d'extraits par-dessus d'autres applications afin de faciliter le multitâche.</li>
+        <li><strong>Service de premier plan (FOREGROUND_SERVICE_SPECIAL_USE) :</strong> Utilisé pour maintenir la fenêtre de superposition persistante de manière fiable pendant le multitâche.</li>
+        <li><strong>Facturation intégrée (BILLING) :</strong> Traitée de manière sécurisée via Google Play Billing pour les achats uniques de fonctionnalités Pro. Nous ne traitons ni ne stockons les informations de carte bancaire.</li>
+        <li><strong>Vibration (VIBRATE) :</strong> Utilisée uniquement pour fournir un retour haptique lorsque vous appuyez sur les touches de la calculatrice.</li>
+      </ul>
+
+      <h2>4. Services tiers</h2>
+      <p>L'Application peut utiliser les services standard de Google Play pour les achats intégrés (Google Play Billing). Veuillez consulter la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Politique de confidentialité de Google</a> pour plus de détails sur le traitement de leurs données.</p>
+
+      <h2>5. Nous contacter</h2>
+      <p>Si vous avez des questions ou des commentaires concernant cette Politique de confidentialité, veuillez nous contacter à :</p>
+      <p>E-mail : <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 9. German (de) -->
+    <section id="content-de" class="lang-content">
+      <h1>Datenschutzerklärung für FloatCalc</h1>
+      <p class="app-tag">Anwendung: <strong>FloatCalc - Floating Calculator &amp; Smart Snippets</strong></p>
+      <p class="app-tag">Paket: <code>jp.tpp.t9s.floatcalc</code> | Zuletzt aktualisiert: 22. Oktober 2026</p>
+
+      <h2>1. Überblick</h2>
+      <p>FloatCalc („wir“, „unser“ oder „die App“) wurde entwickelt, um einen nahtlosen schwebenden Taschenrechner sowie ein Zwischenablage-Snippet-Tool über anderen Anwendungen bereitzustellen. Wir respektieren Ihre Privatsphäre und verpflichten uns zu deren Schutz. Diese Datenschutzerklärung beschreibt unsere Praktiken hinsichtlich der Datenerhebung und -nutzung.</p>
+
+      <h2>2. Datenerhebung und -speicherung</h2>
+      <p><strong>Wir erheben, übertragen oder teilen KEINE personenbezogenen Daten.</strong></p>
+      <ul>
+        <li><strong>Berechnungsdaten &amp; Snippets:</strong> Alle Berechnungen, der Verlauf und benutzerdefinierte Text-Snippets werden ausschließlich lokal auf Ihrem Gerät im privaten internen Speicher von Android gespeichert. Sie werden niemals an externe Server übertragen.</li>
+        <li><strong>Zugriff auf die Zwischenablage:</strong> Lese- und Kopierfunktionen der Zwischenablage arbeiten ausschließlich auf Abruf, wenn Sie ausdrücklich auf ein Berechnungsergebnis oder eine Snippet-Karte tippen.</li>
+      </ul>
+
+      <h2>3. Verwendete Geräteberechtigungen</h2>
+      <ul>
+        <li><strong>Über anderen Apps einblenden (SYSTEM_ALERT_WINDOW):</strong> Erforderlich, um den schwebenden Taschenrechner und die Snippet-Blase für Multitasking über anderen Anwendungen anzuzeigen.</li>
+        <li><strong>Vordergrunddienst (FOREGROUND_SERVICE_SPECIAL_USE):</strong> Wird verwendet, um das dauerhafte Overlay-Fenster beim Multitasking zuverlässig aufrechtzuerhalten.</li>
+        <li><strong>In-App-Abrechnung (BILLING):</strong> Wird sicher über Google Play Billing für einmalige Käufe von Pro-Funktionen abgewickelt. Wir verarbeiten oder speichern keine Kreditkartendaten.</li>
+        <li><strong>Vibration (VIBRATE):</strong> Wird ausschließlich verwendet, um beim Tippen auf die Rechnertasten eine haptische Rückmeldung zu geben.</li>
+      </ul>
+
+      <h2>4. Dienste von Drittanbietern</h2>
+      <p>Die App kann Standard-Google-Play-Dienste für In-App-Käufe (Google Play Billing) nutzen. Einzelheiten zur Datenverarbeitung finden Sie in der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+
+      <h2>5. Kontakt</h2>
+      <p>Wenn Sie Fragen oder Feedback zu dieser Datenschutzerklärung haben, kontaktieren Sie uns bitte unter:</p>
+      <p>E-Mail: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 10. Indonesian (id) -->
+    <section id="content-id" class="lang-content">
+      <h1>Kebijakan Privasi untuk FloatCalc</h1>
+      <p class="app-tag">Aplikasi: <strong>FloatCalc - Floating Calculator &amp; Smart Snippets</strong></p>
+      <p class="app-tag">Paket: <code>jp.tpp.t9s.floatcalc</code> | Terakhir diperbarui: 22 Oktober 2026</p>
+
+      <h2>1. Ringkasan</h2>
+      <p>FloatCalc ("kami" atau "Aplikasi") dikembangkan untuk menyediakan kalkulator mengambang yang mulus dan alat cuplikan papan klip di atas aplikasi lain. Kami menghormati privasi Anda dan berkomitmen untuk melindunginya. Kebijakan Privasi ini menguraikan praktik kami terkait pengumpulan dan penggunaan data.</p>
+
+      <h2>2. Pengumpulan dan Penyimpanan Informasi</h2>
+      <p><strong>Kami TIDAK mengumpulkan, mengirimkan, atau membagikan data pribadi Anda.</strong></p>
+      <ul>
+        <li><strong>Data Perhitungan &amp; Cuplikan:</strong> Semua perhitungan, riwayat, dan cuplikan teks kustom disimpan secara ketat dan lokal di perangkat Anda menggunakan penyimpanan internal pribadi Android. Data tersebut tidak pernah dikirimkan ke server eksternal.</li>
+        <li><strong>Akses Papan Klip:</strong> Fitur membaca dan menyalin papan klip beroperasi secara eksklusif sesuai permintaan saat Anda mengetuk hasil perhitungan atau kartu cuplikan secara eksplisit.</li>
+      </ul>
+
+      <h2>3. Izin Perangkat yang Digunakan</h2>
+      <ul>
+        <li><strong>Tampilkan di atas aplikasi lain (SYSTEM_ALERT_WINDOW):</strong> Diperlukan untuk menampilkan kalkulator mengambang dan gelembung cuplikan di atas aplikasi lain untuk multitasking.</li>
+        <li><strong>Layanan Latar Depan (FOREGROUND_SERVICE_SPECIAL_USE):</strong> Digunakan untuk menjaga jendela hamparan tetap aktif secara andal saat melakukan multitasking.</li>
+        <li><strong>Penagihan Dalam Aplikasi (BILLING):</strong> Ditangani secara aman melalui Google Play Billing untuk pembelian fitur Pro satu kali. Kami tidak memproses atau menyimpan detail kartu kredit.</li>
+        <li><strong>Getaran (VIBRATE):</strong> Digunakan semata-mata untuk memberikan umpan balik sentuhan saat mengetuk tombol kalkulator.</li>
+      </ul>
+
+      <h2>4. Layanan Pihak Ketiga</h2>
+      <p>Aplikasi ini dapat menggunakan Layanan Google Play standar untuk pembelian dalam aplikasi (Google Play Billing). Silakan lihat <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Kebijakan Privasi Google</a> untuk detail pemrosesan data mereka.</p>
+
+      <h2>5. Hubungi Kami</h2>
+      <p>Jika Anda memiliki pertanyaan atau masukan mengenai Kebijakan Privasi ini, silakan hubungi kami di:</p>
+      <p>Email: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 11. Hindi (hi) -->
+    <section id="content-hi" class="lang-content">
+      <h1>FloatCalc के लिए गोपनीयता नीति</h1>
+      <p class="app-tag">एप्लिकेशन: <strong>FloatCalc - Floating Calculator &amp; Smart Snippets</strong></p>
+      <p class="app-tag">पैकेज: <code>jp.tpp.t9s.floatcalc</code> | अंतिम अद्यतन: 22 अक्टूबर 2026</p>
+
+      <h2>1. अवलोकन</h2>
+      <p>FloatCalc ("हम", "हमारा", या "ऐप") को अन्य एप्लिकेशन के ऊपर एक सहज फ्लोटिंग कैलकुलेटर और क्लिपबोर्ड स्निपेट टूल प्रदान करने के लिए विकसित किया गया है। हम आपकी गोपनीयता का सम्मान करते हैं और इसकी सुरक्षा के लिए प्रतिबद्ध हैं। यह गोपनीयता नीति डेटा संग्रह और उपयोग के संबंध में हमारी प्रथाओं की रूपरेखा प्रस्तुत करती है।</p>
+
+      <h2>2. जानकारी का संग्रह और भंडारण</h2>
+      <p><strong>हम आपका व्यक्तिगत डेटा एकत्र, प्रसारित या साझा नहीं करते हैं।</strong></p>
+      <ul>
+        <li><strong>गणना डेटा और स्निपेट:</strong> सभी गणनाएं, इतिहास और कस्टम टेक्स्ट स्निपेट Android के निजी आंतरिक संग्रहण का उपयोग करके पूरी तरह से आपके डिवाइस पर स्थानीय रूप से संग्रहीत किए जाते हैं। इन्हें कभी भी बाहरी सर्वर पर नहीं भेजा जाता है।</li>
+        <li><strong>क्लिपबोर्ड एक्सेस:</strong> जब आप स्पष्ट रूप से किसी गणना परिणाम या स्निपेट कार्ड पर टैप करते हैं, तो क्लिपबोर्ड पढ़ने और कॉपी करने की सुविधाएं केवल मांग पर संचालित होती हैं।</li>
+      </ul>
+
+      <h2>3. उपयोग की जाने वाली डिवाइस अनुमतियां</h2>
+      <ul>
+        <li><strong>अन्य ऐप्स के ऊपर प्रदर्शित करें (SYSTEM_ALERT_WINDOW):</strong> मल्टीटास्किंग के लिए अन्य एप्लिकेशन के ऊपर फ्लोटिंग कैलकुलेटर और स्निपेट बबल दिखाने के लिए आवश्यक है।</li>
+        <li><strong>फ़ोरग्राउंड सेवा (FOREGROUND_SERVICE_SPECIAL_USE):</strong> मल्टीटास्किंग के दौरान लगातार ओवरले विंडो को विश्वसनीय रूप से बनाए रखने के लिए उपयोग किया जाता है।</li>
+        <li><strong>इन-ऐप बिलिंग (BILLING):</strong> एकमुश्त Pro सुविधा खरीदारी के लिए Google Play Billing के माध्यम से सुरक्षित रूप से संभाली जाती है। हम क्रेडिट कार्ड विवरण संसाधित या संग्रहीत नहीं करते हैं।</li>
+        <li><strong>कंपन (VIBRATE):</strong> कैलकुलेटर कुंजियों पर टैप करते समय स्पर्शनीय प्रतिक्रिया प्रदान करने के लिए ही उपयोग किया जाता है।</li>
+      </ul>
+
+      <h2>4. तृतीय-पक्ष सेवाएं</h2>
+      <p>ऐप इन-ऐप खरीदारी (Google Play Billing) के लिए मानक Google Play सेवाओं का उपयोग कर सकता है। उनके डेटा प्रोसेसिंग विवरण के लिए कृपया <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google की गोपनीयता नीति</a> देखें।</p>
+
+      <h2>5. हमसे संपर्क करें</h2>
+      <p>यदि इस गोपनीयता नीति के संबंध में आपके कोई प्रश्न या प्रतिक्रिया है, तो कृपया हमसे यहां संपर्क करें:</p>
+      <p>ईमेल: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 12. Filipino (fil) -->
+    <section id="content-fil" class="lang-content">
+      <h1>Patakaran sa Privacy para sa FloatCalc</h1>
+      <p class="app-tag">Aplikasyon: <strong>FloatCalc - Floating Calculator &amp; Smart Snippets</strong></p>
+      <p class="app-tag">Package: <code>jp.tpp.t9s.floatcalc</code> | Huling na-update: Oktubre 22, 2026</p>
+
+      <h2>1. Pangkalahatang-ideya</h2>
+      <p>Ang FloatCalc ("kami", "namin", o "ang App") ay binuo upang magbigay ng maayos na floating calculator at clipboard snippet tool sa ibabaw ng ibang mga aplikasyon. Iginagalang namin ang iyong privacy at nakatuon kami sa pagprotekta nito. Inilalahad ng Patakaran sa Privacy na ito ang aming mga gawi tungkol sa pangongolekta at paggamit ng data.</p>
+
+      <h2>2. Pangongolekta at Pag-iimbak ng Impormasyon</h2>
+      <p><strong>HINDI kami nangongolekta, nagpapadala, o nagbabahagi ng iyong personal na data.</strong></p>
+      <ul>
+        <li><strong>Data ng Pagkalkula at mga Snippet:</strong> Lahat ng kalkulasyon, kasaysayan, at mga custom na text snippet ay mahigpit at lokal na nakaimbak sa iyong device gamit ang pribadong panloob na storage ng Android. Hindi ito kailanman ipinapadala sa mga panlabas na server.</li>
+        <li><strong>Access sa Clipboard:</strong> Ang mga feature ng pagbasa at pagkopya ng clipboard ay gumagana lamang kapag hiniling mo ito sa pamamagitan ng pag-tap sa resulta ng kalkulasyon o snippet card.</li>
+      </ul>
+
+      <h2>3. Mga Pahintulot sa Device na Ginagamit</h2>
+      <ul>
+        <li><strong>Ipakita sa ibabaw ng ibang mga app (SYSTEM_ALERT_WINDOW):</strong> Kinakailangan upang maipakita ang floating calculator at snippet bubble sa ibabaw ng ibang mga aplikasyon para sa multitasking.</li>
+        <li><strong>Foreground Service (FOREGROUND_SERVICE_SPECIAL_USE):</strong> Ginagamit upang mapanatiling maaasahan ang patuloy na overlay window habang nagmu-multitask.</li>
+        <li><strong>In-app Billing (BILLING):</strong> Ligtas na pinangangasiwaan sa pamamagitan ng Google Play Billing para sa mga isang beses na pagbili ng feature na Pro. Hindi kami nagpoproseso o nag-iimbak ng mga detalye ng credit card.</li>
+        <li><strong>Vibration (VIBRATE):</strong> Ginagamit lamang upang magbigay ng tactile feedback kapag tina-tap ang mga key ng calculator.</li>
+      </ul>
+
+      <h2>4. Mga Serbisyo ng Third-Party</h2>
+      <p>Maaaring gumamit ang App ng mga karaniwang Serbisyo ng Google Play para sa mga in-app purchase (Google Play Billing). Mangyaring sumangguni sa <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Patakaran sa Privacy ng Google</a> para sa kanilang mga detalye sa pagproseso ng data.</p>
+
+      <h2>5. Makipag-ugnayan sa Amin</h2>
+      <p>Kung mayroon kang anumang katanungan o puna tungkol sa Patakaran sa Privacy na ito, mangyaring makipag-ugnayan sa amin sa:</p>
+      <p>Email: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
+
+    <!-- 13. Vietnamese (vi) -->
+    <section id="content-vi" class="lang-content">
+      <h1>Chính sách Quyền riêng tư cho FloatCalc</h1>
+      <p class="app-tag">Ứng dụng: <strong>FloatCalc - Floating Calculator &amp; Smart Snippets</strong></p>
+      <p class="app-tag">Gói: <code>jp.tpp.t9s.floatcalc</code> | Cập nhật lần cuối: 22 tháng 10, 2026</p>
+
+      <h2>1. Tổng quan</h2>
+      <p>FloatCalc ("chúng tôi" hoặc "Ứng dụng") được phát triển nhằm cung cấp công cụ máy tính nổi và đoạn văn bản mẫu trong khay nhớ tạm hoạt động mượt mà trên các ứng dụng khác. Chúng tôi tôn trọng quyền riêng tư của bạn và cam kết bảo vệ quyền riêng tư đó. Chính sách Quyền riêng tư này nêu rõ các thực hành của chúng tôi liên quan đến việc thu thập và sử dụng dữ liệu.</p>
+
+      <h2>2. Thu thập và Lưu trữ thông tin</h2>
+      <p><strong>Chúng tôi KHÔNG thu thập, truyền tải hoặc chia sẻ dữ liệu cá nhân của bạn.</strong></p>
+      <ul>
+        <li><strong>Dữ liệu tính toán &amp; Đoạn văn bản mẫu:</strong> Mọi phép tính, lịch sử và các đoạn văn bản tùy chỉnh đều được lưu trữ nghiêm ngặt và cục bộ trên thiết bị của bạn bằng bộ nhớ trong riêng tư của Android. Chúng không bao giờ được truyền tới các máy chủ bên ngoài.</li>
+        <li><strong>Truy cập khay nhớ tạm:</strong> Các tính năng đọc và sao chép khay nhớ tạm chỉ hoạt động theo yêu cầu khi bạn chạm trực tiếp vào kết quả tính toán hoặc thẻ đoạn văn bản.</li>
+      </ul>
+
+      <h2>3. Các quyền của thiết bị được sử dụng</h2>
+      <ul>
+        <li><strong>Hiển thị trên các ứng dụng khác (SYSTEM_ALERT_WINDOW):</strong> Cần thiết để hiển thị máy tính nổi và bong bóng đoạn văn bản trên các ứng dụng khác phục vụ đa nhiệm.</li>
+        <li><strong>Dịch vụ nền trước (FOREGROUND_SERVICE_SPECIAL_USE):</strong> Được sử dụng để duy trì ổn định cửa sổ lớp phủ liên tục trong khi đa nhiệm.</li>
+        <li><strong>Thanh toán trong ứng dụng (BILLING):</strong> Được xử lý an toàn thông qua Google Play Billing cho các giao dịch mua tính năng Pro một lần. Chúng tôi không xử lý hoặc lưu trữ thông tin thẻ tín dụng.</li>
+        <li><strong>Rung (VIBRATE):</strong> Chỉ được sử dụng để cung cấp phản hồi xúc giác khi nhấn các phím máy tính.</li>
+      </ul>
+
+      <h2>4. Dịch vụ bên thứ ba</h2>
+      <p>Ứng dụng có thể sử dụng Dịch vụ Google Play tiêu chuẩn cho các giao dịch mua trong ứng dụng (Google Play Billing). Vui lòng tham khảo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách Quyền riêng tư của Google</a> để biết chi tiết về việc xử lý dữ liệu của họ.</p>
+
+      <h2>5. Liên hệ với chúng tôi</h2>
+      <p>Nếu bạn có bất kỳ câu hỏi hoặc phản hồi nào về Chính sách Quyền riêng tư này, vui lòng liên hệ với chúng tôi tại:</p>
+      <p>Email: <a href="mailto:support@t9star.com">support@t9star.com</a></p>
+    </section>
 
     <div class="footer">
       &copy; 2026 T9Star. All rights reserved.
     </div>
   </div>
 
-  <script>
-    function switchLang(lang) {
-      document.querySelectorAll('.lang-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
-      
-      const content = document.getElementById('content-' + lang);
-      if (content) content.classList.add('active');
-      
-      const btn = event.target;
-      if (btn) btn.classList.add('active');
-    }
-  </script>
+  <script src="lang-auto.js?v=1"></script>
 </body>
 </html>

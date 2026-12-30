@@ -1,17 +1,21 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>プライバシーポリシー - 小役カウンター PRO</title>
+  <title>Privacy Policy - Koyaku Counter PRO</title>
   <style>
     :root {
       --primary: #2563eb;
+      --primary-dark: #1d4ed8;
       --text: #1f2937;
       --text-muted: #4b5563;
       --bg: #f9fafb;
       --card-bg: #ffffff;
       --border: #e5e7eb;
+      --badge-bg: #eff6ff;
+      --pill-bg: #f3f4f6;
+      --code-bg: #eff6ff;
     }
     * {
       box-sizing: border-box;
@@ -26,10 +30,10 @@
       padding: 1.5rem 1rem 3rem;
     }
     .container {
-      max-width: 800px;
+      max-width: 860px;
       margin: 0 auto;
       background: var(--card-bg);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 2.5rem 2rem;
       box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
       border: 1px solid var(--border);
@@ -44,32 +48,84 @@
       font-size: 0.9rem;
       color: var(--primary);
       text-decoration: none;
-      font-weight: 500;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      background: var(--badge-bg);
+      border: 1px solid #bfdbfe;
+      transition: background-color 0.15s ease;
     }
     .nav a:hover {
-      text-decoration: underline;
+      background: #dbeafe;
+      text-decoration: none;
     }
-    h1 {
-      font-size: 1.75rem;
+    .lang-switcher-wrapper {
+      margin-bottom: 1.75rem;
+    }
+    .lang-switcher-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
       font-weight: 700;
-      color: #111827;
-      margin-bottom: 0.5rem;
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: 0.5rem;
+    }
+    .lang-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .lang-btn {
+      padding: 0.4rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--pill-bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .lang-btn:hover {
+      background: var(--badge-bg);
+      color: var(--primary);
+      border-color: #93c5fd;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .lang-content {
+      display: none;
+    }
+    .lang-content.active {
+      display: block;
     }
     .app-tag {
       display: inline-block;
-      background: #eff6ff;
+      background: var(--badge-bg);
       color: var(--primary);
       padding: 0.25rem 0.75rem;
       border-radius: 9999px;
       font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 1.5rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid #bfdbfe;
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 0.5rem;
     }
     .lead {
       color: var(--text-muted);
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
       font-size: 0.95rem;
     }
     h2 {
@@ -78,7 +134,7 @@
       color: #111827;
       margin-top: 2rem;
       margin-bottom: 0.75rem;
-      padding-left: 0.5rem;
+      padding-left: 0.55rem;
       border-left: 4px solid var(--primary);
     }
     h3 {
@@ -102,6 +158,18 @@
     li {
       margin-bottom: 0.5rem;
     }
+    strong {
+      color: #111827;
+    }
+    code {
+      background: var(--code-bg);
+      color: var(--primary-dark);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      font-size: 0.85em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      border: 1px solid #bfdbfe;
+    }
     a {
       color: var(--primary);
       text-decoration: underline;
@@ -116,8 +184,13 @@
       padding-top: 1.5rem;
       border-top: 1px solid var(--border);
       font-size: 0.85rem;
-      color: #9ca3af;
+      color: #6b7280;
       text-align: center;
+    }
+    .footer p {
+      margin-bottom: 0.25rem;
+      color: #6b7280;
+      font-size: 0.85rem;
     }
     @media (max-width: 640px) {
       body {
@@ -125,7 +198,7 @@
       }
       .container {
         padding: 1.5rem 1.25rem;
-        border-radius: 8px;
+        border-radius: 10px;
       }
       h1 {
         font-size: 1.4rem;
@@ -136,85 +209,1069 @@
 <body>
   <div class="container">
     <div class="nav">
-      <a href="index.html">← プライバシーポリシー一覧に戻る</a>
+      <a href="index.html">&larr; All Privacy Policies</a>
     </div>
 
-    <span class="app-tag">対象アプリ：小役カウンター PRO</span>
-    <h1>プライバシーポリシー</h1>
-    
-    <p class="lead">
-      個人開発者である <strong>jp.app.t9s</strong>（以下、「当開発者」）は、提供するスマートフォン用アプリケーション「小役カウンター PRO」（以下、「本アプリ」）における、ユーザー情報の取り扱いについて、以下の通りプライバシーポリシーを定めます。
-    </p>
-
-    <h2>1. 取得する情報およびその利用目的</h2>
-    <p>
-      本アプリでは、アプリの利便性向上、不具合分析、および広告配信のために、第三者が提供するツールを通じて自動的に情報を取得する場合があります。
-    </p>
-
-    <h3>1-1. 広告の配信</h3>
-    <p>
-      本アプリでは、無料版の広告配信のために <strong>Google Mobile Ads SDK（Google AdMob）</strong> を利用しています。
-    </p>
-    <ul>
-      <li><strong>取得する情報:</strong> 広告識別子（Google Advertising ID / AAID、IDFAなど）、IPアドレスおよびそれに基づくおおよその位置情報（approximate location）、デバイス情報（端末モデル、OSバージョン、通信キャリア等）、およびアプリ操作・広告閲覧/クリック・診断データ。</li>
-      <li><strong>利用目的:</strong> 広告の配信、広告の地理的な関連性の向上、広告効果の測定、不正防止、および広告表示の最適化。</li>
-      <li><strong>詳細情報:</strong> Googleのプライバシーポリシーおよび広告規約については、以下をご参照ください。<br>
-        <a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a> / <a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener noreferrer">Google 広告に関するポリシー</a>
-      </li>
-    </ul>
-
-    <h3>1-2. 広告プライバシーおよび同意管理（Google User Messaging Platform / UMP）</h3>
-    <p>
-      各地域のプライバシー関連法規を遵守するため、本アプリでは Google AdMob と連携して <strong>Google User Messaging Platform（UMP）SDK</strong> を使用しています。
-    </p>
-    <ul>
-      <li><strong>欧州（EEA・英国・スイス）:</strong> 欧州経済領域（EEA）、英国、およびスイスのユーザーには、Google およびその広告パートナーによるパーソナライズド広告配信やデータ処理に関する同意ダイアログが表示され、同意の有無を選択できます。</li>
-      <li><strong>米国各州のプライバシー法規:</strong> カリフォルニア州（CPRA/CCPA）、テキサス州、バージニア州、コロラド州など、該当する米国各州のプライバシー法規が適用される地域のユーザーには、個人情報の「販売」または「共有」、およびターゲティング広告からのオプトアウト（拒否）オプションが提供されます。</li>
-      <li><strong>アプリ内からの設定変更・同意撤回:</strong> 対象地域のユーザーは、アプリ内の<strong>「広告プライバシー設定（Ad Privacy Settings）」</strong>オプションから、いつでも同意内容の確認・変更・撤回、およびデータ販売・共有のオプトアウトを行うことができます。</li>
-    </ul>
-
-    <h3>1-3. 個人情報の収集および位置情報について</h3>
-    <p>
-      本アプリは端末のGPS・位置情報権限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>）を要求せず、ユーザーの氏名、住所、電話番号、メールアドレス、精密な位置情報、クレジットカード情報などの個人情報を当開発者が直接収集・取得・追跡・送信することは一切ありません。
-    </p>
-
-    <h2>2. 情報の第三者提供</h2>
-    <p>
-      当開発者は、以下の場合を除き、取得したユーザー情報を第三者に提供または開示することはありません。
-    </p>
-    <ul>
-      <li>法令に基づく開示命令や要請があった場合。</li>
-      <li>ユーザーの事前の同意がある場合。</li>
-    </ul>
-
-    <h2>3. 免責事項</h2>
-    <p>
-      本アプリの利用にあたり、ユーザーが被ったいかなる損害・損失について、当開発者は一切の責任を負いません。本アプリは現状有姿で提供され、動作の完全性やバグがないことを保証するものではありません。あらかじめご了承の上、自己責任でご利用ください。
-    </p>
-
-    <h2>4. プライバシーポリシーの改定</h2>
-    <p>
-      当開発者は、本アプリのアップデートや関連法令の変更に伴い、本プライバシーポリシーを改定することがあります。改定されたプライバシーポリシーは、本ページに掲載された時点で効力を生じるものとします。
-    </p>
-
-    <h2>5. データの削除・開示請求について</h2>
-    <p>
-      本アプリはユーザーのアカウント作成機能を有しておらず、当開発者のサーバー等にユーザーの個人情報を送信・保管することはありません。そのため、当開発者側でお預かりしている「削除または開示が必要な個人データ」は存在いたしません。
-    </p>
-    <p>
-      なお、広告配信（Google AdMob）などの第三者サービスによって取得された匿名情報については、各サービスのポリシーに基づき管理されます。これら情報の利用停止（オプトアウト）をご希望の場合は、お使いの端末のシステム設定（Androidの場合は「設定」＞「Google」＞「広告」など）より、広告IDのリセットまたはパーソナライズ広告の無効化を行ってください。また、対象地域（EEA・英国・スイスおよび該当する米国各州）のユーザーは、アプリ内の「広告プライバシー設定（Ad Privacy Settings）」オプションからも、いつでも同意内容の確認・変更・撤回およびデータ販売・共有のオプトアウトを行えます。
-    </p>
-
-    <h2>6. お問い合わせ先</h2>
-    <p>
-      本プライバシーポリシーまたは本アプリにおける情報の取り扱いに関するお問い合わせは、Google Playストアに記載の開発者連絡先、またはアプリストア経由でご連絡ください。
-    </p>
-
-    <div class="footer">
-      <p>制定日: 2026年6月14日</p>
-      <p>最終更新日: 2026年12月30日</p>
-      <p>&copy; 2026 T9Star. All rights reserved.</p>
+    <div class="lang-switcher-wrapper">
+      <div class="lang-switcher-title">Language / 表示言語</div>
+      <div class="lang-switcher" role="tablist" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang="en" role="tab" aria-selected="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ja" role="tab" aria-selected="false">日本語</button>
+        <button type="button" class="lang-btn" data-lang="zh-CN" role="tab" aria-selected="false">简体中文</button>
+        <button type="button" class="lang-btn" data-lang="zh-TW" role="tab" aria-selected="false">繁體中文</button>
+        <button type="button" class="lang-btn" data-lang="ko" role="tab" aria-selected="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="es" role="tab" aria-selected="false">Español</button>
+        <button type="button" class="lang-btn" data-lang="pt" role="tab" aria-selected="false">Português</button>
+        <button type="button" class="lang-btn" data-lang="fr" role="tab" aria-selected="false">Français</button>
+        <button type="button" class="lang-btn" data-lang="de" role="tab" aria-selected="false">Deutsch</button>
+        <button type="button" class="lang-btn" data-lang="id" role="tab" aria-selected="false">Bahasa Indonesia</button>
+        <button type="button" class="lang-btn" data-lang="hi" role="tab" aria-selected="false">हिन्दी</button>
+        <button type="button" class="lang-btn" data-lang="fil" role="tab" aria-selected="false">Filipino</button>
+        <button type="button" class="lang-btn" data-lang="vi" role="tab" aria-selected="false">Tiếng Việt</button>
+      </div>
     </div>
+
+    <!-- 1. ENGLISH (DEFAULT) -->
+    <section id="content-en" class="lang-content active">
+      <span class="app-tag">Target App: Koyaku Counter PRO (小役カウンター PRO)</span>
+      <h1>Privacy Policy</h1>
+
+      <p class="lead">
+        Individual developer <strong>jp.app.t9s</strong> (hereinafter, "the Developer") establishes the following Privacy Policy regarding the handling of user information in the smartphone application "Koyaku Counter PRO" (小役カウンター PRO) (hereinafter, "the App").
+      </p>
+
+      <h2>1. Information Collected and Purpose of Use</h2>
+      <p>
+        In order to improve app convenience, analyze bugs/errors, and deliver advertisements, the App may automatically obtain information through tools provided by third parties.
+      </p>
+
+      <h3>1-1. Advertisement Delivery</h3>
+      <p>
+        The App uses <strong>Google Mobile Ads SDK (Google AdMob)</strong> to serve advertisements in the free version.
+      </p>
+      <ul>
+        <li><strong>Information Collected:</strong> Advertising identifiers (such as Google Advertising ID / AAID, IDFA), IP address and approximate location derived therefrom, device information (device model, OS version, carrier, etc.), and app interaction, ad view/click, and diagnostic data.</li>
+        <li><strong>Purpose of Use:</strong> Delivering advertisements, improving geographical relevance of advertisements, measuring ad effectiveness, preventing fraud, and optimizing ad display.</li>
+        <li><strong>More Information:</strong> For details on Google's privacy policy and advertising policies, please refer to:<br>
+          <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> / <a href="https://policies.google.com/technologies/ads?hl=en" target="_blank" rel="noopener noreferrer">Google Advertising Policies</a>
+        </li>
+      </ul>
+
+      <h3>1-2. Ad Privacy &amp; Consent Management (Google User Messaging Platform / UMP)</h3>
+      <p>
+        To comply with regional privacy laws and regulations, the App uses the <strong>Google User Messaging Platform (UMP) SDK</strong> in conjunction with Google AdMob.
+      </p>
+      <ul>
+        <li><strong>Europe (EEA, UK, and Switzerland):</strong> Users in the European Economic Area (EEA), the United Kingdom, and Switzerland are presented with a consent dialog regarding personalized ad delivery and data processing by Google and its advertising partners, allowing them to choose whether to consent.</li>
+        <li><strong>US State Privacy Regulations:</strong> Users in regions governed by applicable US state privacy laws—such as California (CPRA/CCPA), Texas, Virginia, Colorado, and similar states—are provided with options to opt out of the "sale" or "sharing" of personal information and targeted advertising.</li>
+        <li><strong>Changing Settings / Withdrawing Consent In-App:</strong> Users in applicable regions can review, change, or withdraw their consent, as well as opt out of data sale or sharing, at any time from the in-app <strong>"Ad Privacy Settings"</strong> option.</li>
+      </ul>
+
+      <h3>1-3. Collection of Personal Information and Location Data</h3>
+      <p>
+        The App does not request device GPS/location permissions (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), and the Developer never directly collects, obtains, tracks, or transmits personal information such as your name, address, phone number, email address, precise location, or credit card information.
+      </p>
+
+      <h2>2. Provision of Information to Third Parties</h2>
+      <p>
+        The Developer will not provide or disclose obtained user information to third parties, except in the following cases:
+      </p>
+      <ul>
+        <li>When disclosure is ordered or requested pursuant to laws and regulations.</li>
+        <li>When the user has given prior consent.</li>
+      </ul>
+
+      <h2>3. Disclaimer</h2>
+      <p>
+        The Developer assumes no responsibility whatsoever for any damages or losses incurred by the user in connection with the use of the App. The App is provided on an "as-is" basis, and there is no warranty as to completeness of operation or freedom from bugs. Please understand this in advance and use the App at your own risk.
+      </p>
+
+      <h2>4. Changes to This Privacy Policy</h2>
+      <p>
+        The Developer may revise this Privacy Policy in accordance with updates to the App or changes in relevant laws and regulations. The revised Privacy Policy shall take effect at the time it is posted on this page.
+      </p>
+
+      <h2>5. Data Deletion and Disclosure Requests</h2>
+      <p>
+        The App does not have a user account creation feature and does not transmit or store users' personal information on the Developer's servers or similar infrastructure. Therefore, there is no "personal data requiring deletion or disclosure" held by the Developer.
+      </p>
+      <p>
+        Anonymous information obtained by third-party services such as ad delivery (Google AdMob) is managed based on the policies of each respective service. If you wish to stop (opt out of) the use of such information, please reset your advertising ID or disable personalized ads from your device's system settings (for example, on Android: Settings &gt; Google &gt; Ads). Additionally, users in applicable regions (EEA, UK, Switzerland, and applicable US states) can review, change, or withdraw consent and opt out of data sale/sharing at any time via the in-app <strong>"Ad Privacy Settings"</strong> option.
+      </p>
+
+      <h2>6. Contact Us</h2>
+      <p>
+        For inquiries regarding this Privacy Policy or the handling of information in the App, please contact us via the developer contact information listed on the Google Play Store or through the app store.
+      </p>
+
+      <div class="footer">
+        <p>Effective Date: June 14, 2026</p>
+        <p>Last Updated: December 30, 2026</p>
+        <p>&copy; 2026 T9Star. All rights reserved.</p>
+      </div>
+    </section>
+
+    <!-- 2. JAPANESE -->
+    <section id="content-ja" class="lang-content">
+      <span class="app-tag">対象アプリ：小役カウンター PRO</span>
+      <h1>プライバシーポリシー</h1>
+
+      <p class="lead">
+        個人開発者である <strong>jp.app.t9s</strong>（以下、「当開発者」）は、提供するスマートフォン用アプリケーション「小役カウンター PRO」（以下、「本アプリ」）における、ユーザー情報の取り扱いについて、以下の通りプライバシーポリシーを定めます。
+      </p>
+
+      <h2>1. 取得する情報およびその利用目的</h2>
+      <p>
+        本アプリでは、アプリの利便性向上、不具合分析、および広告配信のために、第三者が提供するツールを通じて自動的に情報を取得する場合があります。
+      </p>
+
+      <h3>1-1. 広告の配信</h3>
+      <p>
+        本アプリでは、無料版の広告配信のために <strong>Google Mobile Ads SDK（Google AdMob）</strong> を利用しています。
+      </p>
+      <ul>
+        <li><strong>取得する情報:</strong> 広告識別子（Google Advertising ID / AAID、IDFAなど）、IPアドレスおよびそれに基づくおおよその位置情報（approximate location）、デバイス情報（端末モデル、OSバージョン、通信キャリア等）、およびアプリ操作・広告閲覧/クリック・診断データ。</li>
+        <li><strong>利用目的:</strong> 広告の配信、広告の地理的な関連性の向上、広告効果の測定、不正防止、および広告表示の最適化。</li>
+        <li><strong>詳細情報:</strong> Googleのプライバシーポリシーおよび広告規約については、以下をご参照ください。<br>
+          <a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a> / <a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener noreferrer">Google 広告に関するポリシー</a>
+        </li>
+      </ul>
+
+      <h3>1-2. 広告プライバシーおよび同意管理（Google User Messaging Platform / UMP）</h3>
+      <p>
+        各地域のプライバシー関連法規を遵守するため、本アプリでは Google AdMob と連携して <strong>Google User Messaging Platform（UMP）SDK</strong> を使用しています。
+      </p>
+      <ul>
+        <li><strong>欧州（EEA・英国・スイス）:</strong> 欧州経済領域（EEA）、英国、およびスイスのユーザーには、Google およびその広告パートナーによるパーソナライズド広告配信やデータ処理に関する同意ダイアログが表示され、同意の有無を選択できます。</li>
+        <li><strong>米国各州のプライバシー法規:</strong> カリフォルニア州（CPRA/CCPA）、テキサス州、バージニア州、コロラド州など、該当する米国各州のプライバシー法規が適用される地域のユーザーには、個人情報の「販売」または「共有」、およびターゲティング広告からのオプトアウト（拒否）オプションが提供されます。</li>
+        <li><strong>アプリ内からの設定変更・同意撤回:</strong> 対象地域のユーザーは、アプリ内の<strong>「広告プライバシー設定（Ad Privacy Settings）」</strong>オプションから、いつでも同意内容の確認・変更・撤回、およびデータ販売・共有のオプトアウトを行うことができます。</li>
+      </ul>
+
+      <h3>1-3. 個人情報の収集および位置情報について</h3>
+      <p>
+        本アプリは端末のGPS・位置情報権限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>）を要求せず、ユーザーの氏名、住所、電話番号、メールアドレス、精密な位置情報、クレジットカード情報などの個人情報を当開発者が直接収集・取得・追跡・送信することは一切ありません。
+      </p>
+
+      <h2>2. 情報の第三者提供</h2>
+      <p>
+        当開発者は、以下の場合を除き、取得したユーザー情報を第三者に提供または開示することはありません。
+      </p>
+      <ul>
+        <li>法令に基づく開示命令や要請があった場合。</li>
+        <li>ユーザーの事前の同意がある場合。</li>
+      </ul>
+
+      <h2>3. 免責事項</h2>
+      <p>
+        本アプリの利用にあたり、ユーザーが被ったいかなる損害・損失について、当開発者は一切の責任を負いません。本アプリは現状有姿で提供され、動作の完全性やバグがないことを保証するものではありません。あらかじめご了承の上、自己責任でご利用ください。
+      </p>
+
+      <h2>4. プライバシーポリシーの改定</h2>
+      <p>
+        当開発者は、本アプリのアップデートや関連法令の変更に伴い、本プライバシーポリシーを改定することがあります。改定されたプライバシーポリシーは、本ページに掲載された時点で効力を生じるものとします。
+      </p>
+
+      <h2>5. データの削除・開示請求について</h2>
+      <p>
+        本アプリはユーザーのアカウント作成機能を有しておらず、当開発者のサーバー等にユーザーの個人情報を送信・保管することはありません。そのため、当開発者側でお預かりしている「削除または開示が必要な個人データ」は存在いたしません。
+      </p>
+      <p>
+        なお、広告配信（Google AdMob）などの第三者サービスによって取得された匿名情報については、各サービスのポリシーに基づき管理されます。これら情報の利用停止（オプトアウト）をご希望の場合は、お使いの端末のシステム設定（Androidの場合は「設定」＞「Google」＞「広告」など）より、広告IDのリセットまたはパーソナライズ広告の無効化を行ってください。また、対象地域（EEA・英国・スイスおよび該当する米国各州）のユーザーは、アプリ内の「広告プライバシー設定（Ad Privacy Settings）」オプションからも、いつでも同意内容の確認・変更・撤回およびデータ販売・共有のオプトアウトを行えます。
+      </p>
+
+      <h2>6. お問い合わせ先</h2>
+      <p>
+        本プライバシーポリシーまたは本アプリにおける情報の取り扱いに関するお問い合わせは、Google Playストアに記載の開発者連絡先、またはアプリストア経由でご連絡ください。
+      </p>
+
+      <div class="footer">
+        <p>制定日: 2026年6月14日</p>
+        <p>最終更新日: 2026年12月30日</p>
+        <p>&copy; 2026 T9Star. All rights reserved.</p>
+      </div>
+    </section>
+
+    <!-- 3. SIMPLIFIED CHINESE -->
+    <section id="content-zh-CN" class="lang-content">
+      <span class="app-tag">目标应用：小役计数器 PRO (Koyaku Counter PRO)</span>
+      <h1>隐私政策</h1>
+
+      <p class="lead">
+        个人开发者 <strong>jp.app.t9s</strong>（以下简称“本开发者”）就其提供的智能手机应用程序“小役计数器 PRO”（小役カウンター PRO，以下简称“本应用”）中用户信息的处理，制定以下隐私政策。
+      </p>
+
+      <h2>1. 收集的信息及其使用目的</h2>
+      <p>
+        为了提升应用便利性、分析故障以及投放广告，本应用可能会通过第三方提供的工具自动获取信息。
+      </p>
+
+      <h3>1-1. 广告投放</h3>
+      <p>
+        本应用在免费版中使用 <strong>Google Mobile Ads SDK（Google AdMob）</strong> 进行广告投放。
+      </p>
+      <ul>
+        <li><strong>获取的信息：</strong> 广告标识符（如 Google Advertising ID / AAID、IDFA）、IP 地址及基于此的大致位置信息（approximate location）、设备信息（设备型号、操作系统版本、运营商等），以及应用交互、广告浏览/点击和诊断数据。</li>
+        <li><strong>使用目的：</strong> 投放广告、提高广告的地理位置相关性、衡量广告效果、防止欺诈以及优化广告展示。</li>
+        <li><strong>详细信息：</strong> 有关 Google 隐私政策及广告条款，请参阅：<br>
+          <a href="https://policies.google.com/privacy?hl=zh-CN" target="_blank" rel="noopener noreferrer">Google 隐私权政策</a> / <a href="https://policies.google.com/technologies/ads?hl=zh-CN" target="_blank" rel="noopener noreferrer">Google 广告政策</a>
+        </li>
+      </ul>
+
+      <h3>1-2. 广告隐私与同意管理（Google User Messaging Platform / UMP）</h3>
+      <p>
+        为遵守各地区的隐私相关法律法规，本应用配合 Google AdMob 使用了 <strong>Google User Messaging Platform（UMP）SDK</strong>。
+      </p>
+      <ul>
+        <li><strong>欧洲（EEA、英国、瑞士）：</strong> 向欧洲经济区（EEA）、英国及瑞士的用户显示有关 Google 及其广告合作伙伴进行个性化广告投放和数据处理的同意对话框，用户可自行选择是否同意。</li>
+        <li><strong>美国各州隐私法规：</strong> 向适用加利福尼亚州（CPRA/CCPA）、得克萨斯州、弗吉尼亚州、科罗拉多州等美国各州隐私法规地区的用户提供选择退出（Opt-out）“出售”或“共享”个人信息及定向广告的选项。</li>
+        <li><strong>在应用内更改设置与撤回同意：</strong> 适用地区的用户可随时通过应用内的<strong>“广告隐私设置（Ad Privacy Settings）”</strong>选项查看、更改或撤回同意内容，以及选择退出数据出售或共享。</li>
+      </ul>
+
+      <h3>1-3. 个人信息收集及位置信息说明</h3>
+      <p>
+        本应用不请求设备的 GPS 或位置信息权限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>），本开发者绝不会直接收集、获取、追踪或传输用户的姓名、地址、电话号码、电子邮件地址、精确位置信息或信用卡信息等个人数据。
+      </p>
+
+      <h2>2. 向第三方提供信息</h2>
+      <p>
+        除以下情况外，本开发者不会向第三方提供或披露所获取的用户信息：
+      </p>
+      <ul>
+        <li>基于法律法规的披露命令或要求时。</li>
+        <li>事先征得用户同意时。</li>
+      </ul>
+
+      <h2>3. 免责声明</h2>
+      <p>
+        对于用户因使用本应用而遭受的任何损害或损失，本开发者概不承担任何责任。本应用按“现状”提供，不保证运行完全无误或没有漏洞。请在充分理解的前提下自行承担风险使用。
+      </p>
+
+      <h2>4. 隐私政策的修订</h2>
+      <p>
+        本开发者可能会随本应用的更新或相关法律法规的变更而修订本隐私政策。修订后的隐私政策自发布于本页面之时起生效。
+      </p>
+
+      <h2>5. 关于数据删除与披露请求</h2>
+      <p>
+        本应用不具备用户账户创建功能，也不会将用户的个人信息发送或存储至本开发者的服务器等处。因此，本开发者方面不存在“需要删除或披露的个人数据”。
+      </p>
+      <p>
+        此外，对于由广告投放（Google AdMob）等第三方服务获取的匿名信息，将依据各服务的政策进行管理。如果您希望停止使用（退出）此类信息，请通过您设备的系统设置（Android 设备通常为“设置”&gt;“Google”&gt;“广告”）重置广告 ID 或停用个性化广告。同时，适用地区（EEA、英国、瑞士及美国相关州）的用户亦可随时通过应用内的<strong>“广告隐私设置（Ad Privacy Settings）”</strong>选项查看、更改或撤回同意及退出数据出售或共享。
+      </p>
+
+      <h2>6. 联系方式</h2>
+      <p>
+        如对本隐私政策或本应用中的信息处理有任何疑问，请通过 Google Play 商店中列出的开发者联系方式或通过应用商店与我们联系。
+      </p>
+
+      <div class="footer">
+        <p>制定日期：2026年6月14日</p>
+        <p>最后更新：2026年12月30日</p>
+        <p>&copy; 2026 T9Star. All rights reserved.</p>
+      </div>
+    </section>
+
+    <!-- 4. TRADITIONAL CHINESE -->
+    <section id="content-zh-TW" class="lang-content">
+      <span class="app-tag">目標應用程式：小役計數器 PRO (Koyaku Counter PRO)</span>
+      <h1>隱私權政策</h1>
+
+      <p class="lead">
+        個人開發者 <strong>jp.app.t9s</strong>（以下簡稱「本開發者」）就所提供之智慧型手機應用程式「小役計數器 PRO」（小役カウンター PRO，以下簡稱「本應用程式」）中使用者資訊的處理方式，訂定以下隱私權政策。
+      </p>
+
+      <h2>1. 收集的資訊及其使用目的</h2>
+      <p>
+        為提升應用程式便利性、分析故障異常及投放廣告，本應用程式可能會透過第三方提供的工具自動取得資訊。
+      </p>
+
+      <h3>1-1. 廣告投放</h3>
+      <p>
+        本應用程式在免費版中使用 <strong>Google Mobile Ads SDK（Google AdMob）</strong> 進行廣告投放。
+      </p>
+      <ul>
+        <li><strong>取得的資訊：</strong> 廣告識別碼（如 Google Advertising ID / AAID、IDFA）、IP 位址及據此推算之約略位置資訊（approximate location）、裝置資訊（裝置型號、作業系統版本、電信業者等），以及應用程式操作、廣告瀏覽/點擊與診斷資料。</li>
+        <li><strong>使用目的：</strong> 投放廣告、提升廣告的地理位置相關性、衡量廣告成效、防範詐欺以及最佳化廣告顯示。</li>
+        <li><strong>詳細資訊：</strong> 關於 Google 的隱私權政策及廣告規範，請參閱：<br>
+          <a href="https://policies.google.com/privacy?hl=zh-TW" target="_blank" rel="noopener noreferrer">Google 隱私權政策</a> / <a href="https://policies.google.com/technologies/ads?hl=zh-TW" target="_blank" rel="noopener noreferrer">Google 廣告政策</a>
+        </li>
+      </ul>
+
+      <h3>1-2. 廣告隱私權與同意管理（Google User Messaging Platform / UMP）</h3>
+      <p>
+        為遵循各地區的隱私相關法規，本應用程式搭配 Google AdMob 使用 <strong>Google User Messaging Platform（UMP）SDK</strong>。
+      </p>
+      <ul>
+        <li><strong>歐洲（EEA、英國、瑞士）：</strong> 向歐洲經濟區（EEA）、英國及瑞士的使用者顯示有關 Google 及其廣告合作夥伴進行個人化廣告投放與資料處理的同意對話框，供使用者選擇是否同意。</li>
+        <li><strong>美國各州隱私法規：</strong> 向適用加州（CPRA/CCPA）、德州、維吉尼亞州、科羅拉多州等美國各州隱私法規地區的使用者提供選擇退出（Opt-out）「出售」或「分享」個人資訊及目標式廣告的選項。</li>
+        <li><strong>於應用程式內變更設定與撤回同意：</strong> 適用地區的使用者可隨時透過應用程式內的<strong>「廣告隱私設定（Ad Privacy Settings）」</strong>選項，檢視、變更或撤回同意內容，以及選擇退出資料出售或分享。</li>
+      </ul>
+
+      <h3>1-3. 個人資訊收集及位置資訊說明</h3>
+      <p>
+        本應用程式不會要求裝置的 GPS 或位置資訊權限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>），本開發者絕不會直接收集、取得、追蹤或傳輸使用者的姓名、地址、電話號碼、電子郵件地址、精確位置資訊或信用卡資訊等個人資料。
+      </p>
+
+      <h2>2. 向第三方提供資訊</h2>
+      <p>
+        除下列情況外，本開發者不會向第三方提供或揭露所取得的使用者資訊：
+      </p>
+      <ul>
+        <li>依法令規定收到揭露命令或請求時。</li>
+        <li>事前取得使用者同意時。</li>
+      </ul>
+
+      <h2>3. 免責聲明</h2>
+      <p>
+        使用者因使用本應用程式而遭受的任何損害或損失，本開發者概不負任何責任。本應用程式按「現狀」提供，不保證運作之完整性或無任何程式錯誤。請於充分瞭解後自行承擔風險使用。
+      </p>
+
+      <h2>4. 隱私權政策的修訂</h2>
+      <p>
+        本開發者可能會隨著本應用程式的更新或相關法令的變更而修訂本隱私權政策。修訂後的隱私權政策自公布於本頁面時起生效。
+      </p>
+
+      <h2>5. 關於資料刪除與揭露請求</h2>
+      <p>
+        本應用程式不具備建立使用者帳號之功能，亦不會將使用者的個人資訊傳送或儲存至本開發者的伺服器等處。因此，本開發者方面並不存在「需要刪除或揭露的個人資料」。
+      </p>
+      <p>
+        另關於廣告投放（Google AdMob）等第三方服務所取得的匿名資訊，將依據各該服務的政策進行管理。若您希望停止使用（選擇退出）此類資訊，請透過您裝置的系統設定（Android 裝置為「設定」&gt;「Google」&gt;「廣告」等）重設廣告 ID 或停用個人化廣告。此外，適用地區（EEA、英國、瑞士及適用之美國各州）的使用者亦可隨時透過應用程式內的<strong>「廣告隱私設定（Ad Privacy Settings）」</strong>選項，檢視、變更或撤回同意內容及退出資料出售或分享。
+      </p>
+
+      <h2>6. 聯絡方式</h2>
+      <p>
+        若對本隱私權政策或本應用程式的資訊處理有任何疑問，請透過 Google Play 商店頁面所載之開發者聯絡資訊或經由應用程式商店與我們聯繫。
+      </p>
+
+      <div class="footer">
+        <p>訂定日期：2026年6月14日</p>
+        <p>最後更新日期：2026年12月30日</p>
+        <p>&copy; 2026 T9Star. All rights reserved.</p>
+      </div>
+    </section>
+
+    <!-- 5. KOREAN -->
+    <section id="content-ko" class="lang-content">
+      <span class="app-tag">대상 앱: 코야쿠 카운터 PRO (Koyaku Counter PRO)</span>
+      <h1>개인정보 처리방침</h1>
+
+      <p class="lead">
+        개인 개발자 <strong>jp.app.t9s</strong>(이하 "개발자")는 제공하는 스마트폰 애플리케이션 "코야쿠 카운터 PRO"(小役カウンター PRO, 이하 "본 앱")에서의 사용자 정보 처리에 관하여 다음과 같이 개인정보 처리방침을 정합니다.
+      </p>
+
+      <h2>1. 수집하는 정보 및 이용 목적</h2>
+      <p>
+        본 앱은 앱의 편의성 향상, 오류 분석 및 광고 게재를 위하여 제3자가 제공하는 도구를 통해 자동으로 정보를 수집할 수 있습니다.
+      </p>
+
+      <h3>1-1. 광고 게재</h3>
+      <p>
+        본 앱은 무료 버전의 광고 게재를 위해 <strong>Google Mobile Ads SDK(Google AdMob)</strong>를 사용하고 있습니다.
+      </p>
+      <ul>
+        <li><strong>수집하는 정보:</strong> 광고 식별자(Google Advertising ID / AAID, IDFA 등), IP 주소 및 이에 기반한 대략적인 위치 정보(approximate location), 기기 정보(기기 모델, OS 버전, 통신사 등) 및 앱 상호작용, 광고 조회/클릭, 진단 데이터.</li>
+        <li><strong>이용 목적:</strong> 광고 게재, 광고의 지역적 관련성 향상, 광고 효과 측정, 부정행위 방지 및 광고 표시 최적화.</li>
+        <li><strong>상세 정보:</strong> Google의 개인정보 처리방침 및 광고 정책은 다음을 참조하시기 바랍니다.<br>
+          <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a> / <a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener noreferrer">Google 광고 정책</a>
+        </li>
+      </ul>
+
+      <h3>1-2. 광고 개인정보 보호 및 동의 관리(Google User Messaging Platform / UMP)</h3>
+      <p>
+        각 지역의 개인정보 관련 법규를 준수하기 위해 본 앱은 Google AdMob과 연동하여 <strong>Google User Messaging Platform(UMP) SDK</strong>를 사용합니다.
+      </p>
+      <ul>
+        <li><strong>유럽(EEA·영국·스위스):</strong> 유럽경제지역(EEA), 영국 및 스위스 사용자에게는 Google 및 광고 파트너의 맞춤형 광고 게재와 데이터 처리에 관한 동의 대화상자가 표시되며 동의 여부를 선택할 수 있습니다.</li>
+        <li><strong>미국 각 주의 개인정보 법규:</strong> 캘리포니아주(CPRA/CCPA), 텍사스주, 버지니아주, 콜로라도주 등 해당 미국 주 개인정보 법규가 적용되는 지역 사용자에게는 개인정보의 "판매" 또는 "공유" 및 타겟 광고에 대한 옵트아웃(거부) 옵션이 제공됩니다.</li>
+        <li><strong>앱 내 설정 변경 및 동의 철회:</strong> 대상 지역 사용자는 앱 내의 <strong>"광고 개인정보 설정(Ad Privacy Settings)"</strong> 옵션을 통해 언제든지 동의 내용을 확인, 변경, 철회하고 데이터 판매·공유를 거부할 수 있습니다.</li>
+      </ul>
+
+      <h3>1-3. 개인정보 수집 및 위치 정보에 관한 안내</h3>
+      <p>
+        본 앱은 기기의 GPS·위치 정보 권한(<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>)을 요청하지 않으며, 사용자의 성명, 주소, 전화번호, 이메일 주소, 정밀 위치 정보, 신용카드 정보 등 개인정보를 개발자가 직접 수집, 취득, 추적 또는 전송하는 일은 일절 없습니다.
+      </p>
+
+      <h2>2. 정보의 제3자 제공</h2>
+      <p>
+        개발자는 다음의 경우를 제외하고 수집한 사용자 정보를 제3자에게 제공하거나 공개하지 않습니다.
+      </p>
+      <ul>
+        <li>법령에 근거한 공개 명령이나 요청이 있는 경우.</li>
+        <li>사용자의 사전 동의가 있는 경우.</li>
+      </ul>
+
+      <h2>3. 면책 조항</h2>
+      <p>
+        본 앱의 이용과 관련하여 사용자가 입은 어떠한 손해나 손실에 대해서도 개발자는 일절 책임을 지지 않습니다. 본 앱은 있는 그대로(As-Is) 제공되며, 작동의 완전성이나 버그가 없음을 보증하지 않습니다. 이 점을 사전에 양해하신 후 본인의 책임하에 이용해 주시기 바랍니다.
+      </p>
+
+      <h2>4. 개인정보 처리방침의 개정</h2>
+      <p>
+        개발자는 본 앱의 업데이트 또는 관련 법령의 변경에 따라 본 개인정보 처리방침을 개정할 수 있습니다. 개정된 개인정보 처리방침은 본 페이지에 게시된 시점부터 효력을 발생합니다.
+      </p>
+
+      <h2>5. 데이터 삭제 및 공개 청구</h2>
+      <p>
+        본 앱은 사용자 계정 생성 기능을 제공하지 않으며 개발자의 서버 등에 사용자의 개인정보를 전송하거나 보관하지 않습니다. 따라서 개발자 측에서 보관 중인 "삭제 또는 공개가 필요한 개인 데이터"는 존재하지 않습니다.
+      </p>
+      <p>
+        한편, 광고 게재(Google AdMob) 등 제3자 서비스에 의해 수집된 익명 정보는 각 서비스의 정책에 따라 관리됩니다. 이러한 정보의 이용 중지(옵트아웃)를 원하시는 경우 사용 중인 기기의 시스템 설정(Android의 경우 "설정" &gt; "Google" &gt; "광고" 등)에서 광고 ID 재설정 또는 맞춤형 광고 비활성화를 진행해 주십시오. 또한 대상 지역(EEA·영국·스위스 및 해당 미국 주) 사용자는 앱 내의 <strong>"광고 개인정보 설정(Ad Privacy Settings)"</strong> 옵션을 통해서도 언제든지 동의 확인·변경·철회 및 데이터 판매·공유 거부를 할 수 있습니다.
+      </p>
+
+      <h2>6. 문의처</h2>
+      <p>
+        본 개인정보 처리방침 또는 본 앱에서의 정보 처리에 관한 문의는 Google Play 스토어에 기재된 개발자 연락처 또는 앱 스토어를 통해 연락해 주시기 바랍니다.
+      </p>
+
+      <div class="footer">
+        <p>제정일: 2026년 6월 14일</p>
+        <p>최종 수정일: 2026년 12월 30일</p>
+        <p>&copy; 2026 T9Star. All rights reserved.</p>
+      </div>
+    </section>
+
+    <!-- 6. SPANISH -->
+    <section id="content-es" class="lang-content">
+      <span class="app-tag">Aplicación: Koyaku Counter PRO (小役カウンター PRO)</span>
+      <h1>Política de Privacidad</h1>
+
+      <p class="lead">
+        El desarrollador individual <strong>jp.app.t9s</strong> (en adelante, "el Desarrollador") establece la siguiente Política de Privacidad sobre el tratamiento de la información del usuario en la aplicación para teléfonos inteligentes "Koyaku Counter PRO" (小役カウンター PRO) (en adelante, "la Aplicación").
+      </p>
+
+      <h2>1. Información recopilada y finalidad de uso</h2>
+      <p>
+        Para mejorar la comodidad de la aplicación, analizar fallos y mostrar anuncios, la Aplicación puede recopilar información automáticamente mediante herramientas proporcionadas por terceros.
+      </p>
+
+      <h3>1-1. Entrega de anuncios</h3>
+      <p>
+        La Aplicación utiliza <strong>Google Mobile Ads SDK (Google AdMob)</strong> para mostrar anuncios en la versión gratuita.
+      </p>
+      <ul>
+        <li><strong>Información recopilada:</strong> Identificadores publicitarios (como Google Advertising ID / AAID, IDFA), dirección IP y ubicación aproximada derivada de ella, información del dispositivo (modelo, versión del SO, operador, etc.), así como datos de interacción con la aplicación, visualización/clic en anuncios y diagnóstico.</li>
+        <li><strong>Finalidad de uso:</strong> Mostrar anuncios, mejorar la relevancia geográfica de los anuncios, medir su eficacia, prevenir el fraude y optimizar su visualización.</li>
+        <li><strong>Más información:</strong> Para conocer la política de privacidad y los términos publicitarios de Google, consulte:<br>
+          <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a> / <a href="https://policies.google.com/technologies/ads?hl=es" target="_blank" rel="noopener noreferrer">Políticas de Publicidad de Google</a>
+        </li>
+      </ul>
+
+      <h3>1-2. Privacidad publicitaria y gestión del consentimiento (Google User Messaging Platform / UMP)</h3>
+      <p>
+        Para cumplir con las leyes de privacidad regionales, la Aplicación utiliza el <strong>SDK de Google User Messaging Platform (UMP)</strong> junto con Google AdMob.
+      </p>
+      <ul>
+        <li><strong>Europa (EEE, Reino Unido y Suiza):</strong> A los usuarios del Espacio Económico Europeo (EEE), el Reino Unido y Suiza se les muestra un cuadro de diálogo de consentimiento sobre la entrega de anuncios personalizados y el tratamiento de datos por parte de Google y sus socios publicitarios, permitiéndoles elegir si otorgan su consentimiento.</li>
+        <li><strong>Normativas de privacidad estatales de EE. UU.:</strong> A los usuarios en regiones sujetas a leyes estatales de privacidad aplicables de EE. UU. —como California (CPRA/CCPA), Texas, Virginia, Colorado y otros estados similares— se les ofrecen opciones para excluirse (opt-out) de la "venta" o el "intercambio" de información personal y de la publicidad dirigida.</li>
+        <li><strong>Cambio de configuración y retirada del consentimiento en la app:</strong> Los usuarios de las regiones aplicables pueden revisar, cambiar o retirar su consentimiento, así como excluirse de la venta o el intercambio de datos, en cualquier momento desde la opción <strong>"Configuración de privacidad de anuncios (Ad Privacy Settings)"</strong> dentro de la aplicación.</li>
+      </ul>
+
+      <h3>1-3. Recopilación de información personal y datos de ubicación</h3>
+      <p>
+        La Aplicación no solicita permisos de GPS ni de ubicación del dispositivo (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), y el Desarrollador nunca recopila, obtiene, rastrea ni transmite directamente información personal como su nombre, dirección, número de teléfono, dirección de correo electrónico, ubicación precisa o datos de tarjetas de crédito.
+      </p>
+
+      <h2>2. Cesión de información a terceros</h2>
+      <p>
+        El Desarrollador no proporcionará ni divulgará a terceros la información del usuario obtenida, salvo en los siguientes casos:
+      </p>
+      <ul>
+        <li>Cuando exista una orden o requerimiento de divulgación conforme a la ley.</li>
+        <li>Cuando exista el consentimiento previo del usuario.</li>
+      </ul>
+
+      <h2>3. Descargo de responsabilidad</h2>
+      <p>
+        El Desarrollador no asume responsabilidad alguna por los daños o pérdidas sufridos por el usuario en relación con el uso de la Aplicación. La Aplicación se proporciona "tal cual", sin garantía de funcionamiento completo ni de ausencia de errores. Por favor, téngalo en cuenta de antemano y utilícela bajo su propia responsabilidad.
+      </p>
+
+      <h2>4. Modificaciones de esta Política de Privacidad</h2>
+      <p>
+        El Desarrollador podrá modificar esta Política de Privacidad conforme a las actualizaciones de la Aplicación o a cambios en las leyes y normativas pertinentes. La Política de Privacidad revisada entrará en vigor en el momento en que se publique en esta página.
+      </p>
+
+      <h2>5. Solicitudes de eliminación y acceso a datos</h2>
+      <p>
+        La Aplicación no dispone de función de creación de cuentas de usuario y no envía ni almacena información personal de los usuarios en servidores del Desarrollador ni infraestructuras similares. Por lo tanto, no existen "datos personales que requieran eliminación o divulgación" en poder del Desarrollador.
+      </p>
+      <p>
+        La información anónima obtenida por servicios de terceros como la entrega de anuncios (Google AdMob) se gestiona conforme a las políticas de cada servicio. Si desea detener (opt-out) el uso de dicha información, restablezca su ID de publicidad o desactive los anuncios personalizados en la configuración del sistema de su dispositivo (por ejemplo, en Android: Ajustes &gt; Google &gt; Anuncios). Asimismo, los usuarios de las regiones aplicables (EEE, Reino Unido, Suiza y estados aplicables de EE. UU.) también pueden revisar, cambiar o retirar su consentimiento y excluirse de la venta/intercambio de datos en cualquier momento a través de la opción <strong>"Ad Privacy Settings"</strong> dentro de la aplicación.
+      </p>
+
+      <h2>6. Contacto</h2>
+      <p>
+        Si tiene consultas sobre esta Política de Privacidad o sobre el tratamiento de la información en la Aplicación, póngase en contacto a través de los datos de contacto del desarrollador indicados en Google Play Store o a través de la tienda de aplicaciones.
+      </p>
+
+      <div class="footer">
+        <p>Fecha de entrada en vigor: 14 de junio de 2026</p>
+        <p>Última actualización: 30 de diciembre de 2026</p>
+        <p>&copy; 2026 T9Star. All rights reserved.</p>
+      </div>
+    </section>
+
+    <!-- 7. PORTUGUESE -->
+    <section id="content-pt" class="lang-content">
+      <span class="app-tag">Aplicativo: Koyaku Counter PRO (小役カウンター PRO)</span>
+      <h1>Política de Privacidade</h1>
+
+      <p class="lead">
+        O desenvolvedor individual <strong>jp.app.t9s</strong> (doravante, "o Desenvolvedor") estabelece a seguinte Política de Privacidade referente ao tratamento de informações dos usuários no aplicativo para smartphone "Koyaku Counter PRO" (小役カウンター PRO) (doravante, "o Aplicativo").
+      </p>
+
+      <h2>1. Informações coletadas e finalidade do uso</h2>
+      <p>
+        Para melhorar a conveniência do aplicativo, analisar falhas e exibir anúncios, o Aplicativo pode obter informações automaticamente por meio de ferramentas fornecidas por terceiros.
+      </p>
+
+      <h3>1-1. Exibição de anúncios</h3>
+      <p>
+        O Aplicativo utiliza o <strong>Google Mobile Ads SDK (Google AdMob)</strong> para exibir anúncios na versão gratuita.
+      </p>
+      <ul>
+        <li><strong>Informações coletadas:</strong> Identificadores de publicidade (como Google Advertising ID / AAID, IDFA), endereço IP e localização aproximada derivada dele, informações do dispositivo (modelo, versão do SO, operadora etc.) e dados de interação no aplicativo, visualização/clique em anúncios e diagnósticos.</li>
+        <li><strong>Finalidade do uso:</strong> Exibir anúncios, melhorar a relevância geográfica dos anúncios, medir a eficácia publicitária, prevenir fraudes e otimizar a exibição de anúncios.</li>
+        <li><strong>Mais informações:</strong> Para consultar a política de privacidade e os termos de publicidade do Google, acesse:<br>
+          <a href="https://policies.google.com/privacy?hl=pt" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a> / <a href="https://policies.google.com/technologies/ads?hl=pt" target="_blank" rel="noopener noreferrer">Políticas de Publicidade do Google</a>
+        </li>
+      </ul>
+
+      <h3>1-2. Privacidade de anúncios e gerenciamento de consentimento (Google User Messaging Platform / UMP)</h3>
+      <p>
+        Para cumprir as leis e regulamentos regionais de privacidade, o Aplicativo utiliza o <strong>Google User Messaging Platform (UMP) SDK</strong> em conjunto com o Google AdMob.
+      </p>
+      <ul>
+        <li><strong>Europa (EEE, Reino Unido e Suíça):</strong> Os usuários no Espaço Econômico Europeu (EEE), Reino Unido e Suíça recebem uma caixa de diálogo de consentimento sobre a exibição de anúncios personalizados e o processamento de dados pelo Google e seus parceiros de publicidade, podendo escolher se consentem ou não.</li>
+        <li><strong>Regulamentações estaduais de privacidade dos EUA:</strong> Os usuários em regiões regidas por leis estaduais de privacidade aplicáveis nos EUA — como Califórnia (CPRA/CCPA), Texas, Virgínia, Colorado e estados semelhantes — recebem opções para optar por sair (opt-out) da "venda" ou do "compartilhamento" de informações pessoais e da publicidade direcionada.</li>
+        <li><strong>Alteração de configurações e retirada de consentimento no app:</strong> Os usuários nas regiões aplicáveis podem revisar, alterar ou retirar seu consentimento, bem como optar por não permitir a venda ou o compartilhamento de dados, a qualquer momento pela opção <strong>"Ad Privacy Settings"</strong> (Configurações de privacidade de anúncios) dentro do aplicativo.</li>
+      </ul>
+
+      <h3>1-3. Coleta de informações pessoais e dados de localização</h3>
+      <p>
+        O Aplicativo não solicita permissões de GPS ou localização do dispositivo (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), e o Desenvolvedor nunca coleta, obtém, rastreia ou transmite diretamente informações pessoais como seu nome, endereço, número de telefone, endereço de e-mail, localização precisa ou dados de cartão de crédito.
+      </p>
+
+      <h2>2. Compartilhamento de informações com terceiros</h2>
+      <p>
+        O Desenvolvedor não fornecerá nem divulgará as informações de usuário obtidas a terceiros, exceto nos seguintes casos:
+      </p>
+      <ul>
+        <li>Quando houver ordem ou solicitação de divulgação nos termos da lei.</li>
+        <li>Quando houver consentimento prévio do usuário.</li>
+      </ul>
+
+      <h2>3. Isenção de responsabilidade</h2>
+      <p>
+        O Desenvolvedor não assume qualquer responsabilidade por quaisquer danos ou perdas sofridos pelo usuário em decorrência do uso do Aplicativo. O Aplicativo é fornecido "no estado em que se encontra" (as-is), sem garantia de funcionamento perfeito ou ausência de bugs. Esteja ciente disso previamente e utilize-o por sua própria conta e risco.
+      </p>
+
+      <h2>4. Alterações nesta Política de Privacidade</h2>
+      <p>
+        O Desenvolvedor poderá revisar esta Política de Privacidade conforme atualizações do Aplicativo ou alterações nas leis e regulamentos aplicáveis. A Política de Privacidade revisada entrará em vigor no momento de sua publicação nesta página.
+      </p>
+
+      <h2>5. Solicitações de exclusão e divulgação de dados</h2>
+      <p>
+        O Aplicativo não possui recurso de criação de conta de usuário e não envia nem armazena informações pessoais dos usuários em servidores do Desenvolvedor ou infraestrutura semelhante. Portanto, não existem "dados pessoais que exijam exclusão ou divulgação" sob custódia do Desenvolvedor.
+      </p>
+      <p>
+        Informações anônimas obtidas por serviços terceirizados, como exibição de anúncios (Google AdMob), são gerenciadas com base nas políticas de cada serviço. Caso deseje interromper (opt-out) o uso dessas informações, redefina seu ID de publicidade ou desative os anúncios personalizados nas configurações do sistema do seu dispositivo (no Android, por exemplo: Configurações &gt; Google &gt; Anúncios). Além disso, usuários das regiões aplicáveis (EEE, Reino Unido, Suíça e estados aplicáveis dos EUA) também podem revisar, alterar ou retirar o consentimento e optar por não participar da venda/compartilhamento de dados a qualquer momento pela opção <strong>"Ad Privacy Settings"</strong> no aplicativo.
+      </p>
+
+      <h2>6. Contato</h2>
+      <p>
+        Para dúvidas sobre esta Política de Privacidade ou sobre o tratamento de informações no Aplicativo, entre em contato pelos dados do desenvolvedor listados na Google Play Store ou por meio da loja de aplicativos.
+      </p>
+
+      <div class="footer">
+        <p>Data de vigência: 14 de junho de 2026</p>
+        <p>Última atualização: 30 de dezembro de 2026</p>
+        <p>&copy; 2026 T9Star. All rights reserved.</p>
+      </div>
+    </section>
+
+    <!-- 8. FRENCH -->
+    <section id="content-fr" class="lang-content">
+      <span class="app-tag">Application : Koyaku Counter PRO (小役カウンター PRO)</span>
+      <h1>Politique de Confidentialité</h1>
+
+      <p class="lead">
+        Le développeur indépendant <strong>jp.app.t9s</strong> (ci-après « le Développeur ») définit la présente Politique de Confidentialité concernant le traitement des informations utilisateur dans l'application pour smartphone « Koyaku Counter PRO » (小役カウンター PRO) (ci-après « l'Application »).
+      </p>
+
+      <h2>1. Informations collectées et finalité d'utilisation</h2>
+      <p>
+        Afin d'améliorer le confort d'utilisation de l'application, d'analyser les dysfonctionnements et de diffuser des publicités, l'Application peut recueillir automatiquement des informations via des outils fournis par des tiers.
+      </p>
+
+      <h3>1-1. Diffusion de publicités</h3>
+      <p>
+        L'Application utilise le <strong>SDK Google Mobile Ads (Google AdMob)</strong> pour diffuser des publicités dans la version gratuite.
+      </p>
+      <ul>
+        <li><strong>Informations collectées :</strong> Identifiants publicitaires (tels que Google Advertising ID / AAID, IDFA), adresse IP et localisation approximative qui en découle, informations sur l'appareil (modèle, version du système d'exploitation, opérateur, etc.), ainsi que les données d'interaction avec l'application, d'affichage/clic publicitaire et de diagnostic.</li>
+        <li><strong>Finalité d'utilisation :</strong> Diffusion de publicités, amélioration de la pertinence géographique des annonces, mesure de l'efficacité publicitaire, prévention de la fraude et optimisation de l'affichage des annonces.</li>
+        <li><strong>Plus d'informations :</strong> Pour consulter la politique de confidentialité et les règles publicitaires de Google, veuillez vous référer à :<br>
+          <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener noreferrer">Règles de confidentialité de Google</a> / <a href="https://policies.google.com/technologies/ads?hl=fr" target="_blank" rel="noopener noreferrer">Règles relatives aux annonces Google</a>
+        </li>
+      </ul>
+
+      <h3>1-2. Confidentialité publicitaire et gestion du consentement (Google User Messaging Platform / UMP)</h3>
+      <p>
+        Afin de se conformer aux lois et réglementations régionales en matière de confidentialité, l'Application utilise le <strong>SDK Google User Messaging Platform (UMP)</strong> en association avec Google AdMob.
+      </p>
+      <ul>
+        <li><strong>Europe (EEE, Royaume-Uni et Suisse) :</strong> Les utilisateurs situés dans l'Espace économique européen (EEE), au Royaume-Uni et en Suisse reçoivent une boîte de dialogue de consentement concernant la diffusion de publicités personnalisées et le traitement des données par Google et ses partenaires publicitaires, leur permettant de choisir d'y consentir ou non.</li>
+        <li><strong>Réglementations de confidentialité des États américains :</strong> Les utilisateurs situés dans les régions régies par les lois sur la confidentialité des États américains applicables — telles que la Californie (CPRA/CCPA), le Texas, la Virginie, le Colorado et d'autres États similaires — disposent d'options leur permettant de refuser (opt-out) la « vente » ou le « partage » d'informations personnelles ainsi que la publicité ciblée.</li>
+        <li><strong>Modification des paramètres et retrait du consentement dans l'application :</strong> Les utilisateurs des régions concernées peuvent consulter, modifier ou retirer leur consentement, ainsi que s'opposer à la vente ou au partage de données, à tout moment via l'option <strong>« Ad Privacy Settings »</strong> (Paramètres de confidentialité des annonces) dans l'application.</li>
+      </ul>
+
+      <h3>1-3. Collecte d'informations personnelles et données de localisation</h3>
+      <p>
+        L'Application ne demande pas les autorisations GPS ou de localisation de l'appareil (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), et le Développeur ne collecte, n'obtient, ne suit ni ne transmet jamais directement d'informations personnelles telles que votre nom, adresse, numéro de téléphone, adresse e-mail, position précise ou coordonnées bancaires.
+      </p>
+
+      <h2>2. Divulgation d'informations à des tiers</h2>
+      <p>
+        Le Développeur ne fournira ni ne divulguera les informations utilisateur obtenues à des tiers, sauf dans les cas suivants :
+      </p>
+      <ul>
+        <li>Lorsqu'une divulgation est ordonnée ou demandée en vertu de la loi ou de la réglementation.</li>
+        <li>Lorsque l'utilisateur a donné son consentement préalable.</li>
+      </ul>
+
+      <h2>3. Clause de non-responsabilité</h2>
+      <p>
+        Le Développeur décline toute responsabilité quant aux dommages ou pertes subis par l'utilisateur dans le cadre de l'utilisation de l'Application. L'Application est fournie « en l'état », sans garantie de fonctionnement parfait ni d'absence de bogues. Veuillez en prendre connaissance au préalable et l'utiliser à vos propres risques.
+      </p>
+
+      <h2>4. Révision de la Politique de Confidentialité</h2>
+      <p>
+        Le Développeur peut réviser la présente Politique de Confidentialité en fonction des mises à jour de l'Application ou de l'évolution des lois et réglementations applicables. La Politique de Confidentialité révisée prendra effet dès sa publication sur cette page.
+      </p>
+
+      <h2>5. Demandes de suppression et d'accès aux données</h2>
+      <p>
+        L'Application ne dispose pas de fonction de création de compte utilisateur et ne transmet ni ne stocke d'informations personnelles des utilisateurs sur les serveurs du Développeur ou toute infrastructure similaire. Par conséquent, aucune « donnée personnelle nécessitant une suppression ou une divulgation » n'est détenue par le Développeur.
+      </p>
+      <p>
+        Les informations anonymes recueillies par des services tiers tels que la diffusion de publicités (Google AdMob) sont gérées conformément aux politiques de chaque service. Si vous souhaitez arrêter (opt-out) l'utilisation de ces informations, réinitialisez votre identifiant publicitaire ou désactivez les annonces personnalisées depuis les paramètres système de votre appareil (par exemple sur Android : Paramètres &gt; Google &gt; Annonces). En outre, les utilisateurs des régions concernées (EEE, Royaume-Uni, Suisse et États américains applicables) peuvent également consulter, modifier ou retirer leur consentement et s'opposer à la vente/au partage de données à tout moment via l'option <strong>« Ad Privacy Settings »</strong> dans l'application.
+      </p>
+
+      <h2>6. Nous contacter</h2>
+      <p>
+        Pour toute question concernant la présente Politique de Confidentialité ou le traitement des informations dans l'Application, veuillez nous contacter via les coordonnées du développeur indiquées sur le Google Play Store ou via la boutique d'applications.
+      </p>
+
+      <div class="footer">
+        <p>Date d'entrée en vigueur : 14 juin 2026</p>
+        <p>Dernière mise à jour : 30 décembre 2026</p>
+        <p>&copy; 2026 T9Star. All rights reserved.</p>
+      </div>
+    </section>
+
+    <!-- 9. GERMAN -->
+    <section id="content-de" class="lang-content">
+      <span class="app-tag">Ziel-App: Koyaku Counter PRO (小役カウンター PRO)</span>
+      <h1>Datenschutzerklärung</h1>
+
+      <p class="lead">
+        Der Einzelentwickler <strong>jp.app.t9s</strong> (nachfolgend „der Entwickler“) legt die folgende Datenschutzerklärung für den Umgang mit Nutzerinformationen in der Smartphone-Anwendung „Koyaku Counter PRO“ (小役カウンター PRO) (nachfolgend „die App“) fest.
+      </p>
+
+      <h2>1. Erhobene Informationen und Verwendungszweck</h2>
+      <p>
+        Um die Benutzerfreundlichkeit der App zu verbessern, Fehler zu analysieren und Werbung auszuliefern, kann die App automatisch Informationen über von Dritten bereitgestellte Tools erfassen.
+      </p>
+
+      <h3>1-1. Auslieferung von Werbung</h3>
+      <p>
+        Die App verwendet das <strong>Google Mobile Ads SDK (Google AdMob)</strong>, um in der kostenlosen Version Werbung anzuzeigen.
+      </p>
+      <ul>
+        <li><strong>Erhobene Informationen:</strong> Werbekennungen (wie Google Advertising ID / AAID, IDFA), IP-Adresse und daraus abgeleiteter ungefährer Standort (approximate location), Geräteinformationen (Gerätemodell, Betriebssystemversion, Mobilfunkanbieter usw.) sowie App-Interaktions-, Anzeigenansichts-/Klick- und Diagnosedaten.</li>
+        <li><strong>Verwendungszweck:</strong> Auslieferung von Werbung, Verbesserung der geografischen Relevanz von Anzeigen, Messung der Werbewirksamkeit, Betrugsprävention und Optimierung der Anzeigendarstellung.</li>
+        <li><strong>Weitere Informationen:</strong> Einzelheiten zu den Datenschutz- und Werberichtlinien von Google finden Sie unter:<br>
+          <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Google Datenschutzerklärung</a> / <a href="https://policies.google.com/technologies/ads?hl=de" target="_blank" rel="noopener noreferrer">Google Werberichtlinien</a>
+        </li>
+      </ul>
+
+      <h3>1-2. Anzeigen-Datenschutz und Einwilligungsverwaltung (Google User Messaging Platform / UMP)</h3>
+      <p>
+        Zur Einhaltung regionaler Datenschutzgesetze nutzt die App in Verbindung mit Google AdMob das <strong>Google User Messaging Platform (UMP) SDK</strong>.
+      </p>
+      <ul>
+        <li><strong>Europa (EWR, Vereinigtes Königreich und Schweiz):</strong> Nutzern im Europäischen Wirtschaftsraum (EWR), im Vereinigten Königreich und in der Schweiz wird ein Einwilligungsdialog zur personalisierten Anzeigenauslieferung und Datenverarbeitung durch Google und seine Werbepartner angezeigt, in dem sie wählen können, ob sie einwilligen möchten.</li>
+        <li><strong>Datenschutzgesetze von US-Bundesstaaten:</strong> Nutzern in Regionen, die den geltenden Datenschutzgesetzen einzelner US-Bundesstaaten unterliegen – wie Kalifornien (CPRA/CCPA), Texas, Virginia, Colorado und ähnlichen Bundesstaaten –, werden Optionen bereitgestellt, um dem „Verkauf“ oder der „Weitergabe“ personenbezogener Daten sowie zielgerichteter Werbung zu widersprechen (Opt-out).</li>
+        <li><strong>Einstellungen ändern &amp; Einwilligung in der App widerrufen:</strong> Nutzer in den jeweiligen Regionen können ihre Einwilligung jederzeit über die In-App-Option <strong>„Ad Privacy Settings“</strong> (Anzeigen-Datenschutzeinstellungen) einsehen, ändern oder widerrufen sowie dem Verkauf oder der Weitergabe von Daten widersprechen.</li>
+      </ul>
+
+      <h3>1-3. Erhebung personenbezogener Daten und Standortinformationen</h3>
+      <p>
+        Die App fordert keine GPS- oder Standortberechtigungen des Geräts an (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), und der Entwickler erhebt, erfasst, verfolgt oder übermittelt niemals direkt personenbezogene Daten wie Ihren Namen, Ihre Adresse, Telefonnummer, E-Mail-Adresse, Ihren genauen Standort oder Kreditkartendaten.
+      </p>
+
+      <h2>2. Weitergabe von Informationen an Dritte</h2>
+      <p>
+        Der Entwickler gibt erfasste Nutzerinformationen nicht an Dritte weiter und legt sie nicht offen, außer in den folgenden Fällen:
+      </p>
+      <ul>
+        <li>Wenn eine Offenlegung aufgrund von Gesetzen oder Vorschriften angeordnet oder verlangt wird.</li>
+        <li>Wenn die vorherige Einwilligung des Nutzers vorliegt.</li>
+      </ul>
+
+      <h2>3. Haftungsausschluss</h2>
+      <p>
+        Der Entwickler übernimmt keinerlei Haftung für Schäden oder Verluste, die dem Nutzer im Zusammenhang mit der Nutzung der App entstehen. Die App wird „wie besehen“ (as-is) bereitgestellt, und es wird keine Garantie für einen fehlerfreien oder vollständigen Betrieb übernommen. Bitte nehmen Sie dies im Voraus zur Kenntnis und nutzen Sie die App auf eigenes Risiko.
+      </p>
+
+      <h2>4. Änderungen dieser Datenschutzerklärung</h2>
+      <p>
+        Der Entwickler kann diese Datenschutzerklärung im Zuge von App-Updates oder Änderungen einschlägiger Gesetze und Vorschriften überarbeiten. Die überarbeitete Datenschutzerklärung tritt mit ihrer Veröffentlichung auf dieser Seite in Kraft.
+      </p>
+
+      <h2>5. Anträge auf Datenlöschung und Auskunft</h2>
+      <p>
+        Die App verfügt über keine Funktion zur Erstellung von Nutzerkonten und sendet oder speichert keine personenbezogenen Daten der Nutzer auf Servern des Entwicklers oder ähnlicher Infrastruktur. Daher liegen beim Entwickler keine „personenbezogenen Daten, die gelöscht oder offengelegt werden müssten“, vor.
+      </p>
+      <p>
+        Anonyme Informationen, die von Drittanbieterdiensten wie der Anzeigenauslieferung (Google AdMob) erfasst werden, werden gemäß den Richtlinien des jeweiligen Dienstes verwaltet. Wenn Sie die Nutzung dieser Informationen beenden (Opt-out) möchten, setzen Sie bitte Ihre Werbe-ID zurück oder deaktivieren Sie personalisierte Werbung in den Systemeinstellungen Ihres Geräts (unter Android z. B.: Einstellungen &gt; Google &gt; Werbung). Darüber hinaus können Nutzer in den betreffenden Regionen (EWR, Vereinigtes Königreich, Schweiz und relevante US-Bundesstaaten) ihre Einwilligung jederzeit über die In-App-Option <strong>„Ad Privacy Settings“</strong> einsehen, ändern oder widerrufen und dem Verkauf/der Weitergabe von Daten widersprechen.
+      </p>
+
+      <h2>6. Kontakt</h2>
+      <p>
+        Bei Fragen zu dieser Datenschutzerklärung oder zum Umgang mit Informationen in der App wenden Sie sich bitte über die im Google Play Store angegebenen Entwickler-Kontaktdaten oder über den App Store an uns.
+      </p>
+
+      <div class="footer">
+        <p>Datum des Inkrafttretens: 14. Juni 2026</p>
+        <p>Zuletzt aktualisiert: 30. Dezember 2026</p>
+        <p>&copy; 2026 T9Star. All rights reserved.</p>
+      </div>
+    </section>
+
+    <!-- 10. INDONESIAN -->
+    <section id="content-id" class="lang-content">
+      <span class="app-tag">Aplikasi Target: Koyaku Counter PRO (小役カウンター PRO)</span>
+      <h1>Kebijakan Privasi</h1>
+
+      <p class="lead">
+        Pengembang individu <strong>jp.app.t9s</strong> (selanjutnya disebut "Pengembang") menetapkan Kebijakan Privasi berikut mengenai penanganan informasi pengguna dalam aplikasi smartphone "Koyaku Counter PRO" (小役カウンター PRO) (selanjutnya disebut "Aplikasi").
+      </p>
+
+      <h2>1. Informasi yang Dikumpulkan dan Tujuan Penggunaannya</h2>
+      <p>
+        Untuk meningkatkan kenyamanan aplikasi, menganalisis bug/kesalahan, dan menayangkan iklan, Aplikasi dapat memperoleh informasi secara otomatis melalui alat yang disediakan oleh pihak ketiga.
+      </p>
+
+      <h3>1-1. Penayangan Iklan</h3>
+      <p>
+        Aplikasi menggunakan <strong>Google Mobile Ads SDK (Google AdMob)</strong> untuk menayangkan iklan pada versi gratis.
+      </p>
+      <ul>
+        <li><strong>Informasi yang Dikumpulkan:</strong> Pengidentifikasi iklan (seperti Google Advertising ID / AAID, IDFA), alamat IP dan perkiraan lokasi yang diturunkan darinya, informasi perangkat (model perangkat, versi OS, operator seluler, dll.), serta data interaksi aplikasi, penayangan/klik iklan, dan diagnostik.</li>
+        <li><strong>Tujuan Penggunaan:</strong> Menayangkan iklan, meningkatkan relevansi geografis iklan, mengukur efektivitas iklan, mencegah penipuan, dan mengoptimalkan tampilan iklan.</li>
+        <li><strong>Informasi Selengkapnya:</strong> Untuk detail mengenai kebijakan privasi dan kebijakan periklanan Google, silakan merujuk ke:<br>
+          <a href="https://policies.google.com/privacy?hl=id" target="_blank" rel="noopener noreferrer">Kebijakan Privasi Google</a> / <a href="https://policies.google.com/technologies/ads?hl=id" target="_blank" rel="noopener noreferrer">Kebijakan Periklanan Google</a>
+        </li>
+      </ul>
+
+      <h3>1-2. Privasi Iklan dan Manajemen Persetujuan (Google User Messaging Platform / UMP)</h3>
+      <p>
+        Untuk mematuhi hukum dan peraturan privasi regional, Aplikasi menggunakan <strong>Google User Messaging Platform (UMP) SDK</strong> bersama dengan Google AdMob.
+      </p>
+      <ul>
+        <li><strong>Eropa (EEA, Inggris Raya, dan Swiss):</strong> Pengguna di Wilayah Ekonomi Eropa (EEA), Inggris Raya, dan Swiss akan ditampilkan dialog persetujuan terkait penayangan iklan yang dipersonalisasi dan pemrosesan data oleh Google serta mitra iklannya, sehingga mereka dapat memilih untuk menyetujui atau tidak.</li>
+        <li><strong>Peraturan Privasi Negara Bagian AS:</strong> Pengguna di wilayah yang tunduk pada undang-undang privasi negara bagian AS yang berlaku—seperti California (CPRA/CCPA), Texas, Virginia, Colorado, dan negara bagian serupa—diberikan opsi untuk memilih keluar (opt-out) dari "penjualan" atau "pembagian" informasi pribadi serta iklan bertarget.</li>
+        <li><strong>Mengubah Pengaturan / Menarik Persetujuan di Dalam Aplikasi:</strong> Pengguna di wilayah yang berlaku dapat meninjau, mengubah, atau menarik persetujuan mereka, serta memilih keluar dari penjualan atau pembagian data, kapan saja melalui opsi <strong>"Ad Privacy Settings"</strong> (Pengaturan Privasi Iklan) di dalam aplikasi.</li>
+      </ul>
+
+      <h3>1-3. Pengumpulan Informasi Pribadi dan Data Lokasi</h3>
+      <p>
+        Aplikasi tidak meminta izin GPS atau lokasi perangkat (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), dan Pengembang tidak pernah secara langsung mengumpulkan, memperoleh, melacak, atau mengirimkan informasi pribadi seperti nama, alamat, nomor telepon, alamat email, lokasi persis, atau informasi kartu kredit Anda.
+      </p>
+
+      <h2>2. Penyediaan Informasi kepada Pihak Ketiga</h2>
+      <p>
+        Pengembang tidak akan memberikan atau mengungkapkan informasi pengguna yang diperoleh kepada pihak ketiga, kecuali dalam kasus berikut:
+      </p>
+      <ul>
+        <li>Apabila pengungkapan diperintahkan atau diminta berdasarkan hukum dan peraturan perundang-undangan.</li>
+        <li>Apabila terdapat persetujuan sebelumnya dari pengguna.</li>
+      </ul>
+
+      <h2>3. Penafian</h2>
+      <p>
+        Pengembang tidak bertanggung jawab sama sekali atas segala kerusakan atau kerugian yang dialami oleh pengguna sehubungan dengan penggunaan Aplikasi. Aplikasi disediakan "sebagaimana adanya" (as-is), dan tidak ada jaminan mengenai kesempurnaan pengoperasian atau bebas dari bug. Harap maklum sebelumnya dan gunakan Aplikasi atas risiko Anda sendiri.
+      </p>
+
+      <h2>4. Perubahan pada Kebijakan Privasi Ini</h2>
+      <p>
+        Pengembang dapat merevisi Kebijakan Privasi ini seiring dengan pembaruan Aplikasi atau perubahan hukum dan peraturan terkait. Kebijakan Privasi yang telah direvisi mulai berlaku pada saat dipublikasikan di halaman ini.
+      </p>
+
+      <h2>5. Permintaan Penghapusan dan Pengungkapan Data</h2>
+      <p>
+        Aplikasi tidak memiliki fitur pembuatan akun pengguna dan tidak mengirimkan atau menyimpan informasi pribadi pengguna di server Pengembang atau infrastruktur serupa. Oleh karena itu, tidak ada "data pribadi yang memerlukan penghapusan atau pengungkapan" yang disimpan oleh Pengembang.
+      </p>
+      <p>
+        Informasi anonim yang diperoleh oleh layanan pihak ketiga seperti penayangan iklan (Google AdMob) dikelola berdasarkan kebijakan masing-masing layanan. Jika Anda ingin menghentikan (opt-out) penggunaan informasi tersebut, silakan atur ulang ID iklan Anda atau nonaktifkan iklan yang dipersonalisasi melalui pengaturan sistem perangkat Anda (misalnya pada Android: Setelan &gt; Google &gt; Iklan). Selain itu, pengguna di wilayah yang berlaku (EEA, Inggris Raya, Swiss, dan negara bagian AS terkait) juga dapat meninjau, mengubah, atau menarik persetujuan serta memilih keluar dari penjualan/pembagian data kapan saja melalui opsi <strong>"Ad Privacy Settings"</strong> di dalam aplikasi.
+      </p>
+
+      <h2>6. Hubungi Kami</h2>
+      <p>
+        Untuk pertanyaan mengenai Kebijakan Privasi ini atau penanganan informasi dalam Aplikasi, silakan hubungi kami melalui informasi kontak pengembang yang tercantum di Google Play Store atau melalui toko aplikasi.
+      </p>
+
+      <div class="footer">
+        <p>Tanggal Berlaku: 14 Juni 2026</p>
+        <p>Terakhir Diperbarui: 30 Desember 2026</p>
+        <p>&copy; 2026 T9Star. All rights reserved.</p>
+      </div>
+    </section>
+
+    <!-- 11. HINDI -->
+    <section id="content-hi" class="lang-content">
+      <span class="app-tag">लक्षित ऐप: कोयाकु काउंटर PRO (Koyaku Counter PRO)</span>
+      <h1>गोपनीयता नीति</h1>
+
+      <p class="lead">
+        व्यक्तिगत डेवलपर <strong>jp.app.t9s</strong> (इसके बाद, "डेवलपर") स्मार्टफोन एप्लिकेशन "कोयाकु काउंटर PRO" (小役カウンター PRO) (इसके बाद, "ऐप") में उपयोगकर्ता की जानकारी के प्रबंधन के संबंध में निम्नलिखित गोपनीयता नीति निर्धारित करता है।
+      </p>
+
+      <h2>1. एकत्रित की जाने वाली जानकारी और उपयोग का उद्देश्य</h2>
+      <p>
+        ऐप की सुविधा में सुधार करने, बग/त्रुटियों का विश्लेषण करने और विज्ञापन देने के लिए, ऐप तृतीय पक्षों द्वारा प्रदान किए गए टूल के माध्यम से स्वचालित रूप से जानकारी प्राप्त कर सकता है।
+      </p>
+
+      <h3>1-1. विज्ञापन वितरण</h3>
+      <p>
+        ऐप मुफ़्त संस्करण में विज्ञापन देने के लिए <strong>Google Mobile Ads SDK (Google AdMob)</strong> का उपयोग करता है।
+      </p>
+      <ul>
+        <li><strong>एकत्रित की जाने वाली जानकारी:</strong> विज्ञापन पहचानकर्ता (जैसे Google Advertising ID / AAID, IDFA), IP पता और उससे प्राप्त अनुमानित स्थान (approximate location), डिवाइस जानकारी (डिवाइस मॉडल, OS संस्करण, कैरियर आदि), और ऐप इंटरैक्शन, विज्ञापन दृश्य/क्लिक तथा डायग्नोस्टिक डेटा।</li>
+        <li><strong>उपयोग का उद्देश्य:</strong> विज्ञापन देना, विज्ञापनों की भौगोलिक प्रासंगिकता में सुधार करना, विज्ञापन प्रभावशीलता मापना, धोखाधड़ी रोकना और विज्ञापन प्रदर्शन को अनुकूलित करना।</li>
+        <li><strong>अधिक जानकारी:</strong> Google की गोपनीयता नीति और विज्ञापन नीतियों के विवरण के लिए कृपया देखें:<br>
+          <a href="https://policies.google.com/privacy?hl=hi" target="_blank" rel="noopener noreferrer">Google गोपनीयता नीति</a> / <a href="https://policies.google.com/technologies/ads?hl=hi" target="_blank" rel="noopener noreferrer">Google विज्ञापन नीतियां</a>
+        </li>
+      </ul>
+
+      <h3>1-2. विज्ञापन गोपनीयता और सहमति प्रबंधन (Google User Messaging Platform / UMP)</h3>
+      <p>
+        क्षेत्रीय गोपनीयता कानूनों और विनियमों का पालन करने के लिए, ऐप Google AdMob के साथ मिलकर <strong>Google User Messaging Platform (UMP) SDK</strong> का उपयोग करता है।
+      </p>
+      <ul>
+        <li><strong>यूरोप (EEA, यूके और स्विट्जरलैंड):</strong> यूरोपीय आर्थिक क्षेत्र (EEA), यूनाइटेड किंगडम और स्विट्जरलैंड के उपयोगकर्ताओं को Google और उसके विज्ञापन भागीदारों द्वारा वैयक्तिकृत विज्ञापन वितरण और डेटा प्रसंस्करण के संबंध में सहमति संवाद दिखाया जाता है, जिससे वे सहमति देने या न देने का विकल्प चुन सकते हैं।</li>
+        <li><strong>अमेरिकी राज्य गोपनीयता विनियम:</strong> लागू अमेरिकी राज्य गोपनीयता कानूनों — जैसे कैलिफ़ोर्निया (CPRA/CCPA), टेक्सास, वर्जीनिया, कोलोराडो और इसी तरह के अन्य राज्यों — द्वारा शासित क्षेत्रों के उपयोगकर्ताओं को व्यक्तिगत जानकारी की "बिक्री" या "साझाकरण" तथा लक्षित विज्ञापन से बाहर निकलने (opt-out) के विकल्प प्रदान किए जाते हैं।</li>
+        <li><strong>ऐप के भीतर सेटिंग बदलना / सहमति वापस लेना:</strong> लागू क्षेत्रों के उपयोगकर्ता किसी भी समय ऐप के भीतर <strong>"Ad Privacy Settings"</strong> (विज्ञापन गोपनीयता सेटिंग्स) विकल्प से अपनी सहमति की समीक्षा कर सकते हैं, उसे बदल सकते हैं या वापस ले सकते हैं, और डेटा बिक्री या साझाकरण से बाहर निकल सकते हैं।</li>
+      </ul>
+
+      <h3>1-3. व्यक्तिगत जानकारी और स्थान डेटा का संग्रह</h3>
+      <p>
+        ऐप डिवाइस की GPS/स्थान अनुमतियों (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) का अनुरोध नहीं करता है, और डेवलपर कभी भी सीधे आपका नाम, पता, फ़ोन नंबर, ईमेल पता, सटीक स्थान या क्रेडिट कार्ड की जानकारी जैसी व्यक्तिगत जानकारी एकत्र, प्राप्त, ट्रैक या प्रेषित नहीं करता है।
+      </p>
+
+      <h2>2. तृतीय पक्षों को जानकारी का प्रावधान</h2>
+      <p>
+        डेवलपर निम्नलिखित मामलों को छोड़कर प्राप्त उपयोगकर्ता जानकारी को तृतीय पक्षों को प्रदान या प्रकट नहीं करेगा:
+      </p>
+      <ul>
+        <li>जब कानूनों और विनियमों के अनुसार प्रकटीकरण का आदेश या अनुरोध किया गया हो।</li>
+        <li>जब उपयोगकर्ता की पूर्व सहमति हो।</li>
+      </ul>
+
+      <h2>3. अस्वीकरण</h2>
+      <p>
+        ऐप के उपयोग के संबंध में उपयोगकर्ता को होने वाले किसी भी नुकसान या हानि के लिए डेवलपर कोई ज़िम्मेदारी नहीं लेता है। ऐप को "जैसा है" (as-is) के आधार पर प्रदान किया जाता है, और इसके संचालन की पूर्णता या बग से मुक्त होने की कोई गारंटी नहीं है। कृपया इसे पहले से समझ लें और अपने जोखिम पर ऐप का उपयोग करें।
+      </p>
+
+      <h2>4. इस गोपनीयता नीति में परिवर्तन</h2>
+      <p>
+        डेवलपर ऐप के अपडेट या संबंधित कानूनों और विनियमों में बदलाव के अनुसार इस गोपनीयता नीति को संशोधित कर सकता है। संशोधित गोपनीयता नीति इस पृष्ठ पर पोस्ट किए जाने के समय से प्रभावी होगी।
+      </p>
+
+      <h2>5. डेटा विलोपन और प्रकटीकरण अनुरोध</h2>
+      <p>
+        ऐप में उपयोगकर्ता खाता बनाने की सुविधा नहीं है और यह डेवलपर के सर्वर या इसी तरह के बुनियादी ढांचे पर उपयोगकर्ताओं की व्यक्तिगत जानकारी प्रेषित या संग्रहीत नहीं करता है। इसलिए, डेवलपर के पास ऐसा कोई "व्यक्तिगत डेटा नहीं है जिसे हटाने या प्रकट करने की आवश्यकता हो"।
+      </p>
+      <p>
+        विज्ञापन वितरण (Google AdMob) जैसी तृतीय-पक्ष सेवाओं द्वारा प्राप्त अनाम जानकारी को प्रत्येक संबंधित सेवा की नीतियों के आधार पर प्रबंधित किया जाता है। यदि आप ऐसी जानकारी का उपयोग रोकना (opt-out) चाहते हैं, तो कृपया अपने डिवाइस की सिस्टम सेटिंग्स (उदाहरण के लिए Android पर: सेटिंग्स &gt; Google &gt; विज्ञापन) से अपनी विज्ञापन ID रीसेट करें या वैयक्तिकृत विज्ञापन अक्षम करें। इसके अतिरिक्त, लागू क्षेत्रों (EEA, यूके, स्विट्जरलैंड और लागू अमेरिकी राज्यों) के उपयोगकर्ता किसी भी समय इन-ऐप <strong>"Ad Privacy Settings"</strong> विकल्प के माध्यम से भी सहमति की समीक्षा, परिवर्तन या वापसी कर सकते हैं और डेटा बिक्री/साझाकरण से बाहर निकल सकते हैं।
+      </p>
+
+      <h2>6. हमसे संपर्क करें</h2>
+      <p>
+        इस गोपनीयता नीति या ऐप में जानकारी के प्रबंधन के संबंध में पूछताछ के लिए, कृपया Google Play Store पर सूचीबद्ध डेवलपर संपर्क जानकारी के माध्यम से या ऐप स्टोर के माध्यम से हमसे संपर्क करें।
+      </p>
+
+      <div class="footer">
+        <p>प्रभावी तिथि: 14 जून 2026</p>
+        <p>अंतिम अपडेट: 30 दिसंबर 2026</p>
+        <p>&copy; 2026 T9Star. All rights reserved.</p>
+      </div>
+    </section>
+
+    <!-- 12. FILIPINO -->
+    <section id="content-fil" class="lang-content">
+      <span class="app-tag">Target na App: Koyaku Counter PRO (小役カウンター PRO)</span>
+      <h1>Patakaran sa Privacy</h1>
+
+      <p class="lead">
+        Itinatakda ng indibidwal na developer na <strong>jp.app.t9s</strong> (mula rito ay "ang Developer") ang sumusunod na Patakaran sa Privacy hinggil sa pangangasiwa ng impormasyon ng user sa smartphone application na "Koyaku Counter PRO" (小役カウンター PRO) (mula rito ay "ang App").
+      </p>
+
+      <h2>1. Impormasyong Kinokolekta at Layunin ng Paggamit</h2>
+      <p>
+        Upang mapabuti ang kaginhawahan ng app, masuri ang mga bug/error, at makapaghatid ng mga ad, maaaring awtomatikong makakuha ng impormasyon ang App sa pamamagitan ng mga tool na ibinibigay ng mga third party.
+      </p>
+
+      <h3>1-1. Paghahatid ng Advertisement</h3>
+      <p>
+        Ginagamit ng App ang <strong>Google Mobile Ads SDK (Google AdMob)</strong> upang magpakita ng mga advertisement sa libreng bersyon.
+      </p>
+      <ul>
+        <li><strong>Impormasyong Kinokolekta:</strong> Mga advertising identifier (tulad ng Google Advertising ID / AAID, IDFA), IP address at tinatayang lokasyon na nagmula rito, impormasyon ng device (modelo ng device, bersyon ng OS, carrier, atbp.), at data ng interaksyon sa app, pagtingin/pag-click sa ad, at diagnostic data.</li>
+        <li><strong>Layunin ng Paggamit:</strong> Paghahatid ng mga ad, pagpapabuti ng heograpikal na kaugnayan ng mga ad, pagsukat ng bisa ng ad, pag-iwas sa panloloko, at pag-optimize ng pagpapakita ng ad.</li>
+        <li><strong>Karagdagang Impormasyon:</strong> Para sa mga detalye tungkol sa patakaran sa privacy at mga patakaran sa pag-advertise ng Google, mangyaring sumangguni sa:<br>
+          <a href="https://policies.google.com/privacy?hl=fil" target="_blank" rel="noopener noreferrer">Patakaran sa Privacy ng Google</a> / <a href="https://policies.google.com/technologies/ads?hl=fil" target="_blank" rel="noopener noreferrer">Mga Patakaran sa Pag-advertise ng Google</a>
+        </li>
+      </ul>
+
+      <h3>1-2. Privacy sa Ad at Pamamahala ng Pahintulot (Google User Messaging Platform / UMP)</h3>
+      <p>
+        Upang sumunod sa mga panrehiyong batas at regulasyon sa privacy, ginagamit ng App ang <strong>Google User Messaging Platform (UMP) SDK</strong> kasama ng Google AdMob.
+      </p>
+      <ul>
+        <li><strong>Europe (EEA, UK, at Switzerland):</strong> Ang mga user sa European Economic Area (EEA), United Kingdom, at Switzerland ay pinapapakitaan ng dialog ng pahintulot hinggil sa paghahatid ng naka-personalize na ad at pagproseso ng data ng Google at ng mga partner nito sa pag-advertise, na nagbibigay-daan sa kanilang pumili kung magbibigay ng pahintulot.</li>
+        <li><strong>Mga Regulasyon sa Privacy ng Estado sa US:</strong> Ang mga user sa mga rehiyong saklaw ng naaangkop na mga batas sa privacy ng estado sa US—tulad ng California (CPRA/CCPA), Texas, Virginia, Colorado, at mga katulad na estado—ay binibigyan ng mga opsyon upang mag-opt out sa "pagbebenta" o "pagbabahagi" ng personal na impormasyon at naka-target na pag-advertise.</li>
+        <li><strong>Pagbabago ng Mga Setting / Pagbawi ng Pahintulot sa Loob ng App:</strong> Ang mga user sa mga naaangkop na rehiyon ay maaaring suriin, baguhin, o bawiin ang kanilang pahintulot, gayundin ang mag-opt out sa pagbebenta o pagbabahagi ng data, anumang oras mula sa opsyong <strong>"Ad Privacy Settings"</strong> sa loob ng app.</li>
+      </ul>
+
+      <h3>1-3. Pangongolekta ng Personal na Impormasyon at Data ng Lokasyon</h3>
+      <p>
+        Hindi humihingi ang App ng mga pahintulot sa GPS/lokasyon ng device (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), at hindi kailanman direktang nangongolekta, kumukuha, sumusubaybay, o nagpapadala ang Developer ng personal na impormasyon tulad ng iyong pangalan, address, numero ng telepono, email address, eksaktong lokasyon, o impormasyon ng credit card.
+      </p>
+
+      <h2>2. Pagbibigay ng Impormasyon sa Mga Third Party</h2>
+      <p>
+        Hindi magbibigay o magbubunyag ang Developer ng nakuhang impormasyon ng user sa mga third party, maliban sa mga sumusunod na kaso:
+      </p>
+      <ul>
+        <li>Kapag ang pagbubunyag ay iniutos o hiniling alinsunod sa mga batas at regulasyon.</li>
+        <li>Kapag may paunang pahintulot mula sa user.</li>
+      </ul>
+
+      <h2>3. Disclaimer</h2>
+      <p>
+        Walang pananagutan ang Developer para sa anumang pinsala o pagkawala na natamo ng user kaugnay ng paggamit ng App. Ang App ay ibinibigay nang "as-is" (kung ano ito), at walang garantiya sa pagiging kumpleto ng pagpapatakbo o pagiging walang bug. Mangyaring unawain ito nang maaga at gamitin ang App sa iyong sariling pananagutan.
+      </p>
+
+      <h2>4. Mga Pagbabago sa Patakaran sa Privacy na Ito</h2>
+      <p>
+        Maaaring baguhin ng Developer ang Patakaran sa Privacy na ito alinsunod sa mga update sa App o pagbabago sa mga kaugnay na batas at regulasyon. Ang binagong Patakaran sa Privacy ay magkakabisa sa sandaling mai-post ito sa pahinang ito.
+      </p>
+
+      <h2>5. Mga Kahilingan sa Pagtanggal at Pagbubunyag ng Data</h2>
+      <p>
+        Walang feature sa paggawa ng user account ang App at hindi ito nagpapadala o nag-iimbak ng personal na impormasyon ng mga user sa mga server ng Developer o katulad na imprastraktura. Samakatuwid, walang "personal na data na nangangailangan ng pagtanggal o pagbubunyag" na hawak ng Developer.
+      </p>
+      <p>
+        Ang hindi nakikilalang impormasyon na nakuha ng mga third-party na serbisyo tulad ng paghahatid ng ad (Google AdMob) ay pinamamahalaan batay sa mga patakaran ng bawat serbisyo. Kung nais mong ihinto (mag-opt out sa) paggamit ng naturang impormasyon, mangyaring i-reset ang iyong advertising ID o i-disable ang mga naka-personalize na ad mula sa mga setting ng system ng iyong device (halimbawa, sa Android: Mga Setting &gt; Google &gt; Mga Ad). Bukod dito, ang mga user sa mga naaangkop na rehiyon (EEA, UK, Switzerland, at mga naaangkop na estado sa US) ay maaaring suriin, baguhin, o bawiin ang pahintulot at mag-opt out sa pagbebenta/pagbabahagi ng data anumang oras sa pamamagitan ng opsyong <strong>"Ad Privacy Settings"</strong> sa loob ng app.
+      </p>
+
+      <h2>6. Makipag-ugnayan sa Amin</h2>
+      <p>
+        Para sa mga katanungan hinggil sa Patakaran sa Privacy na ito o sa pangangasiwa ng impormasyon sa App, mangyaring makipag-ugnayan sa amin sa pamamagitan ng impormasyon sa pakikipag-ugnayan ng developer na nakalista sa Google Play Store o sa pamamagitan ng app store.
+      </p>
+
+      <div class="footer">
+        <p>Petsa ng Pagkakabisa: Hunyo 14, 2026</p>
+        <p>Huling Na-update: Disyembre 30, 2026</p>
+        <p>&copy; 2026 T9Star. All rights reserved.</p>
+      </div>
+    </section>
+
+    <!-- 13. VIETNAMESE -->
+    <section id="content-vi" class="lang-content">
+      <span class="app-tag">Ứng dụng mục tiêu: Koyaku Counter PRO (小役カウンター PRO)</span>
+      <h1>Chính sách quyền riêng tư</h1>
+
+      <p class="lead">
+        Nhà phát triển cá nhân <strong>jp.app.t9s</strong> (sau đây gọi là "Nhà phát triển") ban hành Chính sách quyền riêng tư sau đây liên quan đến việc xử lý thông tin người dùng trong ứng dụng điện thoại thông minh "Koyaku Counter PRO" (小役カウンター PRO) (sau đây gọi là "Ứng dụng").
+      </p>
+
+      <h2>1. Thông tin được thu thập và mục đích sử dụng</h2>
+      <p>
+        Nhằm nâng cao sự tiện lợi của ứng dụng, phân tích lỗi/sự cố và phân phối quảng cáo, Ứng dụng có thể tự động thu thập thông tin thông qua các công cụ do bên thứ ba cung cấp.
+      </p>
+
+      <h3>1-1. Phân phối quảng cáo</h3>
+      <p>
+        Ứng dụng sử dụng <strong>Google Mobile Ads SDK (Google AdMob)</strong> để hiển thị quảng cáo trong phiên bản miễn phí.
+      </p>
+      <ul>
+        <li><strong>Thông tin được thu thập:</strong> Mã nhận dạng quảng cáo (như Google Advertising ID / AAID, IDFA), địa chỉ IP và vị trí gần đúng suy ra từ đó, thông tin thiết bị (mẫu thiết bị, phiên bản hệ điều hành, nhà mạng, v.v.), cùng dữ liệu tương tác ứng dụng, lượt xem/nhấp quảng cáo và dữ liệu chẩn đoán.</li>
+        <li><strong>Mục đích sử dụng:</strong> Phân phối quảng cáo, cải thiện mức độ liên quan theo khu vực địa lý của quảng cáo, đo lường hiệu quả quảng cáo, ngăn chặn gian lận và tối ưu hóa hiển thị quảng cáo.</li>
+        <li><strong>Thông tin chi tiết:</strong> Để biết thêm thông tin về chính sách quyền riêng tư và chính sách quảng cáo của Google, vui lòng tham khảo:<br>
+          <a href="https://policies.google.com/privacy?hl=vi" target="_blank" rel="noopener noreferrer">Chính sách quyền riêng tư của Google</a> / <a href="https://policies.google.com/technologies/ads?hl=vi" target="_blank" rel="noopener noreferrer">Chính sách quảng cáo của Google</a>
+        </li>
+      </ul>
+
+      <h3>1-2. Quyền riêng tư quảng cáo và quản lý sự đồng ý (Google User Messaging Platform / UMP)</h3>
+      <p>
+        Để tuân thủ các quy định pháp luật về quyền riêng tư theo từng khu vực, Ứng dụng sử dụng <strong>Google User Messaging Platform (UMP) SDK</strong> kết hợp với Google AdMob.
+      </p>
+      <ul>
+        <li><strong>Châu Âu (EEA, Vương quốc Anh và Thụy Sĩ):</strong> Người dùng tại Khu vực Kinh tế Châu Âu (EEA), Vương quốc Anh và Thụy Sĩ sẽ thấy hộp thoại xin phép liên quan đến việc phân phối quảng cáo được cá nhân hóa và xử lý dữ liệu bởi Google cùng các đối tác quảng cáo, cho phép họ lựa chọn có đồng ý hay không.</li>
+        <li><strong>Quy định quyền riêng tư cấp bang của Hoa Kỳ:</strong> Người dùng tại các khu vực chịu sự điều chỉnh của luật quyền riêng tư cấp bang hiện hành của Hoa Kỳ — như California (CPRA/CCPA), Texas, Virginia, Colorado và các bang tương tự — được cung cấp tùy chọn từ chối (opt-out) việc "bán" hoặc "chia sẻ" thông tin cá nhân và quảng cáo nhắm mục tiêu.</li>
+        <li><strong>Thay đổi cài đặt / Rút lại sự đồng ý trong ứng dụng:</strong> Người dùng tại các khu vực áp dụng có thể xem lại, thay đổi hoặc rút lại sự đồng ý của mình, cũng như từ chối việc bán hoặc chia sẻ dữ liệu, bất cứ lúc nào thông qua tùy chọn <strong>"Ad Privacy Settings"</strong> (Cài đặt quyền riêng tư quảng cáo) trong ứng dụng.</li>
+      </ul>
+
+      <h3>1-3. Thu thập thông tin cá nhân và dữ liệu vị trí</h3>
+      <p>
+        Ứng dụng không yêu cầu quyền GPS hoặc vị trí của thiết bị (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), và Nhà phát triển tuyệt đối không trực tiếp thu thập, lấy, theo dõi hay truyền tải thông tin cá nhân như họ tên, địa chỉ, số điện thoại, địa chỉ email, vị trí chính xác hoặc thông tin thẻ tín dụng của bạn.
+      </p>
+
+      <h2>2. Cung cấp thông tin cho bên thứ ba</h2>
+      <p>
+        Nhà phát triển sẽ không cung cấp hoặc tiết lộ thông tin người dùng thu thập được cho bên thứ ba, ngoại trừ các trường hợp sau:
+      </p>
+      <ul>
+        <li>Khi có lệnh hoặc yêu cầu tiết lộ theo quy định của pháp luật.</li>
+        <li>Khi có sự đồng ý trước của người dùng.</li>
+      </ul>
+
+      <h2>3. Miễn trừ trách nhiệm</h2>
+      <p>
+        Nhà phát triển hoàn toàn không chịu trách nhiệm đối với bất kỳ thiệt hại hoặc tổn thất nào mà người dùng phải chịu liên quan đến việc sử dụng Ứng dụng. Ứng dụng được cung cấp theo nguyên trạng ("as-is") và không đảm bảo tính hoàn thiện trong vận hành hay không có lỗi. Vui lòng lưu ý trước điều này và sử dụng Ứng dụng với trách nhiệm của riêng bạn.
+      </p>
+
+      <h2>4. Sửa đổi Chính sách quyền riêng tư</h2>
+      <p>
+        Nhà phát triển có thể sửa đổi Chính sách quyền riêng tư này cùng với các bản cập nhật của Ứng dụng hoặc những thay đổi trong pháp luật và quy định liên quan. Chính sách quyền riêng tư đã sửa đổi sẽ có hiệu lực kể từ thời điểm được đăng tải trên trang này.
+      </p>
+
+      <h2>5. Yêu cầu xóa và tiết lộ dữ liệu</h2>
+      <p>
+        Ứng dụng không có chức năng tạo tài khoản người dùng và không gửi hoặc lưu trữ thông tin cá nhân của người dùng trên máy chủ của Nhà phát triển hoặc hạ tầng tương tự. Do đó, không tồn tại "dữ liệu cá nhân cần xóa hoặc tiết lộ" do Nhà phát triển nắm giữ.
+      </p>
+      <p>
+        Thông tin ẩn danh do các dịch vụ bên thứ ba như phân phối quảng cáo (Google AdMob) thu thập được quản lý dựa trên chính sách của từng dịch vụ. Nếu bạn muốn ngừng (từ chối) việc sử dụng các thông tin này, vui lòng đặt lại mã nhận dạng quảng cáo hoặc tắt quảng cáo được cá nhân hóa trong phần cài đặt hệ thống của thiết bị (ví dụ trên Android: Cài đặt &gt; Google &gt; Quảng cáo). Ngoài ra, người dùng tại các khu vực áp dụng (EEA, Vương quốc Anh, Thụy Sĩ và các bang liên quan của Hoa Kỳ) cũng có thể xem lại, thay đổi hoặc rút lại sự đồng ý và từ chối việc bán/chia sẻ dữ liệu bất cứ lúc nào thông qua tùy chọn <strong>"Ad Privacy Settings"</strong> trong ứng dụng.
+      </p>
+
+      <h2>6. Thông tin liên hệ</h2>
+      <p>
+        Mọi thắc mắc liên quan đến Chính sách quyền riêng tư này hoặc việc xử lý thông tin trong Ứng dụng, vui lòng liên hệ với chúng tôi qua thông tin liên hệ nhà phát triển được ghi trên Google Play Store hoặc thông qua cửa hàng ứng dụng.
+      </p>
+
+      <div class="footer">
+        <p>Ngày ban hành: 14 tháng 6 năm 2026</p>
+        <p>Cập nhật lần cuối: 30 tháng 12 năm 2026</p>
+        <p>&copy; 2026 T9Star. All rights reserved.</p>
+      </div>
+    </section>
   </div>
+
+  <script src="lang-auto.js?v=1"></script>
 </body>
 </html>

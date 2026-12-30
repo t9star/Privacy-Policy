@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>プライバシーポリシー | NetBash: Idle Terminal</title>
+  <title>Privacy Policy | NetBash: Idle Terminal</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -26,7 +26,7 @@
     header {
       background: linear-gradient(135deg, #0f172a, #0b0f19);
       border-bottom: 1px solid var(--border);
-      padding: 40px 0 32px;
+      padding: 40px 16px 32px;
       text-align: center;
     }
     header .logo {
@@ -38,15 +38,12 @@
       background-clip: text;
       letter-spacing: 0.05em;
     }
-    header p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-top: 8px;
-    }
-    .lang-toggle {
+    .lang-switcher {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
+      gap: 0.45rem;
+      max-width: 800px;
       margin: 24px auto 0;
     }
     .lang-btn {
@@ -54,11 +51,16 @@
       border: 1px solid var(--border);
       color: var(--muted);
       border-radius: 20px;
-      padding: 8px 24px;
+      padding: 6px 14px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       transition: all 0.2s ease;
       font-weight: 600;
+      white-space: nowrap;
+    }
+    .lang-btn:hover {
+      border-color: var(--accent2);
+      color: var(--text);
     }
     .lang-btn.active {
       background: var(--accent);
@@ -74,7 +76,16 @@
       border: 1px solid var(--border);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
-    section { margin-bottom: 40px; }
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
+    .policy-subtitle {
+      color: var(--accent);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 28px;
+      letter-spacing: 0.04em;
+    }
+    .policy-section { margin-bottom: 40px; }
     h2 {
       font-size: 1.3rem;
       font-weight: 700;
@@ -112,6 +123,15 @@
       margin-top: 20px;
     }
     .contact-box p { margin-bottom: 0; }
+    .last-updated {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+      margin-bottom: 0;
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
     footer {
       text-align: center;
       padding: 40px 0;
@@ -119,40 +139,148 @@
       font-size: 0.85rem;
       border-top: 1px solid var(--border);
     }
-    /* Language visibility */
-    .lang-en { display: none; }
-    body.en .lang-ja { display: none; }
-    body.en .lang-en { display: block; }
+    @media (max-width: 640px) {
+      main { padding: 24px 18px; }
+    }
   </style>
 </head>
 <body>
 <div style="margin-bottom: 1.5rem;"><a href="index.html" style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; color: #38bdf8; text-decoration: none; font-weight: 500;">← 一覧に戻る / All Policies</a></div>
 
-
 <header>
   <div class="logo">NetBash: Idle Terminal</div>
-  <p class="lang-ja">プライバシーポリシー</p>
-  <p class="lang-en">Privacy Policy</p>
-  
-  <div class="lang-toggle">
-    <button class="lang-btn active" id="btn-ja" onclick="setLang('ja')">日本語</button>
-    <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+  <div class="lang-switcher" role="tablist" aria-label="Language">
+    <button type="button" class="lang-btn active" data-lang="en" role="tab" aria-selected="true">English</button>
+    <button type="button" class="lang-btn" data-lang="ja" role="tab" aria-selected="false">日本語</button>
+    <button type="button" class="lang-btn" data-lang="zh-CN" role="tab" aria-selected="false">简体中文</button>
+    <button type="button" class="lang-btn" data-lang="zh-TW" role="tab" aria-selected="false">繁體中文</button>
+    <button type="button" class="lang-btn" data-lang="ko" role="tab" aria-selected="false">한국어</button>
+    <button type="button" class="lang-btn" data-lang="es" role="tab" aria-selected="false">Español</button>
+    <button type="button" class="lang-btn" data-lang="pt" role="tab" aria-selected="false">Português</button>
+    <button type="button" class="lang-btn" data-lang="fr" role="tab" aria-selected="false">Français</button>
+    <button type="button" class="lang-btn" data-lang="de" role="tab" aria-selected="false">Deutsch</button>
+    <button type="button" class="lang-btn" data-lang="id" role="tab" aria-selected="false">Bahasa Indonesia</button>
+    <button type="button" class="lang-btn" data-lang="hi" role="tab" aria-selected="false">हिन्दी</button>
+    <button type="button" class="lang-btn" data-lang="fil" role="tab" aria-selected="false">Filipino</button>
+    <button type="button" class="lang-btn" data-lang="vi" role="tab" aria-selected="false">Tiếng Việt</button>
   </div>
 </header>
 
 <main>
-  <!-- ==================== JAPANESE CONTENT ==================== -->
-  <div class="lang-ja">
-    <section>
+  <!-- ==================== 1. ENGLISH (DEFAULT) ==================== -->
+  <section id="content-en" class="lang-content active">
+    <p class="policy-subtitle">Privacy Policy</p>
+
+    <div class="policy-section">
+      <h2>1. Introduction</h2>
+      <p>This Privacy Policy outlines how individual developer "Ryota Nakano" ("we," "our," or "us") handles user data in the smartphone application "NetBash: Idle Terminal" ("the App").</p>
+      <p>We are highly committed to protecting your privacy, and we manage and protect user information in accordance with this policy.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>2. Information Collected and Purpose of Use</h2>
+      <p>The App itself does NOT request device GPS/location permissions (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), and we do not directly collect, store, track, or transmit personal data such as names, email addresses, phone numbers, or precise location information. However, to provide core features, process purchases, and display advertisements in the free version, we may automatically process non-personal data through the following third-party SDKs:</p>
+
+      <ul>
+        <li>
+          <strong>Advertising (Google Mobile Ads SDK / Google AdMob)</strong>
+          <ul>
+            <li><strong>Data Processed:</strong> Advertising identifiers (Google Advertising ID / AAID), IP addresses and approximate location derived therefrom, device information (device model, OS version, carrier, etc.), and app interaction/diagnostic data.</li>
+            <li><strong>Purpose:</strong> To deliver advertisements (rewarded ads, banners, etc.), improve the geographical relevance of ads, measure ad performance, prevent fraud, and optimize ad frequency (prevent duplicate ad delivery).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Ad Privacy &amp; Consent Management (Google User Messaging Platform / UMP)</strong>
+          <ul>
+            <li><strong>Europe (EEA, UK, and Switzerland):</strong> Users in the European Economic Area (EEA), the United Kingdom, and Switzerland are presented with a consent prompt to review and manage their preferences for personalized advertising and data processing by Google and its advertising partners.</li>
+            <li><strong>US State Privacy Regulations:</strong> Users in applicable US states (including California under CPRA/CCPA, Texas, Virginia, Colorado, and other jurisdictions with similar state privacy laws) are provided with options to opt out of the sale or sharing of personal information and targeted advertising.</li>
+            <li><strong>Managing Preferences Anytime:</strong> Users in applicable regions can review, change, or withdraw their consent, or opt out of data sale or sharing at any time via the in-app <strong>"Ad Privacy Settings"</strong> option.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>In-App Purchases (Google Play Billing SDK)</strong>
+          <ul>
+            <li><strong>Data Processed:</strong> Transaction IDs, purchase timestamp, and purchase status (no credit card or billing details are accessed by us).</li>
+            <li><strong>Purpose:</strong> To verify and unlock in-app premium items (such as the Hacker License).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Game Progress &amp; Achievements (Google Play Games Services SDK)</strong>
+          <ul>
+            <li><strong>Data Processed:</strong> Player account ID, unlocked achievement IDs, leaderboard scores, and encrypted cloud-save binary.</li>
+            <li><strong>Purpose:</strong> To sync game progress across multiple devices (Cloud Save), and to display achievements and leaderboards.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>3. Data Transfer and Third-Party Sharing</h2>
+      <p>Data processed by the SDKs listed above is transmitted directly to their respective providers (e.g., Google LLC) and managed under their own privacy policies. We do not sell or lease any user data to third parties.</p>
+      <p>Please refer to the third-party privacy policies below:</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy (Google Play Services)</a></li>
+        <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google AdMob Policy</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/9858738" target="_blank" rel="noopener">Google Play App Integrity &amp; Signing</a></li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>4. Data Retention and Security</h2>
+      <ul>
+        <li>Your local game progress is stored securely in your device's local storage (SharedPreferences).</li>
+        <li>Your cloud progress is stored encrypted on Google Play Games Services' secure cloud infrastructure.</li>
+        <li>We do not host or maintain any external database to store or inspect your personal game progress.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>5. Data Deletion Policy</h2>
+      <p>In compliance with Google Play Store guidelines, you can request the deletion of your game data at any time.</p>
+      <ul>
+        <li><strong>Local Data:</strong> To wipe local data, navigate to your Android device settings, select the App, and select "Clear Data" or uninstall the App.</li>
+        <li><strong>Cloud Data:</strong> To wipe data stored in Google Play Games, open the "Play Games" app on your device, navigate to Settings &gt; "Delete Play Games account &amp; data", and select this App to permanently purge your profile.</li>
+        <li><strong>Ad Privacy Settings (UMP):</strong> Users in applicable regions (EEA, UK, Switzerland, and applicable US states) can review, change, or withdraw their consent, or opt out of data sale or sharing at any time via the in-app "Ad Privacy Settings" option.</li>
+        <li><strong>Manual Deletion Request:</strong> If you cannot delete your data using the above methods or require assistance, please contact us at the email address below. We will handle your request promptly.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>6. Children's Privacy</h2>
+      <p>The App is not designed for or targeted at children under the age of 13. We do not knowingly collect personal data from children under 13. If we discover that a child under 13 has provided personal data without parental consent, we will take immediate steps to delete that data from our records.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>7. Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time to reflect changes in laws, regulations, or App updates. The updated policy becomes effective immediately upon publication on this page.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>8. Contact Information</h2>
+      <p>If you have any questions about this Privacy Policy, our data practices, or if you wish to request data deletion, please contact us at:</p>
+      <div class="contact-box">
+        <p><strong>Developer/Data Controller:</strong> Ryota Nakano</p>
+        <p><strong>Email Address:</strong> <a href="mailto:frog9.t9s@gmail.com">frog9.t9s@gmail.com</a></p>
+      </div>
+    </div>
+
+    <p class="last-updated">Last Updated: December 30, 2026</p>
+  </section>
+
+  <!-- ==================== 2. JAPANESE ==================== -->
+  <section id="content-ja" class="lang-content">
+    <p class="policy-subtitle">プライバシーポリシー</p>
+
+    <div class="policy-section">
       <h2>1. はじめに</h2>
       <p>本プライバシーポリシーは、個人開発者「Ryota Nakano」（以下「当開発者」）が提供するスマートフォン向けアプリケーション「NetBash: Idle Terminal」（以下「本アプリ」）における、ユーザー情報の取扱いについて定めるものです。</p>
       <p>当開発者は、ユーザーのプライバシー保護を極めて重要視しており、以下の方針に従って情報の適正な管理と保護に努めます。</p>
-    </section>
+    </div>
 
-    <section>
+    <div class="policy-section">
       <h2>2. 収集する情報とその利用目的</h2>
       <p>本アプリ自体は端末のGPS・位置情報権限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>）を要求せず、当開発者がユーザーの氏名、メールアドレス、電話番号、精密な位置情報などの個人情報を直接収集、保存、追跡、または送信することはありません。ただし、アプリの機能提供、利便性向上、および無料版の広告配信のために、以下のサードパーティ製SDKを通じて自動的にデータを取得・処理する場合があります。</p>
-      
+
       <ul>
         <li>
           <strong>広告配信（Google Mobile Ads SDK / Google AdMob）</strong>
@@ -184,9 +312,9 @@
           </ul>
         </li>
       </ul>
-    </section>
+    </div>
 
-    <section>
+    <div class="policy-section">
       <h2>3. 外部送信と第三者提供</h2>
       <p>本アプリが収集する情報は、上記のSDKプロバイダーであるGoogle LLCなどの第三者へ送信され、各社のプライバシーポリシーに基づいて管理されます。当開発者がこれらの情報を上記以外の第三者に販売または提供することはありません。</p>
       <p>各SDKプロバイダーのプライバシーポリシーは以下よりご確認ください。</p>
@@ -195,18 +323,18 @@
         <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google AdMob（広告）ポリシー</a></li>
         <li><a href="https://support.google.com/googleplay/android-developer/answer/9858738" target="_blank" rel="noopener">Google Play アプリの完全性と署名について</a></li>
       </ul>
-    </section>
+    </div>
 
-    <section>
+    <div class="policy-section">
       <h2>4. データの保存期間とセキュリティ</h2>
       <ul>
         <li>ユーザーのゲーム進行データは、ユーザーのデバイスのローカルストレージ（SharedPreferences）に保存されます。</li>
         <li>クラウドセーブデータは、Google Play Games Servicesの暗号化された安全なサーバーに保存されます。</li>
         <li>当開発者が独自のデータベース等にユーザーのゲームデータを直接保存・蓄積することはありません。</li>
       </ul>
-    </section>
+    </div>
 
-    <section>
+    <div class="policy-section">
       <h2>5. データの削除ポリシー（データ削除リクエスト）</h2>
       <p>Google Playストアのポリシーに基づき、ユーザーはご自身のゲームデータの削除をいつでも要求できます。</p>
       <ul>
@@ -215,143 +343,1135 @@
         <li><strong>広告プライバシー設定（UMP）:</strong> 対象地域（EEA・英国・スイスおよび該当する米国各州）のユーザーは、アプリ内の「広告プライバシー設定（Ad Privacy Settings）」オプションから、いつでも同意内容の確認・変更・撤回、およびデータ販売・共有のオプトアウトを行えます。</li>
         <li><strong>その他のお問い合わせ:</strong> 上記の方法で削除できない場合や、データの削除についてサポートが必要な場合は、下記の問い合わせ窓口（メール）宛にご連絡ください。申請に基づき、速やかに対応いたします。</li>
       </ul>
-    </section>
+    </div>
 
-    <section>
+    <div class="policy-section">
       <h2>6. 子供のプライバシー保護</h2>
       <p>本アプリは13歳未満のお子様を対象として設計されたものではなく、意図的に13歳未満の児童から個人情報を収集することはありません。万が一、13歳未満の児童が親権者の同意なしに情報を送信したことが判明した場合、直ちにサーバー等から該当データを削除する措置を講じます。</p>
-    </section>
+    </div>
 
-    <section>
+    <div class="policy-section">
       <h2>7. プライバシーポリシーの改定</h2>
       <p>当開発者は、法令の変更や本アプリのアップデート等に伴い、本プライバシーポリシーを随時改定することがあります。改定されたポリシーは、本ページに掲載された時点から有効となります。</p>
-    </section>
+    </div>
 
-    <section>
+    <div class="policy-section">
       <h2>8. お問い合わせ窓口</h2>
       <p>本プライバシーポリシー、およびユーザー情報の取扱いに関するご質問・データ削除依頼は、以下のメールアドレスまでご連絡ください。</p>
       <div class="contact-box">
         <p><strong>開発者/管理者:</strong> Ryota Nakano</p>
         <p><strong>連絡先メールアドレス:</strong> <a href="mailto:frog9.t9s@gmail.com">frog9.t9s@gmail.com</a></p>
       </div>
-    </section>
-  </div>
+    </div>
 
-  <!-- ==================== ENGLISH CONTENT ==================== -->
-  <div class="lang-en">
-    <section>
+    <p class="last-updated">最終更新日: 2026年12月30日</p>
+  </section>
+
+  <!-- ==================== 3. SIMPLIFIED CHINESE (zh-CN) ==================== -->
+  <section id="content-zh-CN" class="lang-content">
+    <p class="policy-subtitle">隐私政策</p>
+
+    <div class="policy-section">
+      <h2>1. 简介</h2>
+      <p>本隐私政策说明个人开发者“Ryota Nakano”（以下简称“我们”）如何处理智能手机应用程序“NetBash: Idle Terminal”（以下简称“本应用”）中的用户数据。</p>
+      <p>我们高度重视保护您的隐私，并按照本政策管理和保护用户信息。</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>2. 收集的信息及使用目的</h2>
+      <p>本应用本身不会请求设备的 GPS/位置权限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>），我们也不会直接收集、存储、跟踪或传输姓名、电子邮件地址、电话号码或精确位置信息等个人数据。但为了提供核心功能、处理购买交易以及在免费版本中展示广告，我们可能会通过以下第三方 SDK 自动处理非个人数据：</p>
+
+      <ul>
+        <li>
+          <strong>广告投放（Google Mobile Ads SDK / Google AdMob）</strong>
+          <ul>
+            <li><strong>处理的数据：</strong> 广告标识符（Google Advertising ID / AAID）、IP 地址及由此推算的大致位置信息（approximate location）、设备信息（设备型号、操作系统版本、运营商等）以及应用交互和诊断数据。</li>
+            <li><strong>使用目的：</strong> 用于投放广告（激励视频广告、横幅广告等）、提升广告的地理相关性、衡量广告效果、防止欺诈以及优化广告展示频率（防止重复过度展示广告）。</li>
+          </ul>
+        </li>
+        <li>
+          <strong>广告隐私与同意管理（Google User Messaging Platform / UMP）</strong>
+          <ul>
+            <li><strong>欧洲地区（EEA、英国和瑞士）：</strong> 欧洲经济区（EEA）、英国和瑞士的用户将看到同意提示，以便查看和管理有关 Google 及其广告合作伙伴进行个性化广告投放和数据处理的偏好设置。</li>
+            <li><strong>美国各州隐私法规：</strong> 在适用美国各州隐私法的地区（包括加利福尼亚州 CPRA/CCPA、德克萨斯州、弗吉尼亚州、科罗拉多州及其他具有类似州隐私法的司法管辖区），用户可选择退出个人信息的“出售”或“共享”以及定向广告。</li>
+            <li><strong>随时管理偏好：</strong> 适用地区的用户可随时通过应用内的<strong>“广告隐私设置（Ad Privacy Settings）”</strong>选项查看、更改或撤回同意，或选择退出数据出售或共享。</li>
+          </ul>
+        </li>
+        <li>
+          <strong>应用内购买（Google Play Billing SDK）</strong>
+          <ul>
+            <li><strong>处理的数据：</strong> 交易 ID、购买时间戳和购买状态（我们不会访问任何信用卡或账单详细信息）。</li>
+            <li><strong>使用目的：</strong> 用于验证和解锁应用内高级物品（例如 Hacker License）。</li>
+          </ul>
+        </li>
+        <li>
+          <strong>游戏进度与成就（Google Play Games Services SDK）</strong>
+          <ul>
+            <li><strong>处理的数据：</strong> 玩家账号 ID、已解锁成就 ID、排行榜分数以及加密的云存档二进制数据。</li>
+            <li><strong>使用目的：</strong> 用于在多台设备间同步游戏进度（云存档），以及显示成就和排行榜。</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>3. 数据传输与第三方共享</h2>
+      <p>上述 SDK 处理的数据将直接传输至各自的提供商（例如 Google LLC），并依据其隐私政策进行管理。我们不会向任何第三方出售或出租用户数据。</p>
+      <p>请参阅以下第三方隐私政策：</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私政策（Google Play 服务）</a></li>
+        <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google AdMob 政策</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/9858738" target="_blank" rel="noopener">Google Play 应用完整性与签名</a></li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>4. 数据保留与安全性</h2>
+      <ul>
+        <li>您的本地游戏进度安全地存储在您设备的本地存储空间（SharedPreferences）中。</li>
+        <li>您的云端进度加密存储在 Google Play Games Services 的安全云基础设施上。</li>
+        <li>我们不托管或维护任何外部数据库来存储或查看您的个人游戏进度。</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>5. 数据删除政策</h2>
+      <p>根据 Google Play 商店指南，您可以随时要求删除您的游戏数据。</p>
+      <ul>
+        <li><strong>本地数据：</strong> 如需清除本地数据，请前往 Android 设备设置，选择本应用，然后选择“清除数据”或卸载本应用。</li>
+        <li><strong>云端数据：</strong> 如需清除存储在 Google Play 游戏中的数据，请打开设备上的“Play 游戏”应用，前往设置 &gt;“删除 Play 游戏账号和数据”，然后选择本应用以永久清除您的资料。</li>
+        <li><strong>广告隐私设置（UMP）：</strong> 适用地区（EEA、英国、瑞士及适用美国各州）的用户可随时通过应用内的“广告隐私设置（Ad Privacy Settings）”选项查看、更改、撤回同意，或选择退出数据出售或共享。</li>
+        <li><strong>手动删除请求：</strong> 如果您无法通过上述方法删除数据或需要协助，请通过下方的电子邮件地址联系我们。我们将及时处理您的请求。</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>6. 儿童隐私</h2>
+      <p>本应用并非面向 13 岁以下儿童设计，也不会有意向 13 岁以下儿童收集个人数据。如果我们发现 13 岁以下儿童在未经家长同意的情况下提供了个人数据，我们将立即采取措施从记录中删除该数据。</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>7. 本政策的变更</h2>
+      <p>我们可能会不时更新本隐私政策，以反映法律法规或应用更新的变化。更新后的政策在本页面发布后立即生效。</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>8. 联系方式</h2>
+      <p>如果您对本隐私政策或我们的数据处理方式有任何疑问，或者希望请求删除数据，请通过以下方式联系我们：</p>
+      <div class="contact-box">
+        <p><strong>开发者/数据控制者：</strong> Ryota Nakano</p>
+        <p><strong>电子邮箱：</strong> <a href="mailto:frog9.t9s@gmail.com">frog9.t9s@gmail.com</a></p>
+      </div>
+    </div>
+
+    <p class="last-updated">最后更新日期：2026年12月30日</p>
+  </section>
+
+  <!-- ==================== 4. TRADITIONAL CHINESE (zh-TW) ==================== -->
+  <section id="content-zh-TW" class="lang-content">
+    <p class="policy-subtitle">隱私權政策</p>
+
+    <div class="policy-section">
+      <h2>1. 簡介</h2>
+      <p>本隱私權政策說明個人開發者「Ryota Nakano」（以下簡稱「我們」）如何處理智慧型手機應用程式「NetBash: Idle Terminal」（以下簡稱「本應用程式」）中的使用者資料。</p>
+      <p>我們高度重視保護您的隱私權，並依照本政策管理及保護使用者資訊。</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>2. 收集的資訊與使用目的</h2>
+      <p>本應用程式本身不會要求裝置的 GPS／位置權限（<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>），我們也不會直接收集、儲存、追蹤或傳輸姓名、電子郵件地址、電話號碼或精確位置資訊等個人資料。然而，為了提供核心功能、處理購買交易以及在免費版中顯示廣告，我們可能會透過下列第三方 SDK 自動處理非個人資料：</p>
+
+      <ul>
+        <li>
+          <strong>廣告放送（Google Mobile Ads SDK / Google AdMob）</strong>
+          <ul>
+            <li><strong>處理的資料：</strong> 廣告識別碼（Google Advertising ID / AAID）、IP 位址及據此推估的大約位置資訊（approximate location）、裝置資訊（裝置型號、作業系統版本、電信業者等），以及應用程式互動與診斷資料。</li>
+            <li><strong>使用目的：</strong> 用於放送廣告（獎勵式廣告、橫幅廣告等）、提升廣告的地理相關性、衡量廣告成效、防止詐欺，以及最佳化廣告顯示頻率（防止重複過度顯示廣告）。</li>
+          </ul>
+        </li>
+        <li>
+          <strong>廣告隱私與同意管理（Google User Messaging Platform / UMP）</strong>
+          <ul>
+            <li><strong>歐洲地區（EEA、英國與瑞士）：</strong> 歐洲經濟區（EEA）、英國及瑞士的使用者將會看到同意提示，以檢視並管理 Google 及其廣告合作夥伴進行個人化廣告放送與資料處理的偏好設定。</li>
+            <li><strong>美國各州隱私法規：</strong> 在適用美國各州隱私法規的地區（包含加州 CPRA/CCPA、德州、維吉尼亞州、科羅拉多州及其他具有類似州隱私法的司法管轄區），使用者將獲得選擇退出個人資訊「販售」或「分享」以及目標式廣告的選項。</li>
+            <li><strong>隨時管理偏好設定：</strong> 適用地區的使用者可隨時透過應用程式內的<strong>「廣告隱私設定（Ad Privacy Settings）」</strong>選項，檢視、變更或撤回同意，或選擇退出資料販售或分享。</li>
+          </ul>
+        </li>
+        <li>
+          <strong>應用程式內購買（Google Play Billing SDK）</strong>
+          <ul>
+            <li><strong>處理的資料：</strong> 交易 ID、購買時間戳記與購買狀態（我們不會存取任何信用卡或帳單詳細資訊）。</li>
+            <li><strong>使用目的：</strong> 用於驗證及解鎖應用程式內進階項目（例如 Hacker License）。</li>
+          </ul>
+        </li>
+        <li>
+          <strong>遊戲進度與成就（Google Play Games Services SDK）</strong>
+          <ul>
+            <li><strong>處理的資料：</strong> 玩家帳戶 ID、已解鎖成就 ID、排行榜分數以及加密的雲端存檔二進位資料。</li>
+            <li><strong>使用目的：</strong> 用於跨多台裝置同步遊戲進度（雲端存檔），以及顯示成就與排行榜。</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>3. 資料傳輸與第三方分享</h2>
+      <p>上述 SDK 所處理的資料將直接傳輸至各自的服務供應商（例如 Google LLC），並受其隱私權政策規範。我們不會將任何使用者資料販售或出租給第三方。</p>
+      <p>請參閱以下第三方隱私權政策：</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私權政策（Google Play 服務）</a></li>
+        <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google AdMob 政策</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/9858738" target="_blank" rel="noopener">Google Play 應用程式完整性與簽署</a></li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>4. 資料保留與安全性</h2>
+      <ul>
+        <li>您的本機遊戲進度會安全地儲存在您裝置的本機儲存空間（SharedPreferences）中。</li>
+        <li>您的雲端進度會以加密形式儲存在 Google Play Games Services 的安全雲端基礎架構上。</li>
+        <li>我們不會架設或維護任何外部資料庫來儲存或檢視您的個人遊戲進度。</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>5. 資料刪除政策</h2>
+      <p>依據 Google Play 商店規範，您可隨時要求刪除您的遊戲資料。</p>
+      <ul>
+        <li><strong>本機資料：</strong> 若要清除本機資料，請前往 Android 裝置設定，選擇本應用程式，並選取「清除資料」或解除安裝本應用程式。</li>
+        <li><strong>雲端資料：</strong> 若要清除儲存在 Google Play 遊戲中的資料，請開啟裝置上的「Play 遊戲」應用程式，前往設定 &gt;「刪除 Play 遊戲帳戶和資料」，然後選擇本應用程式以永久清除您的個人檔案。</li>
+        <li><strong>廣告隱私設定（UMP）：</strong> 適用地區（EEA、英國、瑞士及適用美國各州）的使用者可隨時透過應用程式內的「廣告隱私設定（Ad Privacy Settings）」選項檢視、變更或撤回同意，或選擇退出資料販售或分享。</li>
+        <li><strong>手動刪除請求：</strong> 若您無法透過上述方法刪除資料或需要協助，請透過下方的電子郵件地址與我們聯繫。我們將盡速處理您的請求。</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>6. 兒童隱私權</h2>
+      <p>本應用程式並非為 13 歲以下兒童設計或以之為目標對象，我們不會故意收集 13 歲以下兒童的個人資料。若我們發現 13 歲以下兒童在未經家長同意的情況下提供了個人資料，我們將立即採取步驟從記錄中刪除該資料。</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>7. 本政策之變更</h2>
+      <p>我們可能會不時更新本隱私權政策，以反映法律、法規或應用程式更新之變動。更新後的政策將於本頁面發布後立即生效。</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>8. 聯絡資訊</h2>
+      <p>如果您對本隱私權政策、我們的資料處理方式有任何疑問，或希望請求刪除資料，請透過以下方式聯繫我們：</p>
+      <div class="contact-box">
+        <p><strong>開發者／資料控制者：</strong> Ryota Nakano</p>
+        <p><strong>電子郵件地址：</strong> <a href="mailto:frog9.t9s@gmail.com">frog9.t9s@gmail.com</a></p>
+      </div>
+    </div>
+
+    <p class="last-updated">最後更新日期：2026年12月30日</p>
+  </section>
+
+  <!-- ==================== 5. KOREAN (ko) ==================== -->
+  <section id="content-ko" class="lang-content">
+    <p class="policy-subtitle">개인정보 처리방침</p>
+
+    <div class="policy-section">
+      <h2>1. 소개</h2>
+      <p>본 개인정보 처리방침은 개인 개발자 "Ryota Nakano"(이하 "당사")가 제공하는 스마트폰 애플리케이션 "NetBash: Idle Terminal"(이하 "본 앱")에서의 사용자 데이터 처리 방법을 설명합니다.</p>
+      <p>당사는 사용자의 개인정보 보호를 매우 중요하게 생각하며, 본 방침에 따라 사용자 정보를 안전하게 관리 및 보호하기 위해 최선을 다하고 있습니다.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>2. 수집하는 정보 및 이용 목적</h2>
+      <p>본 앱 자체는 기기의 GPS/위치 권한(<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>)을 요청하지 않으며, 당사는 이름, 이메일 주소, 전화번호, 정밀한 위치 정보와 같은 개인 데이터를 직접 수집, 저장, 추적 또는 전송하지 않습니다. 다만 핵심 기능 제공, 구매 처리 및 무료 버전에서의 광고 표시를 위해 다음 제3자 SDK를 통해 비개인 데이터를 자동으로 처리할 수 있습니다.</p>
+
+      <ul>
+        <li>
+          <strong>광고 게재(Google Mobile Ads SDK / Google AdMob)</strong>
+          <ul>
+            <li><strong>처리되는 데이터:</strong> 광고 식별자(Google Advertising ID / AAID), IP 주소 및 이를 통해 파생된 대략적인 위치 정보(approximate location), 기기 정보(기기 모델, OS 버전, 통신사 등), 앱 상호작용 및 진단 데이터.</li>
+            <li><strong>이용 목적:</strong> 광고(보상형 광고, 배너 등) 게재, 광고의 지역적 관련성 개선, 광고 성과 측정, 부정 행위 방지 및 광고 빈도 최적화(중복 광고 과다 노출 방지).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>광고 개인정보 보호 및 동의 관리(Google User Messaging Platform / UMP)</strong>
+          <ul>
+            <li><strong>유럽(EEA, 영국 및 스위스):</strong> 유럽경제지역(EEA), 영국 및 스위스의 사용자에게는 Google 및 광고 파트너의 맞춤형 광고 게재와 데이터 처리에 대한 기본 설정을 검토하고 관리할 수 있는 동의 프롬프트가 표시됩니다.</li>
+            <li><strong>미국 주별 개인정보 보호 규정:</strong> 해당 미국 주 개인정보 보호법(CPRA/CCPA에 따른 캘리포니아, 텍사스, 버지니아, 콜로라도 및 유사한 주 개인정보 보호법이 있는 기타 관할권 포함)이 적용되는 지역의 사용자에게는 개인정보의 '판매' 또는 '공유' 및 맞춤형 광고를 거부(옵트아웃)할 수 있는 옵션이 제공됩니다.</li>
+            <li><strong>언제든지 기본 설정 관리:</strong> 해당 지역의 사용자는 앱 내 <strong>"광고 개인정보 설정(Ad Privacy Settings)"</strong> 옵션을 통해 언제든지 동의를 검토, 변경 또는 철회하거나 데이터 판매 또는 공유를 거부할 수 있습니다.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>인앱 구매(Google Play Billing SDK)</strong>
+          <ul>
+            <li><strong>처리되는 데이터:</strong> 거래 ID, 구매 타임스탬프 및 구매 상태(신용카드 또는 청구 세부 정보에는 당사가 접근하지 않습니다).</li>
+            <li><strong>이용 목적:</strong> 인앱 프리미엄 아이템(예: Hacker License)을 확인하고 잠금 해제하기 위함.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>게임 진행 상황 및 업적(Google Play Games Services SDK)</strong>
+          <ul>
+            <li><strong>처리되는 데이터:</strong> 플레이어 계정 ID, 잠금 해제된 업적 ID, 리더보드 점수 및 암호화된 클라우드 저장 바이너리.</li>
+            <li><strong>이용 목적:</strong> 여러 기기 간 게임 진행 상황 동기화(클라우드 저장) 및 업적과 리더보드 표시.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>3. 데이터 전송 및 제3자 제공</h2>
+      <p>위에 나열된 SDK에 의해 처리되는 데이터는 각 제공업체(예: Google LLC)로 직접 전송되며 해당 업체의 개인정보 처리방침에 따라 관리됩니다. 당사는 사용자 데이터를 제3자에게 판매하거나 임대하지 않습니다.</p>
+      <p>아래 제3자 개인정보 처리방침을 참조하시기 바랍니다:</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보 처리방침(Google Play 서비스)</a></li>
+        <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google AdMob 정책</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/9858738" target="_blank" rel="noopener">Google Play 앱 무결성 및 서명</a></li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>4. 데이터 보유 및 보안</h2>
+      <ul>
+        <li>로컬 게임 진행 상황은 기기의 로컬 저장소(SharedPreferences)에 안전하게 저장됩니다.</li>
+        <li>클라우드 진행 상황은 Google Play Games Services의 안전한 클라우드 인프라에 암호화되어 저장됩니다.</li>
+        <li>당사는 사용자의 개인 게임 진행 상황을 저장하거나 확인하기 위한 외부 데이터베이스를 호스팅하거나 유지 관리하지 않습니다.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>5. 데이터 삭제 정책</h2>
+      <p>Google Play 스토어 가이드라인에 따라 사용자는 언제든지 게임 데이터의 삭제를 요청할 수 있습니다.</p>
+      <ul>
+        <li><strong>로컬 데이터:</strong> 로컬 데이터를 삭제하려면 Android 기기 설정으로 이동하여 본 앱을 선택한 후 "데이터 지우기"를 선택하거나 앱을 제거하세요.</li>
+        <li><strong>클라우드 데이터:</strong> Google Play 게임에 저장된 데이터를 삭제하려면 기기에서 "Play 게임" 앱을 열고 설정 &gt; "Play 게임 계정 및 데이터 삭제"로 이동하여 본 앱을 선택하면 프로필이 영구적으로 삭제됩니다.</li>
+        <li><strong>광고 개인정보 설정(UMP):</strong> 해당 지역(EEA, 영국, 스위스 및 해당 미국 주)의 사용자는 앱 내 "광고 개인정보 설정(Ad Privacy Settings)" 옵션을 통해 언제든지 동의를 검토, 변경 또는 철회하거나 데이터 판매 또는 공유를 거부할 수 있습니다.</li>
+        <li><strong>수동 삭제 요청:</strong> 위 방법으로 데이터를 삭제할 수 없거나 지원이 필요한 경우 아래 이메일 주소로 문의해 주세요. 요청을 신속하게 처리해 드리겠습니다.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>6. 아동의 개인정보 보호</h2>
+      <p>본 앱은 만 13세 미만 아동을 대상으로 설계되거나 제공되지 않습니다. 당사는 고의로 만 13세 미만 아동으로부터 개인 데이터를 수집하지 않습니다. 만 13세 미만 아동이 부모의 동의 없이 개인 데이터를 제공한 사실을 발견하면 즉시 당사 기록에서 해당 데이터를 삭제하는 조치를 취할 것입니다.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>7. 본 방침의 변경</h2>
+      <p>당사는 법률, 규정 또는 앱 업데이트의 변경 사항을 반영하기 위해 수시로 본 개인정보 처리방침을 업데이트할 수 있습니다. 업데이트된 방침은 본 페이지에 게시되는 즉시 효력이 발생합니다.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>8. 문의처</h2>
+      <p>본 개인정보 처리방침, 당사의 데이터 처리 관행에 대해 질문이 있거나 데이터 삭제를 요청하려면 아래 연락처로 문의해 주세요:</p>
+      <div class="contact-box">
+        <p><strong>개발자/개인정보 관리자:</strong> Ryota Nakano</p>
+        <p><strong>이메일 주소:</strong> <a href="mailto:frog9.t9s@gmail.com">frog9.t9s@gmail.com</a></p>
+      </div>
+    </div>
+
+    <p class="last-updated">최종 업데이트: 2026년 12월 30일</p>
+  </section>
+
+  <!-- ==================== 6. SPANISH (es) ==================== -->
+  <section id="content-es" class="lang-content">
+    <p class="policy-subtitle">Política de Privacidad</p>
+
+    <div class="policy-section">
+      <h2>1. Introducción</h2>
+      <p>Esta Política de Privacidad describe cómo el desarrollador independiente "Ryota Nakano" ("nosotros" o "nuestro") trata los datos de los usuarios en la aplicación móvil "NetBash: Idle Terminal" ("la Aplicación").</p>
+      <p>Estamos firmemente comprometidos con la protección de su privacidad y gestionamos y protegemos la información de los usuarios de acuerdo con esta política.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>2. Información recopilada y finalidad de uso</h2>
+      <p>La Aplicación en sí NO solicita permisos de GPS/ubicación del dispositivo (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), y no recopilamos, almacenamos, rastreamos ni transmitimos directamente datos personales como nombres, direcciones de correo electrónico, números de teléfono o información de ubicación precisa. Sin embargo, para proporcionar funciones principales, procesar compras y mostrar anuncios en la versión gratuita, podemos procesar automáticamente datos no personales mediante los siguientes SDK de terceros:</p>
+
+      <ul>
+        <li>
+          <strong>Publicidad (Google Mobile Ads SDK / Google AdMob)</strong>
+          <ul>
+            <li><strong>Datos procesados:</strong> Identificadores publicitarios (Google Advertising ID / AAID), direcciones IP y ubicación aproximada derivada de las mismas, información del dispositivo (modelo del dispositivo, versión del sistema operativo, operador, etc.) y datos de interacción y diagnóstico de la aplicación.</li>
+            <li><strong>Finalidad:</strong> Mostrar anuncios (anuncios recompensados, banners, etc.), mejorar la relevancia geográfica de los anuncios, medir el rendimiento publicitario, prevenir fraudes y optimizar la frecuencia de los anuncios (evitar la entrega duplicada excesiva de anuncios).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Privacidad de anuncios y gestión del consentimiento (Google User Messaging Platform / UMP)</strong>
+          <ul>
+            <li><strong>Europa (EEE, Reino Unido y Suiza):</strong> A los usuarios del Espacio Económico Europeo (EEE), el Reino Unido y Suiza se les presenta un aviso de consentimiento para revisar y gestionar sus preferencias sobre publicidad personalizada y tratamiento de datos por parte de Google y sus socios publicitarios.</li>
+            <li><strong>Normativas de privacidad estatales de EE. UU.:</strong> A los usuarios de los estados aplicables de EE. UU. (incluidos California bajo CPRA/CCPA, Texas, Virginia, Colorado y otras jurisdicciones con leyes estatales de privacidad similares) se les ofrecen opciones para excluirse (opt-out) de la venta o el intercambio de información personal y de la publicidad dirigida.</li>
+            <li><strong>Gestión de preferencias en cualquier momento:</strong> Los usuarios de las regiones aplicables pueden revisar, cambiar o retirar su consentimiento, u optar por excluirse de la venta o el intercambio de datos en cualquier momento mediante la opción integrada <strong>"Configuración de privacidad de anuncios (Ad Privacy Settings)"</strong>.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Compras dentro de la aplicación (Google Play Billing SDK)</strong>
+          <ul>
+            <li><strong>Datos procesados:</strong> ID de transacción, marca de tiempo de compra y estado de compra (no tenemos acceso a ningún detalle de tarjeta de crédito ni de facturación).</li>
+            <li><strong>Finalidad:</strong> Verificar y desbloquear artículos prémium dentro de la aplicación (como la Licencia Hacker).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Progreso del juego y logros (Google Play Games Services SDK)</strong>
+          <ul>
+            <li><strong>Datos procesados:</strong> ID de cuenta de jugador, ID de logros desbloqueados, puntuaciones en marcadores y archivo binario cifrado guardado en la nube.</li>
+            <li><strong>Finalidad:</strong> Sincronizar el progreso del juego entre varios dispositivos (guardado en la nube) y mostrar logros y marcadores.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>3. Transferencia de datos y divulgación a terceros</h2>
+      <p>Los datos procesados por los SDK indicados anteriormente se transmiten directamente a sus respectivos proveedores (p. ej., Google LLC) y se gestionan conforme a sus propias políticas de privacidad. No vendemos ni alquilamos ningún dato de los usuarios a terceros.</p>
+      <p>Consulte las políticas de privacidad de terceros a continuación:</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google (Servicios de Google Play)</a></li>
+        <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Política de Google AdMob</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/9858738" target="_blank" rel="noopener">Integridad y firma de aplicaciones de Google Play</a></li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>4. Conservación y seguridad de los datos</h2>
+      <ul>
+        <li>Su progreso local en el juego se almacena de forma segura en el almacenamiento local de su dispositivo (SharedPreferences).</li>
+        <li>Su progreso en la nube se almacena cifrado en la infraestructura segura en la nube de Google Play Games Services.</li>
+        <li>No alojamos ni mantenemos ninguna base de datos externa para almacenar o inspeccionar su progreso personal en el juego.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>5. Política de eliminación de datos</h2>
+      <p>En cumplimiento de las directrices de Google Play Store, usted puede solicitar la eliminación de sus datos del juego en cualquier momento.</p>
+      <ul>
+        <li><strong>Datos locales:</strong> Para borrar los datos locales, vaya a los ajustes de su dispositivo Android, seleccione la Aplicación y elija "Borrar datos" o desinstale la Aplicación.</li>
+        <li><strong>Datos en la nube:</strong> Para borrar los datos almacenados en Google Play Juegos, abra la aplicación "Play Juegos" en su dispositivo, vaya a Ajustes &gt; "Eliminar perfil y datos de Play Juegos" y seleccione esta Aplicación para eliminar permanentemente su perfil.</li>
+        <li><strong>Configuración de privacidad de anuncios (UMP):</strong> Los usuarios de las regiones aplicables (EEE, Reino Unido, Suiza y estados aplicables de EE. UU.) pueden revisar, cambiar o retirar su consentimiento, u optar por excluirse de la venta o el intercambio de datos en cualquier momento mediante la opción integrada "Ad Privacy Settings".</li>
+        <li><strong>Solicitud de eliminación manual:</strong> Si no puede eliminar sus datos mediante los métodos anteriores o necesita asistencia, contáctenos en la dirección de correo electrónico indicada abajo. Atenderemos su solicitud con prontitud.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>6. Privacidad infantil</h2>
+      <p>La Aplicación no está diseñada ni dirigida a menores de 13 años. No recopilamos conscientemente datos personales de niños menores de 13 años. Si descubrimos que un menor de 13 años ha proporcionado datos personales sin el consentimiento parental, tomaremos medidas inmediatas para eliminar esos datos de nuestros registros.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>7. Cambios en esta política</h2>
+      <p>Podemos actualizar esta Política de Privacidad periódicamente para reflejar cambios en las leyes, normativas o actualizaciones de la Aplicación. La política actualizada entrará en vigor inmediatamente tras su publicación en esta página.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>8. Información de contacto</h2>
+      <p>Si tiene alguna pregunta sobre esta Política de Privacidad, nuestras prácticas de datos o desea solicitar la eliminación de datos, contáctenos en:</p>
+      <div class="contact-box">
+        <p><strong>Desarrollador/Responsable de los datos:</strong> Ryota Nakano</p>
+        <p><strong>Correo electrónico:</strong> <a href="mailto:frog9.t9s@gmail.com">frog9.t9s@gmail.com</a></p>
+      </div>
+    </div>
+
+    <p class="last-updated">Última actualización: 30 de diciembre de 2026</p>
+  </section>
+
+  <!-- ==================== 7. PORTUGUESE (pt) ==================== -->
+  <section id="content-pt" class="lang-content">
+    <p class="policy-subtitle">Política de Privacidade</p>
+
+    <div class="policy-section">
+      <h2>1. Introdução</h2>
+      <p>Esta Política de Privacidade descreve como o desenvolvedor independente "Ryota Nakano" ("nós" ou "nosso") trata os dados dos usuários no aplicativo para smartphone "NetBash: Idle Terminal" ("o Aplicativo").</p>
+      <p>Estamos altamente comprometidos em proteger a sua privacidade e gerenciamos e protegemos as informações dos usuários em conformidade com esta política.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>2. Informações coletadas e finalidade de uso</h2>
+      <p>O Aplicativo em si NÃO solicita permissões de GPS/localização do dispositivo (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), e não coletamos, armazenamos, rastreamos ou transmitimos diretamente dados pessoais como nomes, endereços de e-mail, números de telefone ou informações de localização precisa. No entanto, para fornecer recursos principais, processar compras e exibir anúncios na versão gratuita, podemos processar automaticamente dados não pessoais por meio dos seguintes SDKs de terceiros:</p>
+
+      <ul>
+        <li>
+          <strong>Publicidade (Google Mobile Ads SDK / Google AdMob)</strong>
+          <ul>
+            <li><strong>Dados processados:</strong> Identificadores de publicidade (Google Advertising ID / AAID), endereços IP e localização aproximada derivada deles, informações do dispositivo (modelo do aparelho, versão do sistema operacional, operadora etc.) e dados de interação e diagnóstico do aplicativo.</li>
+            <li><strong>Finalidade:</strong> Exibir anúncios (anúncios premiados, banners etc.), melhorar a relevância geográfica dos anúncios, medir o desempenho publicitário, prevenir fraudes e otimizar a frequência dos anúncios (evitar exibição duplicada excessiva).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Privacidade de anúncios e gerenciamento de consentimento (Google User Messaging Platform / UMP)</strong>
+          <ul>
+            <li><strong>Europa (EEE, Reino Unido e Suíça):</strong> Usuários no Espaço Econômico Europeu (EEE), no Reino Unido e na Suíça recebem uma solicitação de consentimento para revisar e gerenciar suas preferências quanto à publicidade personalizada e ao processamento de dados pelo Google e seus parceiros de publicidade.</li>
+            <li><strong>Regulamentações estaduais de privacidade dos EUA:</strong> Usuários em estados aplicáveis dos EUA (incluindo Califórnia sob CPRA/CCPA, Texas, Virgínia, Colorado e outras jurisdições com leis estaduais de privacidade semelhantes) têm opções para desativar (opt-out) a venda ou o compartilhamento de informações pessoais e a publicidade direcionada.</li>
+            <li><strong>Gerenciamento de preferências a qualquer momento:</strong> Usuários nas regiões aplicáveis podem revisar, alterar ou retirar seu consentimento, ou optar por sair da venda ou compartilhamento de dados a qualquer momento pela opção no aplicativo <strong>"Configurações de privacidade de anúncios (Ad Privacy Settings)"</strong>.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Compras no aplicativo (Google Play Billing SDK)</strong>
+          <ul>
+            <li><strong>Dados processados:</strong> IDs de transação, carimbo de data/hora da compra e status da compra (nenhum detalhe de cartão de crédito ou cobrança é acessado por nós).</li>
+            <li><strong>Finalidade:</strong> Verificar e desbloquear itens premium no aplicativo (como a Licença Hacker).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Progresso do jogo e conquistas (Google Play Games Services SDK)</strong>
+          <ul>
+            <li><strong>Dados processados:</strong> ID da conta do jogador, IDs de conquistas desbloqueadas, pontuações em placares e binário criptografado salvo na nuvem.</li>
+            <li><strong>Finalidade:</strong> Sincronizar o progresso do jogo em vários dispositivos (Salvamento na Nuvem) e exibir conquistas e placares.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>3. Transferência de dados e compartilhamento com terceiros</h2>
+      <p>Os dados processados pelos SDKs listados acima são transmitidos diretamente aos seus respectivos provedores (por exemplo, Google LLC) e gerenciados de acordo com suas próprias políticas de privacidade. Não vendemos nem alugamos quaisquer dados de usuários a terceiros.</p>
+      <p>Consulte as políticas de privacidade de terceiros abaixo:</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google (Google Play Services)</a></li>
+        <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Política do Google AdMob</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/9858738" target="_blank" rel="noopener">Integridade e assinatura de apps do Google Play</a></li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>4. Retenção de dados e segurança</h2>
+      <ul>
+        <li>Seu progresso local no jogo é armazenado com segurança no armazenamento local do seu dispositivo (SharedPreferences).</li>
+        <li>Seu progresso na nuvem é armazenado criptografado na infraestrutura segura em nuvem do Google Play Games Services.</li>
+        <li>Não hospedamos nem mantemos nenhum banco de dados externo para armazenar ou inspecionar seu progresso pessoal no jogo.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>5. Política de exclusão de dados</h2>
+      <p>Em conformidade com as diretrizes da Google Play Store, você pode solicitar a exclusão dos seus dados de jogo a qualquer momento.</p>
+      <ul>
+        <li><strong>Dados locais:</strong> Para apagar os dados locais, acesse as configurações do seu dispositivo Android, selecione o Aplicativo e toque em "Limpar dados" ou desinstale o Aplicativo.</li>
+        <li><strong>Dados na nuvem:</strong> Para apagar dados armazenados no Google Play Games, abra o aplicativo "Play Games" no seu dispositivo, acesse Configurações &gt; "Excluir conta e dados do Play Games" e selecione este Aplicativo para limpar permanentemente seu perfil.</li>
+        <li><strong>Configurações de privacidade de anúncios (UMP):</strong> Usuários em regiões aplicáveis (EEE, Reino Unido, Suíça e estados aplicáveis dos EUA) podem revisar, alterar ou retirar seu consentimento, ou optar por sair da venda ou compartilhamento de dados a qualquer momento pela opção no aplicativo "Ad Privacy Settings".</li>
+        <li><strong>Solicitação de exclusão manual:</strong> Caso não consiga excluir seus dados pelos métodos acima ou precise de assistência, entre em contato conosco pelo e-mail abaixo. Atenderemos à sua solicitação prontamente.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>6. Privacidade infantil</h2>
+      <p>O Aplicativo não foi projetado nem direcionado para crianças menores de 13 anos. Não coletamos intencionalmente dados pessoais de crianças menores de 13 anos. Se descobrirmos que uma criança menor de 13 anos forneceu dados pessoais sem o consentimento dos pais, tomaremos medidas imediatas para excluir esses dados de nossos registros.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>7. Alterações nesta política</h2>
+      <p>Podemos atualizar esta Política de Privacidade periodicamente para refletir mudanças em leis, regulamentos ou atualizações do Aplicativo. A política atualizada entra em vigor imediatamente após sua publicação nesta página.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>8. Informações de contato</h2>
+      <p>Se você tiver alguma dúvida sobre esta Política de Privacidade, nossas práticas de dados ou desejar solicitar a exclusão de dados, entre em contato conosco em:</p>
+      <div class="contact-box">
+        <p><strong>Desenvolvedor/Controlador de dados:</strong> Ryota Nakano</p>
+        <p><strong>Endereço de e-mail:</strong> <a href="mailto:frog9.t9s@gmail.com">frog9.t9s@gmail.com</a></p>
+      </div>
+    </div>
+
+    <p class="last-updated">Última atualização: 30 de dezembro de 2026</p>
+  </section>
+
+  <!-- ==================== 8. FRENCH (fr) ==================== -->
+  <section id="content-fr" class="lang-content">
+    <p class="policy-subtitle">Politique de confidentialité</p>
+
+    <div class="policy-section">
       <h2>1. Introduction</h2>
-      <p>This Privacy Policy outlines how individual developer "Ryota Nakano" ("we," "our," or "us") handles user data in the smartphone application "NetBash: Idle Terminal" ("the App").</p>
-      <p>We are highly committed to protecting your privacy, and we manage and protect user information in accordance with this policy.</p>
-    </section>
+      <p>La présente Politique de confidentialité décrit la manière dont le développeur indépendant « Ryota Nakano » (« nous », « notre ») traite les données des utilisateurs dans l'application mobile « NetBash: Idle Terminal » (« l'Application »).</p>
+      <p>Nous sommes fermement attachés à la protection de votre vie privée, et nous gérons et protégeons les informations des utilisateurs conformément à cette politique.</p>
+    </div>
 
-    <section>
-      <h2>2. Information Collected and Purpose of Use</h2>
-      <p>The App itself does NOT request device GPS/location permissions (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), and we do not directly collect, store, track, or transmit personal data such as names, email addresses, phone numbers, or precise location information. However, to provide core features, process purchases, and display advertisements in the free version, we may automatically process non-personal data through the following third-party SDKs:</p>
-      
+    <div class="policy-section">
+      <h2>2. Informations collectées et finalité d'utilisation</h2>
+      <p>L'Application elle-même ne demande AUCUNE autorisation GPS/de localisation de l'appareil (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), et nous ne collectons, ne stockons, ne suivons ni ne transmettons directement de données personnelles telles que les noms, adresses e-mail, numéros de téléphone ou informations de localisation précise. Toutefois, afin de fournir les fonctionnalités principales, de traiter les achats et d'afficher des publicités dans la version gratuite, nous pouvons traiter automatiquement des données non personnelles via les SDK tiers suivants :</p>
+
       <ul>
         <li>
-          <strong>Advertising (Google Mobile Ads SDK / Google AdMob)</strong>
+          <strong>Publicité (Google Mobile Ads SDK / Google AdMob)</strong>
           <ul>
-            <li><strong>Data Processed:</strong> Advertising identifiers (Google Advertising ID / AAID), IP addresses and approximate location derived therefrom, device information (device model, OS version, carrier, etc.), and app interaction/diagnostic data.</li>
-            <li><strong>Purpose:</strong> To deliver advertisements (rewarded ads, banners, etc.), improve the geographical relevance of ads, measure ad performance, prevent fraud, and optimize ad frequency (prevent duplicate ad delivery).</li>
+            <li><strong>Données traitées :</strong> Identifiants publicitaires (Google Advertising ID / AAID), adresses IP et localisation approximative qui en découle, informations sur l'appareil (modèle, version du système d'exploitation, opérateur, etc.) ainsi que données d'interaction et de diagnostic de l'application.</li>
+            <li><strong>Finalité :</strong> Diffuser des publicités (annonces avec récompense, bannières, etc.), améliorer la pertinence géographique des annonces, mesurer les performances publicitaires, prévenir la fraude et optimiser la fréquence d'affichage (éviter les affichages en double excessifs).</li>
           </ul>
         </li>
         <li>
-          <strong>Ad Privacy &amp; Consent Management (Google User Messaging Platform / UMP)</strong>
+          <strong>Confidentialité des annonces et gestion du consentement (Google User Messaging Platform / UMP)</strong>
           <ul>
-            <li><strong>Europe (EEA, UK, and Switzerland):</strong> Users in the European Economic Area (EEA), the United Kingdom, and Switzerland are presented with a consent prompt to review and manage their preferences for personalized advertising and data processing by Google and its advertising partners.</li>
-            <li><strong>US State Privacy Regulations:</strong> Users in applicable US states (including California under CPRA/CCPA, Texas, Virginia, Colorado, and other jurisdictions with similar state privacy laws) are provided with options to opt out of the sale or sharing of personal information and targeted advertising.</li>
-            <li><strong>Managing Preferences Anytime:</strong> Users in applicable regions can review, change, or withdraw their consent, or opt out of data sale or sharing at any time via the in-app <strong>"Ad Privacy Settings"</strong> option.</li>
+            <li><strong>Europe (EEE, Royaume-Uni et Suisse) :</strong> Les utilisateurs situés dans l'Espace économique européen (EEE), au Royaume-Uni et en Suisse reçoivent une demande de consentement leur permettant d'examiner et de gérer leurs préférences concernant la publicité personnalisée et le traitement des données par Google et ses partenaires publicitaires.</li>
+            <li><strong>Réglementations des États américains sur la vie privée :</strong> Les utilisateurs des États américains concernés (notamment la Californie en vertu du CPRA/CCPA, le Texas, la Virginie, le Colorado et d'autres juridictions dotées de lois similaires) disposent d'options pour refuser la vente ou le partage de leurs informations personnelles ainsi que la publicité ciblée.</li>
+            <li><strong>Gestion des préférences à tout moment :</strong> Les utilisateurs des régions concernées peuvent examiner, modifier ou retirer leur consentement, ou refuser la vente ou le partage de données à tout moment via l'option intégrée <strong>« Paramètres de confidentialité des annonces (Ad Privacy Settings) »</strong>.</li>
           </ul>
         </li>
         <li>
-          <strong>In-App Purchases (Google Play Billing SDK)</strong>
+          <strong>Achats intégrés (Google Play Billing SDK)</strong>
           <ul>
-            <li><strong>Data Processed:</strong> Transaction IDs, purchase timestamp, and purchase status (no credit card or billing details are accessed by us).</li>
-            <li><strong>Purpose:</strong> To verify and unlock in-app premium items (such as the Hacker License).</li>
+            <li><strong>Données traitées :</strong> Identifiants de transaction, horodatage de l'achat et statut de l'achat (nous n'avons accès à aucun détail de carte bancaire ou de facturation).</li>
+            <li><strong>Finalité :</strong> Vérifier et débloquer les éléments premium intégrés à l'application (tels que la Licence Hacker).</li>
           </ul>
         </li>
         <li>
-          <strong>Game Progress & Achievements (Google Play Games Services SDK)</strong>
+          <strong>Progression du jeu et succès (Google Play Games Services SDK)</strong>
           <ul>
-            <li><strong>Data Processed:</strong> Player account ID, unlocked achievement IDs, leaderboard scores, and encrypted cloud-save binary.</li>
-            <li><strong>Purpose:</strong> To sync game progress across multiple devices (Cloud Save), and to display achievements and leaderboards.</li>
+            <li><strong>Données traitées :</strong> Identifiant du compte joueur, identifiants des succès débloqués, scores des classements et données binaires chiffrées de sauvegarde dans le cloud.</li>
+            <li><strong>Finalité :</strong> Synchroniser la progression du jeu sur plusieurs appareils (Sauvegarde Cloud) et afficher les succès et les classements.</li>
           </ul>
         </li>
       </ul>
-    </section>
+    </div>
 
-    <section>
-      <h2>3. Data Transfer and Third-Party Sharing</h2>
-      <p>Data processed by the SDKs listed above is transmitted directly to their respective providers (e.g., Google LLC) and managed under their own privacy policies. We do not sell or lease any user data to third parties.</p>
-      <p>Please refer to the third-party privacy policies below:</p>
+    <div class="policy-section">
+      <h2>3. Transfert de données et partage avec des tiers</h2>
+      <p>Les données traitées par les SDK mentionnés ci-dessus sont transmises directement à leurs fournisseurs respectifs (par ex. Google LLC) et gérées selon leurs propres politiques de confidentialité. Nous ne vendons ni ne louons aucune donnée utilisateur à des tiers.</p>
+      <p>Veuillez consulter les politiques de confidentialité des tiers ci-dessous :</p>
       <ul>
-        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy (Google Play Services)</a></li>
-        <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google AdMob Policy</a></li>
-        <li><a href="https://support.google.com/googleplay/android-developer/answer/9858738" target="_blank" rel="noopener">Google Play App Integrity & Signing</a></li>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Politique de confidentialité de Google (Services Google Play)</a></li>
+        <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Politique Google AdMob</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/9858738" target="_blank" rel="noopener">Intégrité et signature des applications Google Play</a></li>
       </ul>
-    </section>
+    </div>
 
-    <section>
-      <h2>4. Data Retention and Security</h2>
+    <div class="policy-section">
+      <h2>4. Conservation des données et sécurité</h2>
       <ul>
-        <li>Your local game progress is stored securely in your device's local storage (SharedPreferences).</li>
-        <li>Your cloud progress is stored encrypted on Google Play Games Services' secure cloud infrastructure.</li>
-        <li>We do not host or maintain any external database to store or inspect your personal game progress.</li>
+        <li>Votre progression locale dans le jeu est stockée en toute sécurité dans le stockage local de votre appareil (SharedPreferences).</li>
+        <li>Votre progression dans le cloud est stockée de manière chiffrée sur l'infrastructure cloud sécurisée de Google Play Games Services.</li>
+        <li>Nous n'hébergeons ni ne maintenons aucune base de données externe pour stocker ou consulter votre progression personnelle.</li>
       </ul>
-    </section>
+    </div>
 
-    <section>
-      <h2>5. Data Deletion Policy</h2>
-      <p>In compliance with Google Play Store guidelines, you can request the deletion of your game data at any time.</p>
+    <div class="policy-section">
+      <h2>5. Politique de suppression des données</h2>
+      <p>Conformément aux directives du Google Play Store, vous pouvez demander la suppression de vos données de jeu à tout moment.</p>
       <ul>
-        <li><strong>Local Data:</strong> To wipe local data, navigate to your Android device settings, select the App, and select "Clear Data" or uninstall the App.</li>
-        <li><strong>Cloud Data:</strong> To wipe data stored in Google Play Games, open the "Play Games" app on your device, navigate to Settings > "Delete Play Games account & data", and select this App to permanently purge your profile.</li>
-        <li><strong>Ad Privacy Settings (UMP):</strong> Users in applicable regions (EEA, UK, Switzerland, and applicable US states) can review, change, or withdraw their consent, or opt out of data sale or sharing at any time via the in-app "Ad Privacy Settings" option.</li>
-        <li><strong>Manual Deletion Request:</strong> If you cannot delete your data using the above methods or require assistance, please contact us at the email address below. We will handle your request promptly.</li>
+        <li><strong>Données locales :</strong> Pour effacer les données locales, accédez aux paramètres de votre appareil Android, sélectionnez l'Application, puis choisissez « Effacer les données » ou désinstallez l'Application.</li>
+        <li><strong>Données dans le cloud :</strong> Pour effacer les données stockées dans Google Play Jeux, ouvrez l'application « Play Jeux » sur votre appareil, accédez à Paramètres &gt; « Supprimer le compte et les données Play Jeux », puis sélectionnez cette Application pour supprimer définitivement votre profil.</li>
+        <li><strong>Paramètres de confidentialité des annonces (UMP) :</strong> Les utilisateurs des régions concernées (EEE, Royaume-Uni, Suisse et États américains concernés) peuvent examiner, modifier ou retirer leur consentement, ou refuser la vente ou le partage de données à tout moment via l'option intégrée « Ad Privacy Settings ».</li>
+        <li><strong>Demande de suppression manuelle :</strong> Si vous ne parvenez pas à supprimer vos données via les méthodes ci-dessus ou avez besoin d'aide, veuillez nous contacter à l'adresse e-mail ci-dessous. Nous traiterons votre demande rapidement.</li>
       </ul>
-    </section>
+    </div>
 
-    <section>
-      <h2>6. Children's Privacy</h2>
-      <p>The App is not designed for or targeted at children under the age of 13. We do not knowingly collect personal data from children under 13. If we discover that a child under 13 has provided personal data without parental consent, we will take immediate steps to delete that data from our records.</p>
-    </section>
+    <div class="policy-section">
+      <h2>6. Protection de la vie privée des enfants</h2>
+      <p>L'Application n'est pas conçue pour ni destinée aux enfants de moins de 13 ans. Nous ne collectons pas sciemment de données personnelles auprès d'enfants de moins de 13 ans. Si nous découvrons qu'un enfant de moins de 13 ans a fourni des données personnelles sans le consentement parental, nous prendrons immédiatement les mesures nécessaires pour supprimer ces données de nos dossiers.</p>
+    </div>
 
-    <section>
-      <h2>7. Changes to This Policy</h2>
-      <p>We may update this Privacy Policy from time to time to reflect changes in laws, regulations, or App updates. The updated policy becomes effective immediately upon publication on this page.</p>
-    </section>
+    <div class="policy-section">
+      <h2>7. Modifications de cette politique</h2>
+      <p>Nous pouvons mettre à jour la présente Politique de confidentialité de temps à autre pour refléter les évolutions légales, réglementaires ou les mises à jour de l'Application. La politique mise à jour prend effet immédiatement dès sa publication sur cette page.</p>
+    </div>
 
-    <section>
-      <h2>8. Contact Information</h2>
-      <p>If you have any questions about this Privacy Policy, our data practices, or if you wish to request data deletion, please contact us at:</p>
+    <div class="policy-section">
+      <h2>8. Coordonnées</h2>
+      <p>Si vous avez des questions concernant la présente Politique de confidentialité, nos pratiques en matière de données ou si vous souhaitez demander la suppression de vos données, veuillez nous contacter à :</p>
+      <div class="contact-box">
+        <p><strong>Développeur/Responsable du traitement :</strong> Ryota Nakano</p>
+        <p><strong>Adresse e-mail :</strong> <a href="mailto:frog9.t9s@gmail.com">frog9.t9s@gmail.com</a></p>
+      </div>
+    </div>
+
+    <p class="last-updated">Dernière mise à jour : 30 décembre 2026</p>
+  </section>
+
+  <!-- ==================== 9. GERMAN (de) ==================== -->
+  <section id="content-de" class="lang-content">
+    <p class="policy-subtitle">Datenschutzerklärung</p>
+
+    <div class="policy-section">
+      <h2>1. Einleitung</h2>
+      <p>Diese Datenschutzerklärung erläutert, wie der Einzelentwickler „Ryota Nakano“ („wir“, „unser“ oder „uns“) Nutzerdaten in der Smartphone-Anwendung „NetBash: Idle Terminal“ („die App“) verarbeitet.</p>
+      <p>Der Schutz Ihrer Privatsphäre ist uns sehr wichtig, und wir verwalten und schützen Nutzerinformationen gemäß dieser Richtlinie.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>2. Erhobene Informationen und Verwendungszweck</h2>
+      <p>Die App selbst fordert KEINE GPS- oder Standortberechtigungen des Geräts (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) an, und wir erheben, speichern, verfolgen oder übertragen keine personenbezogenen Daten wie Namen, E-Mail-Adressen, Telefonnummern oder präzise Standortdaten direkt. Um jedoch Kernfunktionen bereitzustellen, Käufe abzuwickeln und in der kostenlosen Version Werbung anzuzeigen, können über die folgenden Drittanbieter-SDKs automatisch nicht-personenbezogene Daten verarbeitet werden:</p>
+
+      <ul>
+        <li>
+          <strong>Werbung (Google Mobile Ads SDK / Google AdMob)</strong>
+          <ul>
+            <li><strong>Verarbeitete Daten:</strong> Werbe-IDs (Google Advertising ID / AAID), IP-Adressen sowie daraus abgeleitete ungefähre Standortdaten (approximate location), Geräteinformationen (Gerätemodell, Betriebssystemversion, Mobilfunkanbieter usw.) sowie App-Interaktions- und Diagnosedaten.</li>
+            <li><strong>Zweck:</strong> Auslieferung von Werbung (Anzeigen mit Prämie, Banner usw.), Verbesserung der geografischen Relevanz von Anzeigen, Messung der Anzeigenleistung, Betrugsprävention sowie Optimierung der Anzeigenhäufigkeit (Vermeidung übermäßiger wiederholter Anzeigenschaltung).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Anzeigendatenschutz und Einwilligungsverwaltung (Google User Messaging Platform / UMP)</strong>
+          <ul>
+            <li><strong>Europa (EWR, Vereinigtes Königreich und Schweiz):</strong> Nutzern im Europäischen Wirtschaftsraum (EWR), im Vereinigten Königreich und in der Schweiz wird eine Einwilligungsabfrage angezeigt, um ihre Präferenzen für personalisierte Werbung und die Datenverarbeitung durch Google und seine Werbepartner zu überprüfen und zu verwalten.</li>
+            <li><strong>Datenschutzgesetze von US-Bundesstaaten:</strong> Nutzern in entsprechenden US-Bundesstaaten (einschließlich Kalifornien gemäß CPRA/CCPA, Texas, Virginia, Colorado und anderen Rechtsordnungen mit ähnlichen bundesstaatlichen Datenschutzgesetzen) stehen Optionen zur Verfügung, dem Verkauf oder der Weitergabe personenbezogener Daten sowie zielgerichteter Werbung zu widersprechen (Opt-out).</li>
+            <li><strong>Präferenzen jederzeit verwalten:</strong> Nutzer in den jeweiligen Regionen können ihre Einwilligung jederzeit über die In-App-Option <strong>„Anzeigendatenschutz-Einstellungen (Ad Privacy Settings)“</strong> überprüfen, ändern oder widerrufen sowie dem Verkauf oder der Weitergabe von Daten widersprechen.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>In-App-Käufe (Google Play Billing SDK)</strong>
+          <ul>
+            <li><strong>Verarbeitete Daten:</strong> Transaktions-IDs, Kaufzeitstempel und Kaufstatus (wir haben keinen Zugriff auf Kreditkarten- oder Abrechnungsdaten).</li>
+            <li><strong>Zweck:</strong> Überprüfung und Freischaltung von Premium-In-App-Artikeln (wie der Hacker-Lizenz).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Spielfortschritt &amp; Erfolge (Google Play Games Services SDK)</strong>
+          <ul>
+            <li><strong>Verarbeitete Daten:</strong> Spielerkonto-ID, freigeschaltete Erfolgs-IDs, Bestenlistenpunkte und verschlüsselte Cloud-Speicherdaten.</li>
+            <li><strong>Zweck:</strong> Synchronisierung des Spielfortschritts über mehrere Geräte hinweg (Cloud Save) sowie Anzeige von Erfolgen und Bestenlisten.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>3. Datenübermittlung und Weitergabe an Dritte</h2>
+      <p>Die von den oben genannten SDKs verarbeiteten Daten werden direkt an die jeweiligen Anbieter (z. B. Google LLC) übermittelt und gemäß deren eigenen Datenschutzerklärungen verwaltet. Wir verkaufen oder vermieten keinerlei Nutzerdaten an Dritte.</p>
+      <p>Bitte beachten Sie die nachfolgenden Datenschutzerklärungen der Drittanbieter:</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google-Datenschutzerklärung (Google Play-Dienste)</a></li>
+        <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google AdMob-Richtlinie</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/9858738" target="_blank" rel="noopener">Google Play App-Integrität &amp; Signatur</a></li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>4. Datenspeicherung und Sicherheit</h2>
+      <ul>
+        <li>Ihr lokaler Spielfortschritt wird sicher im lokalen Speicher Ihres Geräts (SharedPreferences) gespeichert.</li>
+        <li>Ihr Cloud-Fortschritt wird verschlüsselt in der sicheren Cloud-Infrastruktur von Google Play Games Services gespeichert.</li>
+        <li>Wir betreiben oder unterhalten keine externe Datenbank zur Speicherung oder Einsichtnahme Ihres persönlichen Spielfortschritts.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>5. Richtlinie zur Datenlöschung</h2>
+      <p>Gemäß den Richtlinien des Google Play Store können Sie jederzeit die Löschung Ihrer Spieldaten anfordern.</p>
+      <ul>
+        <li><strong>Lokale Daten:</strong> Um lokale Daten zu löschen, öffnen Sie die Android-Geräteeinstellungen, wählen Sie die App aus und tippen Sie auf „Daten löschen“ oder deinstallieren Sie die App.</li>
+        <li><strong>Cloud-Daten:</strong> Um in Google Play Spiele gespeicherte Daten zu löschen, öffnen Sie die App „Play Spiele“ auf Ihrem Gerät, navigieren Sie zu Einstellungen &gt; „Play Spiele-Konto und -Daten löschen“ und wählen Sie diese App aus, um Ihr Profil dauerhaft zu löschen.</li>
+        <li><strong>Anzeigendatenschutz-Einstellungen (UMP):</strong> Nutzer in entsprechenden Regionen (EWR, Vereinigtes Königreich, Schweiz und entsprechende US-Bundesstaaten) können ihre Einwilligung jederzeit über die In-App-Option „Ad Privacy Settings“ überprüfen, ändern, widerrufen oder dem Verkauf bzw. der Weitergabe von Daten widersprechen.</li>
+        <li><strong>Manuelle Löschanfrage:</strong> Falls Sie Ihre Daten mit den oben genannten Methoden nicht löschen können oder Unterstützung benötigen, kontaktieren Sie uns bitte über die untenstehende E-Mail-Adresse. Wir werden Ihr Anliegen umgehend bearbeiten.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>6. Datenschutz für Kinder</h2>
+      <p>Die App ist nicht für Kinder unter 13 Jahren konzipiert oder an diese gerichtet. Wir erheben wissentlich keine personenbezogenen Daten von Kindern unter 13 Jahren. Sollten wir feststellen, dass ein Kind unter 13 Jahren ohne elterliche Zustimmung personenbezogene Daten bereitgestellt hat, werden wir unverzüglich Schritte einleiten, diese Daten aus unseren Aufzeichnungen zu löschen.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>7. Änderungen dieser Datenschutzerklärung</h2>
+      <p>Wir können diese Datenschutzerklärung gelegentlich aktualisieren, um Änderungen von Gesetzen, Vorschriften oder App-Updates widerzuspiegeln. Die aktualisierte Erklärung tritt unmittelbar nach Veröffentlichung auf dieser Seite in Kraft.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>8. Kontaktinformationen</h2>
+      <p>Wenn Sie Fragen zu dieser Datenschutzerklärung oder unseren Datenpraktiken haben oder eine Datenlöschung beantragen möchten, kontaktieren Sie uns bitte unter:</p>
+      <div class="contact-box">
+        <p><strong>Entwickler/Verantwortlicher:</strong> Ryota Nakano</p>
+        <p><strong>E-Mail-Adresse:</strong> <a href="mailto:frog9.t9s@gmail.com">frog9.t9s@gmail.com</a></p>
+      </div>
+    </div>
+
+    <p class="last-updated">Zuletzt aktualisiert: 30. Dezember 2026</p>
+  </section>
+
+  <!-- ==================== 10. INDONESIAN (id) ==================== -->
+  <section id="content-id" class="lang-content">
+    <p class="policy-subtitle">Kebijakan Privasi</p>
+
+    <div class="policy-section">
+      <h2>1. Pendahuluan</h2>
+      <p>Kebijakan Privasi ini menjelaskan bagaimana pengembang individu "Ryota Nakano" ("kami") menangani data pengguna dalam aplikasi ponsel pintar "NetBash: Idle Terminal" ("Aplikasi").</p>
+      <p>Kami sangat berkomitmen untuk melindungi privasi Anda, serta mengelola dan melindungi informasi pengguna sesuai dengan kebijakan ini.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>2. Informasi yang Dikumpulkan dan Tujuan Penggunaan</h2>
+      <p>Aplikasi ini sendiri TIDAK meminta izin GPS/lokasi perangkat (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), dan kami tidak secara langsung mengumpulkan, menyimpan, melacak, atau mengirimkan data pribadi seperti nama, alamat email, nomor telepon, atau informasi lokasi yang tepat. Namun, untuk menyediakan fitur inti, memproses pembelian, dan menampilkan iklan pada versi gratis, kami dapat memproses data non-pribadi secara otomatis melalui SDK pihak ketiga berikut:</p>
+
+      <ul>
+        <li>
+          <strong>Periklanan (Google Mobile Ads SDK / Google AdMob)</strong>
+          <ul>
+            <li><strong>Data yang Diproses:</strong> Pengenal iklan (Google Advertising ID / AAID), alamat IP dan perkiraan lokasi (approximate location) yang diturunkan darinya, informasi perangkat (model perangkat, versi OS, operator, dll.), serta data interaksi dan diagnostik aplikasi.</li>
+            <li><strong>Tujuan:</strong> Menayangkan iklan (iklan berhadiah, spanduk, dll.), meningkatkan relevansi geografis iklan, mengukur kinerja iklan, mencegah penipuan, dan mengoptimalkan frekuensi iklan (mencegah penayangan iklan ganda yang berlebihan).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Privasi Iklan &amp; Manajemen Persetujuan (Google User Messaging Platform / UMP)</strong>
+          <ul>
+            <li><strong>Eropa (EEA, Inggris, dan Swiss):</strong> Pengguna di Wilayah Ekonomi Eropa (EEA), Inggris Raya, dan Swiss akan melihat dialog persetujuan untuk meninjau dan mengelola preferensi mereka terkait iklan yang dipersonalisasi dan pemrosesan data oleh Google beserta mitra periklanannya.</li>
+            <li><strong>Peraturan Privasi Negara Bagian AS:</strong> Pengguna di negara bagian AS yang berlaku (termasuk California di bawah CPRA/CCPA, Texas, Virginia, Colorado, dan yurisdiksi lain dengan undang-undang privasi negara bagian serupa) diberikan opsi untuk menolak (opt-out) penjualan atau pembagian informasi pribadi serta iklan bertarget.</li>
+            <li><strong>Mengelola Preferensi Kapan Saja:</strong> Pengguna di wilayah yang berlaku dapat meninjau, mengubah, atau mencabut persetujuan mereka, atau menolak penjualan atau pembagian data kapan saja melalui opsi dalam aplikasi <strong>"Pengaturan Privasi Iklan (Ad Privacy Settings)"</strong>.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Pembelian Dalam Aplikasi (Google Play Billing SDK)</strong>
+          <ul>
+            <li><strong>Data yang Diproses:</strong> ID Transaksi, stempel waktu pembelian, dan status pembelian (tidak ada detail kartu kredit atau penagihan yang diakses oleh kami).</li>
+            <li><strong>Tujuan:</strong> Untuk memverifikasi dan membuka item premium dalam aplikasi (seperti Hacker License).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Progres Permainan &amp; Pencapaian (Google Play Games Services SDK)</strong>
+          <ul>
+            <li><strong>Data yang Diproses:</strong> ID akun pemain, ID pencapaian yang terbuka, skor papan peringkat, dan biner penyimpanan cloud terenkripsi.</li>
+            <li><strong>Tujuan:</strong> Untuk menyinkronkan progres permainan di beberapa perangkat (Penyimpanan Cloud), serta menampilkan pencapaian dan papan peringkat.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>3. Transfer Data dan Berbagi dengan Pihak Ketiga</h2>
+      <p>Data yang diproses oleh SDK di atas dikirimkan langsung ke penyedia masing-masing (misalnya Google LLC) dan dikelola berdasarkan kebijakan privasi mereka sendiri. Kami tidak menjual atau menyewakan data pengguna apa pun kepada pihak ketiga.</p>
+      <p>Silakan lihat kebijakan privasi pihak ketiga di bawah ini:</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Kebijakan Privasi Google (Layanan Google Play)</a></li>
+        <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Kebijakan Google AdMob</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/9858738" target="_blank" rel="noopener">Integritas &amp; Penandatanganan Aplikasi Google Play</a></li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>4. Penyimpanan Data dan Keamanan</h2>
+      <ul>
+        <li>Progres permainan lokal Anda disimpan dengan aman di penyimpanan lokal perangkat Anda (SharedPreferences).</li>
+        <li>Progres cloud Anda disimpan secara terenkripsi di infrastruktur cloud aman Google Play Games Services.</li>
+        <li>Kami tidak menghosting atau memelihara basis data eksternal apa pun untuk menyimpan atau memeriksa progres permainan pribadi Anda.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>5. Kebijakan Penghapusan Data</h2>
+      <p>Sesuai dengan pedoman Google Play Store, Anda dapat meminta penghapusan data permainan Anda kapan saja.</p>
+      <ul>
+        <li><strong>Data Lokal:</strong> Untuk menghapus data lokal, buka pengaturan perangkat Android Anda, pilih Aplikasi ini, lalu pilih "Hapus Data" atau hapus instalasi Aplikasi.</li>
+        <li><strong>Data Cloud:</strong> Untuk menghapus data yang disimpan di Google Play Game, buka aplikasi "Play Game" di perangkat Anda, buka Setelan &gt; "Hapus akun &amp; data Play Game", lalu pilih Aplikasi ini untuk menghapus profil Anda secara permanen.</li>
+        <li><strong>Pengaturan Privasi Iklan (UMP):</strong> Pengguna di wilayah yang berlaku (EEA, Inggris, Swiss, dan negara bagian AS yang berlaku) dapat meninjau, mengubah, mencabut persetujuan, atau menolak penjualan atau pembagian data kapan saja melalui opsi dalam aplikasi "Ad Privacy Settings".</li>
+        <li><strong>Permintaan Penghapusan Manual:</strong> Jika Anda tidak dapat menghapus data menggunakan metode di atas atau memerlukan bantuan, silakan hubungi kami melalui alamat email di bawah ini. Kami akan segera menangani permintaan Anda.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>6. Privasi Anak-Anak</h2>
+      <p>Aplikasi ini tidak dirancang untuk atau ditargetkan kepada anak-anak di bawah usia 13 tahun. Kami tidak secara sengaja mengumpulkan data pribadi dari anak-anak di bawah 13 tahun. Jika kami mengetahui bahwa anak di bawah 13 tahun telah memberikan data pribadi tanpa persetujuan orang tua, kami akan segera mengambil langkah untuk menghapus data tersebut dari catatan kami.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>7. Perubahan pada Kebijakan Ini</h2>
+      <p>Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu untuk mencerminkan perubahan hukum, peraturan, atau pembaruan Aplikasi. Kebijakan yang diperbarui berlaku segera setelah dipublikasikan di halaman ini.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>8. Informasi Kontak</h2>
+      <p>Jika Anda memiliki pertanyaan tentang Kebijakan Privasi ini, praktik data kami, atau ingin meminta penghapusan data, silakan hubungi kami di:</p>
+      <div class="contact-box">
+        <p><strong>Pengembang/Pengendali Data:</strong> Ryota Nakano</p>
+        <p><strong>Alamat Email:</strong> <a href="mailto:frog9.t9s@gmail.com">frog9.t9s@gmail.com</a></p>
+      </div>
+    </div>
+
+    <p class="last-updated">Terakhir Diperbarui: 30 Desember 2026</p>
+  </section>
+
+  <!-- ==================== 11. HINDI (hi) ==================== -->
+  <section id="content-hi" class="lang-content">
+    <p class="policy-subtitle">गोपनीयता नीति</p>
+
+    <div class="policy-section">
+      <h2>1. परिचय</h2>
+      <p>यह गोपनीयता नीति बताती है कि स्वतंत्र डेवलपर "Ryota Nakano" ("हम", "हमारा") स्मार्टफोन एप्लिकेशन "NetBash: Idle Terminal" ("ऐप") में उपयोगकर्ता डेटा को कैसे संभालते हैं।</p>
+      <p>हम आपकी गोपनीयता की रक्षा करने के लिए पूरी तरह प्रतिबद्ध हैं और इस नीति के अनुसार उपयोगकर्ता जानकारी का प्रबंधन और सुरक्षा करते हैं।</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>2. एकत्र की गई जानकारी और उपयोग का उद्देश्य</h2>
+      <p>ऐप स्वयं डिवाइस की GPS/स्थान अनुमतियों (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) का अनुरोध नहीं करता है, और हम सीधे नाम, ईमेल पते, फोन नंबर या सटीक स्थान की जानकारी जैसा व्यक्तिगत डेटा एकत्र, संग्रहीत, ट्रैक या प्रसारित नहीं करते हैं। हालांकि, मुख्य सुविधाएं प्रदान करने, खरीदारी संसाधित करने और मुफ्त संस्करण में विज्ञापन प्रदर्शित करने के लिए, हम निम्नलिखित तृतीय-पक्ष SDK के माध्यम से स्वचालित रूप से गैर-व्यक्तिगत डेटा संसाधित कर सकते हैं:</p>
+
+      <ul>
+        <li>
+          <strong>विज्ञापन (Google Mobile Ads SDK / Google AdMob)</strong>
+          <ul>
+            <li><strong>संसाधित डेटा:</strong> विज्ञापन पहचानकर्ता (Google Advertising ID / AAID), IP पते और उनसे प्राप्त अनुमानित स्थान (approximate location), डिवाइस जानकारी (डिवाइस मॉडल, OS संस्करण, कैरियर आदि), और ऐप इंटरैक्शन/डायग्नोस्टिक डेटा।</li>
+            <li><strong>उद्देश्य:</strong> विज्ञापन (रिवॉर्डेड विज्ञापन, बैनर आदि) प्रदर्शित करना, विज्ञापनों की भौगोलिक प्रासंगिकता में सुधार करना, विज्ञापन प्रदर्शन को मापना, धोखाधड़ी को रोकना और विज्ञापन आवृत्ति को अनुकूलित करना (एक ही विज्ञापन को बार-बार अधिक दिखने से रोकना)।</li>
+          </ul>
+        </li>
+        <li>
+          <strong>विज्ञापन गोपनीयता और सहमति प्रबंधन (Google User Messaging Platform / UMP)</strong>
+          <ul>
+            <li><strong>यूरोप (EEA, यूके और स्विट्जरलैंड):</strong> यूरोपीय आर्थिक क्षेत्र (EEA), यूनाइटेड किंगडम और स्विट्जरलैंड के उपयोगकर्ताओं को Google और उसके विज्ञापन भागीदारों द्वारा वैयक्तिकृत विज्ञापन और डेटा प्रोसेसिंग के लिए अपनी प्राथमिकताओं की समीक्षा और प्रबंधन करने हेतु सहमति प्रॉम्प्ट दिखाया जाता है।</li>
+            <li><strong>अमेरिकी राज्य गोपनीयता नियम:</strong> लागू अमेरिकी राज्यों (CPRA/CCPA के तहत कैलिफ़ोर्निया, टेक्सास, वर्जीनिया, कोलोराडो और समान राज्य गोपनीयता कानूनों वाले अन्य क्षेत्राधिकारों सहित) के उपयोगकर्ताओं को व्यक्तिगत जानकारी की बिक्री या साझाकरण और लक्षित विज्ञापन से ऑप्ट-आउट करने के विकल्प प्रदान किए जाते हैं।</li>
+            <li><strong>किसी भी समय प्राथमिकताओं का प्रबंधन:</strong> लागू क्षेत्रों के उपयोगकर्ता इन-ऐप <strong>"विज्ञापन गोपनीयता सेटिंग्स (Ad Privacy Settings)"</strong> विकल्प के माध्यम से किसी भी समय अपनी सहमति की समीक्षा कर सकते हैं, उसे बदल या वापस ले सकते हैं, या डेटा बिक्री/साझाकरण से ऑप्ट-आउट कर सकते हैं।</li>
+          </ul>
+        </li>
+        <li>
+          <strong>इन-ऐप खरीदारी (Google Play Billing SDK)</strong>
+          <ul>
+            <li><strong>संसाधित डेटा:</strong> लेनदेन ID, खरीदारी का समय और खरीदारी की स्थिति (हमारे द्वारा किसी क्रेडिट कार्ड या बिलिंग विवरण तक पहुंच नहीं की जाती है)।</li>
+            <li><strong>उद्देश्य:</strong> इन-ऐप प्रीमियम आइटम (जैसे Hacker License) को सत्यापित और अनलॉक करना।</li>
+          </ul>
+        </li>
+        <li>
+          <strong>गेम प्रगति और उपलब्धियां (Google Play Games Services SDK)</strong>
+          <ul>
+            <li><strong>संसाधित डेटा:</strong> प्लेयर खाता ID, अनलॉक की गई उपलब्धि ID, लीडरबोर्ड स्कोर और एन्क्रिप्टेड क्लाउड-सेव बाइनरी।</li>
+            <li><strong>उद्देश्य:</strong> कई डिवाइस पर गेम प्रगति को सिंक करना (क्लाउड सेव), और उपलब्धियां तथा लीडरबोर्ड प्रदर्शित करना।</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>3. डेटा स्थानांतरण और तृतीय-पक्ष साझाकरण</h2>
+      <p>ऊपर सूचीबद्ध SDK द्वारा संसाधित डेटा सीधे उनके संबंधित प्रदाताओं (जैसे Google LLC) को प्रेषित किया जाता है और उनकी अपनी गोपनीयता नीतियों के तहत प्रबंधित किया जाता है। हम किसी भी उपयोगकर्ता डेटा को तीसरे पक्ष को बेचते या किराए पर नहीं देते हैं।</p>
+      <p>कृपया नीचे दी गई तृतीय-पक्ष गोपनीयता नीतियां देखें:</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google गोपनीयता नीति (Google Play सेवाएं)</a></li>
+        <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google AdMob नीति</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/9858738" target="_blank" rel="noopener">Google Play ऐप इंटीग्रिटी और साइनिंग</a></li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>4. डेटा प्रतिधारण और सुरक्षा</h2>
+      <ul>
+        <li>आपकी स्थानीय गेम प्रगति आपके डिवाइस के स्थानीय संग्रहण (SharedPreferences) में सुरक्षित रूप से संग्रहीत की जाती है।</li>
+        <li>आपकी क्लाउड प्रगति Google Play Games Services के सुरक्षित क्लाउड बुनियादी ढांचे पर एन्क्रिप्टेड रूप से संग्रहीत की जाती है।</li>
+        <li>हम आपकी व्यक्तिगत गेम प्रगति को संग्रहीत करने या जांचने के लिए कोई बाहरी डेटाबेस होस्ट या रखरखाव नहीं करते हैं।</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>5. डेटा विलोपन नीति</h2>
+      <p>Google Play Store दिशानिर्देशों के अनुपालन में, आप किसी भी समय अपने गेम डेटा को हटाने का अनुरोध कर सकते हैं।</p>
+      <ul>
+        <li><strong>स्थानीय डेटा:</strong> स्थानीय डेटा मिटाने के लिए, अपनी Android डिवाइस सेटिंग्स पर जाएं, ऐप चुनें और "डेटा साफ़ करें" चुनें या ऐप को अनइंस्टॉल करें।</li>
+        <li><strong>क्लाउड डेटा:</strong> Google Play Games में संग्रहीत डेटा को मिटाने के लिए, अपने डिवाइस पर "Play Games" ऐप खोलें, सेटिंग्स &gt; "Play Games खाता और डेटा हटाएं" पर जाएं, और अपनी प्रोफ़ाइल को स्थायी रूप से हटाने के लिए इस ऐप को चुनें।</li>
+        <li><strong>विज्ञापन गोपनीयता सेटिंग्स (UMP):</strong> लागू क्षेत्रों (EEA, यूके, स्विट्जरलैंड और लागू अमेरिकी राज्यों) के उपयोगकर्ता इन-ऐप "Ad Privacy Settings" विकल्प के माध्यम से किसी भी समय अपनी सहमति की समीक्षा कर सकते हैं, बदल सकते हैं, वापस ले सकते हैं, या डेटा बिक्री या साझाकरण से ऑप्ट-आउट कर सकते हैं।</li>
+        <li><strong>मैन्युअल विलोपन अनुरोध:</strong> यदि आप उपरोक्त विधियों से अपना डेटा नहीं हटा सकते या सहायता चाहते हैं, तो कृपया नीचे दिए गए ईमेल पते पर हमसे संपर्क करें। हम आपके अनुरोध को तुरंत संसाधित करेंगे।</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>6. बच्चों की गोपनीयता</h2>
+      <p>यह ऐप 13 वर्ष से कम उम्र के बच्चों के लिए डिज़ाइन या लक्षित नहीं है। हम जानबूझकर 13 वर्ष से कम उम्र के बच्चों से व्यक्तिगत डेटा एकत्र नहीं करते हैं। यदि हमें पता चलता है कि 13 वर्ष से कम उम्र के किसी बच्चे ने माता-पिता की सहमति के बिना व्यक्तिगत डेटा प्रदान किया है, तो हम अपने रिकॉर्ड से उस डेटा को हटाने के लिए तत्काल कदम उठाएंगे।</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>7. इस नीति में परिवर्तन</h2>
+      <p>हम कानूनों, विनियमों या ऐप अपडेट में बदलावों को दर्शाने के लिए समय-समय पर इस गोपनीयता नीति को अपडेट कर सकते हैं। अपडेट की गई नीति इस पृष्ठ पर प्रकाशित होते ही तुरंत प्रभावी हो जाती है।</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>8. संपर्क जानकारी</h2>
+      <p>यदि इस गोपनीयता नीति, हमारी डेटा प्रथाओं के बारे में आपके कोई प्रश्न हैं, या आप डेटा हटाने का अनुरोध करना चाहते हैं, तो कृपया हमसे यहां संपर्क करें:</p>
+      <div class="contact-box">
+        <p><strong>डेवलपर/डेटा नियंत्रक:</strong> Ryota Nakano</p>
+        <p><strong>ईमेल पता:</strong> <a href="mailto:frog9.t9s@gmail.com">frog9.t9s@gmail.com</a></p>
+      </div>
+    </div>
+
+    <p class="last-updated">अंतिम अद्यतन: 30 दिसंबर 2026</p>
+  </section>
+
+  <!-- ==================== 12. FILIPINO (fil) ==================== -->
+  <section id="content-fil" class="lang-content">
+    <p class="policy-subtitle">Patakaran sa Privacy</p>
+
+    <div class="policy-section">
+      <h2>1. Panimula</h2>
+      <p>Inilalahad ng Patakaran sa Privacy na ito kung paano pinangangasiwaan ng indibidwal na developer na si "Ryota Nakano" ("kami" o "namin") ang data ng user sa smartphone application na "NetBash: Idle Terminal" ("ang App").</p>
+      <p>Kami ay lubos na nakatuon sa pagprotekta ng iyong privacy, at pinamamahalaan at pinoprotektahan namin ang impormasyon ng user alinsunod sa patakarang ito.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>2. Impormasyong Kinokolekta at Layunin ng Paggamit</h2>
+      <p>Ang App mismo ay HINDI humihingi ng mga pahintulot sa GPS/lokasyon ng device (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), at hindi kami direktang nangongolekta, nag-iimbak, sumusubaybay, o nagpapadala ng personal na data gaya ng pangalan, email address, numero ng telepono, o eksaktong impormasyon ng lokasyon. Gayunpaman, upang makapagbigay ng mga pangunahing feature, maproseso ang mga pagbili, at makapagpakita ng mga ad sa libreng bersyon, maaari kaming awtomatikong magproseso ng hindi personal na data sa pamamagitan ng mga sumusunod na third-party SDK:</p>
+
+      <ul>
+        <li>
+          <strong>Pag-aadvertise (Google Mobile Ads SDK / Google AdMob)</strong>
+          <ul>
+            <li><strong>Pinoprosesong Data:</strong> Mga advertising identifier (Google Advertising ID / AAID), mga IP address at tinatayang lokasyon na nagmula rito, impormasyon ng device (modelo ng device, bersyon ng OS, carrier, atbp.), at data ng interaksyon/diagnostic ng app.</li>
+            <li><strong>Layunin:</strong> Upang maghatid ng mga ad (rewarded ads, banners, atbp.), mapabuti ang heograpikal na kaugnayan ng mga ad, masukat ang performance ng ad, maiwasan ang panloloko, at ma-optimize ang dalas ng ad (maiwasan ang sobrang pag-uulit ng ad).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Ad Privacy at Pamamahala ng Pahintulot (Google User Messaging Platform / UMP)</strong>
+          <ul>
+            <li><strong>Europa (EEA, UK, at Switzerland):</strong> Ang mga user sa European Economic Area (EEA), United Kingdom, at Switzerland ay pinapapakitaan ng prompt ng pahintulot upang suriin at pamahalaan ang kanilang mga kagustuhan para sa naka-personalize na pag-aadvertise at pagproseso ng data ng Google at ng mga partner nito sa pag-aadvertise.</li>
+            <li><strong>Mga Regulasyon sa Privacy ng Estado ng US:</strong> Ang mga user sa mga naaangkop na estado ng US (kabilang ang California sa ilalim ng CPRA/CCPA, Texas, Virginia, Colorado, at iba pang hurisdiksyon na may katulad na batas sa privacy ng estado) ay binibigyan ng mga opsyon upang mag-opt out sa pagbebenta o pagbabahagi ng personal na impormasyon at naka-target na pag-aadvertise.</li>
+            <li><strong>Pamamahala ng Kagustuhan Anumang Oras:</strong> Ang mga user sa mga naaangkop na rehiyon ay maaaring mag-review, magbago, o magbawi ng kanilang pahintulot, o mag-opt out sa pagbebenta o pagbabahagi ng data anumang oras sa pamamagitan ng in-app na opsyong <strong>"Ad Privacy Settings"</strong>.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Mga In-App Purchase (Google Play Billing SDK)</strong>
+          <ul>
+            <li><strong>Pinoprosesong Data:</strong> Mga transaction ID, timestamp ng pagbili, at status ng pagbili (walang detalye ng credit card o pagsingil ang naa-access namin).</li>
+            <li><strong>Layunin:</strong> Upang i-verify at i-unlock ang mga in-app premium item (gaya ng Hacker License).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Progreso sa Laro at mga Achievement (Google Play Games Services SDK)</strong>
+          <ul>
+            <li><strong>Pinoprosesong Data:</strong> Account ID ng manlalaro, mga na-unlock na achievement ID, mga score sa leaderboard, at naka-encrypt na cloud-save binary.</li>
+            <li><strong>Layunin:</strong> Upang i-sync ang progreso ng laro sa iba't ibang device (Cloud Save), at ipakita ang mga achievement at leaderboard.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>3. Paglipat ng Data at Pagbabahagi sa Third-Party</h2>
+      <p>Ang data na pinoproseso ng mga SDK na nakalista sa itaas ay direktang ipinapadala sa kani-kanilang provider (hal., Google LLC) at pinamamahalaan sa ilalim ng kanilang sariling mga patakaran sa privacy. Hindi kami nagbebenta o nagpapaupa ng anumang data ng user sa mga third party.</p>
+      <p>Mangyaring sumangguni sa mga patakaran sa privacy ng third-party sa ibaba:</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Patakaran sa Privacy ng Google (Google Play Services)</a></li>
+        <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Patakaran ng Google AdMob</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/9858738" target="_blank" rel="noopener">Integridad at Pagpirma ng App sa Google Play</a></li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>4. Pagpapanatili ng Data at Seguridad</h2>
+      <ul>
+        <li>Ang iyong lokal na progreso sa laro ay ligtas na nakaimbak sa lokal na storage ng iyong device (SharedPreferences).</li>
+        <li>Ang iyong cloud progreso ay nakaimbak na naka-encrypt sa ligtas na imprastraktura ng cloud ng Google Play Games Services.</li>
+        <li>Hindi kami nagho-host o nagpapanatili ng anumang panlabas na database upang mag-imbak o magsuri ng iyong personal na progreso sa laro.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>5. Patakaran sa Pagtanggal ng Data</h2>
+      <p>Bilang pagsunod sa mga alituntunin ng Google Play Store, maaari mong hilingin ang pagtanggal ng iyong data sa laro anumang oras.</p>
+      <ul>
+        <li><strong>Lokal na Data:</strong> Upang burahin ang lokal na data, pumunta sa mga setting ng iyong Android device, piliin ang App, at piliin ang "I-clear ang Data" o i-uninstall ang App.</li>
+        <li><strong>Cloud Data:</strong> Upang burahin ang data na nakaimbak sa Google Play Games, buksan ang "Play Games" app sa iyong device, pumunta sa Settings &gt; "Delete Play Games account &amp; data", at piliin ang App na ito upang permanenteng mabura ang iyong profile.</li>
+        <li><strong>Ad Privacy Settings (UMP):</strong> Ang mga user sa mga naaangkop na rehiyon (EEA, UK, Switzerland, at mga naaangkop na estado ng US) ay maaaring mag-review, magbago, o magbawi ng kanilang pahintulot, o mag-opt out sa pagbebenta o pagbabahagi ng data anumang oras sa pamamagitan ng in-app na opsyong "Ad Privacy Settings".</li>
+        <li><strong>Manu-manong Kahilingan sa Pagtanggal:</strong> Kung hindi mo matanggal ang iyong data gamit ang mga paraan sa itaas o kailangan mo ng tulong, mangyaring makipag-ugnayan sa amin sa email address sa ibaba. Aasikasuhin namin agad ang iyong kahilingan.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>6. Privacy ng mga Bata</h2>
+      <p>Ang App ay hindi idinisenyo para sa o nakatuon sa mga batang wala pang 13 taong gulang. Hindi kami sadyang nangongolekta ng personal na data mula sa mga batang wala pang 13 taong gulang. Kung matuklasan namin na ang isang batang wala pang 13 taong gulang ay nagbigay ng personal na data nang walang pahintulot ng magulang, agad kaming gagawa ng hakbang upang tanggalin ang data na iyon mula sa aming mga talaan.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>7. Mga Pagbabago sa Patakarang Ito</h2>
+      <p>Maaari naming i-update ang Patakaran sa Privacy na ito paminsan-minsan upang ipakita ang mga pagbabago sa mga batas, regulasyon, o mga update sa App. Magiging epektibo agad ang na-update na patakaran pagkatapos itong mailathala sa pahinang ito.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>8. Impormasyon sa Pakikipag-ugnayan</h2>
+      <p>Kung mayroon kang anumang katanungan tungkol sa Patakaran sa Privacy na ito, sa aming mga gawi sa data, o kung nais mong humiling ng pagtanggal ng data, mangyaring makipag-ugnayan sa amin sa:</p>
       <div class="contact-box">
         <p><strong>Developer/Data Controller:</strong> Ryota Nakano</p>
         <p><strong>Email Address:</strong> <a href="mailto:frog9.t9s@gmail.com">frog9.t9s@gmail.com</a></p>
       </div>
-    </section>
-  </div>
+    </div>
+
+    <p class="last-updated">Huling Na-update: Disyembre 30, 2026</p>
+  </section>
+
+  <!-- ==================== 13. VIETNAMESE (vi) ==================== -->
+  <section id="content-vi" class="lang-content">
+    <p class="policy-subtitle">Chính sách Quyền riêng tư</p>
+
+    <div class="policy-section">
+      <h2>1. Giới thiệu</h2>
+      <p>Chính sách Quyền riêng tư này nêu rõ cách nhà phát triển cá nhân "Ryota Nakano" ("chúng tôi") xử lý dữ liệu người dùng trong ứng dụng điện thoại thông minh "NetBash: Idle Terminal" ("Ứng dụng").</p>
+      <p>Chúng tôi cam kết mạnh mẽ trong việc bảo vệ quyền riêng tư của bạn, đồng thời quản lý và bảo vệ thông tin người dùng theo chính sách này.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>2. Thông tin thu thập và Mục đích sử dụng</h2>
+      <p>Bản thân Ứng dụng KHÔNG yêu cầu quyền GPS/vị trí của thiết bị (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), và chúng tôi không trực tiếp thu thập, lưu trữ, theo dõi hoặc truyền tải dữ liệu cá nhân như tên, địa chỉ email, số điện thoại hoặc thông tin vị trí chính xác. Tuy nhiên, để cung cấp các tính năng cốt lõi, xử lý giao dịch mua và hiển thị quảng cáo trong phiên bản miễn phí, chúng tôi có thể tự động xử lý dữ liệu phi cá nhân thông qua các SDK bên thứ ba sau đây:</p>
+
+      <ul>
+        <li>
+          <strong>Quảng cáo (Google Mobile Ads SDK / Google AdMob)</strong>
+          <ul>
+            <li><strong>Dữ liệu được xử lý:</strong> Mã nhận dạng quảng cáo (Google Advertising ID / AAID), địa chỉ IP và vị trí gần đúng (approximate location) suy ra từ đó, thông tin thiết bị (kiểu máy, phiên bản hệ điều hành, nhà mạng, v.v.), cùng dữ liệu tương tác và chẩn đoán ứng dụng.</li>
+            <li><strong>Mục đích:</strong> Phân phối quảng cáo (quảng cáo có thưởng, biểu ngữ, v.v.), cải thiện mức độ liên quan về mặt địa lý của quảng cáo, đo lường hiệu suất quảng cáo, ngăn chặn gian lận và tối ưu hóa tần suất hiển thị quảng cáo (tránh hiển thị lặp lại quá mức).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Quyền riêng tư quảng cáo &amp; Quản lý sự đồng ý (Google User Messaging Platform / UMP)</strong>
+          <ul>
+            <li><strong>Châu Âu (EEA, Vương quốc Anh và Thụy Sĩ):</strong> Người dùng tại Khu vực Kinh tế Châu Âu (EEA), Vương quốc Anh và Thụy Sĩ sẽ được hiển thị hộp thoại xin phép để xem xét và quản lý tùy chọn của mình đối với quảng cáo được cá nhân hóa và việc xử lý dữ liệu của Google cùng các đối tác quảng cáo.</li>
+            <li><strong>Quy định về quyền riêng tư cấp bang của Hoa Kỳ:</strong> Người dùng tại các tiểu bang Hoa Kỳ áp dụng quy định (bao gồm California theo CPRA/CCPA, Texas, Virginia, Colorado và các khu vực pháp lý khác có luật quyền riêng tư cấp bang tương tự) được cung cấp tùy chọn từ chối (opt-out) việc bán hoặc chia sẻ thông tin cá nhân và quảng cáo nhắm mục tiêu.</li>
+            <li><strong>Quản lý tùy chọn bất cứ lúc nào:</strong> Người dùng tại các khu vực áp dụng có thể xem xét, thay đổi hoặc rút lại sự đồng ý, hoặc từ chối việc bán hay chia sẻ dữ liệu bất kỳ lúc nào thông qua tùy chọn <strong>"Cài đặt quyền riêng tư quảng cáo (Ad Privacy Settings)"</strong> trong ứng dụng.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Mua hàng trong ứng dụng (Google Play Billing SDK)</strong>
+          <ul>
+            <li><strong>Dữ liệu được xử lý:</strong> Mã giao dịch, dấu thời gian mua và trạng thái mua (chúng tôi không truy cập bất kỳ thông tin thẻ tín dụng hay chi tiết thanh toán nào).</li>
+            <li><strong>Mục đích:</strong> Để xác minh và mở khóa các vật phẩm cao cấp trong ứng dụng (chẳng hạn như Giấy phép Hacker).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Tiến trình trò chơi &amp; Thành tích (Google Play Games Services SDK)</strong>
+          <ul>
+            <li><strong>Dữ liệu được xử lý:</strong> ID tài khoản người chơi, ID thành tích đã mở khóa, điểm bảng xếp hạng và tệp nhị phân lưu trên đám mây được mã hóa.</li>
+            <li><strong>Mục đích:</strong> Để đồng bộ hóa tiến trình trò chơi trên nhiều thiết bị (Lưu trên Đám mây), và hiển thị thành tích cũng như bảng xếp hạng.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>3. Chuyển dữ liệu và Chia sẻ với bên thứ ba</h2>
+      <p>Dữ liệu do các SDK nêu trên xử lý được truyền trực tiếp đến nhà cung cấp tương ứng (ví dụ: Google LLC) và được quản lý theo chính sách quyền riêng tư riêng của họ. Chúng tôi không bán hoặc cho thuê bất kỳ dữ liệu người dùng nào cho bên thứ ba.</p>
+      <p>Vui lòng tham khảo chính sách quyền riêng tư của bên thứ ba dưới đây:</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách Quyền riêng tư của Google (Dịch vụ Google Play)</a></li>
+        <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Chính sách Google AdMob</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/9858738" target="_blank" rel="noopener">Tính toàn vẹn và Ký ứng dụng Google Play</a></li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>4. Lưu giữ dữ liệu và Bảo mật</h2>
+      <ul>
+        <li>Tiến trình trò chơi cục bộ của bạn được lưu trữ an toàn trong bộ nhớ cục bộ của thiết bị (SharedPreferences).</li>
+        <li>Tiến trình trên đám mây của bạn được lưu trữ dưới dạng mã hóa trên cơ sở hạ tầng đám mây bảo mật của Google Play Games Services.</li>
+        <li>Chúng tôi không lưu trữ hoặc duy trì bất kỳ cơ sở dữ liệu bên ngoài nào để lưu giữ hoặc kiểm tra tiến trình trò chơi cá nhân của bạn.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>5. Chính sách Xóa dữ liệu</h2>
+      <p>Tuân thủ các nguyên tắc của Google Play Store, bạn có thể yêu cầu xóa dữ liệu trò chơi của mình bất cứ lúc nào.</p>
+      <ul>
+        <li><strong>Dữ liệu cục bộ:</strong> Để xóa dữ liệu cục bộ, hãy vào cài đặt thiết bị Android của bạn, chọn Ứng dụng và chọn "Xóa dữ liệu" hoặc gỡ cài đặt Ứng dụng.</li>
+        <li><strong>Dữ liệu đám mây:</strong> Để xóa dữ liệu được lưu trữ trong Google Play Games, hãy mở ứng dụng "Play Games" trên thiết bị của bạn, vào Cài đặt &gt; "Xóa tài khoản và dữ liệu Play Games", rồi chọn Ứng dụng này để xóa vĩnh viễn hồ sơ của bạn.</li>
+        <li><strong>Cài đặt quyền riêng tư quảng cáo (UMP):</strong> Người dùng tại các khu vực áp dụng (EEA, Vương quốc Anh, Thụy Sĩ và các tiểu bang Hoa Kỳ áp dụng quy định) có thể xem xét, thay đổi hoặc rút lại sự đồng ý, hoặc từ chối việc bán hay chia sẻ dữ liệu bất kỳ lúc nào qua tùy chọn "Ad Privacy Settings" trong ứng dụng.</li>
+        <li><strong>Yêu cầu xóa thủ công:</strong> Nếu bạn không thể xóa dữ liệu bằng các phương pháp trên hoặc cần hỗ trợ, vui lòng liên hệ với chúng tôi theo địa chỉ email bên dưới. Chúng tôi sẽ xử lý yêu cầu của bạn kịp thời.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>6. Quyền riêng tư của trẻ em</h2>
+      <p>Ứng dụng không được thiết kế cho hoặc nhắm mục tiêu đến trẻ em dưới 13 tuổi. Chúng tôi không cố ý thu thập dữ liệu cá nhân từ trẻ em dưới 13 tuổi. Nếu phát hiện trẻ em dưới 13 tuổi đã cung cấp dữ liệu cá nhân mà không có sự đồng ý của phụ huynh, chúng tôi sẽ thực hiện các bước ngay lập tức để xóa dữ liệu đó khỏi hồ sơ của mình.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>7. Thay đổi đối với Chính sách này</h2>
+      <p>Chúng tôi có thể cập nhật Chính sách Quyền riêng tư này theo thời gian để phản ánh những thay đổi về luật pháp, quy định hoặc các bản cập nhật của Ứng dụng. Chính sách cập nhật có hiệu lực ngay sau khi được đăng tải trên trang này.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>8. Thông tin liên hệ</h2>
+      <p>Nếu bạn có bất kỳ câu hỏi nào về Chính sách Quyền riêng tư này, các biện pháp xử lý dữ liệu của chúng tôi hoặc muốn yêu cầu xóa dữ liệu, vui lòng liên hệ với chúng tôi tại:</p>
+      <div class="contact-box">
+        <p><strong>Nhà phát triển/Bên kiểm soát dữ liệu:</strong> Ryota Nakano</p>
+        <p><strong>Địa chỉ Email:</strong> <a href="mailto:frog9.t9s@gmail.com">frog9.t9s@gmail.com</a></p>
+      </div>
+    </div>
+
+    <p class="last-updated">Cập nhật lần cuối: 30 tháng 12, 2026</p>
+  </section>
 </main>
 
 <footer>
-  <p class="lang-ja" style="color: var(--muted); font-size: 0.85rem; margin-bottom: 6px;">最終更新日: 2026年12月30日</p>
-  <p class="lang-en" style="color: var(--muted); font-size: 0.85rem; margin-bottom: 6px;">Last Updated: December 30, 2026</p>
   <p style="color: var(--muted); font-size: 0.85rem; margin-bottom: 0;">&copy; 2026 Ryota Nakano / t9s. All rights reserved.</p>
 </footer>
 
-<script>
-  function setLang(lang) {
-    if (lang === 'en') {
-      document.body.classList.add('en');
-      document.getElementById('btn-en').classList.add('active');
-      document.getElementById('btn-ja').classList.remove('active');
-    } else {
-      document.body.classList.remove('en');
-      document.getElementById('btn-en').classList.remove('active');
-      document.getElementById('btn-ja').classList.add('active');
-    }
-  }
-</script>
+<script src="lang-auto.js?v=1"></script>
 </body>
 </html>
