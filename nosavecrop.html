@@ -1,809 +1,946 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NoSaveCrop - Privacy Policy</title>
-  <meta name="description" content="NoSaveCrop Android app privacy policy. 日本語・English・中文対応のプライバシーポリシー。">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <title>Privacy Policy - NoSaveCrop</title>
+  <meta name="description" content="NoSaveCrop v2.0 Privacy Policy — 100% in-memory screenshot capture, crop, mosaic, and redaction without saving files. Available in 13 languages.">
   <style>
     :root {
       --bg-primary: #0a0a0f;
-      --bg-secondary: #111118;
-      --bg-card: rgba(255,255,255,0.04);
-      --bg-card-hover: rgba(255,255,255,0.07);
+      --bg-card: #12121b;
+      --bg-subtle: rgba(255, 255, 255, 0.035);
       --accent-1: #7c6aff;
       --accent-2: #a855f7;
       --accent-3: #06b6d4;
-      --text-primary: #f0f0f8;
-      --text-secondary: #9090b0;
-      --text-muted: #5a5a7a;
-      --border: rgba(255,255,255,0.08);
-      --border-accent: rgba(124,106,255,0.3);
-      --gradient-1: linear-gradient(135deg, #7c6aff 0%, #a855f7 50%, #06b6d4 100%);
-      --gradient-2: linear-gradient(135deg, rgba(124,106,255,0.15) 0%, rgba(168,85,247,0.10) 100%);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-accent: rgba(124, 106, 255, 0.38);
+      --badge-bg: rgba(124, 106, 255, 0.14);
+      --badge-text: #c4b5fd;
+      --code-bg: rgba(6, 182, 212, 0.12);
+      --code-text: #67e8f9;
+      --gradient-1: linear-gradient(135deg, #7c6aff 0%, #a855f7 55%, #06b6d4 100%);
     }
 
     *, *::before, *::after {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
     }
 
     body {
-      font-family: 'Inter', 'Noto Sans JP', sans-serif;
-      background-color: var(--bg-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", sans-serif;
+      line-height: 1.72;
       color: var(--text-primary);
-      line-height: 1.7;
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(circle at 10% 0%, rgba(124, 106, 255, 0.14), transparent 38%),
+        radial-gradient(circle at 90% 25%, rgba(6, 182, 212, 0.10), transparent 35%);
       min-height: 100vh;
-      overflow-x: hidden;
+      padding: 1.5rem 1rem 3.5rem;
     }
 
-    /* ── Animated background ── */
-    .bg-orbs {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.25;
-      animation: floatOrb 12s ease-in-out infinite alternate;
-    }
-    .orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, #7c6aff, transparent); top: -150px; left: -150px; animation-delay: 0s; }
-    .orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, #a855f7, transparent); top: 30%; right: -100px; animation-delay: -4s; }
-    .orb-3 { width: 350px; height: 350px; background: radial-gradient(circle, #06b6d4, transparent); bottom: -100px; left: 30%; animation-delay: -8s; }
-
-    @keyframes floatOrb {
-      0%   { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(40px, 30px) scale(1.1); }
-    }
-
-    /* ── Layout ── */
     .container {
-      position: relative;
-      z-index: 1;
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
-      padding: 0 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.25rem 2rem;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
     }
 
-    /* ── Header ── */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(10,10,15,0.8);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
       border-bottom: 1px solid var(--border);
     }
 
-    .header-inner {
-      display: flex;
+    .brand {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 16px 24px;
-      max-width: 860px;
-      margin: 0 auto;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-primary);
     }
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .logo-icon {
-      width: 36px;
-      height: 36px;
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       background: var(--gradient-1);
-      border-radius: 10px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
-    }
-    .logo-text {
-      font-size: 18px;
-      font-weight: 700;
-      background: var(--gradient-1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      font-size: 1rem;
     }
 
-    /* ── Language switcher ── */
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      color: #67e8f9;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.28);
+      transition: background-color 0.15s ease;
+    }
+
+    .nav a:hover {
+      background: rgba(6, 182, 212, 0.2);
+    }
+
+    .lang-switcher-wrapper {
+      margin-bottom: 1.75rem;
+    }
+
+    .lang-switcher-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+      font-weight: 700;
+    }
+
     .lang-switcher {
       display: flex;
-      gap: 6px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 4px;
+      flex-wrap: wrap;
+      gap: 0.45rem;
     }
 
     .lang-btn {
-      padding: 6px 14px;
-      border: none;
+      padding: 0.4rem 0.82rem;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      background: transparent;
+      background: var(--bg-subtle);
       color: var(--text-secondary);
-      letter-spacing: 0.02em;
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      white-space: nowrap;
     }
+
     .lang-btn:hover {
-      color: var(--text-primary);
-      background: rgba(255,255,255,0.06);
+      background: rgba(124, 106, 255, 0.18);
+      color: #e2e8f0;
+      border-color: var(--border-accent);
     }
+
     .lang-btn.active {
       background: var(--gradient-1);
-      color: #fff;
-      box-shadow: 0 2px 12px rgba(124,106,255,0.4);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 3px 12px rgba(124, 106, 255, 0.35);
     }
 
-    /* ── Hero ── */
-    .hero {
-      padding: 80px 0 48px;
-      text-align: center;
+    .lang-content {
+      display: none;
     }
-    .hero-badge {
+
+    .lang-content.active {
+      display: block;
+    }
+
+    .app-tag {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.55rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--accent-1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .badge-row {
       display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      background: rgba(124,106,255,0.12);
-      border: 1px solid rgba(124,106,255,0.25);
-      border-radius: 999px;
-      font-size: 13px;
-      color: #a78bfa;
-      margin-bottom: 28px;
-      font-weight: 500;
-    }
-    .hero-badge::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      background: #7c6aff;
-      border-radius: 50%;
-      animation: pulse 2s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.5; transform: scale(0.8); }
+      flex-wrap: wrap;
+      gap: 0.4rem;
     }
 
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 52px);
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 16px;
-      background: linear-gradient(135deg, #fff 30%, #a78bfa 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero-subtitle {
-      font-size: 16px;
-      color: var(--text-secondary);
-      max-width: 480px;
-      margin: 0 auto 12px;
-    }
-    .hero-date {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    /* ── Divider ── */
-    .divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--border-accent), transparent);
-      margin: 8px 0 48px;
-    }
-
-    /* ── Section cards ── */
-    .section-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px;
-      margin-bottom: 20px;
-      transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    .section-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--gradient-2);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      pointer-events: none;
-    }
-    .section-card:hover::before { opacity: 1; }
-    .section-card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-2px);
-    }
-
-    .section-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      background: var(--gradient-1);
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #fff;
-      flex-shrink: 0;
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      font-size: 20px;
+    .badge-pill {
+      font-size: 0.74rem;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 0.2rem 0.65rem;
+      border-radius: 9999px;
       font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 20px;
-    }
-
-    .subsection {
-      margin-bottom: 24px;
-      padding-left: 16px;
-      border-left: 2px solid rgba(124,106,255,0.3);
-    }
-    .subsection:last-child { margin-bottom: 0; }
-
-    .subsection-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: #c4b5fd;
-      margin-bottom: 12px;
-    }
-
-    .info-grid {
-      display: grid;
-      gap: 10px;
-    }
-
-    .info-row {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-    }
-    .info-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      white-space: nowrap;
-      min-width: 80px;
-      padding-top: 1px;
-    }
-    .info-value {
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    /* Permission items */
-    .perm-list {
-      display: grid;
-      gap: 12px;
-    }
-    .perm-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 14px 16px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      transition: background 0.2s, border-color 0.2s;
-    }
-    .perm-item:hover {
-      background: rgba(124,106,255,0.06);
-      border-color: rgba(124,106,255,0.2);
-    }
-    .perm-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-    .perm-icon-1 { background: rgba(124,106,255,0.15); }
-    .perm-icon-2 { background: rgba(6,182,212,0.15); }
-    .perm-icon-3 { background: rgba(168,85,247,0.15); }
-    .perm-icon-4 { background: rgba(251,191,36,0.15); }
-    .perm-icon-5 { background: rgba(34,197,94,0.15); }
-    .perm-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 3px;
-    }
-    .perm-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    /* Bullet list */
-    .bullet-list {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-    }
-    .bullet-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-    .bullet-list li::before {
-      content: '›';
-      color: var(--accent-1);
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.4;
-      flex-shrink: 0;
-    }
-
-    /* Contact */
-    .contact-card {
-      background: var(--gradient-2);
       border: 1px solid var(--border-accent);
-      border-radius: 20px;
-      padding: 32px;
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    .contact-title {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-    .contact-email {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      background: rgba(124,106,255,0.15);
-      border: 1px solid rgba(124,106,255,0.3);
-      border-radius: 10px;
-      color: #a78bfa;
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background 0.2s, transform 0.2s;
-    }
-    .contact-email:hover {
-      background: rgba(124,106,255,0.25);
-      transform: translateY(-1px);
+      line-height: 1.4;
     }
 
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 40px 24px;
+    .effective-date {
+      font-size: 0.85rem;
       color: var(--text-muted);
-      font-size: 13px;
-      border-top: 1px solid var(--border);
-      margin-top: 20px;
+      margin-bottom: 1.4rem;
     }
 
-    /* Language sections */
-    .lang-content { display: none; }
-    .lang-content.active { display: block; }
+    .callout {
+      background: rgba(124, 106, 255, 0.10);
+      border-left: 4px solid var(--accent-1);
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.6rem;
+    }
 
-    /* Responsive */
-    @media (max-width: 600px) {
-      .section-card { padding: 24px 20px; }
-      .hero { padding: 60px 0 36px; }
-      .lang-btn { padding: 5px 10px; font-size: 12px; }
+    .callout p {
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 0.94rem;
+    }
+
+    h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #c4b5fd;
+      margin: 1.75rem 0 0.65rem;
+      border-left: 3px solid var(--accent-3);
+      padding-left: 0.65rem;
+    }
+
+    p, ul {
+      margin-bottom: 0.95rem;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    ul {
+      padding-left: 1.4rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    strong {
+      color: var(--text-primary);
+    }
+
+    code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      font-size: 0.84em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      border: 1px solid rgba(6, 182, 212, 0.25);
+    }
+
+    a {
+      color: #67e8f9;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      margin-top: 2.5rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 1rem 0.65rem 2.5rem; }
+      .container { padding: 1.4rem 1.1rem; border-radius: 14px; }
+      h1 { font-size: 1.42rem; }
     }
   </style>
 </head>
 <body>
-
-<div class="bg-orbs" aria-hidden="true">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-</div>
-
-<!-- ── Header ── -->
-<header>
-  <div class="header-inner">
-    <div class="logo">
-      <div class="logo-icon">✂️</div>
-      <span class="logo-text">NoSaveCrop</span>
-    </div>
-    <nav class="lang-switcher" role="navigation" aria-label="Language selector">
-      <button class="lang-btn active" id="btn-ja" onclick="setLang('ja')" aria-label="日本語">日本語</button>
-      <button class="lang-btn" id="btn-en" onclick="setLang('en')" aria-label="English">English</button>
-      <button class="lang-btn" id="btn-zh" onclick="setLang('zh')" aria-label="中文">中文</button>
-    </nav>
-  </div>
-</header>
-
-<main>
-<div class="container">
-<div style="margin-bottom: 1.5rem;"><a href="index.html" style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; color: #38bdf8; text-decoration: none; font-weight: 500;">← 一覧に戻る / All Policies</a></div>
-
-
-  <!-- ───────────────── JAPANESE ───────────────── -->
-  <div id="lang-ja" class="lang-content active">
-    <section class="hero">
-      <div class="hero-badge">プライバシーポリシー</div>
-      <h1>NoSaveCrop<br>プライバシーポリシー</h1>
-      <p class="hero-subtitle">あなたのプライバシーを尊重し、透明性のある情報管理を行います。</p>
-      <p class="hero-date">制定日：2026年6月25日</p>
-    </section>
-    <div class="divider"></div>
-
-    <p style="font-size:14px;color:var(--text-secondary);margin-bottom:32px;line-height:1.8;">
-      jp.app.t9s.nosavecrop（以下、「当方」といいます。）は、Android用アプリケーション「NoSaveCrop」（以下、「本アプリ」といいます。）における、利用者情報の取扱いについて、以下のとおりプライバシーポリシー（以下、「本ポリシー」といいます。）を定めます。
-    </p>
-
-    <!-- Section 1 -->
-    <div class="section-card">
-      <div class="section-num">1</div>
-      <h2 class="section-title">収集する情報および収集方法</h2>
-
-      <div class="subsection">
-        <div class="subsection-title">(1) 画面キャプチャデータ</div>
-        <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px;">本アプリは、ユーザーがボタンをタップした際に画面のスクリーンショットをキャプチャします。</p>
-        <div class="info-grid">
-          <div class="info-row"><span class="info-label">収集方法</span><span class="info-value">Android の MediaProjection API を使用します。</span></div>
-          <div class="info-row"><span class="info-label">利用目的</span><span class="info-value">キャプチャした画像をクリップボードにコピーするため。</span></div>
-          <div class="info-row"><span class="info-label">保存</span><span class="info-value">キャプチャした画像データはメモリ上でのみ処理され、当方のサーバーや端末内の永続的なストレージに保存されることはありません。</span></div>
-        </div>
+  <div class="container">
+    <div class="top-bar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">✂️</span>
+        <span>NoSaveCrop v2.0</span>
       </div>
-
-      <div class="subsection">
-        <div class="subsection-title">(2) アプリの設定情報</div>
-        <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px;">ユーザーが選択したボタンの色、サイズ、透明度、およびPro版の購入状態などの設定情報を取得します。</p>
-        <div class="info-grid">
-          <div class="info-row"><span class="info-label">収集方法</span><span class="info-value">アプリ内の設定操作時に端末内に保存されます。</span></div>
-          <div class="info-row"><span class="info-label">利用目的</span><span class="info-value">次回起動時にもユーザーのカスタマイズ設定を維持するため。</span></div>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">(3) クリップボードへのアクセス</div>
-        <p style="font-size:14px;color:var(--text-secondary);">本アプリは、キャプチャした画像をクリップボードに書き込みます。</p>
+      <div class="nav">
+        <a href="index.html">&larr; All Privacy Policies</a>
       </div>
     </div>
 
-    <!-- Section 2 -->
-    <div class="section-card">
-      <div class="section-num">2</div>
-      <h2 class="section-title">権限の利用目的</h2>
-      <div class="perm-list">
-        <div class="perm-item">
-          <div class="perm-icon perm-icon-1">🔲</div>
-          <div><div class="perm-name">他のアプリの上に重ねて表示 (SYSTEM_ALERT_WINDOW)</div><div class="perm-desc">キャプチャ用のフローティングボタンを表示するために使用します。</div></div>
-        </div>
-        <div class="perm-item">
-          <div class="perm-icon perm-icon-2">📹</div>
-          <div><div class="perm-name">画面の録画またはキャスト (MediaProjection)</div><div class="perm-desc">ユーザーの操作に応じて画面をキャプチャするために使用します。</div></div>
-        </div>
-        <div class="perm-item">
-          <div class="perm-icon perm-icon-3">⚙️</div>
-          <div><div class="perm-name">フォアグラウンドサービス (FOREGROUND_SERVICE)</div><div class="perm-desc">アプリがバックグラウンドにある間もキャプチャ機能を維持するために使用します。</div></div>
-        </div>
-        <div class="perm-item">
-          <div class="perm-icon perm-icon-4">🔔</div>
-          <div><div class="perm-name">通知の送信 (POST_NOTIFICATIONS)</div><div class="perm-desc">サービスの動作状況を表示するために使用します。</div></div>
-        </div>
-        <div class="perm-item">
-          <div class="perm-icon perm-icon-5">💳</div>
-          <div><div class="perm-name">Google Play 請求サービス (BILLING)</div><div class="perm-desc">Pro版（アプリ内購入）の決済処理に使用します。</div></div>
-        </div>
+    <!-- LANGUAGE SWITCHER (13 LANGUAGES) -->
+    <div class="lang-switcher-wrapper">
+      <div class="lang-switcher-title">Select Language / 表示言語</div>
+      <div class="lang-switcher" role="tablist" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang="en" role="tab" aria-selected="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ja" role="tab" aria-selected="false">日本語</button>
+        <button type="button" class="lang-btn" data-lang="zh-CN" role="tab" aria-selected="false">简体中文</button>
+        <button type="button" class="lang-btn" data-lang="zh-TW" role="tab" aria-selected="false">繁體中文</button>
+        <button type="button" class="lang-btn" data-lang="ko" role="tab" aria-selected="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="es" role="tab" aria-selected="false">Español</button>
+        <button type="button" class="lang-btn" data-lang="pt" role="tab" aria-selected="false">Português</button>
+        <button type="button" class="lang-btn" data-lang="fr" role="tab" aria-selected="false">Français</button>
+        <button type="button" class="lang-btn" data-lang="de" role="tab" aria-selected="false">Deutsch</button>
+        <button type="button" class="lang-btn" data-lang="id" role="tab" aria-selected="false">Bahasa Indonesia</button>
+        <button type="button" class="lang-btn" data-lang="hi" role="tab" aria-selected="false">हिन्दी</button>
+        <button type="button" class="lang-btn" data-lang="fil" role="tab" aria-selected="false">Filipino</button>
+        <button type="button" class="lang-btn" data-lang="vi" role="tab" aria-selected="false">Tiếng Việt</button>
       </div>
     </div>
 
-    <!-- Section 3 -->
-    <div class="section-card">
-      <div class="section-num">3</div>
-      <h2 class="section-title">第三者への提供および外部送信</h2>
-      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;">本アプリは、個人を特定できる情報を収集せず、また収集した画像データを外部のサーバーに送信することはありません。ただし、以下の場合は除きます。</p>
-      <ul class="bullet-list">
-        <li>法令に基づく場合。</li>
-        <li>利用者の同意がある場合。</li>
-        <li>Google Play 請求サービスなどの決済プラットフォームにおいて、決済処理に必要な情報が当該プラットフォームに提供される場合。</li>
+    <!-- 1. ENGLISH (DEFAULT) -->
+    <section id="content-en" class="lang-content active">
+      <div class="app-tag">Android Application: <code>jp.app.t9s.nosavecrop</code></div>
+      <h1>Privacy Policy <span class="badge-row"><span class="badge-pill">100% In-Memory (RAM)</span><span class="badge-pill">Zero Saved Files</span><span class="badge-pill">13 Languages</span></span></h1>
+      <p class="effective-date">Effective / Updated Date: December 30, 2026 (v2.0)</p>
+
+      <div class="callout">
+        <p><strong>Core Privacy Principle:</strong> <strong>NoSaveCrop</strong> is built on a 100% in-memory, zero-storage architecture. Captured screenshots and edited images are never written to your device's persistent storage or photo gallery, never sent to external servers, and never tracked by analytics or advertising SDKs.</p>
+      </div>
+
+      <h2>1. Zero External Transmission &amp; No Tracking</h2>
+      <p>NoSaveCrop requires no account or sign-in and does not contain third-party analytics, crash-reporting trackers, or advertising SDKs. We do not collect, sell, or transmit your screenshots, edited images, clipboard data, or personal information to any external server.</p>
+
+      <h2>2. 100% In-Memory Image Processing &amp; Local Preferences</h2>
+      <ul>
+        <li><strong>Zero Persistent Image Storage:</strong> All screen captures, crops, redactions, mosaic blurs, arrows, frames, and PNG/JPEG/WebP exports (generated without EXIF metadata) are processed strictly in volatile RAM and delivered via an in-memory read-only provider (<code>MemoryFileProvider</code>). No image files are saved to your gallery or storage.</li>
+        <li><strong>RAM Session History:</strong> Recent captures kept in RAM session history (up to 1 item in Free, up to 5 items in Pro) reside strictly in temporary memory and are permanently wiped when you tap "Clear RAM" or close/terminate the app.</li>
+        <li><strong>Clipboard Access:</strong> The app writes your edited image to the device clipboard when you tap Copy/Done, and reads an image from the clipboard only when you explicitly tap the "Clipboard" edit button.</li>
+        <li><strong>App Settings:</strong> Customization preferences (floating button color, size, opacity, shape, auto edge-dock, continuous capture, auto-trim bars, output format/quality, and Pro unlock state) are stored locally in private app preferences on your device.</li>
       </ul>
-    </div>
 
-    <!-- Section 4 -->
-    <div class="section-card">
-      <div class="section-num">4</div>
-      <h2 class="section-title">プライバシーポリシーの変更</h2>
-      <p style="font-size:14px;color:var(--text-secondary);">当方は、法令の制定、改正等により、本ポリシーを適宜見直し、予告なく変更する場合があります。本ポリシーの変更は、本アプリ内または適切な場所に掲載された時点で有効になるものとします。</p>
-    </div>
-
-    <!-- Section 5 -->
-    <div class="contact-card">
-      <h2 class="contact-title">お問い合わせ窓口</h2>
-      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;">本ポリシーに関するお問い合わせは、以下のメールアドレスまでお願いいたします。</p>
-      <a href="mailto:poopoofrog9@gmail.com" class="contact-email">✉️ poopoofrog9@gmail.com</a>
-    </div>
-  </div>
-
-  <!-- ───────────────── ENGLISH ───────────────── -->
-  <div id="lang-en" class="lang-content">
-    <section class="hero">
-      <div class="hero-badge">Privacy Policy</div>
-      <h1>NoSaveCrop<br>Privacy Policy</h1>
-      <p class="hero-subtitle">We respect your privacy and handle your information with full transparency.</p>
-      <p class="hero-date">Effective Date: June 25, 2026</p>
-    </section>
-    <div class="divider"></div>
-
-    <p style="font-size:14px;color:var(--text-secondary);margin-bottom:32px;line-height:1.8;">
-      jp.app.t9s.nosavecrop ("we" or "us") establishes this Privacy Policy ("Policy") regarding the handling of user information in the Android application "NoSaveCrop" ("the App").
-    </p>
-
-    <!-- Section 1 -->
-    <div class="section-card">
-      <div class="section-num">1</div>
-      <h2 class="section-title">Information We Collect and How We Collect It</h2>
-
-      <div class="subsection">
-        <div class="subsection-title">(1) Screen Capture Data</div>
-        <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px;">The App captures a screenshot of the screen when the user taps the button.</p>
-        <div class="info-grid">
-          <div class="info-row"><span class="info-label">Method</span><span class="info-value">Using Android's MediaProjection API.</span></div>
-          <div class="info-row"><span class="info-label">Purpose</span><span class="info-value">To copy the captured image to the clipboard.</span></div>
-          <div class="info-row"><span class="info-label">Storage</span><span class="info-value">Captured image data is processed in memory only and is never saved to our servers or persistent device storage.</span></div>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">(2) App Settings</div>
-        <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px;">We collect settings such as button color, size, transparency, and Pro version purchase status selected by the user.</p>
-        <div class="info-grid">
-          <div class="info-row"><span class="info-label">Method</span><span class="info-value">Stored on the device when the user changes settings within the App.</span></div>
-          <div class="info-row"><span class="info-label">Purpose</span><span class="info-value">To retain user customization settings across app sessions.</span></div>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">(3) Clipboard Access</div>
-        <p style="font-size:14px;color:var(--text-secondary);">The App writes captured images to the device clipboard.</p>
-      </div>
-    </div>
-
-    <!-- Section 2 -->
-    <div class="section-card">
-      <div class="section-num">2</div>
-      <h2 class="section-title">Purpose of Permissions</h2>
-      <div class="perm-list">
-        <div class="perm-item">
-          <div class="perm-icon perm-icon-1">🔲</div>
-          <div><div class="perm-name">Display Over Other Apps (SYSTEM_ALERT_WINDOW)</div><div class="perm-desc">Used to display a floating capture button over other apps.</div></div>
-        </div>
-        <div class="perm-item">
-          <div class="perm-icon perm-icon-2">📹</div>
-          <div><div class="perm-name">Screen Recording / Cast (MediaProjection)</div><div class="perm-desc">Used to capture the screen in response to user actions.</div></div>
-        </div>
-        <div class="perm-item">
-          <div class="perm-icon perm-icon-3">⚙️</div>
-          <div><div class="perm-name">Foreground Service (FOREGROUND_SERVICE)</div><div class="perm-desc">Used to maintain capture functionality while the app is in the background.</div></div>
-        </div>
-        <div class="perm-item">
-          <div class="perm-icon perm-icon-4">🔔</div>
-          <div><div class="perm-name">Post Notifications (POST_NOTIFICATIONS)</div><div class="perm-desc">Used to display the service's operating status.</div></div>
-        </div>
-        <div class="perm-item">
-          <div class="perm-icon perm-icon-5">💳</div>
-          <div><div class="perm-name">Google Play Billing (BILLING)</div><div class="perm-desc">Used for in-app purchase payment processing for the Pro version.</div></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Section 3 -->
-    <div class="section-card">
-      <div class="section-num">3</div>
-      <h2 class="section-title">Third-Party Sharing and External Transmission</h2>
-      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;">The App does not collect personally identifiable information, nor does it transmit any captured image data to external servers. Exceptions include the following cases:</p>
-      <ul class="bullet-list">
-        <li>When required by law.</li>
-        <li>When the user has given consent.</li>
-        <li>When information necessary for payment processing is provided to a payment platform such as Google Play Billing.</li>
+      <h2>3. Permissions &amp; System Features Used</h2>
+      <ul>
+        <li><strong>Screen Capture (<code>MediaProjection</code> &amp; <code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>):</strong> Used solely to capture your screen upon explicit permission when starting a session, including continuous capture mode, notification controls, and Quick Settings tile toggle sync.</li>
+        <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Used to display the floating capture button over other apps.</li>
+        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used to show the active capture service status and quick Capture / Stop notification actions.</li>
+        <li><strong>Vibration (<code>VIBRATE</code>):</strong> Used for subtle haptic feedback during capture and button actions.</li>
+        <li><strong>Photo Picker &amp; Share Receive (<code>ACTION_SEND</code> / <code>ACTION_EDIT</code>):</strong> Lets you pick an image or share an image from another app directly into NoSaveCrop's RAM editor with zero storage permissions and zero background library scanning.</li>
       </ul>
-    </div>
 
-    <!-- Section 4 -->
-    <div class="section-card">
-      <div class="section-num">4</div>
-      <h2 class="section-title">Changes to This Privacy Policy</h2>
-      <p style="font-size:14px;color:var(--text-secondary);">We may revise this Policy as necessary in response to changes in laws or regulations, and may do so without prior notice. Changes to this Policy become effective upon publication within the App or at an appropriate location.</p>
-    </div>
+      <h2>4. Google Play In-App Billing</h2>
+      <p>NoSaveCrop offers an optional one-time Pro upgrade through Google Play Billing (<code>com.android.vending.BILLING</code>). All payment transactions are processed securely by Google Play. We never receive or store your credit card number or billing details. Please refer to the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> for payment processing details.</p>
 
-    <!-- Section 5 -->
-    <div class="contact-card">
-      <h2 class="contact-title">Contact Us</h2>
-      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;">For inquiries regarding this Policy, please contact us at the email address below.</p>
-      <a href="mailto:poopoofrog9@gmail.com" class="contact-email">✉️ poopoofrog9@gmail.com</a>
-    </div>
-  </div>
+      <h2>5. Data Deletion &amp; Policy Updates</h2>
+      <p>You can erase all in-memory captures immediately with "Clear RAM" or by closing the app. Clearing app data or uninstalling NoSaveCrop removes all locally stored settings. We may update this Policy as features evolve; updates take effect upon posting here.</p>
 
-  <!-- ───────────────── CHINESE ───────────────── -->
-  <div id="lang-zh" class="lang-content">
-    <section class="hero">
-      <div class="hero-badge">隐私政策</div>
-      <h1>NoSaveCrop<br>隐私政策</h1>
-      <p class="hero-subtitle">我们尊重您的隐私，并以透明的方式管理您的信息。</p>
-      <p class="hero-date">制定日期：2026年6月25日</p>
+      <h2>6. Contact Us</h2>
+      <p>For questions about this Privacy Policy, please contact:<br>
+      <strong>Developer:</strong> T9Star (<code>jp.app.t9s.nosavecrop</code>)<br>
+      <strong>Email:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
     </section>
-    <div class="divider"></div>
 
-    <p style="font-size:14px;color:var(--text-secondary);margin-bottom:32px;line-height:1.8;">
-      jp.app.t9s.nosavecrop（以下简称"本方"）就Android应用程序"NoSaveCrop"（以下简称"本应用"）中用户信息的处理方式，制定如下隐私政策（以下简称"本政策"）。
-    </p>
+    <!-- 2. JAPANESE -->
+    <section id="content-ja" class="lang-content">
+      <div class="app-tag">Androidアプリ: <code>jp.app.t9s.nosavecrop</code></div>
+      <h1>プライバシーポリシー <span class="badge-row"><span class="badge-pill">100% オンメモリ処理</span><span class="badge-pill">ストレージ保存ゼロ</span><span class="badge-pill">13言語対応</span></span></h1>
+      <p class="effective-date">制定・最終改定日: 2026年12月30日（v2.0）</p>
 
-    <!-- Section 1 -->
-    <div class="section-card">
-      <div class="section-num">1</div>
-      <h2 class="section-title">收集的信息及收集方式</h2>
-
-      <div class="subsection">
-        <div class="subsection-title">(1) 屏幕截图数据</div>
-        <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px;">本应用在用户点击按钮时截取屏幕截图。</p>
-        <div class="info-grid">
-          <div class="info-row"><span class="info-label">收集方式</span><span class="info-value">使用Android的MediaProjection API。</span></div>
-          <div class="info-row"><span class="info-label">使用目的</span><span class="info-value">将截取的图像复制到剪贴板。</span></div>
-          <div class="info-row"><span class="info-label">存储</span><span class="info-value">截取的图像数据仅在内存中处理，不会保存到本方服务器或设备的持久存储中。</span></div>
-        </div>
+      <div class="callout">
+        <p><strong>基本方針:</strong> <strong>NoSaveCrop</strong> は「100% オンメモリ（RAM）処理・ストレージ保存ゼロ」を徹底した設計です。撮影したスクリーンショットや編集画像が端末のストレージ・写真フォルダへ保存されることはなく、外部サーバーへの送信や広告・解析SDKによる追跡も一切行いません。</p>
       </div>
 
-      <div class="subsection">
-        <div class="subsection-title">(2) 应用设置信息</div>
-        <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px;">获取用户选择的按钮颜色、大小、透明度以及Pro版购买状态等设置信息。</p>
-        <div class="info-grid">
-          <div class="info-row"><span class="info-label">收集方式</span><span class="info-value">在应用内进行设置操作时保存到设备中。</span></div>
-          <div class="info-row"><span class="info-label">使用目的</span><span class="info-value">在下次启动时保留用户的自定义设置。</span></div>
-        </div>
-      </div>
+      <h2>1. 外部送信ゼロ・解析／広告SDK不使用</h2>
+      <p>本アプリはアカウント登録やログインを必要とせず、サードパーティ製のアクセス解析ツールや広告SDKを一切含みません。スクリーンショット、編集画像、クリップボード内容、個人情報を外部サーバーへ送信・収集・提供することは一切ありません。</p>
 
-      <div class="subsection">
-        <div class="subsection-title">(3) 剪贴板访问</div>
-        <p style="font-size:14px;color:var(--text-secondary);">本应用将截取的图像写入剪贴板。</p>
-      </div>
-    </div>
-
-    <!-- Section 2 -->
-    <div class="section-card">
-      <div class="section-num">2</div>
-      <h2 class="section-title">权限的使用目的</h2>
-      <div class="perm-list">
-        <div class="perm-item">
-          <div class="perm-icon perm-icon-1">🔲</div>
-          <div><div class="perm-name">显示在其他应用上方 (SYSTEM_ALERT_WINDOW)</div><div class="perm-desc">用于在其他应用上方显示截图用的悬浮按钮。</div></div>
-        </div>
-        <div class="perm-item">
-          <div class="perm-icon perm-icon-2">📹</div>
-          <div><div class="perm-name">屏幕录制或投屏 (MediaProjection)</div><div class="perm-desc">用于根据用户操作截取屏幕。</div></div>
-        </div>
-        <div class="perm-item">
-          <div class="perm-icon perm-icon-3">⚙️</div>
-          <div><div class="perm-name">前台服务 (FOREGROUND_SERVICE)</div><div class="perm-desc">用于在应用处于后台时维持截图功能。</div></div>
-        </div>
-        <div class="perm-item">
-          <div class="perm-icon perm-icon-4">🔔</div>
-          <div><div class="perm-name">发送通知 (POST_NOTIFICATIONS)</div><div class="perm-desc">用于显示服务的运行状态。</div></div>
-        </div>
-        <div class="perm-item">
-          <div class="perm-icon perm-icon-5">💳</div>
-          <div><div class="perm-name">Google Play 结算服务 (BILLING)</div><div class="perm-desc">用于Pro版（应用内购买）的支付处理。</div></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Section 3 -->
-    <div class="section-card">
-      <div class="section-num">3</div>
-      <h2 class="section-title">向第三方提供及对外传输</h2>
-      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;">本应用不收集可识别个人身份的信息，也不会将截取的图像数据传输到外部服务器。但以下情况除外：</p>
-      <ul class="bullet-list">
-        <li>依据法律法规要求时。</li>
-        <li>经用户同意时。</li>
-        <li>在Google Play结算服务等支付平台中，为进行支付处理而向该平台提供必要信息时。</li>
+      <h2>2. 100% オンメモリ画像処理とローカル設定</h2>
+      <ul>
+        <li><strong>永続ストレージへの画像保存ゼロ:</strong> 画面キャプチャ、切り抜き、黒塗り、モザイク、矢印・枠注釈、PNG/JPEG/WebP出力（EXIFメタデータなし）はすべて揮発性メモリ（RAM）上でのみ処理され、読み取り専用メモリプロバイダ（<code>MemoryFileProvider</code>）経由でクリップボードコピーまたは共有されます。ギャラリーに画像ファイルが生成されることはありません。</li>
+        <li><strong>RAMセッション履歴:</strong> メモリ内の一時履歴（無料版1件／Pro版最大5件）はRAM上にのみ保持され、「RAM消去」ボタンのタップまたはアプリ終了時に完全に消去されます。</li>
+        <li><strong>クリップボードアクセス:</strong> 編集完了時のコピー操作で画像をクリップボードへ書き込みます。クリップボードからの画像読み込みは、ユーザーが「クリップボード」編集ボタンを明示的に押した時のみ実行されます。</li>
+        <li><strong>アプリ設定情報:</strong> フローティングボタンの色・サイズ・透明度・形状・自動端吸着、連続キャプチャ設定、バー自動カット、出力形式・画質、Pro版購入状態は端末内のアプリ専用領域にのみ保存されます。</li>
       </ul>
-    </div>
 
-    <!-- Section 4 -->
-    <div class="section-card">
-      <div class="section-num">4</div>
-      <h2 class="section-title">隐私政策的变更</h2>
-      <p style="font-size:14px;color:var(--text-secondary);">本方可能因法律法规的制定、修改等原因适时修订本政策，且可能不作事先通知。本政策的变更自在本应用内或适当位置公布之时起生效。</p>
-    </div>
+      <h2>3. 利用する権限とシステム機能</h2>
+      <ul>
+        <li><strong>画面収録（<code>MediaProjection</code> / <code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>）:</strong> ユーザーの許可操作に応じて画面をキャプチャし、連続キャプチャ、通知操作、クイック設定タイルの起動/停止同期を維持するために使用します。</li>
+        <li><strong>他のアプリの上に重ねて表示（<code>SYSTEM_ALERT_WINDOW</code>）:</strong> 他アプリの上にキャプチャ用フローティングボタンを表示するために使用します。</li>
+        <li><strong>通知の送信（<code>POST_NOTIFICATIONS</code>）:</strong> サービス稼働状況および通知バーの「撮影」「停止」ボタンを表示するために使用します。</li>
+        <li><strong>振動（<code>VIBRATE</code>）:</strong> キャプチャやボタン操作時の触覚フィードバックに使用します。</li>
+        <li><strong>Photo Picker・他アプリからの共有受け取り（<code>ACTION_SEND</code> / <code>ACTION_EDIT</code>）:</strong> ストレージ権限を要求せず、ユーザーが選択または共有した画像のみを直接RAMエディタへ読み込みます（バックグラウンドでの画像スキャンは行いません）。</li>
+      </ul>
 
-    <!-- Section 5 -->
-    <div class="contact-card">
-      <h2 class="contact-title">联系方式</h2>
-      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;">如对本政策有任何疑问，请通过以下电子邮件地址与我们联系。</p>
-      <a href="mailto:poopoofrog9@gmail.com" class="contact-email">✉️ poopoofrog9@gmail.com</a>
+      <h2>4. Google Play 課金（買い切り）について</h2>
+      <p>本アプリでは、Pro版の買い切り購入に Google Play 請求サービス（<code>com.android.vending.BILLING</code>）を利用しています。決済はすべて Google Play により安全に処理され、当方がクレジットカード番号や請求情報を取得・保持することはありません。詳細は <a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a> をご確認ください。</p>
+
+      <h2>5. データの消去とポリシー改定</h2>
+      <p>メモリ上の画像は「RAM消去」またはアプリ終了で即座に消去され、アプリのデータ消去やアンインストールによりすべての設定情報も削除されます。本ポリシーは機能改善や法令改正等に応じて改定されることがあります。</p>
+
+      <h2>6. お問い合わせ</h2>
+      <p>本ポリシーに関するお問い合わせは下記までご連絡ください：<br>
+      <strong>開発者:</strong> T9Star (<code>jp.app.t9s.nosavecrop</code>)<br>
+      <strong>メール:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 3. SIMPLIFIED CHINESE -->
+    <section id="content-zh-CN" class="lang-content">
+      <div class="app-tag">Android 应用：<code>jp.app.t9s.nosavecrop</code></div>
+      <h1>隐私政策 <span class="badge-row"><span class="badge-pill">100% 内存处理</span><span class="badge-pill">零文件保存</span><span class="badge-pill">支持 13 种语言</span></span></h1>
+      <p class="effective-date">生效/更新日期：2026年12月30日（v2.0）</p>
+
+      <div class="callout">
+        <p><strong>核心隐私原则：</strong><strong>NoSaveCrop</strong> 采用 100% 纯内存（RAM）运行架构，绝不向设备存储或相册保存任何截图或编辑后的图片文件，不向外部服务器上传数据，且不含任何统计分析或广告 SDK。</p>
+      </div>
+
+      <h2>1. 零外部传输与零追踪</h2>
+      <p>本应用无需注册或登录，也不集成第三方分析工具或广告 SDK。我们绝不会将您的截图、编辑图像、剪贴板内容或个人数据收集、出售或传输至任何外部服务器。</p>
+
+      <h2>2. 100% 内存图像处理与本地设置</h2>
+      <ul>
+        <li><strong>零本地图片保存：</strong>所有屏幕截图、裁剪、黑框涂抹、马赛克打码、箭头/方框标注以及 PNG/JPEG/WebP 导出（不含 EXIF 元数据）均仅在易失性内存（RAM）中完成，并通过只读内存提供程序（<code>MemoryFileProvider</code>）直接复制或分享，不在相册生成文件。</li>
+        <li><strong>RAM 会话临时历史：</strong>内存历史记录（免费版 1 条 / Pro 版最多 5 条）仅暂存于 RAM，点击“清除 RAM”或关闭/退出应用时即彻底清除。</li>
+        <li><strong>剪贴板访问：</strong>点击复制/完成时将图片写入剪贴板；仅当用户主动点击“剪贴板”编辑按钮时才读取剪贴板中的图片。</li>
+        <li><strong>应用设置：</strong>悬浮球颜色、大小、透明度、形状、贴边隐藏、连续截图、状态栏自动裁剪、输出格式/画质及 Pro 解锁状态仅保存在设备本地私有偏好设置中。</li>
+      </ul>
+
+      <h2>3. 权限与系统功能说明</h2>
+      <ul>
+        <li><strong>屏幕录制（<code>MediaProjection</code> 与 <code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>）：</strong>仅在用户授权后用于截取屏幕，并支持连续截图、通知栏控制和快捷设置磁贴启停同步。</li>
+        <li><strong>显示在其他应用上层（<code>SYSTEM_ALERT_WINDOW</code>）：</strong>用于在其他应用上方显示悬浮截图按钮。</li>
+        <li><strong>发送通知（<code>POST_NOTIFICATIONS</code>）：</strong>用于显示前台服务状态及通知栏“截图/停止”快捷按钮。</li>
+        <li><strong>振动（<code>VIBRATE</code>）：</strong>用于截图和操作时的触觉反馈。</li>
+        <li><strong>照片选择器与接收分享（<code>ACTION_SEND</code> / <code>ACTION_EDIT</code>）：</strong>无需存储权限即可加载用户手动选择或从其他应用分享的图片进入内存编辑器，绝不进行后台相册扫描。</li>
+      </ul>
+
+      <h2>4. Google Play 应用内买断制计费</h2>
+      <p>Pro 版一次性买断解锁通过 Google Play 计费服务（<code>com.android.vending.BILLING</code>）处理。所有交易均由 Google Play 安全完成，开发者不会获取或存储您的银行卡或账单信息。详情请参阅 <a href="https://policies.google.com/privacy?hl=zh-CN" target="_blank" rel="noopener noreferrer">Google 隐私政策</a>。</p>
+
+      <h2>5. 数据清除与政策变更</h2>
+      <p>点击“清除 RAM”或退出应用即可立即清空内存历史；清除应用数据或卸载本应用将移除所有本地设置。政策更新将在本页面发布后生效。</p>
+
+      <h2>6. 联系我们</h2>
+      <p>如对本隐私政策有任何疑问，请联系：<br>
+      <strong>开发者：</strong>T9Star (<code>jp.app.t9s.nosavecrop</code>)<br>
+      <strong>电子邮箱：</strong><a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 4. TRADITIONAL CHINESE -->
+    <section id="content-zh-TW" class="lang-content">
+      <div class="app-tag">Android 應用程式：<code>jp.app.t9s.nosavecrop</code></div>
+      <h1>隱私權政策 <span class="badge-row"><span class="badge-pill">100% 記憶體處理</span><span class="badge-pill">零檔案儲存</span><span class="badge-pill">支援 13 種語言</span></span></h1>
+      <p class="effective-date">生效/更新日期：2026年12月30日（v2.0）</p>
+
+      <div class="callout">
+        <p><strong>核心隱私原則：</strong><strong>NoSaveCrop</strong> 採用 100% 純記憶體（RAM）架構，絕不將截圖或編輯後的圖片儲存至裝置永久儲存空間或相簿，絕不傳送至外部伺服器，亦不包含任何分析或廣告 SDK。</p>
+      </div>
+
+      <h2>1. 零外部傳輸與零追蹤</h2>
+      <p>本應用程式無需註冊或登入，且未內建任何第三方分析或廣告追蹤 SDK。我們絕不收集、出售或傳輸您的截圖、編輯圖片、剪貼簿內容或任何個人資料至外部伺服器。</p>
+
+      <h2>2. 100% 記憶體圖片處理與本機設定</h2>
+      <ul>
+        <li><strong>零圖片檔案儲存：</strong>所有螢幕截圖、裁剪、塗黑遮蔽、馬賽克、箭頭/方框標註及 PNG/JPEG/WebP 輸出（不含 EXIF 中繼資料）皆完全在揮發性記憶體（RAM）中處理，並透過唯讀記憶體提供者（<code>MemoryFileProvider</code>）複製或分享，不會在相簿產生任何檔案。</li>
+        <li><strong>RAM 工作階段暫存歷史：</strong>記憶體暫存歷史（免費版 1 筆／Pro 版最多 5 筆）僅保留於 RAM 中，點擊「清除 RAM」或關閉/結束應用程式時即會完全清除。</li>
+        <li><strong>剪貼簿存取：</strong>僅於使用者點擊複製/完成時寫入圖片，並僅於使用者主動點擊「剪貼簿」編輯按鈕時讀取剪貼簿中的圖片。</li>
+        <li><strong>應用程式偏好設定：</strong>懸浮按鈕顏色、大小、透明度、形狀、自動靠邊、連續截圖、狀態列自動裁切、輸出格式/畫質及 Pro 解鎖狀態僅儲存於裝置本機的應用程式私有設定中。</li>
+      </ul>
+
+      <h2>3. 使用權限與系統功能說明</h2>
+      <ul>
+        <li><strong>螢幕錄製（<code>MediaProjection</code> 與 <code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>）：</strong>僅於使用者明確授權後擷取畫面，並維持連續截圖、通知列控制與快速設定磚啟停同步。</li>
+        <li><strong>顯示在其他應用程式上層（<code>SYSTEM_ALERT_WINDOW</code>）：</strong>用於在其他應用程式上方顯示懸浮截圖按鈕。</li>
+        <li><strong>顯示通知（<code>POST_NOTIFICATIONS</code>）：</strong>用於顯示服務運行狀態與通知列的「截圖 / 停止」快捷操作。</li>
+        <li><strong>震動（<code>VIBRATE</code>）：</strong>用於截圖及按鈕操作時的觸覺回饋。</li>
+        <li><strong>相片選擇器與接收分享（<code>ACTION_SEND</code> / <code>ACTION_EDIT</code>）：</strong>無需儲存空間權限，僅將使用者選取或從其他應用分享的圖片載入記憶體編輯器，絕不進行背景相簿掃描。</li>
+      </ul>
+
+      <h2>4. Google Play 應用程式內買斷付費</h2>
+      <p>Pro 版一次性買斷升級透過 Google Play 帳務服務（<code>com.android.vending.BILLING</code>）進行安全結帳。我們不會接收或儲存您的信用卡號或帳單資料。詳情請參閱 <a href="https://policies.google.com/privacy?hl=zh-TW" target="_blank" rel="noopener noreferrer">Google 隱私權政策</a>。</p>
+
+      <h2>5. 資料清除與政策修訂</h2>
+      <p>您可隨時透過「清除 RAM」或關閉應用程式立即清除記憶體紀錄；清除應用程式資料或解除安裝將移除所有本機設定。本政策修訂後將於本頁面公告並生效。</p>
+
+      <h2>6. 聯絡我們</h2>
+      <p>若對本隱私權政策有任何疑問，請聯繫：<br>
+      <strong>開發者：</strong>T9Star (<code>jp.app.t9s.nosavecrop</code>)<br>
+      <strong>電子郵件：</strong><a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 5. KOREAN -->
+    <section id="content-ko" class="lang-content">
+      <div class="app-tag">Android 앱: <code>jp.app.t9s.nosavecrop</code></div>
+      <h1>개인정보 처리방침 <span class="badge-row"><span class="badge-pill">100% 인메모리(RAM)</span><span class="badge-pill">저장공간 사용 제로</span><span class="badge-pill">13개 언어 지원</span></span></h1>
+      <p class="effective-date">시행 및 개정일: 2026년 12월 30일 (v2.0)</p>
+
+      <div class="callout">
+        <p><strong>핵심 개인정보 보호 원칙:</strong> <strong>NoSaveCrop</strong>은 100% 인메모리(RAM) 처리 방식으로 설계되었습니다. 캡처 및 편집한 이미지는 기기 저장공간이나 갤러리에 절대 저장되지 않으며, 외부 서버 전송 및 분석/광고 SDK를 일절 사용하지 않습니다.</p>
+      </div>
+
+      <h2>1. 외부 전송 및 추적 없음</h2>
+      <p>본 앱은 회원가입이나 로그인이 필요 없으며, 제3자 분석 도구나 광고 SDK를 포함하지 않습니다. 스크린샷, 편집 이미지, 클립보드 데이터 또는 개인정보를 외부 서버로 수집·판매·전송하지 않습니다.</p>
+
+      <h2>2. 100% 인메모리 처리 및 로컬 설정</h2>
+      <ul>
+        <li><strong>이미지 파일 저장 제로:</strong> 화면 캡처, 자르기, 박스 가리기, 모자이크, 화살표·프레임 주석 및 EXIF 메타데이터 없는 PNG/JPEG/WebP 출력은 모두 휘발성 메모리(RAM)에서만 처리되며, 읽기 전용 메모리 공급자(<code>MemoryFileProvider</code>)를 통해 복사 또는 공유됩니다.</li>
+        <li><strong>RAM 세션 임시 기록:</strong> 최근 캡처 기록(무료 1건 / Pro 최대 5건)은 RAM에만 임시 보관되며 'RAM 지우기'를 누르거나 앱을 종료하면 즉시 완전히 삭제됩니다.</li>
+        <li><strong>클립보드 접근:</strong> 복사/완료 시 이미지를 클립보드에 쓰며, 사용자가 '클립보드' 편집 버튼을 명시적으로 탭할 때만 클립보드 이미지를 읽어옵니다.</li>
+        <li><strong>앱 설정:</strong> 플로팅 버튼 색상·크기·투명도·모양·자동 가장자리 숨김, 연속 캡처, 상태바 자동 자르기, 출력 포맷/품질 및 Pro 구매 상태는 기기 내 앱 전용 설정 영역에만 저장됩니다.</li>
+      </ul>
+
+      <h2>3. 사용 권한 안내</h2>
+      <ul>
+        <li><strong>화면 캡처(<code>MediaProjection</code> 및 <code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>):</strong> 사용자 승인 후 화면 캡처, 연속 캡처 모드, 알림 제어 및 빠른 설정 타일 시작/정지 동기화에 사용됩니다.</li>
+        <li><strong>다른 앱 위에 표시(<code>SYSTEM_ALERT_WINDOW</code>):</strong> 다른 앱 화면 위에 플로팅 캡처 버튼을 표시하기 위해 사용됩니다.</li>
+        <li><strong>알림(<code>POST_NOTIFICATIONS</code>):</strong> 서비스 작동 상태 및 알림창의 캡처/중지 버튼을 표시하기 위해 사용됩니다.</li>
+        <li><strong>진동(<code>VIBRATE</code>):</strong> 캡처 및 버튼 조작 시 햅틱 피드백 제공에 사용됩니다.</li>
+        <li><strong>사진 선택기 및 공유 수신(<code>ACTION_SEND</code> / <code>ACTION_EDIT</code>):</strong> 저장소 권한 없이 사용자가 선택한 사진이나 다른 앱에서 공유한 이미지만 메모리 편집기로 불러옵니다(백그라운드 스캔 없음).</li>
+      </ul>
+
+      <h2>4. Google Play 인앱 결제</h2>
+      <p>Pro 버전 일회성 영구 잠금 해제는 Google Play 결제 서비스(<code>com.android.vending.BILLING</code>)를 통해 안전하게 처리됩니다. 개발자는 신용카드나 청구 정보를 수집·보관하지 않습니다. 자세한 내용은 <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>을 참조하세요.</p>
+
+      <h2>5. 데이터 삭제 및 방침 변경</h2>
+      <p>'RAM 지우기' 또는 앱 종료 시 모든 메모리 내 이미지가 즉시 삭제되며, 앱 데이터 삭제 또는 제거 시 모든 로컬 설정이 삭제됩니다. 본 방침이 개정될 경우 본 페이지에 게시한 시점부터 효력이 발생합니다.</p>
+
+      <h2>6. 문의하기</h2>
+      <p>개인정보 처리방침 관련 문의:<br>
+      <strong>개발자:</strong> T9Star (<code>jp.app.t9s.nosavecrop</code>)<br>
+      <strong>이메일:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 6. SPANISH -->
+    <section id="content-es" class="lang-content">
+      <div class="app-tag">Aplicación Android: <code>jp.app.t9s.nosavecrop</code></div>
+      <h1>Política de Privacidad <span class="badge-row"><span class="badge-pill">100% en Memoria (RAM)</span><span class="badge-pill">Cero Archivos Guardados</span><span class="badge-pill">13 Idiomas</span></span></h1>
+      <p class="effective-date">Fecha de entrada en vigor / actualización: 30 de diciembre de 2026 (v2.0)</p>
+
+      <div class="callout">
+        <p><strong>Principio Fundamental:</strong> <strong>NoSaveCrop</strong> funciona 100% en memoria RAM sin almacenamiento persistente. Tus capturas e imágenes editadas nunca se guardan en tu galería, nunca se envían a servidores externos y no existen SDK de publicidad ni análisis.</p>
+      </div>
+
+      <h2>1. Cero Transmisión Externa y Sin Rastreo</h2>
+      <p>NoSaveCrop no requiere cuenta ni registro y carece de rastreadores, herramientas de análisis o SDK publicitarios de terceros. Nunca recopilamos, vendemos ni enviamos tus capturas, ediciones, portapapeles o datos personales a servidores externos.</p>
+
+      <h2>2. Procesamiento 100% en RAM y Preferencias Locales</h2>
+      <ul>
+        <li><strong>Cero almacenamiento de imágenes:</strong> Todas las capturas, recortes, cuadros de censura, mosaicos, flechas, marcos y exportaciones PNG/JPEG/WebP (sin metadatos EXIF) se procesan exclusivamente en memoria RAM volátil mediante un proveedor de solo lectura en memoria (<code>MemoryFileProvider</code>).</li>
+        <li><strong>Historial temporal en RAM:</strong> El historial reciente en RAM (1 elemento gratis / hasta 5 en Pro) permanece únicamente en memoria temporal y se borra por completo al pulsar "Borrar RAM" o cerrar la aplicación.</li>
+        <li><strong>Acceso al portapapeles:</strong> Escribe la imagen editada al copiar/finalizar y solo lee del portapapeles cuando pulsas explícitamente el botón de editar "Portapapeles".</li>
+        <li><strong>Preferencias locales:</strong> Los ajustes del botón flotante, captura continua, recorte automático de barras, formato de salida y estado Pro se guardan únicamente en la configuración privada local de la app.</li>
+      </ul>
+
+      <h2>3. Permisos Utilizados</h2>
+      <ul>
+        <li><strong>Captura de pantalla (<code>MediaProjection</code> y <code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>):</strong> Captura la pantalla tras tu autorización explícita, permitiendo el modo continuo, controles en notificación y sincronización con el mosaico de Ajustes Rápidos.</li>
+        <li><strong>Mostrar sobre otras aplicaciones (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Muestra el botón flotante de captura sobre otras apps.</li>
+        <li><strong>Notificaciones (<code>POST_NOTIFICATIONS</code>):</strong> Muestra el estado del servicio activo y los botones rápidos Capturar / Detener.</li>
+        <li><strong>Vibración (<code>VIBRATE</code>):</strong> Proporciona respuesta háptica al capturar o interactuar con los controles.</li>
+        <li><strong>Selector de fotos y recepción de compartidos (<code>ACTION_SEND</code> / <code>ACTION_EDIT</code>):</strong> Permite abrir imágenes elegidas por ti o compartidas desde otras apps sin permisos de almacenamiento ni escaneo en segundo plano.</li>
+      </ul>
+
+      <h2>4. Facturación de Google Play</h2>
+      <p>La compra única de NoSaveCrop Pro se procesa mediante Google Play Billing (<code>com.android.vending.BILLING</code>). Google Play gestiona el pago de forma segura y nunca recibimos datos de tu tarjeta o facturación. Consulta la <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a>.</p>
+
+      <h2>5. Eliminación de Datos y Cambios</h2>
+      <p>Pulsa "Borrar RAM" o cierra la app para eliminar al instante todas las imágenes en memoria. Borrar datos o desinstalar la app elimina todas las preferencias locales.</p>
+
+      <h2>6. Contacto</h2>
+      <p>Si tienes preguntas sobre esta Política de Privacidad, contáctanos en:<br>
+      <strong>Desarrollador:</strong> T9Star (<code>jp.app.t9s.nosavecrop</code>)<br>
+      <strong>Correo electrónico:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 7. PORTUGUESE -->
+    <section id="content-pt" class="lang-content">
+      <div class="app-tag">Aplicativo Android: <code>jp.app.t9s.nosavecrop</code></div>
+      <h1>Política de Privacidade <span class="badge-row"><span class="badge-pill">100% em Memória (RAM)</span><span class="badge-pill">Zero Arquivos Salvos</span><span class="badge-pill">13 Idiomas</span></span></h1>
+      <p class="effective-date">Data de vigência / atualização: 30 de dezembro de 2026 (v2.0)</p>
+
+      <div class="callout">
+        <p><strong>Princípio Fundamental:</strong> O <strong>NoSaveCrop</strong> opera 100% em memória RAM, sem salvar arquivos na galeria ou armazenamento permanente, sem envio para servidores externos e sem SDKs de análise ou anúncios.</p>
+      </div>
+
+      <h2>1. Zero Transmissão Externa e Sem Rastreamento</h2>
+      <p>O aplicativo não exige conta ou login e não inclui SDKs de publicidade ou análise de terceiros. Nunca coletamos, vendemos ou transmitimos suas capturas, imagens editadas, área de transferência ou dados pessoais.</p>
+
+      <h2>2. Processamento 100% em RAM e Preferências Locais</h2>
+      <ul>
+        <li><strong>Zero armazenamento de imagens:</strong> Capturas de tela, recortes, tarjas, mosaico, setas, molduras e exportações PNG/JPEG/WebP (sem metadados EXIF) ocorrem exclusivamente em RAM via provedor somente leitura em memória (<code>MemoryFileProvider</code>).</li>
+        <li><strong>Histórico temporário na RAM:</strong> O histórico da sessão (1 item na versão gratuita / até 5 no Pro) fica apenas na memória volátil e é apagado ao tocar em "Limpar RAM" ou fechar o app.</li>
+        <li><strong>Área de transferência:</strong> Grava a imagem ao copiar/concluir e só lê da área de transferência quando você toca explicitamente no botão "Área de transferência".</li>
+        <li><strong>Configurações do app:</strong> Personalização do botão flutuante, captura contínua, corte automático de barras, formato/qualidade de saída e status Pro ficam salvos apenas localmente no dispositivo.</li>
+      </ul>
+
+      <h2>3. Permissões Utilizadas</h2>
+      <ul>
+        <li><strong>Captura de tela (<code>MediaProjection</code> e <code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>):</strong> Captura a tela mediante sua permissão, oferecendo suporte à captura contínua, controles de notificação e sincronização com o bloco de Configurações Rápidas.</li>
+        <li><strong>Sobrepor a outros apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Exibe o botão flutuante de captura sobre outros aplicativos.</li>
+        <li><strong>Notificações (<code>POST_NOTIFICATIONS</code>):</strong> Exibe o status do serviço e as ações rápidas Capturar / Parar.</li>
+        <li><strong>Vibração (<code>VIBRATE</code>):</strong> Fornece retorno tátil durante capturas e ações.</li>
+        <li><strong>Seletor de fotos e recebimento de compartilhamento (<code>ACTION_SEND</code> / <code>ACTION_EDIT</code>):</strong> Abre apenas imagens escolhidas ou compartilhadas por você no editor em RAM, sem permissões de armazenamento nem varredura em segundo plano.</li>
+      </ul>
+
+      <h2>4. Faturamento do Google Play</h2>
+      <p>A compra única do NoSaveCrop Pro é processada pelo Google Play Billing (<code>com.android.vending.BILLING</code>). Todos os dados de pagamento são tratados com segurança pelo Google Play. Consulte a <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.</p>
+
+      <h2>5. Exclusão de Dados e Atualizações</h2>
+      <p>Use "Limpar RAM" ou feche o app para apagar imediatamente todas as capturas em memória. Limpar dados ou desinstalar o app remove todas as preferências locais.</p>
+
+      <h2>6. Contato</h2>
+      <p>Em caso de dúvidas sobre esta Política de Privacidade:<br>
+      <strong>Desenvolvedor:</strong> T9Star (<code>jp.app.t9s.nosavecrop</code>)<br>
+      <strong>E-mail:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 8. FRENCH -->
+    <section id="content-fr" class="lang-content">
+      <div class="app-tag">Application Android : <code>jp.app.t9s.nosavecrop</code></div>
+      <h1>Politique de Confidentialité <span class="badge-row"><span class="badge-pill">100 % en Mémoire (RAM)</span><span class="badge-pill">Zéro Fichier Enregistré</span><span class="badge-pill">13 Langues</span></span></h1>
+      <p class="effective-date">Date d'effet / mise à jour : 30 décembre 2026 (v2.0)</p>
+
+      <div class="callout">
+        <p><strong>Principe Clé :</strong> <strong>NoSaveCrop</strong> fonctionne à 100 % en mémoire vive (RAM). Aucune capture ni image modifiée n'est enregistrée dans votre galerie ou stockage persistant, aucune donnée n'est envoyée vers des serveurs externes et aucun SDK publicitaire ou analytique n'est présent.</p>
+      </div>
+
+      <h2>1. Zéro Transmission Externe et Aucun Pistage</h2>
+      <p>L'application ne nécessite aucun compte et n'intègre aucun SDK tiers d'analyse ou de publicité. Vos captures, retouches, contenus du presse-papiers et données personnelles ne sont jamais collectés ni transmis.</p>
+
+      <h2>2. Traitement 100 % en RAM et Préférences Locales</h2>
+      <ul>
+        <li><strong>Aucun stockage d'image :</strong> Captures d'écran, recadrages, masquages, mosaïques, flèches, cadres et exports PNG/JPEG/WebP (sans métadonnées EXIF) sont traités exclusivement en RAM via un fournisseur en lecture seule (<code>MemoryFileProvider</code>).</li>
+        <li><strong>Historique temporaire en RAM :</strong> L'historique de session (1 élément gratuit / jusqu'à 5 en Pro) reste en mémoire volatile et est effacé dès que vous touchez « Vider la RAM » ou fermez l'application.</li>
+        <li><strong>Presse-papiers :</strong> Écrit l'image lors de la copie et lit le presse-papiers uniquement lorsque vous appuyez sur le bouton « Presse-papiers ».</li>
+        <li><strong>Paramètres locaux :</strong> Les réglages du bouton flottant, de capture continue, de découpe automatique des barres, du format/qualité et du statut Pro sont conservés uniquement localement sur votre appareil.</li>
+      </ul>
+
+      <h2>3. Autorisations Utilisées</h2>
+      <ul>
+        <li><strong>Capture d'écran (<code>MediaProjection</code> et <code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>) :</strong> Capture l'écran avec votre accord explicite, prend en charge la capture continue, les contrôles de notification et la tuile Paramètres rapides.</li>
+        <li><strong>Superposition aux autres applis (<code>SYSTEM_ALERT_WINDOW</code>) :</strong> Affiche le bouton flottant de capture au-dessus des autres applications.</li>
+        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>) :</strong> Affiche l'état du service et les actions rapides Capturer / Arrêter.</li>
+        <li><strong>Vibration (<code>VIBRATE</code>) :</strong> Fournit un retour haptique lors des captures et actions.</li>
+        <li><strong>Sélecteur de photos et réception de partage (<code>ACTION_SEND</code> / <code>ACTION_EDIT</code>) :</strong> Charge uniquement les images que vous choisissez ou partagez dans l'éditeur RAM, sans autorisation de stockage ni analyse en arrière-plan.</li>
+      </ul>
+
+      <h2>4. Facturation Google Play</h2>
+      <p>L'achat unique de NoSaveCrop Pro passe par Google Play Billing (<code>com.android.vending.BILLING</code>). Les paiements sont traités en toute sécurité par Google Play ; nous n'accédons jamais à vos informations bancaires. Voir la <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener noreferrer">Politique de confidentialité de Google</a>.</p>
+
+      <h2>5. Suppression des Données et Mises à Jour</h2>
+      <p>Utilisez « Vider la RAM » ou fermez l'application pour effacer immédiatement les captures en mémoire. Effacer les données ou désinstaller l'application supprime tous les paramètres locaux.</p>
+
+      <h2>6. Contact</h2>
+      <p>Pour toute question concernant cette politique :<br>
+      <strong>Développeur :</strong> T9Star (<code>jp.app.t9s.nosavecrop</code>)<br>
+      <strong>E-mail :</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 9. GERMAN -->
+    <section id="content-de" class="lang-content">
+      <div class="app-tag">Android-App: <code>jp.app.t9s.nosavecrop</code></div>
+      <h1>Datenschutzerklärung <span class="badge-row"><span class="badge-pill">100 % im Arbeitsspeicher (RAM)</span><span class="badge-pill">Keine Dateispeicherung</span><span class="badge-pill">13 Sprachen</span></span></h1>
+      <p class="effective-date">Stand / Aktualisiert am: 30. Dezember 2026 (v2.0)</p>
+
+      <div class="callout">
+        <p><strong>Grundprinzip:</strong> <strong>NoSaveCrop</strong> arbeitet zu 100 % im Arbeitsspeicher (RAM). Screenshots und bearbeitete Bilder werden niemals dauerhaft auf dem Gerät oder in der Galerie gespeichert, niemals an externe Server gesendet und nicht durch Analyse- oder Werbe-SDKs verfolgt.</p>
+      </div>
+
+      <h2>1. Keine externe Übertragung &amp; kein Tracking</h2>
+      <p>NoSaveCrop erfordert kein Konto und enthält keine Drittanbieter-SDKs für Analyse oder Werbung. Wir erheben, verkaufen oder übertragen keine Screenshots, Bearbeitungen, Zwischenablagedaten oder personenbezogenen Daten.</p>
+
+      <h2>2. 100 % RAM-Verarbeitung &amp; lokale Einstellungen</h2>
+      <ul>
+        <li><strong>Keine dauerhafte Bildspeicherung:</strong> Bildschirmaufnahmen, Zuschnitte, Schwärzungen, Mosaike, Pfeile, Rahmen und PNG/JPEG/WebP-Exporte (ohne EXIF-Metadaten) erfolgen ausschließlich im flüchtigen RAM über einen schreibgeschützten Speicher-Provider (<code>MemoryFileProvider</code>).</li>
+        <li><strong>Temporärer RAM-Verlauf:</strong> Der Sitzungsverlauf (1 Eintrag kostenlos / bis zu 5 in Pro) verbleibt ausschließlich im RAM und wird durch „RAM leeren“ oder Beenden der App vollständig gelöscht.</li>
+        <li><strong>Zwischenablage:</strong> Schreibt Bilder beim Kopieren in die Zwischenablage und liest sie nur aus, wenn Sie aktiv auf „Zwischenablage“ tippen.</li>
+        <li><strong>App-Einstellungen:</strong> Anpassungen des schwebenden Buttons, Serienaufnahme, automatisches Entfernen der Systemleisten, Ausgabeformat/-qualität und der Pro-Status werden nur lokal in den privaten App-Einstellungen gespeichert.</li>
+      </ul>
+
+      <h2>3. Verwendete Berechtigungen</h2>
+      <ul>
+        <li><strong>Bildschirmaufnahme (<code>MediaProjection</code> &amp; <code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>):</strong> Erfasst nach ausdrücklicher Freigabe den Bildschirm und unterstützt Serienaufnahmen, Benachrichtigungssteuerung sowie die Schnelleinstellungs-Kachel.</li>
+        <li><strong>Über anderen Apps einblenden (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Zeigt den schwebenden Aufnahme-Button über anderen Apps an.</li>
+        <li><strong>Benachrichtigungen (<code>POST_NOTIFICATIONS</code>):</strong> Zeigt den Dienststatus sowie die Schnellaktionen Aufnahme / Stopp an.</li>
+        <li><strong>Vibration (<code>VIBRATE</code>):</strong> Bietet haptisches Feedback bei Aufnahmen und Aktionen.</li>
+        <li><strong>Fotoauswahl &amp; Teilen empfangen (<code>ACTION_SEND</code> / <code>ACTION_EDIT</code>):</strong> Lädt ausschließlich von Ihnen ausgewählte oder geteilte Bilder ohne Speicherberechtigung und ohne Hintergrund-Scan in den RAM-Editor.</li>
+      </ul>
+
+      <h2>4. Google Play In-App-Käufe</h2>
+      <p>Der einmalige Pro-Kauf wird sicher über Google Play Billing (<code>com.android.vending.BILLING</code>) abgewickelt. Wir erhalten oder speichern keinerlei Zahlungsdaten. Siehe <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Google-Datenschutzerklärung</a>.</p>
+
+      <h2>5. Datenlöschung &amp; Änderungen</h2>
+      <p>Über „RAM leeren“ oder beim Schließen der App werden alle Bilder im Speicher sofort gelöscht. Das Löschen der App-Daten oder Deinstallieren entfernt alle lokalen Einstellungen.</p>
+
+      <h2>6. Kontakt</h2>
+      <p>Bei Fragen zu dieser Datenschutzerklärung:<br>
+      <strong>Entwickler:</strong> T9Star (<code>jp.app.t9s.nosavecrop</code>)<br>
+      <strong>E-Mail:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 10. INDONESIAN -->
+    <section id="content-id" class="lang-content">
+      <div class="app-tag">Aplikasi Android: <code>jp.app.t9s.nosavecrop</code></div>
+      <h1>Kebijakan Privasi <span class="badge-row"><span class="badge-pill">100% di Memori (RAM)</span><span class="badge-pill">Tanpa Simpan File</span><span class="badge-pill">13 Bahasa</span></span></h1>
+      <p class="effective-date">Berlaku / Diperbarui: 30 Desember 2026 (v2.0)</p>
+
+      <div class="callout">
+        <p><strong>Prinsip Utama:</strong> <strong>NoSaveCrop</strong> bekerja 100% di memori (RAM). Tangkapan layar dan gambar yang diedit tidak pernah disimpan ke penyimpanan permanen atau galeri Anda, tidak pernah dikirim ke server eksternal, dan bebas dari SDK iklan maupun analitik.</p>
+      </div>
+
+      <h2>1. Tanpa Pengiriman Eksternal &amp; Tanpa Pelacakan</h2>
+      <p>Aplikasi ini tidak memerlukan akun dan tidak menggunakan SDK analitik atau iklan pihak ketiga. Kami tidak mengumpulkan, menjual, atau mengirimkan tangkapan layar, gambar editan, isi papan klip, maupun data pribadi Anda.</p>
+
+      <h2>2. Pemrosesan 100% di RAM &amp; Pengaturan Lokal</h2>
+      <ul>
+        <li><strong>Nol Penyimpanan Gambar Permanen:</strong> Tangkapan layar, pemotongan, sensor kotak, mozaik, panah, bingkai, serta ekspor PNG/JPEG/WebP (tanpa metadata EXIF) diproses sepenuhnya di RAM melalui penyedia memori baca-saja (<code>MemoryFileProvider</code>).</li>
+        <li><strong>Riwayat Sesi RAM:</strong> Riwayat sementara di RAM (1 item gratis / hingga 5 di Pro) hanya berada di memori sementara dan langsung terhapus total saat Anda menekan "Hapus RAM" atau menutup aplikasi.</li>
+        <li><strong>Akses Papan Klip:</strong> Menulis gambar saat Anda menyalin dan hanya membaca papan klip ketika Anda menekan tombol edit "Papan Klip".</li>
+        <li><strong>Pengaturan Aplikasi:</strong> Preferensi tombol mengambang, mode tangkap beruntun, potong bilah otomatis, format/kualitas keluaran, dan status Pro disimpan hanya secara lokal di perangkat Anda.</li>
+      </ul>
+
+      <h2>3. Izin yang Digunakan</h2>
+      <ul>
+        <li><strong>Perekaman Layar (<code>MediaProjection</code> &amp; <code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>):</strong> Mengambil layar atas izin Anda, mendukung tangkap beruntun, kontrol notifikasi, serta sinkronisasi ubin Setelan Cepat.</li>
+        <li><strong>Tampil di Atas Aplikasi Lain (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Menampilkan tombol tangkap mengambang di atas aplikasi lain.</li>
+        <li><strong>Notifikasi (<code>POST_NOTIFICATIONS</code>):</strong> Menampilkan status layanan dan tombol cepat Tangkap / Hentikan.</li>
+        <li><strong>Getar (<code>VIBRATE</code>):</strong> Memberikan umpan balik sentuhan saat mengambil gambar.</li>
+        <li><strong>Photo Picker &amp; Terima Bagikan (<code>ACTION_SEND</code> / <code>ACTION_EDIT</code>):</strong> Membuka gambar pilihan atau kiriman dari aplikasi lain langsung ke editor RAM tanpa izin penyimpanan dan tanpa pemindaian latar belakang.</li>
+      </ul>
+
+      <h2>4. Penagihan Google Play</h2>
+      <p>Pembelian satu kali versi Pro diproses secara aman melalui Google Play Billing (<code>com.android.vending.BILLING</code>). Kami tidak pernah menerima atau menyimpan detail kartu pembayaran Anda. Lihat <a href="https://policies.google.com/privacy?hl=id" target="_blank" rel="noopener noreferrer">Kebijakan Privasi Google</a>.</p>
+
+      <h2>5. Penghapusan Data &amp; Pembaruan Kebijakan</h2>
+      <p>Tekan "Hapus RAM" atau tutup aplikasi untuk menghapus memori seketika. Menghapus data aplikasi atau mencopot pemasangan akan menghapus semua pengaturan lokal.</p>
+
+      <h2>6. Hubungi Kami</h2>
+      <p>Jika ada pertanyaan terkait Kebijakan Privasi ini:<br>
+      <strong>Pengembang:</strong> T9Star (<code>jp.app.t9s.nosavecrop</code>)<br>
+      <strong>Email:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 11. HINDI -->
+    <section id="content-hi" class="lang-content">
+      <div class="app-tag">Android ऐप: <code>jp.app.t9s.nosavecrop</code></div>
+      <h1>गोपनीयता नीति <span class="badge-row"><span class="badge-pill">100% इन-मेमोरी (RAM)</span><span class="badge-pill">शून्य फ़ाइल सेविंग</span><span class="badge-pill">13 भाषाएँ</span></span></h1>
+      <p class="effective-date">प्रभावी / अद्यतन तिथि: 30 दिसंबर 2026 (v2.0)</p>
+
+      <div class="callout">
+        <p><strong>मुख्य सिद्धांत:</strong> <strong>NoSaveCrop</strong> 100% इन-मेमोरी (RAM) तकनीक पर काम करता है। आपके स्क्रीनशॉट और संपादित चित्र कभी भी फ़ोन की गैलरी या स्थायी स्टोरेज में सेव नहीं होते, किसी बाहरी सर्वर पर नहीं भेजे जाते और ऐप में कोई विज्ञापन या एनालिटिक्स SDK नहीं है।</p>
+      </div>
+
+      <h2>1. कोई बाहरी डेटा ट्रांसमिशन या ट्रैकिंग नहीं</h2>
+      <p>NoSaveCrop को किसी खाते की आवश्यकता नहीं है और इसमें कोई थर्ड-पार्टी एनालिटिक्स या विज्ञापन SDK शामिल नहीं है। हम आपके स्क्रीनशॉट, चित्र, क्लिपबोर्ड डेटा या व्यक्तिगत जानकारी एकत्र या साझा नहीं करते।</p>
+
+      <h2>2. 100% RAM प्रोसेसिंग और स्थानीय सेटिंग्स</h2>
+      <ul>
+        <li><strong>कोई स्थायी इमेज स्टोरेज नहीं:</strong> सभी स्क्रीन कैप्चर, क्रॉप, बॉक्स रिडक्शन, मोज़ेक, तीर/फ़्रेम एनोटेशन और PNG/JPEG/WebP आउटपुट (बिना EXIF डेटा के) केवल अस्थायी RAM में संसाधित होकर <code>MemoryFileProvider</code> द्वारा साझा या कॉपी किए जाते हैं।</li>
+        <li><strong>RAM सेशन इतिहास:</strong> RAM इतिहास (मुफ़्त में 1 / Pro में अधिकतम 5) केवल अस्थायी मेमोरी में रहता है और "RAM साफ़ करें" दबाने या ऐप बंद करने पर तुरंत मिट जाता है।</li>
+        <li><strong>क्लिपबोर्ड एक्सेस:</strong> कॉपी करने पर चित्र क्लिपबोर्ड में लिखा जाता है और केवल तब पढ़ा जाता है जब आप स्वयं "क्लिपबोर्ड" संपादन बटन दबाते हैं।</li>
+        <li><strong>ऐप सेटिंग्स:</strong> फ़्लोटिंग बटन, निरंतर कैप्चर, ऑटो-ट्रिम, आउटपुट फ़ॉर्मेट और Pro स्थिति केवल आपके डिवाइस में स्थानीय रूप से सहेजी जाती हैं।</li>
+      </ul>
+
+      <h2>3. प्रयुक्त अनुमतियाँ</h2>
+      <ul>
+        <li><strong>स्क्रीन कैप्चर (<code>MediaProjection</code> और <code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>):</strong> आपकी अनुमति से स्क्रीन कैप्चर करने, निरंतर कैप्चर मोड, नोटिफ़िकेशन नियंत्रण और क्विक सेटिंग्स टाइल टॉगल के लिए।</li>
+        <li><strong>अन्य ऐप्स के ऊपर दिखाएँ (<code>SYSTEM_ALERT_WINDOW</code>):</strong> अन्य ऐप्स के ऊपर फ़्लोटिंग कैप्चर बटन दिखाने के लिए।</li>
+        <li><strong>नोटिफ़िकेशन (<code>POST_NOTIFICATIONS</code>):</strong> सक्रिय सेवा स्थिति और त्वरित कैप्चर/बंद बटन दिखाने के लिए।</li>
+        <li><strong>वाइब्रेशन (<code>VIBRATE</code>):</strong> कैप्चर और बटन क्रियाओं पर हैप्टिक फ़ीडबैक के लिए।</li>
+        <li><strong>फ़ोटो पिकर और शेयर रिसीव (<code>ACTION_SEND</code> / <code>ACTION_EDIT</code>):</strong> बिना स्टोरेज अनुमति या बैकग्राउंड स्कैन के केवल आपके द्वारा चुने गए या साझा किए गए चित्र को RAM एडिटर में खोलने के लिए।</li>
+      </ul>
+
+      <h2>4. Google Play इन-ऐप बिलिंग</h2>
+      <p>वैकल्पिक Pro वन-टाइम ख़रीद Google Play Billing (<code>com.android.vending.BILLING</code>) द्वारा सुरक्षित रूप से संसाधित होती है। हम आपका कार्ड या बिलिंग विवरण कभी प्राप्त नहीं करते। अधिक जानकारी के लिए <a href="https://policies.google.com/privacy?hl=hi" target="_blank" rel="noopener noreferrer">Google गोपनीयता नीति</a> देखें।</p>
+
+      <h2>5. डेटा हटाना और नीति परिवर्तन</h2>
+      <p>"RAM साफ़ करें" दबाकर या ऐप बंद करके मेमोरी डेटा तुरंत हटाया जा सकता है। ऐप अनइंस्टॉल करने पर सभी स्थानीय सेटिंग्स हट जाती हैं।</p>
+
+      <h2>6. संपर्क करें</h2>
+      <p>इस गोपनीयता नीति के संबंध में किसी भी प्रश्न के लिए:<br>
+      <strong>डेवलपर:</strong> T9Star (<code>jp.app.t9s.nosavecrop</code>)<br>
+      <strong>ईमेल:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 12. FILIPINO -->
+    <section id="content-fil" class="lang-content">
+      <div class="app-tag">Android App: <code>jp.app.t9s.nosavecrop</code></div>
+      <h1>Patakaran sa Privacy <span class="badge-row"><span class="badge-pill">100% sa Memory (RAM)</span><span class="badge-pill">Walang Na-save na File</span><span class="badge-pill">13 Wika</span></span></h1>
+      <p class="effective-date">Petsa ng Pagkakabisa / Pag-update: Disyembre 30, 2026 (v2.0)</p>
+
+      <div class="callout">
+        <p><strong>Pangunahing Prinsipyo:</strong> Ang <strong>NoSaveCrop</strong> ay gumagana nang 100% sa RAM. Hindi kailanman sine-save ang iyong mga screenshot o na-edit na larawan sa gallery o storage ng device, hindi ipinapadala sa anumang server, at walang analytics o ad SDK.</p>
+      </div>
+
+      <h2>1. Walang Panlabas na Pagpapadala at Walang Pagsubaybay</h2>
+      <p>Hindi nangangailangan ng account ang NoSaveCrop at walang third-party analytics o advertising SDK. Hindi kami nangongolekta, nagbebenta, o nagpapadala ng iyong mga screenshot, larawan, clipboard, o personal na impormasyon.</p>
+
+      <h2>2. 100% In-Memory Processing at Lokal na Settings</h2>
+      <ul>
+        <li><strong>Walang Permanenteng Pag-save ng Larawan:</strong> Ang mga capture, crop, box redact, mosaic, arrow, frame, at PNG/JPEG/WebP export (walang EXIF metadata) ay pinoproseso lamang sa RAM sa pamamagitan ng read-only <code>MemoryFileProvider</code>.</li>
+        <li><strong>RAM Session History:</strong> Ang pansamantalang history sa RAM (1 item sa Free / hanggang 5 sa Pro) ay nananatili lamang sa memory at agad na nabubura kapag pinindot ang "Clear RAM" o isinara ang app.</li>
+        <li><strong>Clipboard Access:</strong> Nagsusulat sa clipboard kapag kinopya mo ang larawan at nagbabasa lamang kapag pinindot mo ang "Clipboard" edit button.</li>
+        <li><strong>Mga Setting ng App:</strong> Ang estilo ng floating button, continuous capture, auto-trim bars, output format/quality, at Pro status ay lokal lamang na nakaimbak sa iyong device.</li>
+      </ul>
+
+      <h2>3. Mga Ginagamit na Pahintulot</h2>
+      <ul>
+        <li><strong>Screen Capture (<code>MediaProjection</code> at <code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>):</strong> Kumukuha ng screenshot kapag pinahintulutan mo, kabilang ang continuous capture, kontrol sa notification, at Quick Settings tile toggle sync.</li>
+        <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Nagpapakita ng floating capture button sa ibabaw ng ibang app.</li>
+        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Nagpapakita ng status ng serbisyo at mabilisang Capture / Stop buttons.</li>
+        <li><strong>Vibration (<code>VIBRATE</code>):</strong> Nagbibigay ng haptic feedback habang kumukuha ng screenshot.</li>
+        <li><strong>Photo Picker at Share Receive (<code>ACTION_SEND</code> / <code>ACTION_EDIT</code>):</strong> Nagbubukas lamang ng mga larawang pinili o ibinahagi mo sa RAM editor nang walang storage permission at walang background scan.</li>
+      </ul>
+
+      <h2>4. Google Play Billing</h2>
+      <p>Ang minsanan at permanenteng pagbili ng NoSaveCrop Pro ay pinoproseso nang ligtas ng Google Play Billing (<code>com.android.vending.BILLING</code>). Hindi kami nakakatanggap ng detalye ng iyong card o bayad. Tingnan ang <a href="https://policies.google.com/privacy?hl=fil" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
+
+      <h2>5. Pagbura ng Data at Mga Pagbabago</h2>
+      <p>Pindutin ang "Clear RAM" o isara ang app upang mabura agad ang mga larawan sa memory. Ang pag-uninstall ay nag-aalis ng lahat ng lokal na setting.</p>
+
+      <h2>6. Makipag-ugnayan sa Amin</h2>
+      <p>Para sa mga katanungan tungkol sa Patakaran sa Privacy na ito:<br>
+      <strong>Developer:</strong> T9Star (<code>jp.app.t9s.nosavecrop</code>)<br>
+      <strong>Email:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <!-- 13. VIETNAMESE -->
+    <section id="content-vi" class="lang-content">
+      <div class="app-tag">Ứng dụng Android: <code>jp.app.t9s.nosavecrop</code></div>
+      <h1>Chính sách Bảo mật <span class="badge-row"><span class="badge-pill">100% Trong Bộ nhớ (RAM)</span><span class="badge-pill">Không Lưu Tệp</span><span class="badge-pill">13 Ngôn ngữ</span></span></h1>
+      <p class="effective-date">Ngày hiệu lực / cập nhật: 30 tháng 12 năm 2026 (v2.0)</p>
+
+      <div class="callout">
+        <p><strong>Nguyên tắc Cốt lõi:</strong> <strong>NoSaveCrop</strong> xử lý 100% trong bộ nhớ RAM. Ảnh chụp màn hình và ảnh đã chỉnh sửa không bao giờ được lưu vào bộ nhớ thiết bị hay thư viện ảnh, không bao giờ gửi ra máy chủ bên ngoài và không chứa SDK quảng cáo hay phân tích.</p>
+      </div>
+
+      <h2>1. Không Truyền Ra Ngoài &amp; Không Theo dõi</h2>
+      <p>NoSaveCrop không yêu cầu tài khoản hay đăng nhập và không tích hợp SDK phân tích hay quảng cáo của bên thứ ba. Chúng tôi không thu thập, bán hay truyền tải ảnh chụp, nội dung bảng nhớ tạm hoặc dữ liệu cá nhân của bạn.</p>
+
+      <h2>2. Xử lý 100% trong RAM &amp; Cài đặt Cục bộ</h2>
+      <ul>
+        <li><strong>Không lưu tệp ảnh:</strong> Mọi thao tác chụp màn hình, cắt ảnh, che hộp, làm mờ mosaic, vẽ mũi tên/khung và xuất PNG/JPEG/WebP (không kèm siêu dữ liệu EXIF) chỉ diễn ra trong RAM qua trình cung cấp chỉ đọc (<code>MemoryFileProvider</code>).</li>
+        <li><strong>Lịch sử phiên RAM:</strong> Lịch sử tạm thời trong RAM (1 ảnh miễn phí / tối đa 5 ảnh bản Pro) chỉ nằm trong bộ nhớ khả biến và bị xóa sạch khi bạn nhấn "Xóa RAM" hoặc đóng ứng dụng.</li>
+        <li><strong>Truy cập bảng nhớ tạm:</strong> Chỉ ghi ảnh khi bạn sao chép/hoàn tất và chỉ đọc từ bảng nhớ tạm khi bạn chủ động nhấn nút chỉnh sửa "Bảng nhớ tạm".</li>
+        <li><strong>Cài đặt ứng dụng:</strong> Tùy chỉnh nút nổi, chụp liên tục, tự động cắt thanh hệ thống, định dạng/chất lượng xuất và trạng thái Pro chỉ được lưu cục bộ trên thiết bị.</li>
+      </ul>
+
+      <h2>3. Các Quyền Được Sử dụng</h2>
+      <ul>
+        <li><strong>Chụp màn hình (<code>MediaProjection</code> &amp; <code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>):</strong> Chụp màn hình khi bạn cấp quyền, hỗ trợ chế độ chụp liên tục, điều khiển trên thông báo và đồng bộ bật/tắt ô Cài đặt nhanh.</li>
+        <li><strong>Hiển thị trên ứng dụng khác (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Hiển thị nút chụp nổi trên các ứng dụng khác.</li>
+        <li><strong>Thông báo (<code>POST_NOTIFICATIONS</code>):</strong> Hiển thị trạng thái dịch vụ và các nút nhanh Chụp / Dừng.</li>
+        <li><strong>Rung (<code>VIBRATE</code>):</strong> Phản hồi xúc giác nhẹ khi chụp và thao tác nút.</li>
+        <li><strong>Trình chọn ảnh &amp; Nhận chia sẻ (<code>ACTION_SEND</code> / <code>ACTION_EDIT</code>):</strong> Chỉ mở ảnh do bạn chọn hoặc chia sẻ từ ứng dụng khác vào trình chỉnh sửa RAM mà không cần quyền lưu trữ và không quét nền.</li>
+      </ul>
+
+      <h2>4. Thanh toán Google Play</h2>
+      <p>Giao dịch mua một lần NoSaveCrop Pro được xử lý an toàn bởi Google Play Billing (<code>com.android.vending.BILLING</code>). Chúng tôi không bao giờ nhận hay lưu thông tin thẻ thanh toán của bạn. Xem <a href="https://policies.google.com/privacy?hl=vi" target="_blank" rel="noopener noreferrer">Chính sách Bảo mật của Google</a>.</p>
+
+      <h2>5. Xóa Dữ liệu &amp; Thay đổi Chính sách</h2>
+      <p>Nhấn "Xóa RAM" hoặc đóng ứng dụng để xóa ngay dữ liệu ảnh trong bộ nhớ. Xóa dữ liệu ứng dụng hoặc gỡ cài đặt sẽ xóa toàn bộ cài đặt cục bộ.</p>
+
+      <h2>6. Liên hệ</h2>
+      <p>Nếu có thắc mắc về Chính sách Bảo mật này, vui lòng liên hệ:<br>
+      <strong>Nhà phát triển:</strong> T9Star (<code>jp.app.t9s.nosavecrop</code>)<br>
+      <strong>Email:</strong> <a href="mailto:poopoofrog9@gmail.com">poopoofrog9@gmail.com</a></p>
+    </section>
+
+    <div class="footer">
+      &copy; 2026 NoSaveCrop / T9Star (<code>jp.app.t9s.nosavecrop</code>). All rights reserved.
     </div>
   </div>
 
-</div><!-- /container -->
-</main>
+  <script>
+    function switchLang(lang, persist) {
+      var safeLang = lang || 'en';
+      var target = document.getElementById('content-' + safeLang);
+      if (!target) {
+        safeLang = 'en';
+        target = document.getElementById('content-en');
+      }
 
-<footer>
-  <p>© 2026 NoSaveCrop — jp.app.t9s.nosavecrop</p>
-</footer>
+      if (persist) {
+        try {
+          localStorage.setItem('nosavecrop_pref_lang', safeLang);
+        } catch (e) {}
+        try {
+          sessionStorage.setItem('nosavecrop_pref_lang', safeLang);
+        } catch (e) {}
+      }
 
-<script>
-  function init() {
-    // Language switching
-    window.setLang = function(lang) {
-      ['ja', 'en', 'zh'].forEach(function(l) {
-        var content = document.getElementById('lang-' + l);
-        var btn = document.getElementById('btn-' + l);
-        if (content) content.classList.toggle('active', l === lang);
-        if (btn) btn.classList.toggle('active', l === lang);
+      document.querySelectorAll('.lang-content').forEach(function(el) {
+        el.classList.remove('active');
       });
-      // Update html lang attribute
-      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
-      // Persist preference
-      try { localStorage.setItem('nosavecrop-lang', lang); } catch(e) {}
-    };
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-selected', 'false');
+      });
 
-    // Restore saved preference
-    var savedLang = 'ja';
-    try { savedLang = localStorage.getItem('nosavecrop-lang') || 'ja'; } catch(e) {}
-    if (['ja', 'en', 'zh'].indexOf(savedLang) !== -1) {
-      setLang(savedLang);
-    }
+      if (target) {
+        target.classList.add('active');
+      }
 
-    // Scroll-based fade-in animation
-    var cards = document.querySelectorAll('.section-card, .contact-card');
-    cards.forEach(function(card) {
-      card.style.opacity = '0';
-      card.style.transform = 'translateY(24px)';
-      card.style.transition = 'opacity 0.6s ease, transform 0.6s ease, background 0.3s ease, border-color 0.3s ease';
-    });
-
-    var observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-          observer.unobserve(entry.target);
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        if (btn.getAttribute('data-lang') === safeLang) {
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-    cards.forEach(function(card) { observer.observe(card); });
-  }
+      document.documentElement.lang = safeLang;
+    }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-</script>
+    function getQueryLang() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        return params.get('lang') || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function init() {
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var selected = btn.getAttribute('data-lang') || 'en';
+          switchLang(selected, true);
+        });
+      });
+
+      var queryLang = getQueryLang();
+      var savedLang = '';
+
+      if (!queryLang) {
+        try {
+          savedLang = localStorage.getItem('nosavecrop_pref_lang') || '';
+        } catch (e) {
+          savedLang = '';
+        }
+        if (!savedLang) {
+          try {
+            savedLang = sessionStorage.getItem('nosavecrop_pref_lang') || '';
+          } catch (e) {
+            savedLang = '';
+          }
+        }
+      }
+
+      var initialLang = queryLang || savedLang || 'en';
+      switchLang(initialLang, Boolean(queryLang));
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
 </body>
 </html>
